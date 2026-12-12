@@ -228,6 +228,7 @@
 - 오더 합치기 → [오더 나누기 · 합치기](01-sales.md#sales-divide-merge)
 - 오더의 창고 바꾸기 → [오더 나누기 · 합치기](01-sales.md#sales-divide-merge)
 - 백오더 진행 → [백오더](01-sales.md#sales-backorders)
+- 콤보를 낱개로 풀기 → [콤보를 낱개로 풀기](01-sales.md#sales-break-combo)
 - 놓친 판매 표시 → [백오더](01-sales.md#sales-backorders)
 - 백오더 메일 확인 → [백오더](01-sales.md#sales-backorders)
 - counter 오더 건네기 → [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice)
@@ -290,4 +291,4 @@ admin 은 매니저의 일도 합니다 — [매니저](#role-manager)를 봅니
 
 **권한**: admin 역할([역할과 권한](00-getting-started.md#start-roles-keys))
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056 -->

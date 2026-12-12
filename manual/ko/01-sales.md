@@ -340,7 +340,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-undo"></a>
 ## 오더 되돌리기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -381,10 +381,11 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **조심할 것**
 - 오더를 아주 닫으려면 [오더 취소](#sales-cancel)를 봅니다.
+- 오더의 콤보를 낱개로 푼 뒤에는 이 오더와 거기서 나뉜 오더의 **Unconfirm** 이 막힙니다([콤보를 낱개로 풀기](#sales-break-combo)).
 
 <a id="sales-divide-merge"></a>
 ## 오더 나누기 · 합치기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: sales, office -->
 
 **나누기(Divide) — 매니저 이상**
@@ -394,6 +395,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 3. **Check** 로 결과를 읽고 **Divide** 를 누릅니다. "New order: …"(새 오더)가 나옵니다.
 - 확보한 재고는 라인을 따라갑니다. 새 오더는 같은 머리(고객 · 조건 · 주소)를 가집니다.
 - 콤보는 콤보 단위로 옮겨집니다.
+- **Broken into items** 가 붙은 라인은 옮길 수 없습니다. 그 낱개 라인은 다른 라인처럼 옮겨집니다.
 
 **합치기(Merge)**
 고객이 여러 번 보낸 오더를 한 번에 보내야 할 때 씁니다.
@@ -423,12 +425,13 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **조심할 것**
 - 열린 백오더가 있는 오더는 합칠 수 없습니다. 먼저 백오더를 진행(Proceed)한 뒤 합칩니다([백오더](#sales-backorders)).
+- 콤보를 낱개로 푼 오더는 합칠 수 없습니다: "Order SO-99001 has a combo that was broken into items (line … · …) — such an order cannot be merged — nothing was saved"(낱개로 푼 콤보가 있는 오더는 합칠 수 없다) — [콤보를 낱개로 풀기](#sales-break-combo)
 
 <!-- SCREENSHOT: sales-divide-merge-1 · Merge 미리 보기: Orders · Header from · Order date 와 라인 목록 -->
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -449,6 +452,9 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **All backorders(모든 백오더)**
 모든 백오더 · 프리오더 라인입니다. **Open** · **Ended (backorders)** · **All**, 고객 · 공급처 · 브랜드 · SKU · **Arrived since** · 날짜로 필터합니다. **↓ CSV** 는 필터에 맞는 것을 내려받습니다.
+- **Combos** 는 콤보 라인만 보여 줍니다.
+- 콤보는 낱개 하나만 모자라도 통째로 기다립니다. **partly short — can break into items**(일부만 모자람 — 낱개로 풀 수 있다)가 붙은 콤보 줄은 낱개 일부가 여기 있습니다. 모자란 낱개는 있음/필요로 보입니다(예: "short SKU-99001 0/2"). 오더를 열어 콤보 라인의 **Break into items…** 를 누르면 있는 낱개를 지금 보낼 수 있습니다(매니저) — [콤보를 낱개로 풀기](#sales-break-combo)
+- **partly short** 만 붙었으면 낱개 일부는 있지만 풀 수 없는 콤보입니다. 그 아래 까닭이 보입니다: "cannot break: …"(풀 수 없음)
 
 **Send backorder notice(백오더 알림 보내기) — 매니저 이상**
 백오더 물건을 보낼 수 있다는 메일을 손으로 고객에게 보냅니다. "Orders from aonebeauty.com are not emailed automatically"(aonebeauty.com 오더는 자동 메일이 안 나간다) — 그 오더는 이것으로 보냅니다.
@@ -484,6 +490,61 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 프리오더도 만료되지 않고 이어받히지 않습니다. 진행하거나 취소할 때까지 기다립니다.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals 탭: Ready to ship now 와 한 입고 아래 기다리는 고객들 -->
+
+<a id="sales-break-combo"></a>
+## 콤보를 낱개로 풀기
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- who: manager, office -->
+
+**무엇인가**
+콤보는 통째로만 나갑니다. 낱개 하나가 모자라면 다른 낱개가 다 선반에 있어도 콤보 전체가 기다립니다.
+**Break into items** 는 콤보를 그 낱개들의 보통 라인으로 바꿉니다. 여기 있는 낱개는 지금 나가고, 모자란 낱개만 백오더로 기다립니다. 고객이 내는 돈은 같습니다.
+
+**어디서 보이나**
+- 오더 화면, 낱개가 모자란 콤보 라인 아래: "short SKU-99001 0/2 · …"(있음/필요). 일부만 모자라면 매니저에게 **Break into items…** 가 보입니다. 전부 모자라면 아직 보낼 것이 없습니다: "every item is short"(모든 낱개가 모자람)
+- **Sales ▾** › **Backorders** › **All backorders**: **partly short — can break into items** 가 붙은 콤보 줄([백오더](#sales-backorders))
+
+**어떻게 — 매니저 이상**
+초안이나 확정 오더(백오더 오더 포함)에서, **Release to WMS** 전에 됩니다.
+1. 오더를 열고 콤보 라인 아래 **Break into items…** 를 누릅니다.
+2. 창이 먼저 확인하고 결과를 보여 줍니다: 낱개마다 **Qty** · **Quoted**(이 고객에게 그 낱개의 자기 가격) · **Unit**(콤보 가격에서 나눈 몫) · **Total** · **Stock**, 그리고 "Order lines before tax: … → …"(세전 라인 합계 전 → 후)
+3. 아래 안내를 읽고 **Break into items** 를 누릅니다. IMS 가 한 번 더 묻습니다 — "This cannot be undone."(되돌릴 수 없다)
+4. "Saved — the combo line now shows “Broken into items”."(저장 — 콤보 라인에 Broken into items 가 붙는다)
+
+**하는 일**
+- 콤보 가격을 이 고객에게 매긴 낱개 가격의 비율로 나눕니다. 단가는 센트로 끊고, 남는 잔돈은 한 라인이 떠안습니다("Rounding … goes on line …") — 오더 합계는 그대로입니다.
+- 자기 가격이 없는 낱개는 0.00 무상으로 들어갑니다("Part of combo CB-99001"). 콤보 자체가 무상이었으면 낱개도 같은 까닭으로 무상입니다.
+- 초안: 낱개가 보통 라인이 되고 아직 확보는 없습니다. 전부 확보된 오더: 낱개가 확보를 그대로 이어받습니다. 백오더: 있는 낱개는 지금 확보되고 모자란 낱개는 백오더로 남습니다 — 그 오더의 다른 백오더 라인도 **Proceed backorder** 와 똑같이 다시 할당됩니다.
+- 콤보 라인은 오더에 흐리게 · 줄을 그은 채 남고 **Broken into items** 가 붙습니다: "ships as the single items marked “from combo CB-99001”"(from combo 가 붙은 낱개로 나간다). 0 으로 세고 고칠 수 없습니다.
+- 낱개 라인마다 "from combo CB-99001 · (콤보 이름)" 이 보입니다. 판매 오더 · Ship Ready · 인보이스 인쇄에도 낱개 아래 같은 작은 줄이 찍힙니다([인쇄와 메일](#sales-print-email)).
+- 분석은 콤보가 아니라 낱개로 셉니다.
+
+**IMS 가 거절할 때**
+
+| IMS 의 글(줄임) | 할 일 |
+|---|---|
+| a combo can be broken into items only before the order is released to the warehouse | 먼저 창고에서 되돌립니다([오더 되돌리기](#sales-undo)) |
+| has a surcharge … — remove the surcharge first | 콤보 라인의 surcharge 를 빼고 풉니다 |
+| is priced by a deal | 풀 수 없습니다 |
+| has an order discount or coupon that applies to combo … | 풀 수 없습니다 — 오더 합계가 바뀝니다 |
+| is on hold — release the hold (Re-allocate) first | **Re-allocate** 한 뒤 풉니다 |
+| has preorder lines | 풀 수 없습니다 |
+| None of the items in combo … has a price for this customer | 풀 수 없습니다 — 나눌 가격이 없습니다 |
+| a combo can be broken into items only on an asung.ca web order | aonebeauty.com 오더는 풀 수 없습니다 |
+| a combo on a paid web order cannot be broken into items (cancel the order and enter it again instead) | Shopify 가 이 오더의 돈을 쥐고 있습니다. 취소하고 다시 넣습니다 |
+| was changed after you opened the preview — open it again | 창을 다시 엽니다 |
+
+**웹 오더(asung.ca)**
+- Shopify 오더에는 콤보가 그대로 보입니다. "Shopify marks the whole combo fulfilled when the first of its items ships."(첫 낱개가 나갈 때 Shopify 가 콤보 전체를 fulfilled 로 표시한다)
+- "If this web order is cancelled in Shopify, IMS will not cancel it on its own — staff will be asked."(Shopify 에서 취소돼도 IMS 가 스스로 취소하지 않는다 · 직원에게 묻는다)
+- 그 뒤 낱개 일부가 끝내 안 나가면(빼기 · 취소 · 만료) 웹 오더에 경고 **Combo fulfilled in Shopify, items not shipped**(Shopify 는 콤보 출고 · 낱개는 안 나감)가 붙고, 판매 오더 위에 붉은 띠가 보입니다: "Shopify order … shows combo … as fulfilled, but IMS did not ship … (about $…) — adjust the Shopify order by hand if the customer should not be charged for it"(고객이 그 몫을 내지 않아야 하면 Shopify 오더를 손으로 맞춘다). 필요하면 Shopify 오더를 손으로 맞추고, **Shopify** 칸의 그 경고에서 **Mark checked** 를 누릅니다([웹 오더](#sales-web-orders)).
+
+**조심할 것**
+- **되돌릴 수 없습니다.**
+- 풀고 나면 이 오더와 거기서 나뉜 오더의 **Unconfirm** 이 막힙니다([오더 되돌리기](#sales-undo)).
+- 콤보를 푼 오더는 합칠 수 없습니다([오더 나누기 · 합치기](#sales-divide-merge)).
+
+<!-- SCREENSHOT: sales-break-combo-1 · Break into items 창: Quoted · Unit 이 든 낱개 표 · 합계 줄 · 안내 -->
 
 <a id="sales-charges"></a>
 ## 운임과 그 밖의 비용
@@ -705,7 +766,7 @@ asung.ca 결제 화면에서 고객이 **Delivery** 를 고릅니다: **Shipping
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **무엇인가**
@@ -789,6 +850,7 @@ asung.ca 결제 화면에서 고객이 **Delivery** 를 고릅니다: **Shipping
 - 오더의 **Email** 줄에 고객의 대표 이메일이 보입니다(청구처가 다르면 그 이메일도). "— no email on file —" 는 이메일이 없다는 뜻입니다 — [고객](#sales-customers)에서 연락처를 더합니다.
 - 팩킹 리스트가 붙어야 하는데 없이 나간 인보이스 메일은 기록에 까닭이 남습니다: "packing list not attached — no layout in use" 또는 "packing list failed — …"(위 **인보이스 메일의 팩킹 리스트**)
 - 배송 영수증은 지역 배송용입니다 — 기사가 서명을 받습니다. 메일로 보내지 않습니다.
+- 콤보를 풀어 생긴 낱개 라인은 설명 아래 작은 줄 "from combo CB-99001 · (콤보 이름)" 과 함께 찍힙니다 — 판매 오더 · Ship Ready · 인보이스. 풀린 콤보 라인 자체는 찍히지 않습니다([콤보를 낱개로 풀기](#sales-break-combo)).
 
 <a id="sales-emails"></a>
 ## 보낸 문서 메일
@@ -1139,7 +1201,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-10 · wo stg v1 · dk1 ; so.html · BUILD 2026-12-10 · so stg v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-12 · wo cb v1 · dk1 ; so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1196,6 +1258,7 @@ IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다:
 Shopify 로 보내는 배송 · 세금:
 - "Shipping was not sent to Shopify after 5 tries — check the order in Shopify"(5 번 해도 배송을 Shopify 로 못 보냄) — 그 아래 작은 줄이 "last error: not linked: …" 이고 "— do not fulfill it again in Shopify · ask IT" 로 끝나면 **Shopify 에서 출고하지 않습니다**. Shopify 에 IMS 가 이 판매 오더에 안전하게 이을 수 없는 출고가 이미 있습니다(예: 같은 송장이 다른 브랜치에). 다시 출고하면 두 번 나갑니다. IT 에 문의합니다.
 - "Split order tax differs from Shopify"(나뉜 오더의 세금이 Shopify 와 다르다) — 웹 오더가 판매 오더 둘 이상으로 나뉘었고, 그 인보이스들의 세금이 Shopify 주문 세금과 0.05 넘게 다릅니다(줄에 IMS 세금 · Shopify 세금 · 판매 오더가 보입니다). IMS 는 인보이스에서 맞추지 않았습니다. IT 에 문의합니다.
+- "Combo fulfilled in Shopify, items not shipped"(Shopify 는 콤보 출고 · 낱개는 안 나감) — 이 오더의 콤보를 낱개로 풀었습니다. 첫 출고 때 Shopify 가 콤보 전체를 fulfilled 로 표시했는데, 낱개 일부는 이제 나가지 않습니다(빼기 · 취소 · 만료). 판매 오더에도 붉은 띠가 보입니다. 고객이 그 몫을 내지 않아야 하면 Shopify 오더를 손으로 맞추고 **Mark checked** 를 누릅니다([콤보를 낱개로 풀기](#sales-break-combo)).
 
 배송 · 픽업([픽업 오더와 추적번호](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note"(결제 화면의 배송 선택이 없다 — 배송으로 처리 · 오더 메모 확인) — 고객이 고른 배송 방식 없이 들어와 IMS 가 배송으로 처리했습니다. 고객 메모를 읽고, 픽업을 원하면 판매 오더에서 창고와 운송사를 바꿉니다.
@@ -1441,4 +1504,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068 -->

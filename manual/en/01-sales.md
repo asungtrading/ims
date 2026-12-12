@@ -340,7 +340,7 @@ A hold releases the order's reserved stock for other orders and keeps the order 
 
 <a id="sales-undo"></a>
 ## Take an order back
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -381,10 +381,11 @@ Press **More ▾** › **Reopen as draft**. "Reserved stock is released."
 
 **Watch out**
 - To close an order for good, see [Cancel an order](#sales-cancel).
+- After a combo on the order was broken into items, **Unconfirm** is blocked for this order and its split-off orders (see [Break a combo into items](#sales-break-combo)).
 
 <a id="sales-divide-merge"></a>
 ## Divide or merge orders
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: sales, office -->
 
 **Divide — Managers and above**
@@ -394,6 +395,7 @@ Use it when part of an order should go on its own — for example Customer A wan
 3. Press **Check**, read the result, then press **Divide**. IMS shows "New order: …".
 - The reserved stock goes with the lines. The new order keeps the same header (customer, terms, addresses).
 - A combo moves in whole combos.
+- A line marked **Broken into items** cannot be moved. Its item lines move like any line.
 
 **Merge**
 Use it when the customer sent several orders that should ship as one.
@@ -423,12 +425,13 @@ What a merge does:
 
 **Watch out**
 - An order with an open backorder cannot be merged. Proceed the backorder first (see [Backorders](#sales-backorders)), then merge.
+- An order with a combo broken into items cannot be merged: "Order SO-99001 has a combo that was broken into items (line … · …) — such an order cannot be merged — nothing was saved" (see [Break a combo into items](#sales-break-combo)).
 
 <!-- SCREENSHOT: sales-divide-merge-1 · Merge preview: Orders, Header from, Order date and the line list -->
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -449,6 +452,9 @@ Shortages found in the warehouse become backorders too — see [When an item is 
 
 **All backorders**
 Every backorder and pre-order line. Filter by **Open**, **Ended (backorders)** or **All**, by customer, supplier, brand, SKU, **Arrived since** and dates. **↓ CSV** downloads what the filters show.
+- **Combos** lists combo lines only.
+- A whole combo waits when one of its items is short. A combo row marked **partly short — can break into items** has some of its items here; the short items show as have / need (for example "short SKU-99001 0/2"). Open the order and press **Break into items…** on the combo line to ship the items that are here now (managers) — see [Break a combo into items](#sales-break-combo).
+- **partly short** alone means some items are here but the combo cannot be broken. The reason is under it: "cannot break: …".
 
 **Send backorder notice — Managers and above**
 Emails the customer by hand that backordered items can ship. "Orders from aonebeauty.com are not emailed automatically" — use this for them.
@@ -484,6 +490,61 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 - A pre-order never expires and is never taken over either. It waits until it is proceeded or cancelled.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals tab: Ready to ship now and the waiting customers under one arrival -->
+
+<a id="sales-break-combo"></a>
+## Break a combo into items
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- who: manager, office -->
+
+**What it is**
+A combo ships whole or not at all. When one item of a combo is short, the whole combo waits — even when every other item is on the shelf.
+**Break into items** replaces the combo with its items as normal lines. The items that are here can ship now; only the short items wait on backorder. The customer pays the same.
+
+**Where you see it**
+- On the order, under a combo line with short items: "short SKU-99001 0/2 · …" (have / need). When only some items are short, managers see **Break into items…**. When every item is short there is nothing to ship yet: "every item is short".
+- On **Sales ▾** › **Backorders** › **All backorders**: a combo row marked **partly short — can break into items** (see [Backorders](#sales-backorders)).
+
+**How — Managers and above**
+It works on a draft or a confirmed order (backorder orders too), before **Release to WMS**.
+1. Open the order and press **Break into items…** under the combo line.
+2. The window checks first and shows what will happen: each item with **Qty**, **Quoted** (the item's own price for this customer), **Unit** (its share of the combo price), **Total** and **Stock**, then "Order lines before tax: … → …".
+3. Read the notes at the bottom and press **Break into items**. IMS asks once more — "This cannot be undone."
+4. "Saved — the combo line now shows “Broken into items”."
+
+**What it does**
+- The combo's price is shared out over its items by each item's quoted price for this customer. Unit prices are in cents; the rounding cents go on one line ("Rounding … goes on line …"), so the order total stays the same.
+- An item with no price of its own goes on at 0.00, marked free ("Part of combo CB-99001"). If the combo itself was free, its items are free for the same reason.
+- Draft: the items become normal lines; nothing is reserved yet. Fully reserved: the items keep the reservation. Backorder: items that are here are reserved now and short items stay on backorder — the order's other backorder lines are allocated again too, the same as **Proceed backorder**.
+- The combo line stays on the order, greyed and struck through, tagged **Broken into items**: "ships as the single items marked “from combo CB-99001”". It counts 0 and cannot be changed.
+- Each item line shows "from combo CB-99001 · (combo name)". The sales order, the Ship Ready and the invoice print the same small line under the item (see [Print and email](#sales-print-email)).
+- Reports count the items, not the combo.
+
+**When IMS says no**
+
+| IMS says (shortened) | What to do |
+|---|---|
+| a combo can be broken into items only before the order is released to the warehouse | Take it back from the warehouse first ([Take an order back](#sales-undo)). |
+| has a surcharge … — remove the surcharge first | Remove the surcharge on the combo line, then break it. |
+| is priced by a deal | It cannot be broken. |
+| has an order discount or coupon that applies to combo … | It cannot be broken — the order total would change. |
+| is on hold — release the hold (Re-allocate) first | **Re-allocate**, then break it. |
+| has preorder lines | It cannot be broken. |
+| None of the items in combo … has a price for this customer | It cannot be broken — there is no price to share out. |
+| a combo can be broken into items only on an asung.ca web order | Orders from aonebeauty.com cannot be broken. |
+| a combo on a paid web order cannot be broken into items (cancel the order and enter it again instead) | Shopify holds money for this order. Cancel it and enter it again. |
+| was changed after you opened the preview — open it again | Open the window again. |
+
+**Web orders (asung.ca)**
+- The Shopify order still shows the combo. "Shopify marks the whole combo fulfilled when the first of its items ships."
+- "If this web order is cancelled in Shopify, IMS will not cancel it on its own — staff will be asked."
+- If some items then never ship (taken off, cancelled or expired), the web order gets the warning **Combo fulfilled in Shopify, items not shipped**, and a red band shows on top of the sales order: "Shopify order … shows combo … as fulfilled, but IMS did not ship … (about $…) — adjust the Shopify order by hand if the customer should not be charged for it". Fix the Shopify order by hand if needed, then press **Mark checked** on the warning in the **Shopify** card (see [Web orders](#sales-web-orders)).
+
+**Watch out**
+- **This cannot be undone.**
+- After this, **Unconfirm** is blocked for this order and its split-off orders ([Take an order back](#sales-undo)).
+- An order with a broken combo cannot be merged ([Divide or merge orders](#sales-divide-merge)).
+
+<!-- SCREENSHOT: sales-break-combo-1 · Break into items window: item table with Quoted and Unit, the totals line and the notes -->
 
 <a id="sales-charges"></a>
 ## Shipping fees and other charges
@@ -705,7 +766,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **What it is**
@@ -788,6 +849,7 @@ When a customer's **Final invoice emails** is **automatic** (see [Find or add a 
 - On **Sales Orders**, next to the order number (in the list and on the order), a tag shows the last PROFORMA and invoice email: **proforma sent** · **invoice sent**, or **sending**, **failed**, **unknown** ("unknown — check the mail log"). Point at it to see when, to whom and by whom.
 - The order's **Email** line shows the customer's main email (and the bill-to's, when it is another one). "— no email on file —" means there is none — add a contact in [Customers](#sales-customers).
 - The delivery receipt is for local deliveries — the driver gets it signed. It is not emailed.
+- An item line that came from breaking a combo prints with a small line under its description — "from combo CB-99001 · (combo name)" — on the sales order, the Ship Ready and the invoice. The broken combo line itself does not print (see [Break a combo into items](#sales-break-combo)).
 
 <a id="sales-emails"></a>
 ## Sent document emails
@@ -1139,7 +1201,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-10 · wo stg v1 · dk1 ; so.html · BUILD 2026-12-10 · so stg v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-12 · wo cb v1 · dk1 ; so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1196,6 +1258,7 @@ A web order or its sales order can carry warnings. The warning says what to do. 
 Shipping and tax sent to Shopify:
 - "Shipping was not sent to Shopify after 5 tries — check the order in Shopify" — if the small line under it says "last error: not linked: …" and ends "— do not fulfill it again in Shopify · ask IT", **do not fulfill it in Shopify**. Shopify already has a fulfillment IMS could not safely link to this sales order (for example the same tracking at another branch). Fulfilling again makes a double shipment. Ask IT.
 - "Split order tax differs from Shopify" — the web order was split into more than one sales order, and the tax on their invoices differs from the Shopify order tax by more than 0.05 (the line shows the IMS tax, the Shopify tax and the sales order). IMS did not fix it on the invoice. Ask IT.
+- "Combo fulfilled in Shopify, items not shipped" — a combo on this order was broken into items. Shopify marked the whole combo fulfilled with the first shipment, and some of its items will not ship now (taken off, cancelled or expired). A red band shows on the sales order too. Adjust the Shopify order by hand if the customer should not be charged for them, then press **Mark checked** (see [Break a combo into items](#sales-break-combo)).
 
 Delivery and pickup (see [Pickup orders and tracking](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note" — the order came without a delivery choice, so IMS treated it as shipping. Read the customer's note; if they want to pick up, change the warehouse and carrier on the sales order.
@@ -1441,4 +1504,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068 -->

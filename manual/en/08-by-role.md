@@ -228,6 +228,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Merge orders → [Divide or merge orders](01-sales.md#sales-divide-merge)
 - Change an order's warehouse → [Divide or merge orders](01-sales.md#sales-divide-merge)
 - Proceed with a backorder → [Backorders](01-sales.md#sales-backorders)
+- Break a combo into items → [Break a combo into items](01-sales.md#sales-break-combo)
 - Mark a lost sale → [Backorders](01-sales.md#sales-backorders)
 - Check a backorder email → [Backorders](01-sales.md#sales-backorders)
 - Hand over a counter order → [Ship & invoice](01-sales.md#sales-ship-invoice)
@@ -290,4 +291,4 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 **Keys**: the admin role (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056 -->
