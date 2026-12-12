@@ -2088,7 +2088,7 @@ function cbDraw(d, done){
     ? `<span class="dim">available ${qty(x.available_units)}</span>`
     : [Number(x.reserved) > 0 ? `<span class="on">reserved ${qty(x.reserved)}</span>` : "", Number(x.backordered) > 0 ? `<span class="off">backorder ${qty(x.backordered)}</span>` : ""].filter(Boolean).join(" ") || '<span class="dim">—</span>';
   const rows = (d.lines || []).map(x => `<tr><td class="num">${esc(x.line_no ?? "")}</td><td class="mono">${esc(x.sku || "")}${x.so_number && x.so_number !== d.so_number ? ` <span class="dim">· ${esc(x.so_number)}</span>` : ""}</td><td>${esc(x.product_name || "")}</td>
-      <td class="num">${qty(x.qty)}</td><td class="num">${price(x.list_price)}</td>
+      <td class="num">${qty(x.qty)}</td><td class="num">${x.list_price === null || x.list_price === undefined ? '<span class="dim" title="No price of its own">—</span>' : price(x.list_price)}</td>
       <td class="num">${x.free ? `<span class="tag">free${x.free_reason ? " · " + esc(x.free_reason) : ""}</span>` : price(x.unit_price)}${x.remainder ? ' <span class="dim" title="This line takes the rounding cents so the total stays the same">± cents</span>' : ""}</td>
       <td class="num">${money(x.total)}</td><td>${stock(x)}</td></tr>`).join("");
   const notes = (d.notes || []).map(n => typeof n === "string" ? (CB_NOTE[n] || n) : (n && (n.message || CB_NOTE[n.code] || n.code)) || "").filter(Boolean);
@@ -2098,12 +2098,12 @@ function cbDraw(d, done){
   return `${done ? '<div class="sohint on" style="margin:6px 0"><b>Broken into items.</b></div>' : ""}
     <div style="font-size:13px;margin:6px 0">Combo <span class="mono"><b>${esc(c.sku || "")}</b></span> · line ${esc(c.line_no ?? "")} · ${qty(c.qty)} × ${price(c.unit_price)} = ${money(c.total)}</div>
     ${d.mode ? `<div class="sohint" style="margin-bottom:6px">${esc(MODE[d.mode] || d.mode)}</div>` : ""}
-    <table><thead><tr><th class="num">#</th><th>SKU</th><th>Name</th><th class="num">Qty</th><th class="num">List</th><th class="num">Unit</th><th class="num">Total</th><th>Stock</th></tr></thead><tbody>${rows || '<tr><td colspan="8" class="dim">No items.</td></tr>'}</tbody></table>
+    <table><thead><tr><th class="num">#</th><th>SKU</th><th>Name</th><th class="num">Qty</th><th class="num" title="The item's own quoted price — shares out the combo price">Quoted</th><th class="num" title="Its share of the combo price">Unit</th><th class="num">Total</th><th>Stock</th></tr></thead><tbody>${rows || '<tr><td colspan="8" class="dim">No items.</td></tr>'}</tbody></table>
     <div style="margin-top:8px;font-size:13px">Order lines before tax: ${money(d.total_before)} → <b>${money(d.total_after)}</b>${aft}</div>
     ${d.remainder && Number(d.remainder.amount) ? `<div class="dim" style="font-size:12px">Rounding ${money(d.remainder.amount)} goes on line ${esc(d.remainder.line_no ?? "")} <span class="mono">${esc(d.remainder.sku || "")}</span>.</div>` : ""}
     ${Number(d.free_lines) ? `<div class="dim" style="font-size:12px">${esc(d.free_lines)} item line(s) at 0.00 — marked free (Part of combo ${esc(c.sku || "")}).</div>` : ""}
     ${sib.length ? `<div class="dim" style="font-size:12px">Split-off orders: ${sib.map(esc).join(" · ")}</div>` : ""}
-    ${notes.length ? `<div class="sowarn" style="margin-top:8px">${notes.map(n => `<div>• ${esc(n)}</div>`).join("")}</div>` : ""}`;
+    ${notes.length ? `<div class="sowarn" style="margin-top:8px;font-size:12.5px;line-height:1.5">${notes.map(n => `<div>• ${esc(n)}</div>`).join("")}</div>` : ""}`;
 }
 async function openComboBreak(lineId){
   const s = cur.so, l = (cur.lines || []).find(x => x.id === lineId); if(!s || !l) return;
