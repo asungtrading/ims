@@ -51,7 +51,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-waves"></a>
 ## 오더를 묶음과 웨이브로 나누기
-<!-- screen: wms-manager.html · BUILD 2026-12-09 · wm v1.6a ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-14 · wm v1.6b ; wms-picklist.js -->
 <!-- who: manager -->
 
 **무엇인가**

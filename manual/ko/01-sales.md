@@ -1201,7 +1201,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-12 · wo cb v1 · dk1 ; so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1259,6 +1259,11 @@ Shopify 로 보내는 배송 · 세금:
 - "Shipping was not sent to Shopify after 5 tries — check the order in Shopify"(5 번 해도 배송을 Shopify 로 못 보냄) — 그 아래 작은 줄이 "last error: not linked: …" 이고 "— do not fulfill it again in Shopify · ask IT" 로 끝나면 **Shopify 에서 출고하지 않습니다**. Shopify 에 IMS 가 이 판매 오더에 안전하게 이을 수 없는 출고가 이미 있습니다(예: 같은 송장이 다른 브랜치에). 다시 출고하면 두 번 나갑니다. IT 에 문의합니다.
 - "Split order tax differs from Shopify"(나뉜 오더의 세금이 Shopify 와 다르다) — 웹 오더가 판매 오더 둘 이상으로 나뉘었고, 그 인보이스들의 세금이 Shopify 주문 세금과 0.05 넘게 다릅니다(줄에 IMS 세금 · Shopify 세금 · 판매 오더가 보입니다). IMS 는 인보이스에서 맞추지 않았습니다. IT 에 문의합니다.
 - "Combo fulfilled in Shopify, items not shipped"(Shopify 는 콤보 출고 · 낱개는 안 나감) — 이 오더의 콤보를 낱개로 풀었습니다. 첫 출고 때 Shopify 가 콤보 전체를 fulfilled 로 표시했는데, 낱개 일부는 이제 나가지 않습니다(빼기 · 취소 · 만료). 판매 오더에도 붉은 띠가 보입니다. 고객이 그 몫을 내지 않아야 하면 Shopify 오더를 손으로 맞추고 **Mark checked** 를 누릅니다([콤보를 낱개로 풀기](#sales-break-combo)).
+
+aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가격을 웹 숍으로 보냅니다):
+- "DOUBLE DISCOUNT — sale price and another Shopify discount on the same line"(세일 가격에 Shopify 할인이 또 붙음) — 그 라인은 이미 세일 가격이었는데 Shopify 가 할인을 한 번 더 뺐습니다. Shopify 가격을 지킵니다. 매니저에게 알립니다 — Shopify 앱의 세일 규칙이 아직 켜져 있을 수 있습니다.
+- "Sale price differs from what IMS sent — the Shopify price was kept; check this line"(IMS 가 보낸 세일 가격과 다름) — 오더의 가격이 IMS 가 보낸 세일 가격이 아닙니다(예: Shopify 에서 가격을 손으로 고쳤다). 라인을 확인하고 **Mark checked** 를 누릅니다.
+- "Sale price from an IMS deal (info)"(IMS 딜의 세일 가격 · 정보) — 어느 딜이 세일 가격을 냈는지 보여 줍니다. 할 일은 없습니다.
 
 배송 · 픽업([픽업 오더와 추적번호](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note"(결제 화면의 배송 선택이 없다 — 배송으로 처리 · 오더 메모 확인) — 고객이 고른 배송 방식 없이 들어와 IMS 가 배송으로 처리했습니다. 고객 메모를 읽고, 픽업을 원하면 판매 오더에서 창고와 운송사를 바꿉니다.

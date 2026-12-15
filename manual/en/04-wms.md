@@ -51,7 +51,7 @@ Tasks given to you and notices sent to you on the IMS calendar also show in WMS,
 
 <a id="wms-waves"></a>
 ## Split orders into batches and waves
-<!-- screen: wms-manager.html · BUILD 2026-12-09 · wm v1.6a ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-14 · wm v1.6b ; wms-picklist.js -->
 <!-- who: manager -->
 
 **What it is**

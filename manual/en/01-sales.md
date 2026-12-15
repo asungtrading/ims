@@ -1201,7 +1201,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-12 · wo cb v1 · dk1 ; so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1259,6 +1259,11 @@ Shipping and tax sent to Shopify:
 - "Shipping was not sent to Shopify after 5 tries — check the order in Shopify" — if the small line under it says "last error: not linked: …" and ends "— do not fulfill it again in Shopify · ask IT", **do not fulfill it in Shopify**. Shopify already has a fulfillment IMS could not safely link to this sales order (for example the same tracking at another branch). Fulfilling again makes a double shipment. Ask IT.
 - "Split order tax differs from Shopify" — the web order was split into more than one sales order, and the tax on their invoices differs from the Shopify order tax by more than 0.05 (the line shows the IMS tax, the Shopify tax and the sales order). IMS did not fix it on the invoice. Ask IT.
 - "Combo fulfilled in Shopify, items not shipped" — a combo on this order was broken into items. Shopify marked the whole combo fulfilled with the first shipment, and some of its items will not ship now (taken off, cancelled or expired). A red band shows on the sales order too. Adjust the Shopify order by hand if the customer should not be charged for them, then press **Mark checked** (see [Break a combo into items](#sales-break-combo)).
+
+Sale prices on aonebeauty.com (a sale there is an IMS deal — IMS sends the sale price to the web shop):
+- "DOUBLE DISCOUNT — sale price and another Shopify discount on the same line" — the line already had the sale price, and Shopify took another discount off it. The Shopify price is kept. Tell a manager: a sale rule in a Shopify app may still be on.
+- "Sale price differs from what IMS sent — the Shopify price was kept; check this line" — the price on the order is not the sale price IMS sent (for example, the price was changed by hand in Shopify). Check the line, then press **Mark checked**.
+- "Sale price from an IMS deal (info)" — shows which deal gave the sale price. Nothing to do.
 
 Delivery and pickup (see [Pickup orders and tracking](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note" — the order came without a delivery choice, so IMS treated it as shipping. Read the customer's note; if they want to pick up, change the warehouse and carrier on the sales order.
