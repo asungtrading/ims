@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-07 · cs sp v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-15 · cs shop v1 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -19,7 +19,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 2. **Active only** is ticked at the start. Untick it to see customers that were turned off.
 3. Tick **New — not reviewed** to see only new customers a manager has not checked yet. They also show on the [Action Centre](06-action-centre.md#action-new-customers).
 4. To find who owes the most, choose **Sort**: **Open A/R — largest first**, **Overdue — latest first** or **Credit / on account — largest first** (or click the column title). These sorts show only the customers that have something in that column.
-5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Order history**, **Addresses** and **Contacts**.
+5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Shopify**, **Other store**, **Order history**, **Addresses** and **Contacts**.
 
 **↓ Export…** on the wide list downloads the customers that match the filters, with the columns you pick — see [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -62,6 +62,13 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **On account** is money the customer already paid that is not attached to an invoice: an overpayment, a prepayment, or money kept for the customer from before IMS (this includes credits and return credits from before IMS). **Credit** is credit notes issued in IMS that are not used yet. Both attach themselves when the next invoice is issued.
 - The **Balance** card on a customer shows, per currency, **Open invoices**, **Open A/R**, **Overdue**, **Credit owed**, **Money on account**, **Held for orders** and **Available to use** (money on account + credit owed − held for orders), and the overdue invoices. A chip at the top shows when invoices are past due. A customer billed to another customer says so — the balance is kept there.
 - When currencies are mixed, the list adds the numbers as they are — it does not convert them.
+- **Shopify** shows this customer's company and website logins on each web shop, as IMS last sent them: "As last sent by IMS — changes made by hand in Shopify are not shown." You need the `sales` key to see it; without it the line is hidden.
+  - **Company** (asung.ca only): "✓ Synced" with the time of the last sync and **Open in Shopify ↗**. "⚠ Last update refused by Shopify — the postal code" (or another part) means Shopify would not take the address: fix the address in this customer and IMS tries again. With no company, a line starting "No Shopify company — …" says why, for example "no website login is linked to this customer", "not on the Wholesale tier" or "the address is missing a street, city or postal code; fix it and the next sync makes it". "Not made yet — the next company sync makes it" needs nothing from you.
+  - **Catalog**: the web price catalog the company is in, for example "base0 (Wholesale price)" or "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog" means there is no catalog for that discount, so the website shows the next lower one. "→ moving to … on the next sync" shows after the discount changed. "Leaves the company on the next sync — …" shows when the customer was turned off or left the Wholesale tier. A company not made yet shows "none yet — gets … when the company is made".
+  - **Logins**: every Shopify login linked to this customer, on every shop (aonebeauty.com too) — the email (click it to open the login in Shopify) and how it was linked: "made by IMS", "by e-mail", "from a web order", "linked by staff" (with who), or "e-mail match — joins on the next sync". "⚠ contact not added" means Shopify did not add this login to the company.
+  - "In Accounts to sort — …" with a **Shopify Accounts** link shows when this customer has a row to sort there (see [Shopify Accounts](#sales-shopify-accounts)).
+  - "No Shopify login" means no website login is linked. A customer made in IMS gets a Shopify company once they sign up on asung.ca with a contact's email (see [Shopify Accounts](#sales-shopify-accounts)).
+  - A store under a head office shows its own company only.
 - **Other store** shows "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)." — its name, price tier and how it was linked: "linked by hand", "linked when the web order's customer was created" or "linked when the sign-up was approved", with who and when. Click the name to open that customer. "Shown only — prices, balances and payment terms stay separate." Each shop's orders keep going to that shop's own customer.
 - A customer can be linked to one customer only. Two customers on the same shop's side cannot be linked — they are duplicates, not one person on two shops. A customer that is turned off, or was merged into another customer, cannot be linked.
 - **Display name** is also the customer's name in QuickBooks, so customers may see it on what QuickBooks sends. When it is empty, the name is used. The screen says: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send." Do not use a colon, a tab or a line break in it — QuickBooks refuses the name.
@@ -1054,7 +1061,7 @@ Money you give a customer that is not for goods — a sponsorship, a goodwill ge
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — send invoices and credit notes
-<!-- screen: qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
+<!-- screen: qbo-send.html · BUILD 2026-12-15 · qs fx v1 · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -1077,6 +1084,16 @@ Tick the rows (or **Select all on this page**) and press **Send selected**. IMS 
 - A payment or a credit applied waits as **Blocked** until its invoice has been sent to QuickBooks. Send the invoice and the payment follows within a few minutes.
 - A payment or a credit applied on an invoice carried over from the previous system shows **Failed** — "Invoice 99001 was carried over from the previous system and has no QuickBooks match yet". Leave it; it is sent once that invoice is matched in QuickBooks.
 - You can still **Preview**, **Send**, **Retry** or **Skip** these rows by hand. **Skip** needs a reason. IMS also skips a payment by itself when it was cancelled or fully taken off its invoices before it was sent.
+
+**US-dollar customer documents — the exchange rate**
+- For a customer document in US dollars (invoice, credit note, payment, credit applied, carried-over money applied), IMS puts the Bank of Canada rate into what it sends. Nobody types it. It is the rate of the document's date — the invoice or credit note date, the payment date, or the day a credit was applied.
+- When that day has no Bank of Canada rate, IMS uses the business day before: weekends, holidays, and a payment dated today (IMS takes in the day's rate at about 5:10 pm).
+- **Preview** shows an **Exchange rate** line: the rate, "CAD per 1 USD — Bank of Canada, … or the business day before", and the total in CAD (about). Documents in CAD have no such line.
+- "none — QuickBooks would use 1" in red: do not send it — QuickBooks would book the US-dollar amount as Canadian dollars. Tell IT.
+- A document dated after today stops with "No Bank of Canada rate yet for USD on … — Retry on or after that day". Press **Retry** on that day.
+- "No Bank of Canada rate for USD on or before … (looked back 7 days)" means the exchange rates stopped coming in. Tell IT, then **Retry**.
+- Money a customer had on account before go-live in US dollars is not applied from IMS yet ("a foreign-currency opening credit is not sent from IMS yet"): enter it in QuickBooks by hand, then **Skip** the row.
+- This is not the supplier rule: a supplier payment in US dollars uses the rate you type (see **Supplier bills, credits and payments** below).
 
 **Refunds — they go by themselves too**
 - A refund that pays out a credit note goes to QuickBooks as two rows: **Refund** (an expense paid from the account the money left, with a line on Accounts Receivable for the customer) and **Refund linked to credit** (a $0.00 payment that ties the refund to the credit note). They go every 5 minutes on their own. "It goes only after its Refund is in QuickBooks — send the Refund first, or pick both together."
@@ -1368,6 +1385,13 @@ IMS was about to make a new customer from a sign-up, but it looks like a custome
 - **The same details, but a different business name** — create it as a new customer. Do not link it.
 - **A staff account (one of ours)** — never link it to a customer. Set the row aside.
 
+**A customer made in IMS (not from the website)**
+A wholesale customer added in **Customers** gets a Shopify company only when a website login is linked to it.
+- Ask the customer to sign up on asung.ca with the email on one of their contacts in IMS. The company sync then links the login by itself and makes the company — it can take until the next day.
+- If they already signed up with another email, add that email to a contact of the customer in **Customers**. The next sync links it. (A login with no wholesale tag and no matching email is not listed under **Accounts to sort**.)
+- If they sent the wholesale application form instead, use **Connect to an existing customer…** under **Applications**.
+- It works only when the email is on that one active customer. Until then the customer's **Shopify** line in **Customers** says "No Shopify company — no website login is linked to this customer" (see [Find or add a customer](#sales-customers)).
+
 **Set aside and undo**
 - **Set aside…** — "nothing changes for this account; the row leaves the list and no Shopify company is made". **Why** is optional. With **Show set aside** on, **Bring back…** puts the row back while its reason still holds.
 - **Undo a link…** — for a link made by mistake. Paste the Shopify customer link (or its number), press **Check**, then **Undo the link**. "Only a link made by staff can be undone, and only before the account is added to a company in Shopify."
@@ -1518,4 +1542,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081 -->

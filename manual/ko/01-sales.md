@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-07 · cs sp v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-15 · cs shop v1 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -19,7 +19,7 @@
 2. **Active only**(활성만)는 처음에 체크돼 있습니다. 꺼진 고객도 보려면 체크를 풉니다.
 3. **New — not reviewed** 를 체크하면 매니저가 아직 확인하지 않은 새 고객만 보입니다. [Action Centre](06-action-centre.md#action-new-customers) 에도 나옵니다.
 4. 받을 돈이 큰 고객부터 보려면 **Sort** 를 고릅니다: **Open A/R — largest first**(받을 돈 큰 순) · **Overdue — latest first**(가장 오래 늦은 순) · **Credit / on account — largest first**(크레딧 · 받아 둔 돈 큰 순). 열 제목을 눌러도 됩니다. 이 정렬은 그 칸에 값이 있는 고객만 보여 줍니다.
-5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
+5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Shopify**, **Other store**(다른 숍), **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
 
 넓은 목록의 **↓ Export…** 는 필터에 맞는 고객을 내가 고른 칸으로 내려받습니다 — [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -62,6 +62,13 @@
 - **On account**(받아 둔 돈)는 고객이 이미 냈지만 어느 인보이스에도 안 붙은 돈입니다: 더 낸 돈(오버페이), 미리 낸 돈(선결제), IMS 이전부터 받아 둔 돈(IMS 이전의 크레딧 · 반품 크레딧 포함). **Credit** 은 IMS 에서 발행한 크레딧 노트 중 아직 안 쓴 몫입니다. 둘 다 다음 인보이스가 발행될 때 저절로 붙습니다.
 - 고객 상세의 **Balance** 카드는 통화마다 **Open invoices** · **Open A/R** · **Overdue** · **Credit owed** · **Money on account** · **Held for orders** · **Available to use**(받아 둔 돈 + 크레딧 − 오더에 잡아 둔 돈)와 기한 지난 인보이스를 보여 줍니다. 기한 지난 인보이스가 있으면 머리에 칩이 보입니다. 다른 고객에게 청구되는 고객은 그렇게 적혀 있습니다 — 잔액은 그쪽에 있습니다.
 - 통화가 섞여 있으면 목록은 숫자를 그대로 더합니다 — 환산하지 않습니다.
+- **Shopify** 줄은 웹 숍마다 이 고객의 회사와 웹 로그인을 IMS 가 마지막으로 보낸 그대로 보여 줍니다: "As last sent by IMS — changes made by hand in Shopify are not shown."(IMS 가 마지막으로 보낸 값 · Shopify 에서 손으로 바꾼 것은 안 보인다) `sales` 권한이 있어야 보입니다 — 없으면 줄이 감춰집니다.
+  - **Company**(회사 · asung.ca 만): "✓ Synced"(맞춰짐)와 마지막 동기화 시각 · **Open in Shopify ↗**(Shopify 에서 열기). "⚠ Last update refused by Shopify — the postal code"(Shopify 가 거부 — 우편번호 등)는 Shopify 가 주소를 받지 않았다는 뜻입니다: 이 고객의 주소를 고치면 IMS 가 다시 해 봅니다. 회사가 없으면 "No Shopify company — …"(Shopify 회사 없음)로 시작하는 줄이 까닭을 말합니다 — 예: "no website login is linked to this customer"(이어진 웹 로그인이 없다) · "not on the Wholesale tier"(Wholesale 등급이 아니다) · "the address is missing a street, city or postal code; fix it and the next sync makes it"(주소에 거리 · 도시 · 우편번호가 빠졌다 · 고치면 다음 동기화가 만든다). "Not made yet — the next company sync makes it"(아직 안 만듦 · 다음 동기화가 만든다)은 할 일이 없습니다.
+  - **Catalog**(카탈로그): 회사가 든 웹 가격 카탈로그 — 예: "base0 (Wholesale price)" · "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog"(이 고객의 5 % 에 맞는 웹 카탈로그가 없다)는 그 할인에 맞는 카탈로그가 없어 웹에는 한 단계 낮은 것이 보인다는 뜻입니다. 할인을 바꾸면 "→ moving to … on the next sync"(다음 동기화에서 …로 옮김)가 보입니다. 고객을 끄거나 Wholesale 등급에서 빼면 "Leaves the company on the next sync — …"(다음 동기화에서 회사에서 빠짐)가 보입니다. 아직 회사가 없으면 "none yet — gets … when the company is made"(아직 없음 · 회사가 생기면 …)입니다.
+  - **Logins**(로그인): 이 고객에 이어진 Shopify 로그인 전부 — 모든 숍(aonebeauty.com 도) · 이메일(누르면 Shopify 에서 그 로그인이 열림)과 이은 길: "made by IMS"(IMS 가 만듦) · "by e-mail"(이메일로) · "from a web order"(웹 오더로) · "linked by staff"(직원이 이음 · 누가) · "e-mail match — joins on the next sync"(이메일 짝 · 다음 동기화가 잇는다). "⚠ contact not added"(연락처 안 붙음)는 Shopify 가 이 로그인을 회사에 붙이지 않았다는 뜻입니다.
+  - 이 고객이 [Shopify Accounts](#sales-shopify-accounts)에 정리할 줄이 있으면 "In Accounts to sort — …"(정리할 것에 있음)와 **Shopify Accounts** 링크가 보입니다.
+  - "No Shopify login"(Shopify 로그인 없음)은 이어진 웹 로그인이 없다는 뜻입니다. IMS 에서 만든 고객은 연락처 이메일로 asung.ca 에 가입하면 Shopify 회사가 생깁니다([Shopify Accounts](#sales-shopify-accounts) 참고).
+  - 본사 아래 매장은 자기 회사만 보입니다.
 - **Other store**(다른 숍) 줄은 "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)."(같은 사람의 다른 웹 숍 고객)를 보여 줍니다 — 이름 · 가격 등급 · 이은 길("linked by hand" 손으로 · "linked when the web order's customer was created" 웹 오더 고객을 만들 때 · "linked when the sign-up was approved" 가입 승인 때)과 누가 · 언제. 이름을 누르면 그 고객이 열립니다. "Shown only — prices, balances and payment terms stay separate."(보이기만 · 가격 · 잔액 · 결제 조건은 따로) 숍마다 오더는 그 숍의 자기 고객으로 갑니다.
 - 한 고객은 한 고객하고만 이을 수 있습니다. 같은 숍 쪽 고객 둘은 이을 수 없습니다 — 두 숍의 한 사람이 아니라 중복입니다. 꺼진 고객 · 다른 고객으로 합쳐진 고객도 이을 수 없습니다.
 - **Display name**(표시 이름)은 QuickBooks 의 고객 이름으로도 쓰입니다 — QuickBooks 가 보내는 문서에서 고객이 볼 수 있습니다. 비어 있으면 이름(Name)을 씁니다. 화면 글: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send."(QuickBooks 에 같은 이름의 다른 고객이 있으면 여기에 다른 이름을 — 예: 도시를 붙여 — 넣고 다시 보낸다) 콜론 · 탭 · 줄바꿈은 넣지 마세요 — QuickBooks 가 거부합니다.
@@ -1054,7 +1061,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — 인보이스 · 크레딧 노트 보내기
-<!-- screen: qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
+<!-- screen: qbo-send.html · BUILD 2026-12-15 · qs fx v1 · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -1077,6 +1084,16 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 - 결제 · 크레딧 붙임은 그 인보이스가 QuickBooks 에 가기 전까지 **Blocked** 로 기다립니다. 인보이스를 보내면 몇 분 안에 따라갑니다.
 - 이전 시스템에서 넘어온 인보이스의 결제 · 크레딧 붙임은 **Failed** 로 보입니다 — "Invoice 99001 was carried over from the previous system and has no QuickBooks match yet"(이전 시스템에서 넘어온 인보이스라 아직 QuickBooks 짝이 없다). 그대로 둡니다 — 그 인보이스의 짝을 지으면 나갑니다.
 - 이 줄들도 손으로 **Preview** · **Send** · **Retry** · **Skip** 할 수 있습니다. **Skip** 은 까닭 필수. 보내기 전에 취소됐거나 인보이스에서 모두 떼어진 결제는 IMS 가 스스로 건너뜁니다.
+
+**미국 달러 고객 문서 — 환율**
+- 미국 달러로 된 고객 문서(인보이스 · 크레딧 노트 · 결제 · 크레딧 붙임 · 이월 돈 붙임)는 IMS 가 Bank of Canada 환율을 실어 보냅니다. 아무도 적지 않습니다. 문서 날짜의 환율입니다 — 인보이스 · 크레딧 노트 날짜, 결제일, 크레딧을 붙인 날.
+- 그날 Bank of Canada 환율이 없으면 앞 영업일 값을 씁니다: 주말 · 공휴일, 그리고 오늘 날짜의 결제(IMS 는 그날 환율을 오후 5 시 10 분쯤 받습니다).
+- **Preview** 에 **Exchange rate**(환율) 줄이 보입니다: 환율 · "CAD per 1 USD — Bank of Canada, … or the business day before"(1 USD 당 CAD · Bank of Canada · 그날 또는 앞 영업일) · 합계의 CAD 어림. CAD 문서에는 이 줄이 없습니다.
+- 빨간 글 "none — QuickBooks would use 1"(없음 · QuickBooks 가 1 을 쓴다)이 보이면 보내지 마세요 — QuickBooks 가 미국 달러 금액을 캐나다 달러로 적습니다. IT 에 알립니다.
+- 날짜가 오늘보다 뒤인 문서는 "No Bank of Canada rate yet for USD on … — Retry on or after that day"(그날 환율이 아직 없다 · 그날 이후 Retry)로 멈춥니다. 그날 **Retry** 를 누릅니다.
+- "No Bank of Canada rate for USD on or before … (looked back 7 days)"(7 일 안에 환율이 없다)는 환율이 들어오지 않고 있다는 뜻입니다. IT 에 알린 뒤 **Retry** 합니다.
+- 고객이 IMS 이전부터 미국 달러로 받아 둔 돈은 아직 IMS 에서 붙여 보내지 않습니다("a foreign-currency opening credit is not sent from IMS yet"): QuickBooks 에 손으로 적고 그 줄을 **Skip** 합니다.
+- 공급처 규칙과 다릅니다: 미국 달러 공급처 결제는 직접 적는 환율을 씁니다(아래 **공급처 Bill · 크레딧 · 결제**).
 
 **환불 — 이것도 저절로 나간다**
 - 크레딧 노트를 돈으로 돌려준 환불은 QuickBooks 에 두 줄로 갑니다: **Refund**(돈이 나간 계좌에서 낸 지출 · 손님 몫은 매출채권(A/R) 줄) 와 **Refund linked to credit**(그 환불과 크레딧 노트를 잇는 $0.00 결제). 5 분마다 저절로 나갑니다. "It goes only after its Refund is in QuickBooks — send the Refund first, or pick both together."(Refund 가 먼저 · 또는 둘을 함께)
@@ -1368,6 +1385,13 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 - **정보는 같은데 사업체 이름이 다르다** — 새 고객으로 만듭니다. 잇지 않습니다.
 - **직원(우리) 계정** — 고객에 잇지 않습니다. 줄을 둡니다.
 
+**IMS 에서 만든 고객(웹사이트가 아니라)**
+**Customers** 에서 더한 도매 고객은 웹 로그인이 이어져야 Shopify 회사가 생깁니다.
+- 고객에게 IMS 연락처에 있는 이메일로 asung.ca 에 가입하라고 안내합니다. 그러면 회사 동기화가 로그인을 저절로 잇고 회사를 만듭니다 — 다음 날까지 걸릴 수 있습니다.
+- 이미 다른 이메일로 가입했으면 그 이메일을 **Customers** 에서 그 고객의 연락처에 넣습니다. 다음 동기화가 잇습니다. (wholesale 태그가 없고 맞는 이메일도 없는 로그인은 **Accounts to sort** 에 나오지 않습니다.)
+- 웹사이트의 도매 신청 양식을 보냈으면 **Applications** 에서 **Connect to an existing customer…** 를 씁니다.
+- 그 이메일이 그 켜진 고객 하나에만 있어야 됩니다. 그 전까지 **Customers** 의 **Shopify** 줄에는 "No Shopify company — no website login is linked to this customer"(이어진 웹 로그인이 없다)가 보입니다([고객 찾기 · 더하기](#sales-customers) 참고).
+
 **두기 · 되돌리기**
 - **Set aside…**(두기) — "nothing changes for this account; the row leaves the list and no Shopify company is made"(아무것도 안 바뀌고 줄만 빠진다 · 회사는 안 만든다). **Why**(까닭)는 적지 않아도 됩니다. **Show set aside** 를 켜면 **Bring back…** 으로 다시 목록에 넣습니다(이유가 아직 맞으면).
 - **Undo a link…**(잇기 되돌리기) — 잘못 이은 것. Shopify 고객 링크(또는 번호)를 붙여 넣고 **Check** → **Undo the link** 를 누릅니다. "Only a link made by staff can be undone, and only before the account is added to a company in Shopify."(직원이 이은 것만 · Shopify 에서 회사에 붙기 전에만)
@@ -1518,4 +1542,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081 -->
