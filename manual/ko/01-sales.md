@@ -733,19 +733,20 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
 운송사를 **Pickup** 으로 보낸 오더는 고객을 기다립니다. 고객이 가져갈 때까지 **waiting for pickup**(픽업 대기) 표시가 붙습니다.
 
-**웹 오더 — 고객이 결제 화면에서 고른다**
-asung.ca 결제 화면에서 고객이 **Delivery** 를 고릅니다: **Shipping** · **Pickup - Toronto** · **Pickup - Edmonton**. IMS 는 판매 오더를 만들 때 그 선택을 따릅니다:
+**웹 오더 — 고객이 장바구니에서 고른다**
+asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니다: **Ship to my address**(내 주소로 배송) · **Pickup - Toronto** · **Pickup - Edmonton**. IMS 에서는 **Ship to my address** 를 **Shipping** 이라 부릅니다. IMS 는 판매 오더를 만들 때 그 선택을 따릅니다:
 - **Shipping** — 다른 웹 오더처럼 창고는 배송 주소로 정해집니다.
 - **Pickup - Toronto** · **Pickup - Edmonton** — 그 창고 · 운송사 **Pickup** · 배송 메모에 **PICKUP**. 오더는 평소대로 확정됩니다 — IMS 가 멈추지 않습니다.
 - 고른 브랜치가 고객 지역과 다르면(예: 온타리오 고객이 Edmonton 에서 픽업) 고른 대로 확정하고, 고객에게 확인하라는 경고를 붙입니다. 세금은 IMS 가 고객 주소로 매긴 그대로입니다.
 - 선택 없이 들어온 오더는 **Shipping** 으로 처리하고 경고를 붙입니다 — 고객 메모를 읽습니다.
 - IMS 는 판매 오더를 만들 때 한 번만 읽습니다. 그 뒤의 변경은 판매 오더에서 합니다.
+- 판매 오더의 **Shopify** 칸 **Delivery** 줄에 "Customer choice: …"(고객 선택)와, 흐리게 Shopify 배송 방식이 나옵니다. 회사(B2B) 오더는 픽업이라도 Shopify 방식이 늘 **Shipping** 입니다 — IMS 는 고객 선택을 따릅니다.
 경고와 할 일은 [웹 오더](#sales-web-orders)에 있습니다.
 
 **어떻게 — 고객이 가져갔을 때**
@@ -1325,7 +1326,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v5 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-11 · sa v5a ; ims-auth.js · BUILD nav v33 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
@@ -1358,6 +1359,14 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 - 같은 고객이면 **Same customer — link…** 를 누릅니다.
 - "same email, other store" 에 등급 **AONE** 이 붙으면 그 고객은 aonebeauty.com 고객입니다. 도매 가입은 다른 고객입니다 — 그 고객에 잇지 않습니다.
 - 새 사업체면 **It is a new business — create as new customer…** → **Create as new** 를 누릅니다. "The next company sync makes a new IMS customer (Wholesale · 0 %) from it."(다음 회사 동기화가 새 도매 고객을 만든다)
+- 맞는 고객이 목록에 없으면 **Link to a customer…** 를 눌러 찾습니다. 후보는 그 줄이 멈췄을 때 찾은 것이라, 그 뒤에 생긴 고객(예: 같은 사업체의 다른 가입으로 만든 고객)은 목록에 없습니다.
+
+**판단 기준 — 자주 있는 경우**
+- **한 사업체의 가입이 둘이고 IMS 에 고객이 아직 없다** — 하나로 **It is a new business — create as new customer…** 를 눌러 고객을 만듭니다. 다음 회사 동기화가 고객을 만들면, 다른 가입은 **Link to a customer…** 로 그 고객에 잇습니다. 카드에 "Other sign-ups with the same name are waiting too — sort them together."(같은 이름의 다른 가입도 기다린다 · 함께 정리)가 나옵니다.
+- **가입 하나의 이메일에 오타가 있다** — 바른 이메일의 계정만 남깁니다. 오타 계정은 둡니다(**Set aside…**).
+- **IMS 에 고객이 있고 우편번호 · 이메일이 맞다** — 그 고객에 잇습니다.
+- **정보는 같은데 사업체 이름이 다르다** — 새 고객으로 만듭니다. 잇지 않습니다.
+- **직원(우리) 계정** — 고객에 잇지 않습니다. 줄을 둡니다.
 
 **두기 · 되돌리기**
 - **Set aside…**(두기) — "nothing changes for this account; the row leaves the list and no Shopify company is made"(아무것도 안 바뀌고 줄만 빠진다 · 회사는 안 만든다). **Why**(까닭)는 적지 않아도 됩니다. **Show set aside** 를 켜면 **Bring back…** 으로 다시 목록에 넣습니다(이유가 아직 맞으면).

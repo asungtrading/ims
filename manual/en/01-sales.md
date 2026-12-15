@@ -733,19 +733,20 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **What it is**
 An order shipped with the carrier **Pickup** waits for the customer. Its tag is **waiting for pickup** until they take it.
 
-**Web orders — the customer chooses at checkout**
-On asung.ca the customer picks **Delivery** at checkout: **Shipping**, **Pickup - Toronto** or **Pickup - Edmonton**. IMS follows that choice when it makes the sales order:
+**Web orders — the customer chooses in the cart**
+On asung.ca the customer picks **Delivery** in the cart, before checkout: **Ship to my address**, **Pickup - Toronto** or **Pickup - Edmonton**. In IMS, **Ship to my address** is called **Shipping**. IMS follows that choice when it makes the sales order:
 - **Shipping** — the warehouse comes from the ship-to address, as for any web order.
 - **Pickup - Toronto** or **Pickup - Edmonton** — that warehouse, the carrier **Pickup**, and **PICKUP** in the shipping notes. The order is confirmed as usual; IMS does not stop it.
 - If the customer is in another region than the branch they chose (for example a customer in Ontario picking up in Edmonton), the order is still confirmed as chosen, with a warning to check with the customer. Tax stays as IMS works it out from the customer's address.
 - If the order came with no choice, IMS treats it as **Shipping** and adds a warning — read the customer's note.
 - IMS reads the choice once, when it makes the sales order. Changes after that are made on the sales order.
+- On the sales order, the **Delivery** row of the **Shopify** card shows "Customer choice: …" and, in grey, the Shopify method. For business (B2B) orders the Shopify method is always **Shipping**, even for a pickup — IMS follows the customer choice.
 The warnings and what to do are in [Web orders](#sales-web-orders).
 
 **How — the customer took it**
@@ -1325,7 +1326,7 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v5 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-11 · sa v5a ; ims-auth.js · BUILD nav v33 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
@@ -1358,6 +1359,14 @@ IMS was about to make a new customer from a sign-up, but it looks like a custome
 - If it is the same customer, press **Same customer — link…**.
 - "same email, other store" with the tier **AONE** means that customer belongs to aonebeauty.com. A wholesale sign-up is a separate customer — do not link it to that customer.
 - If it is a new business, press **It is a new business — create as new customer…**, then **Create as new**. "The next company sync makes a new IMS customer (Wholesale · 0 %) from it."
+- If the right customer is not in the list, press **Link to a customer…** and search. The candidates are the ones found when the row stopped — a customer made after that (for example from another sign-up of the same business) is not listed.
+
+**Deciding — common cases**
+- **Two sign-ups for one business, and no customer in IMS yet** — make the customer from one of them with **It is a new business — create as new customer…**. When the next company sync has made it, link the other sign-up to it with **Link to a customer…**. The card says "Other sign-ups with the same name are waiting too — sort them together."
+- **One sign-up has a mistyped email** — keep only the account with the right email. Set the mistyped one aside (**Set aside…**).
+- **A customer already in IMS with the same postal code and email** — link the account to that customer.
+- **The same details, but a different business name** — create it as a new customer. Do not link it.
+- **A staff account (one of ours)** — never link it to a customer. Set the row aside.
 
 **Set aside and undo**
 - **Set aside…** — "nothing changes for this account; the row leaves the list and no Shopify company is made". **Why** is optional. With **Show set aside** on, **Bring back…** puts the row back while its reason still holds.
