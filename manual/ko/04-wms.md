@@ -164,7 +164,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-packing"></a>
 ## 뽑은 오더 검수(Packing)
-<!-- screen: wms-packer.html · BUILD 2026-12-09 · pa v1.9a ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -188,6 +188,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 - **Search SKU / product…** 로 라인을 빨리 찾습니다. **Clear** 는 검색을 비웁니다.
 - **Hold (later)** · **Resume** · 이어받기는 [오더 픽하기](#wms-picking)와 같습니다.
 - 선반을 확인한 뒤라면 여기서도 **⚠ Not enough stock** 을 쓸 수 있습니다.
+- **픽커**가 라인에 **Not enough stock** 을 선언했으면 단추가 **✓ Declared by picker** 로 보이고 여기서 끌 수 없습니다. 물건을 찾았으면 라인을 채우고 **Complete pack** 을 누릅니다 — 신고는 팩에서 찾은 것(found at pack)으로 닫힙니다: "Declared by the picker — fill the line and complete the pack; the report closes as found at pack".
 - **🖨 Print** 는 [오더 픽하기](#wms-picking)처럼 픽리스트를 다시 찍습니다.
 - 봉한 콤보 박스는 [오더 픽하기](#wms-picking)처럼 한 번에 찍을 수 있습니다("✓ BOX … → N items verified"). 한 라인이라도 픽한 수를 넘게 되면 거부합니다 — "Box … doesn't fit — some items are already packed or short-picked. Scan the items one by one".
 
@@ -334,7 +335,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-receiving"></a>
 ## PO · 트랜스퍼 받기
-<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-16 · rc v2.4 -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -345,6 +346,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 **어떻게**
 1. **Receiving** 을 엽니다. PO 바코드를 스캔하거나, **↻ POs** 를 눌러 고릅니다(예: Supplier B 의 PO-99001). **Start**(또는 **Resume**)를 누릅니다. 팔레트로 온 트랜스퍼는 대신 **팔레트 라벨(PLT-…)** 을 스캔합니다 — 그 팔레트가 열립니다(아래).
+   **Start 는 목록을 보여 주기만 합니다** — "not started — counting opens a receipt"(아직 시작 전 — 세면 입고가 열린다). 입고와 RCV 번호는 첫 물건을 셀 때 생깁니다("… opened — counting is saved").
 2. 물건을 하나씩 스캔합니다. "box scan = ×factor units" — 상자 바코드는 상자 하나를 통째로 셉니다.
 3. 스캔이 안 되면 **Enter quantity** 를 누르고 적습니다.
 4. 걷는 순서에 맞게 **PO order** · **SKU** · **Product** · **Zone / Last bin** 으로 정렬합니다.
@@ -360,14 +362,16 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 | 경우 | IMS 의 글 | 결과 |
 |---|---|---|
-| 인보이스보다 많다 | "exceeds expected quantity … More than the invoice — the extra is put away and the office decides it (off-invoice)" | 넣어 둔다 · 오피스가 정한다 |
+| 한 라인을 기대보다 많이 셌다 | "more than expected … More than the invoice — the extra is put away and the office decides it (off-invoice)"(트랜스퍼: "Only what was sent is taken in — the office decides the rest") 다음 "Count again. If there really are N, type N to confirm" | 다시 세고 **늘어날 총량을 다시 친다** — 같은 총량을 쳐야 저장된다 · 넣어 둔다 · 오피스가 정한다 · 확실하지 않으면 Cancel |
 | PO 에 없는 물건 | "not on this PO. Add as OFF-INVOICE …? Put it away as usual — the office accepts or rejects it later." | 같다 |
 | 인보이스보다 적다 | "Anything not counted is kept as short — the order stays open so the rest can be received on it later" | 나머지를 받도록 PO 가 열린 채 남는다 |
+| 콤보 박스가 보낸 것보다 넘친다 | "Count again. If this box really is extra, type OVER to confirm" | **OVER** 를 쳐야 저장된다 |
 | 두 사람이 같은 라인에 적었다 | **Quantity conflict** — **Keep theirs** · **Use mine** · **Recount** | 하나를 고른다 |
 | 트랜스퍼 | "Complete = arrival … anything not received stays in transit for the office to settle." | 나머지는 오피스가 **Transfers** 에서 정리한다([창고 간 트랜스퍼](03-inventory.md#stock-transfers)) |
 
 **알아 둘 것**
-- **Hold (later)** 와 **Resume** 은 [오더 픽하기](#wms-picking)와 같습니다.
+- **Hold (later)** 와 **Resume** 은 [오더 픽하기](#wms-picking)와 같습니다. 첫 물건을 세기 전에는 맡아 둘 것이 없어 Hold 는 그냥 나가기입니다: "Nothing was counted — no receipt was opened".
+- **Putaway →** 와 **⚑** 신고는 먼저 세야 합니다: "Nothing counted yet — nothing to put away" · "Count at least one item first — then you can report".
 - **트랜스퍼의 콤보**는 구성품으로 옵니다. 구성품 라인마다 "for CB-…" 가 보입니다. **콤보 박스 바코드**를 한 번 찍으면 구성품마다 콤보 하나분이 한꺼번에 세어집니다("Part of a combo — scan the box barcode to count all 3 items at once"). 콤보 라인 자체는 셀 수 없습니다.
 - **⚑** 신고(바코드 · 사진)도 픽과 같습니다.
 - 오피스가 물건을 거절하면 라인에 "Rejected — take it off the shelf"(선반에서 빼라)가 나옵니다. 빼고 **Removed** 를 누릅니다.
@@ -376,7 +380,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 **조심할 것**
 - 끝내기 전에 들어온 것을 다 셉니다. "Unknown barcode — ask the office to register the product" 는 제품이 아직 등록되지 않았다는 뜻입니다.
 
-<!-- SCREENSHOT: wms-receiving-1 · 리시빙 라인과 "exceeds expected quantity" 확인 창 -->
+<!-- SCREENSHOT: wms-receiving-1 · 리시빙 라인과 "Count again … type N to confirm" 확인 창 -->
 
 <a id="wms-putaway"></a>
 ## 풋어웨이(제자리에 넣기)
@@ -530,4 +534,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 트랜스퍼에는 **Finalized** 가 없습니다. 창고가 Finalize 하면 곧장 **In transit** 이 됩니다.
 오피스 화면의 말은 [상태의 뜻](03-inventory.md#stock-statuses)을 봅니다.
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121 -->

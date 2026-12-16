@@ -164,7 +164,7 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 
 <a id="wms-packing"></a>
 ## Check a picked order (Packing)
-<!-- screen: wms-packer.html · BUILD 2026-12-09 · pa v1.9a ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -188,6 +188,7 @@ If a line goes over, the screen shows "⚠ Over-scan — count the items". Count
 - **Search SKU / product…** finds a line quickly. **Clear** empties the search.
 - **Hold (later)**, **Resume** and taking over work as in [Pick an order](#wms-picking).
 - **⚠ Not enough stock** works here too, after you have checked the shelf.
+- If the **picker** declared **Not enough stock** on a line, the button shows **✓ Declared by picker** and cannot be cancelled here. If you find the items, fill the line and press **Complete pack** — the report closes as found at pack: "Declared by the picker — fill the line and complete the pack; the report closes as found at pack".
 - **🖨 Print** reprints the pick list, as in [Pick an order](#wms-picking).
 - A sealed combo box can be scanned once, as in [Pick an order](#wms-picking) ("✓ BOX … → N items verified"). It is refused if any of its lines would go over what was picked — "Box … doesn't fit — some items are already packed or short-picked. Scan the items one by one".
 
@@ -334,7 +335,7 @@ As soon as the band shows up. The office cannot **Ship & invoice** that order un
 
 <a id="wms-receiving"></a>
 ## Receive a PO or a transfer
-<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-16 · rc v2.4 -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -345,6 +346,7 @@ Only POs whose supplier invoice the office has confirmed can be received (see [R
 
 **How**
 1. Open **Receiving**. Scan the PO barcode, or press **↻ POs** and choose one (for example PO-99001 from Supplier B). Press **Start** (or **Resume**). For a transfer that came on pallets, scan the **pallet label (PLT-…)** instead — it opens that pallet (see below).
+   **Start only shows the list** — "not started — counting opens a receipt". The receipt and its RCV number are made when you count the first item ("… opened — counting is saved").
 2. Scan each item. "box scan = ×factor units" — a box barcode counts the whole box.
 3. If an item will not scan, press **Enter quantity** and type it.
 4. Sort the list by **PO order**, **SKU**, **Product** or **Zone / Last bin** to match how you walk.
@@ -360,14 +362,16 @@ Only POs whose supplier invoice the office has confirmed can be received (see [R
 
 | Case | What IMS says | Result |
 |---|---|---|
-| More than the invoice | "exceeds expected quantity … More than the invoice — the extra is put away and the office decides it (off-invoice)" | Put it away. The office decides. |
+| More than expected on a line | "more than expected … More than the invoice — the extra is put away and the office decides it (off-invoice)" (on a transfer: "Only what was sent is taken in — the office decides the rest"), then "Count again. If there really are N, type N to confirm" | Count again and **type the new total** — it is saved only when you type the same total. Put it away. The office decides. If you are not sure, press Cancel. |
 | An item not on the PO | "not on this PO. Add as OFF-INVOICE …? Put it away as usual — the office accepts or rejects it later." | Same. |
 | Less than the invoice | "Anything not counted is kept as short — the order stays open so the rest can be received on it later" | The PO stays open for the rest. |
+| A combo box would go over what was sent | "Count again. If this box really is extra, type OVER to confirm" | Not saved until you type **OVER**. |
 | Two people typed the same line | **Quantity conflict** — **Keep theirs**, **Use mine** or **Recount** | Choose one. |
 | A transfer | "Complete = arrival … anything not received stays in transit for the office to settle." | The office settles the rest on **Transfers** (see [Transfers between warehouses](03-inventory.md#stock-transfers)). |
 
 **Good to know**
-- **Hold (later)** and **Resume** work as in [Pick an order](#wms-picking).
+- **Hold (later)** and **Resume** work as in [Pick an order](#wms-picking). Before the first count there is nothing to hold — Hold just leaves the screen: "Nothing was counted — no receipt was opened".
+- **Putaway →** and **⚑** reports need a count first: "Nothing counted yet — nothing to put away", "Count at least one item first — then you can report".
 - **Combos on a transfer** arrive as their items. Each item line shows "for CB-…". Scan the **combo box barcode** once to count one combo of every item at once ("Part of a combo — scan the box barcode to count all 3 items at once"). The combo line itself cannot be counted.
 - **⚑** reports (wrong barcode, image) work as in picking.
 - If the office rejects an item, the line says "Rejected — take it off the shelf". Take it off and press **Removed**.
@@ -376,7 +380,7 @@ Only POs whose supplier invoice the office has confirmed can be received (see [R
 **Watch out**
 - Count everything that arrived before you finish. "Unknown barcode — ask the office to register the product" means the product is not set up yet.
 
-<!-- SCREENSHOT: wms-receiving-1 · a receiving line with the "exceeds expected quantity" question -->
+<!-- SCREENSHOT: wms-receiving-1 · a receiving line with the "Count again … type N to confirm" question -->
 
 <a id="wms-putaway"></a>
 ## Put away
@@ -530,4 +534,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 A transfer has no **Finalized**. When the warehouse finalizes it, it goes straight to **In transit**.
 The office words for the same steps: see [What each status means](03-inventory.md#stock-statuses).
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121 -->

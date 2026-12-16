@@ -538,7 +538,7 @@ Shows how many files of each kind went, how many are waiting, and a **Failed** l
 
 <a id="set-shopify"></a>
 ## Shopify stores
-<!-- screen: shopify-stores.html · BUILD 2026-11-12 · ss v5b -->
+<!-- screen: shopify-stores.html · BUILD 2026-12-16 · ss v5c -->
 <!-- who: admin, manager -->
 
 **What it is**
@@ -583,6 +583,7 @@ The web shops are already live. Do not press **Stop live…** or **Go live…** 
 - "Sending pushes IMS product details (title, description, price, photos, tags, variants) to Shopify." They reach Shopify over the next minutes.
 
 **Good to know**
+- **Sales are made in IMS** — "Sales are made in IMS (Settings › Discount Rules) — IMS sends the sale price to the store." Every sale for the web shops is made on **Discount Rules** (see [Discount rules and deals](#set-deals)). **Price** and **Compare-at** are the price tiers sent to Shopify; "Compare-at can be the same tier as Price".
 - Products are switched on for a store on the product's Shopify card (see [Descriptions, photos, tags and the web shop](03-inventory.md#stock-descriptions)).
 
 <!-- SCREENSHOT: set-shopify-1 · a store with Location pairs and Push linked products -->
@@ -724,4 +725,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119 -->

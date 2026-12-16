@@ -364,7 +364,7 @@ The same people as stock adjustments — admins, and managers or supervisors wit
 
 <a id="stock-transfers"></a>
 ## Transfers between warehouses
-<!-- screen: transfers.html · BUILD 2026-11-21 · tf am v1 -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -379,7 +379,11 @@ A transfer moves stock from one warehouse to the other. It goes through the ware
 
 **When it does not match — needs the Stock adjustments key**
 - **Less arrived**: press **More ▾** › **Settle in transit** (under the line). For each line choose **Lost** or **Returned to sender** (back into a bin at the from warehouse), then **Save settlement**.
-- **More arrived than was sent**: the to warehouse took only what was sent. Press **Decide** and choose **… sent more** or **Found at …**, then **Save decision**. "These may go into the books at cost 0."
+- **More arrived than was sent**: the to warehouse took only what was sent. Press **Decide** and choose one, then **Save decision**:
+  - **… sent more** — the from warehouse really sent more. "These may go into the books at cost 0."
+  - **Found at …** — the extra was found at the to warehouse. "These may go into the books at cost 0."
+  - **Miscount — nothing extra arrived** — the count was wrong. Stock does not change; only the difference is closed. A note is required — "required — who recounted, and where". When saved: "Closed as a miscount — the N EA were never stock. Nothing was changed in the books."
+  - ⚠️ **Do not press Decide before the bin is recounted.** "Recount the bin first — “sent more” and “found” both add N EA to stock at …". A decision cannot be undone.
 
 **Combos on a transfer**
 A combo goes on a transfer the same way as on a sales order: one combo line, with its items under it.
@@ -448,4 +452,4 @@ The warehouse screens use their own words for the same steps — see [Warehouse 
 - **↓ CSV** on [Stock Availability](#stock-availability) downloads every product that matches the filters.
 - **Product Sheet** works the other way: paste from Excel into the table (see [Product Sheet](#stock-sheet)).
 
-<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945, 2096, 2097, 2098, 2099, 2100, 2101, 2102, 2103, 2104, 2105, 2106, 2112 -->
+<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945, 2096, 2097, 2098, 2099, 2100, 2101, 2102, 2103, 2104, 2105, 2106, 2112, 2121 -->

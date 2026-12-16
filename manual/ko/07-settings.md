@@ -538,7 +538,7 @@ admin 만 바꿉니다. 다른 사람에게는 "Only an admin can change this." 
 
 <a id="set-shopify"></a>
 ## Shopify 가게
-<!-- screen: shopify-stores.html · BUILD 2026-11-12 · ss v5b -->
+<!-- screen: shopify-stores.html · BUILD 2026-12-16 · ss v5c -->
 <!-- who: admin, manager -->
 
 **무엇인가**
@@ -583,6 +583,7 @@ admin 만 바꿉니다. 다른 사람에게는 "Only an admin can change this." 
 - "Sending pushes IMS product details (title, description, price, photos, tags, variants) to Shopify."(IMS 제품 정보 — 제목 · 설명 · 가격 · 사진 · 태그 · 옵션 — 를 보낸다) 몇 분에 걸쳐 Shopify 에 닿습니다.
 
 **알아 둘 것**
+- **세일은 IMS 에서 만듭니다** — "Sales are made in IMS (Settings › Discount Rules) — IMS sends the sale price to the store."(세일은 IMS 의 Discount Rules 에서 만들고, IMS 가 세일 가격을 가게에 보낸다) 웹 가게의 세일은 모두 **Discount Rules** 에서 만듭니다([할인 규칙과 딜](#set-deals)). **Price** · **Compare-at** 은 Shopify 로 보내는 가격 등급입니다 — "Compare-at can be the same tier as Price".
 - 제품을 가게에 켜는 것은 제품의 Shopify 카드에서 합니다([설명 · 사진 · 태그 · 웹 숍](03-inventory.md#stock-descriptions)).
 
 <!-- SCREENSHOT: set-shopify-1 · Location pairs 와 Push linked products 가 보이는 가게 -->
@@ -724,4 +725,4 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119 -->
