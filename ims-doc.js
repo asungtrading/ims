@@ -1,4 +1,4 @@
-/* ims-doc.js — 문서 판 그리기 · 인쇄 · 메일 (doc v7 · 2026-11-21 · Claude Code · pl-b3(판정 1468 ~ 1473 · 1506 · asung-wms 20261121184000): 인보이스 메일 창 첨부 칸에 「Packing list (PDF)」 줄 — 미리 보기의 packing_list {eligible, layout, checked} 가 대상(eligible)이고 쓰는 판이 있을(layout) 때만 · 체크된 채 들어가고 끄면 보내기에 p_packing_list false 를 싣는다(켠 채면 키 자체가 없다 = doc v6 와 같은 호출) · PDF 는 보낼 때 서버가 만든다 · 추가 첨부 10 개 · 합계 셈에 들지 않는다 · 대상이 아니거나 판이 없으면 doc v6 와 같은 DOM ← doc v6 · 2026-11-21 · Claude Code · mail-split-1(판정 1500 = B · asung-wms 20261121181000): 문서 메일을 받는 사람별로 나눠 보낸다 — 서버가 나눈다(청구처 통 + 매장 통 · 한 주소는 한 통에만) · 메일 창은 미리 보기의 split 으로 「This sends 2 emails — A (4) · B (1)」 과 Contacts 줄마다 가는 통(→ 이름)을 보인다 · To · Message 를 고치면 바로 다시 센다(인사말 줄을 고치면 「1 email — the greeting line was changed」) · 보내기 인자는 그대로(To 칸 그대로) · 문서별 메일 표에 「email 1 of 2 · 이름」 · split 이 없으면(보통 손님) doc v5 와 같은 DOM ← doc v5 · 2026-11-21 · Claude Code · mail-rcpt-1(판정 1497 · asung-wms 20261121172000): 메일 창 To 칸 아래 Contacts 체크 목록 — 미리 보기의 contacts(청구처 + 문서 매장 · 주소당 한 줄) · 켜면 To 칸에 더하고 끄면 뺀다(쳐 넣은 주소는 그대로) · 이번 메일에만 · 열 명 넘으면 화면이 먼저 막는다 · contacts 가 없거나 한 줄이면 doc v4 모양 그대로 ← doc v4 · 2026-11-21 · Claude Code · mail-att-a2(판정 1464 ~ 1467 · 1473 · 1481 · asung-wms 5f0cba4 · 16fb86c): 메일 창에 추가 첨부 칸 — Attach files…(끌어다 놓기) · From IMS…(doc_attach_pick_list) · 빼기 · 닫으면 이번에 올린 것 지움 · 첨부 없으면 doc v3a 와 같은 호출 / 넣는 CSS 색을 var(이름, 옛 색) + 다크 한 줄(판정 1274 ~ 1281 · 라이트 무변) ← doc v3a · 2026-10-19 · 대화 Claude · Send 가 되면 창을 닫고 아래 안내를 잠깐(Caleb 「send를 누르고 바로 저 화면에서 빠져나오게」) ← doc v3 · mailDialog · mailList · noteDialog — doc-3a 2485e04 의 doc_mail_send · list · cancel ← doc v2 인쇄 printDoc · printBtn ← doc v1a Mustache 를 파일 안에 ← doc v1 cdnjs)
+/* ims-doc.js — 문서 판 그리기 · 인쇄 · 메일 (doc v7a · 2026-12-16 · 대화 Claude · cxl-mail-1(판정 2130 · asung-wms 20261216235000): mailDialog 가 「so_cancelled_notice」(취소 안내 · 평문 · 첨부 없음)도 연다 — 첨부 칸 · PDF 만들기 · 팩킹 리스트 없이 · 안내 글 「No attachment」 · 보내기 인자는 p_kind · p_ref · p_commit · p_to · p_subject · p_body 만 ← doc v7 · 2026-11-21 · Claude Code · pl-b3(판정 1468 ~ 1473 · 1506 · asung-wms 20261121184000): 인보이스 메일 창 첨부 칸에 「Packing list (PDF)」 줄 — 미리 보기의 packing_list {eligible, layout, checked} 가 대상(eligible)이고 쓰는 판이 있을(layout) 때만 · 체크된 채 들어가고 끄면 보내기에 p_packing_list false 를 싣는다(켠 채면 키 자체가 없다 = doc v6 와 같은 호출) · PDF 는 보낼 때 서버가 만든다 · 추가 첨부 10 개 · 합계 셈에 들지 않는다 · 대상이 아니거나 판이 없으면 doc v6 와 같은 DOM ← doc v6 · 2026-11-21 · Claude Code · mail-split-1(판정 1500 = B · asung-wms 20261121181000): 문서 메일을 받는 사람별로 나눠 보낸다 — 서버가 나눈다(청구처 통 + 매장 통 · 한 주소는 한 통에만) · 메일 창은 미리 보기의 split 으로 「This sends 2 emails — A (4) · B (1)」 과 Contacts 줄마다 가는 통(→ 이름)을 보인다 · To · Message 를 고치면 바로 다시 센다(인사말 줄을 고치면 「1 email — the greeting line was changed」) · 보내기 인자는 그대로(To 칸 그대로) · 문서별 메일 표에 「email 1 of 2 · 이름」 · split 이 없으면(보통 손님) doc v5 와 같은 DOM ← doc v5 · 2026-11-21 · Claude Code · mail-rcpt-1(판정 1497 · asung-wms 20261121172000): 메일 창 To 칸 아래 Contacts 체크 목록 — 미리 보기의 contacts(청구처 + 문서 매장 · 주소당 한 줄) · 켜면 To 칸에 더하고 끄면 뺀다(쳐 넣은 주소는 그대로) · 이번 메일에만 · 열 명 넘으면 화면이 먼저 막는다 · contacts 가 없거나 한 줄이면 doc v4 모양 그대로 ← doc v4 · 2026-11-21 · Claude Code · mail-att-a2(판정 1464 ~ 1467 · 1473 · 1481 · asung-wms 5f0cba4 · 16fb86c): 메일 창에 추가 첨부 칸 — Attach files…(끌어다 놓기) · From IMS…(doc_attach_pick_list) · 빼기 · 닫으면 이번에 올린 것 지움 · 첨부 없으면 doc v3a 와 같은 호출 / 넣는 CSS 색을 var(이름, 옛 색) + 다크 한 줄(판정 1274 ~ 1281 · 라이트 무변) ← doc v3a · 2026-10-19 · 대화 Claude · Send 가 되면 창을 닫고 아래 안내를 잠깐(Caleb 「send를 누르고 바로 저 화면에서 빠져나오게」) ← doc v3 · mailDialog · mailList · noteDialog — doc-3a 2485e04 의 doc_mail_send · list · cancel ← doc v2 인쇄 printDoc · printBtn ← doc v1a Mustache 를 파일 안에 ← doc v1 cdnjs)
    정본: 판정 521 ~ 526 · asung-wms doc-1a 31c39cd · doc-1b1 dc3aa77 · doc-1b2 aedd043
    ⭐ 판(doc_template.body)은 로직 없는 Mustache — {{x}} 는 HTML 이스케이프 · {{#sec}} 목록 · 조건 · {{^sec}} 없을 때
    ⭐ 값의 꼴(돈 · 날짜 · %)은 DB 창구 doc_data 가 만든다 — 여기서는 셈하지 않는다
@@ -38,6 +38,7 @@
     credit_note: "Credit note",
     internal_receipt: "Internal invoice receipt",
     packing_list: "Packing list",
+    so_cancelled_notice: "Cancellation notice",   // doc v7a · 판정 2130 — 메일 창 제목만(KINDS 에는 넣지 않는다 · 판 없음)
   };
 
   /* 판 + 문서 하나 → HTML 글 */
@@ -466,7 +467,7 @@
     return ov;
   }
 
-  const MAIL_KINDS = ["final_invoice", "credit_note", "sales_order", "ship_ready"];
+  const MAIL_KINDS = ["final_invoice", "credit_note", "sales_order", "ship_ready", "so_cancelled_notice"];   // doc v7a
   /* ── doc v5 — 받는 사람 체크 목록(mail-rcpt-1 · 판정 1497 · asung-wms 20261121172000) ──
      · 재료 = 미리 보기의 contacts [{customer_name, role bill_to|store, name, email, include_in_email, is_default, picked, flag bad_shape|cap|null, also[]}] — 주소당 한 줄
      · 체크의 참 = To 칸 — 체크는 To 칸에 그 주소가 있느냐를 그린다(보이는 것 = 가는 것) · To 칸을 손으로 고치면 체크가 따라온다
@@ -592,6 +593,7 @@
     const pv = await sb.rpc("doc_mail_send", { p_kind: kind, p_ref: ref, p_commit: false });
     if (pv.error) { bd.innerHTML = '<div class="er">' + h(pv.error.message) + "</div>"; return null; }
     const p = pv.data || {};
+    const noAtt = kind === "so_cancelled_notice" || p.no_attachment === true;   // doc v7a — 첨부 없는 평문(취소 안내)
     bd.innerHTML = '<div class="nt">From <b>' + h(p.from_name || "") + "</b> &lt;" + h(p.from || "") + "&gt;" + (p.reply_to ? " · replies go to " + h(p.reply_to) : "") + "</div>"
       + (p.redirect_to ? '<div class="wn">Test mode — this email goes to <b>' + h(p.redirect_to) + "</b>, not to the customer.</div>" : "")
       + '<label>To <input type="search" autocomplete="off" data-f="to"></label>'
@@ -599,13 +601,15 @@
       + '<div data-x="sp"></div>'
       + '<label>Subject <input type="search" autocomplete="off" data-f="subject"></label>'
       + '<label>Message <textarea rows="7" data-f="body"></textarea></label>'
-      + '<div class="nt">The PDF of this ' + h(KIND_LBL[kind].toLowerCase()) + " is attached, made with the layout in use. The email goes out within a minute or two.</div>"
+      + (noAtt ? '<div class="nt">No attachment — a short note that tells the customer the order was cancelled. Change the wording for everyone in Settings → Documents. The email goes out within a minute or two.</div>'
+               : '<div class="nt">The PDF of this ' + h(KIND_LBL[kind].toLowerCase()) + " is attached, made with the layout in use. The email goes out within a minute or two.</div>")
       + '<div data-x="att"></div>'
       + '<div data-x="msg"></div>';
     bd.querySelector('[data-f="to"]').value = p.to || "";
     bd.querySelector('[data-f="subject"]').value = p.subject || "";
     bd.querySelector('[data-f="body"]').value = p.body || "";
-    att = attachBox(sb, kind, ref, bd.querySelector('[data-x="att"]'), p);
+    att = noAtt ? { cleanup() {}, busy() { return false; }, attachArg() { return []; }, markSent() {}, packingList() { return null; } }   // doc v7a — 첨부 칸 없음
+                : attachBox(sb, kind, ref, bd.querySelector('[data-x="att"]'), p);
     send.disabled = false;
     const msg = (cls, t) => { const m = bd.querySelector('[data-x="msg"]'); m.className = cls; m.textContent = t; };
     let spRefresh = null;

@@ -81,6 +81,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <option value="ship_ready">PROFORMA</option>
         <option value="sales_order">Sales order</option>
         <option value="credit_note">Credit note</option>
+        <option value="so_cancelled_notice">Cancellation notice</option>
       </select>
       <button class="pobtn cust" id="fCust" title="Only one customer — the bill-to, or the store on the document">All customers</button>
       <input type="search" id="fSo" placeholder="Order number (SO-…)" autocomplete="off" style="width:170px">
@@ -105,14 +106,14 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    쓰기: mail_outbox_close_sent · mail_outbox_retry · mail_outbox_cancel (p_id, p_note) — 단추는 창구의 can_* 칸으로만(so-backorders.html 과 같은 길 · 판정 514 · 516)
    내려받기: source upload = mail-files 서명 URL(120 초) · source doc = EF doc {action:"url", doc_file_id}
    ⭐ 본문 HTML 은 sandbox iframe(srcdoc · 스크립트 없음)으로만 보인다 */
-const EM_BUILD = "2026-12-16 · em v1a · dk1";   // 대화 Claude — em v1a(mail-close-1 · 판정 2128 · 2129): 실패한 메일에 「Close — not needed」(상세 can_close_failed · doc_mail_cancel p_outbox_id · 메모 필수 · cancelled 로 닫힘 → Health mail_failed 줄도 다음 틱에 닫힘) · failed 안내 글 · History 에 so_cancelled(「closed — the order was cancelled」 · 오더 취소 때 트리거가 닫은 줄) ← 2026-11-21 · em v1 · dk1 · 대화 Claude — em v1(판정 1496 A · mail-att-a3 · asung-wms 16fb86c): 문서 메일 목록 · 거르기(상태 · 문서 · 손님 · 오더 번호 · 기간) · 상세(받는 이 · 본문 · 첨부 내려받기 · History) · 결과 모름 · 실패 단추
+const EM_BUILD = "2026-12-16 · em v1b · dk1";   // 대화 Claude — em v1b(cxl-mail-1 · 판정 2130): 문서 종류 「Cancellation notice」(이름 · 거르기) ← 2026-12-16 · em v1a · 대화 Claude — em v1a(mail-close-1 · 판정 2128 · 2129): 실패한 메일에 「Close — not needed」(상세 can_close_failed · doc_mail_cancel p_outbox_id · 메모 필수 · cancelled 로 닫힘 → Health mail_failed 줄도 다음 틱에 닫힘) · failed 안내 글 · History 에 so_cancelled(「closed — the order was cancelled」 · 오더 취소 때 트리거가 닫은 줄) ← 2026-11-21 · em v1 · dk1 · 대화 Claude — em v1(판정 1496 A · mail-att-a3 · asung-wms 16fb86c): 문서 메일 목록 · 거르기(상태 · 문서 · 손님 · 오더 번호 · 기간) · 상세(받는 이 · 본문 · 첨부 내려받기 · History) · 결과 모름 · 실패 단추
 
 let sb = null, me = null;
 const PAGE = 100;
 let offset = 0, custId = null, custName = "", soQ = "";
 const val = (id) => document.getElementById(id).value;
 
-const KIND_LBL = { final_invoice: "Invoice", ship_ready: "PROFORMA", sales_order: "Sales order", credit_note: "Credit note" };
+const KIND_LBL = { final_invoice: "Invoice", ship_ready: "PROFORMA", sales_order: "Sales order", credit_note: "Credit note", so_cancelled_notice: "Cancellation notice" };   // em v1b · 판정 2130
 const M_ST = {
   waiting_pdf: ['<span class="st-wait">making the PDF</span>', "The document PDF is being made — it goes out right after."],
   queued: ['<span class="st-wait">waiting to send</span>', "Waiting for its turn to go out."],
