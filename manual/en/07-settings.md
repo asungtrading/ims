@@ -428,7 +428,7 @@ On the product, press **Edit** and choose the **Surcharge group** (see [Find and
 
 <a id="set-documents"></a>
 ## Documents
-<!-- screen: settings.html · BUILD 2026-12-07 · set v20 · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-15 · set v23 · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **What it is**
@@ -467,11 +467,14 @@ To go back to an older layout, press **Use this version** on the older version. 
 - The layout in use is the switch: while no packing-list layout is in use, no invoice email carries one and **Print ▾** › **Packing list** prints nothing. Upload and **Use this version** last, when everything else is ready.
 - The preview on this screen shows the sheet inside the window, without page margins. The printed and emailed sheet uses the page size and margins set in the layout.
 
-**Wholesale approval email · Wholesale decline email**
-Two kinds under **Document** are emails only — no layout, no preview, no switches, no versions. They hold the words of the emails IMS sends to a wholesale applicant (see [Shopify Accounts](01-sales.md#sales-shopify-accounts)).
+**Wholesale emails**
+Seven kinds under **Document** are emails only — no layout, no preview, no switches, no versions. They hold the words of the emails IMS sends to a wholesale applicant (see [Shopify Accounts](01-sales.md#sales-shopify-accounts)).
 - **Wholesale approval email**: "Sent once when an approved wholesale sign-up is fully connected in Shopify (the customer can sign in and see prices). Staff can untick it in the approve window."
-- **Wholesale decline email**: "Sent when a rejected wholesale sign-up is carried out. The staff's reason is never included. Staff can untick it in the reject window."
-- Both are plain text. "Replies go to info@asung.ca."
+- **Wholesale decline email (Other)**: "Sent when a sign-up rejected with the reason Other is carried out. The staff's note is never included. Staff can untick it in the reject window."
+- **Decline — Not a business**, **Decline — Can't be verified**, **Decline — Outside our area**: the same, for the reasons Not a business, Business can't be verified and Outside our service area. Staff choose the reason in the reject window, and its email shows there before they press **Reject**.
+- **Already has an account**: "Sent when staff close a sign-up with Close — already has an account (the person only needs to log in). It never says declined."
+- **Added to company**: "Sent when staff add a sign-up's person to an existing customer's Shopify company and the login is linked."
+- All are plain text. "Replies go to info@asung.ca."
 1. Choose the kind under **Document**.
 2. Change **Email subject** and **Email body**. **Names you can use** lists the names that are filled in for each applicant — for example `{{application.contact_name}}`, `{{branch.phone}}` or `{{company.terms}}` (the same terms as on invoices). A name not on the list is refused when you save.
 3. Press **Save email wording**. "The subject and the body cannot be empty."
@@ -721,4 +724,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110 -->

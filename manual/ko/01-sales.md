@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-15 · cs shop v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -72,6 +72,12 @@
 - **Other store**(다른 숍) 줄은 "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)."(같은 사람의 다른 웹 숍 고객)를 보여 줍니다 — 이름 · 가격 등급 · 이은 길("linked by hand" 손으로 · "linked when the web order's customer was created" 웹 오더 고객을 만들 때 · "linked when the sign-up was approved" 가입 승인 때)과 누가 · 언제. 이름을 누르면 그 고객이 열립니다. "Shown only — prices, balances and payment terms stay separate."(보이기만 · 가격 · 잔액 · 결제 조건은 따로) 숍마다 오더는 그 숍의 자기 고객으로 갑니다.
 - 한 고객은 한 고객하고만 이을 수 있습니다. 같은 숍 쪽 고객 둘은 이을 수 없습니다 — 두 숍의 한 사람이 아니라 중복입니다. 꺼진 고객 · 다른 고객으로 합쳐진 고객도 이을 수 없습니다.
 - **Display name**(표시 이름)은 QuickBooks 의 고객 이름으로도 쓰입니다 — QuickBooks 가 보내는 문서에서 고객이 볼 수 있습니다. 비어 있으면 이름(Name)을 씁니다. 화면 글: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send."(QuickBooks 에 같은 이름의 다른 고객이 있으면 여기에 다른 이름을 — 예: 도시를 붙여 — 넣고 다시 보낸다) 콜론 · 탭 · 줄바꿈은 넣지 마세요 — QuickBooks 가 거부합니다.
+
+**Item codes(고객 품목 코드)**
+자기 품목 코드로 주문하는 고객은 상세에 **Item codes** 카드가 있습니다: "The customer's own item codes and the SKU each one becomes on our orders — used by **Paste customer order** on a sales order."(고객의 코드와 우리 SKU 짝 · 오더의 Paste customer order 가 쓴다 · [고객 오더 붙여 넣기](#sales-paste-customer-order)). 본사와 매장이 표 하나를 같이 씁니다 — 어느 쪽에서 고쳐도 같은 표입니다.
+- **Find** 로 코드 · SKU · 제품 이름을 찾습니다. **↓ CSV** 는 표 전체(찾았으면 찾은 것)를 꺼진 코드까지 내려받습니다.
+- **Pcs per jar** 는 고객 낱개 몇 개가 우리 한 단위(통)인지입니다. "1" 은 고객이 주문하는 그대로 판다는 뜻입니다. **check** 표시는 한 번 볼 줄입니다.
+- `sales` 쓰기: **Edit**(우리 SKU · 통 수 · check · 메모) · **Turn off**("Nothing is deleted — it stays in the list as turned off" · 지우지 않음) · 꺼진 코드는 **Turn on…** · **+ Add codes** — 한 줄에 코드 · SKU · 통 수(최대 300 줄)를 붙여 **Check** → **Save**.
 
 **조심할 것**
 - **Bill to** 를 바꾸면 새 오더만 따라갑니다. "Orders already created keep the bill-to they were made with."(이미 만든 오더는 그대로)
@@ -164,6 +170,33 @@
 - "same SKU at another price — change that line instead": 이미 있는 라인을 고칩니다.
 - 콤보는 콤보 라인에서 바꾸거나 지웁니다. 그 아래 구성품 라인이 따라갑니다.
 - 웹 오더에는 **Clear lines…** 가 없습니다.
+
+<a id="sales-paste-customer-order"></a>
+## 고객 오더 붙여 넣기
+<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- who: sales -->
+
+**무엇인가**
+자기 품목 코드로 주문하는 고객은 코드 표가 있습니다(**Item codes** · [고객 찾기 · 더하기](#sales-customers)). 그 고객의 초안에서 **Paste customer order** 가 고객의 주문 시트를 라인으로 바꿉니다: "Their item codes become our SKUs from the customer's code list. Quantities are rounded the way the code list says: by the jar, and up to full cases where a case deal applies. Nothing is added until you press Add lines."(코드 표로 우리 SKU 로 · 통 · 케이스 딜이면 케이스로 올림 · Add lines 전에는 안 넣음) 다른 고객에게는 단추가 없습니다.
+
+**어떻게**
+1. 고객의 엑셀에서 주문 시트 전체를 머리 줄째 복사합니다("Copy the order rows from the customer's spreadsheet — header row included (ILC · Quantity · UPC …)"). IMS 가 칸을 이름으로 찾습니다.
+2. 초안에서 **Paste customer order** 를 누르고 붙여 넣은 뒤 **Check** 를 누릅니다.
+3. 미리 보기를 봅니다: **Their code**(고객 코드) · **Our product**(우리 제품) · **They**(고객 주문 수) · **We**(오더에 들어갈 수) · 줄마다 **Status**.
+4. 고칠 줄을 고치고(아래) 다시 **Check** → **Add lines**. 큰 주문은 500 줄씩 들어갑니다("Adding … of …").
+5. **Left out — N** 은 안 들어간 줄입니다. **Copy list** 로 복사해 맡은 사람에게 보냅니다.
+
+**줄에 붙는 글**
+- "*a* → *b* · case of *n*" — 케이스 딜이 있어 케이스 단위로 올렸습니다. 고객 수량 그대로 두려면 **keep** *a* 를 체크합니다.
+- "*a* pcs → *b* jars · *n* per jar" — 고객 낱개를 우리 통으로 바꿨습니다.
+- "found by barcode — check"(노란 글) — 코드는 표에 없고 바코드로 제품을 찾았습니다. 통(JAR) · 디스플레이(DP)는 **pcs per jar** 를 넣기 전에는 안 들어갑니다.
+- "code not found" · "two products share this barcode — pick one" — **our SKU** 를 넣거나 제품을 골라 **Save as code**(바코드로 찾은 줄도). 표에 저장되어 다음 주문부터 저절로 찾습니다.
+- "discontinued — not added" · "not for sale — not added" 는 안 넣고 **Left out** 으로 갑니다.
+- "check: …" — 코드 표가 한 번 보라고 표시한 줄입니다.
+
+**조심할 것**
+- 머리 줄도 함께 복사합니다. 없으면 IMS 가 칸을 짐작하고 "Could not tell the columns — copy the rows together with the header row (ILC · Quantity …)." 가 나올 수 있습니다.
+- 오더를 넣는 사람이 여기서(**Save as code**) 또는 고객의 **Item codes** 에서 코드 표를 고칩니다.
 
 <a id="sales-discounts-deals"></a>
 ## 할인 · 딜 · 추가 요금
@@ -593,7 +626,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -621,6 +654,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - "Do not roll the order back or cancel it to get past this — follow the steps above."(막혔다고 롤백 · 취소하지 말고 위 단계를 따른다)
 - IMS 가 아직 모르는 거절이면 그렇다고 나오고, IMS 관리자에게 이미 알림이 갔습니다 — 오더를 그대로 둡니다.
 - Claude 에게 "SO-99001 왜 운송 예약이 안 돼?" 라고 물어도 같은 답이 나옵니다.
+- "The quote was made without a receiver name (ship-to Contact) — the carrier needs a person's name to book."(받는 사람 이름 없이 견적함) — **Change ship-to** 에서 **Contact** 에 받는 사람 이름을 넣고 저장한 뒤 **Quote again** → 예약합니다. 웹 오더는 IMS 가 이름을 스스로 채우므로(배송 고객의 기본 연락처 · 없으면 고객 이름) 드뭅니다.
 
 **여러 오더를 인보이스 한 장으로**
 1. 같은 창에서 **Other packed orders for …** 를 엽니다 — 같은 청구처 · 같은 통화의 **Finalized** 오더(30 개까지)
@@ -1343,11 +1377,12 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-11 · sa v5a ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v34 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
 IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어, 그 고객의 로그인이 자기 가격을 보게 합니다. **Sales ▾** › **Shopify Accounts** 에는 이 회사 동기화가 스스로 정하지 못한 것과, 웹사이트에서 들어온 도매 신청이 보입니다. 탭은 둘이고 탭마다 남은 수가 붙습니다: **Accounts to sort**(정리할 계정) · **Applications**(신청).
+정할 신청 수는 메뉴의 **Sales** 단추와 **Shopify Accounts** 옆에도 빨갛게 붙습니다 — **Waiting (to decide)** 와 같은 수입니다. 하나를 정하면 바로 줄어듭니다.
 
 **누가**
 `sales` 권한이 있으면 봅니다. 잇기 · 새로 만들기 · 두기 · 승인 · 거절은 `sales` 를 write 로 가져야 합니다. 가격 등급 바꾸기 · 꺼진 고객 다시 켜기는 매니저가 **Customers** 에서 합니다 — 화면에 "Manager needed"(매니저 필요)가 나옵니다.
@@ -1406,14 +1441,23 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 | Approved | IMS 고객이 만들어지거나 이어졌고, Shopify 회사가 IMS 내용을 가졌습니다. 로그인은 바꾸는 날 회사가 다 이어진 뒤 가격을 봅니다. |
 | Rejected — deleting soon | 거절 10 ~ 20 분 뒤 Shopify 에서 회사를 지웁니다. 그 전까지 되돌릴 수 있습니다. |
 | Rejected | 거절하고 Shopify 에서 지웠습니다. 다시 신청하면 새 신청이 생깁니다. |
+| Closed — already has an account | **Close — already has an account** 로 닫았습니다. 신청이 만든 새 회사만 지웁니다(10 ~ 20 분 뒤 · 그 전까지 되돌릴 수 있음). 원래 회사 · 로그인은 그대로입니다. |
+| Added to *고객* | **Add as a contact** 로 붙였습니다. 새 회사를 지우고 로그인을 그 고객에 잇습니다. "Could not link to *고객*" 이면 **Accounts to sort** 에서 손으로 잇습니다. |
 | Gone from Shopify | 누가 정하기 전에 Shopify 에서 회사를 지웠습니다. |
 
 1. 상태를 고르거나(탭을 열면 **Waiting (to decide)**) **Company · contact · email** 로 찾고, 신청을 누릅니다.
-2. **Decide** 아래: **Approve as a new customer…**(새 고객으로 승인) · **Connect to an existing customer…**(있는 고객에 잇기) · **Reject…**(거절). **Customers in IMS that look alike** 아래 **Same customer — connect…** 는 그 고객에 잇습니다.
+2. **Decide** 아래: **Approve as a new customer…**(새 고객으로 승인) · **Connect to an existing customer…**(있는 고객에 잇기) · **Close — already has an account…**(이미 계정 있음 — 닫기) · **Add as a contact to** *고객***…**(보일 때 · 연락처로 붙이기) · **Reject…**(거절). **Customers in IMS that look alike** 아래 **Same customer — connect…** 는 그 고객에 잇습니다.
 3. **Approve as a new customer…** — 틀린 칸을 먼저 고치고("IMS is the master, so the corrected values go to Shopify" · IMS 가 기준이라 고친 값이 Shopify 로 간다) **Check** → **Approve** 를 누릅니다. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)**(승인 메일 · 로그인 방법 · 결제 · 조건 · Shopify 에서 계정이 열리면 나감)는 처음에 켜져 있습니다. 결과 창이 Shopify 에 간 것을 말합니다. "Shopify was not updated" 가 나오면 신청에서 **Sync again** 을 누릅니다.
 4. **Connect to an existing customer…** — 고객을 찾아 **Connect** 를 누릅니다. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."(Shopify 회사는 그 고객의 이름 · 주소 · 결제 조건을 IMS 에서 받는다 · 신청서 내용은 안 쓴다) **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)**(연락을 기다리는 사람이면 켠다 · 이미 우리와 주문하는 사람이면 끈다)는 처음에 꺼져 있습니다.
-5. **Reject…** — **Why** 는 적지 않아도 됩니다("kept in IMS" · IMS 에 남는다). **Send decline email — a short note that we can't approve it now (your reason above is never included). Untick for a duplicate.**(거절 안내 · 지금은 승인할 수 없다는 짧은 글 · 위의 까닭은 절대 안 실린다 · 중복이면 끈다)는 처음에 켜져 있습니다 — 이메일이나 계정에 이미 승인된 계정이 있으면 꺼져 있습니다. **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
-- "This email or Shopify account already has an approved account" — 대개 로그인 대신 다시 신청한 고객입니다. 중복으로 거절하고 승인된 계정으로 로그인하라고 알려 줍니다.
+5. **Reject…** — **Reason (decides the email the customer gets)**(사유 · 고객이 받을 메일을 정한다)를 고릅니다: **Not a business**(사업자 아님) · **Business can't be verified**(확인 안 됨) · **Outside our service area**(서비스 지역 밖) · **Other**(기타). 고를 때마다 아래 메일이 그 사유의 글로 바뀝니다 — **Send decline email — the text below goes to the customer**. 직원의 까닭은 **Note (stays in IMS · optional · never in the email)**(IMS 에만 남음 · 메일에 안 실림)에 적습니다. **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
+- 사유는 **Decided** 줄에 보이고, 신청 아래 **History**(이력)는 되돌린 결정까지 모두 남깁니다.
+
+**이미 계정이 있는 사람**
+- "This person already has an account (…)" — 신청한 사람이 이미 승인된 계정을 가졌습니다(Shopify 가 회사 메모에 적는 신청자 이메일을 IMS 가 읽음). 대개 로그인 대신 다시 신청한 경우입니다. **Close — already has an account…** 를 누르고 **Send a sign-in notice — the text below goes to the customer**(로그인 안내)를 확인한 뒤 **Close the application** 을 누릅니다. 거절이 아니라 그 이메일로 로그인하라는 안내가 갑니다. Shopify 에서는 새로 생긴 빈 회사만 지우고, 원래 회사 · 로그인은 그대로입니다.
+- "Close this application — they only need to log in. If they are opening another location or a separate business, look again before closing."(새 지점 · 다른 사업이면 닫기 전에 다시 본다) IMS 가 혼자 닫지 않습니다.
+- IMS 가 알아보지 못했어도 **Decide** 아래 **Close — already has an account…** 가 있습니다. 닫기 전에 "I checked — this person already has an account." 를 체크합니다.
+- "*고객* already has a company — if this is someone from the same business, add this person to it as a contact." — 이미 계정이 있는 가게의 다른 사람입니다. **Add as a contact to** *고객***…** → **Add as a contact** 를 누릅니다. 새 회사를 지우고 그 사람의 로그인을 그 고객의 Shopify 회사에 붙입니다. **Send an email that they were added — the text below goes to the customer** 는 로그인이 이어지면 짧은 안내를 보냅니다.
+- **Undo the closing…** · **Undo adding this person…** 도 **Undo the rejection…** 처럼 지우기가 시작되기 전까지 됩니다.
 - Shopify 에서 위치가 둘 이상인 회사: IMS 는 첫 위치만 잇습니다. Shopify 에서 회사를 본 뒤 체크 칸을 켭니다.
 
 **새 고객으로 승인 — 세 경우**
@@ -1428,15 +1472,16 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 **신청한 사람에게 가는 메일**
 승인하거나 거절하면 IMS 가 신청한 사람에게 메일을 보냅니다 — 보내는 주소 ims@asung.ca · 답장은 info@asung.ca. 글은 [Settings › Documents](07-settings.md#set-documents)에서 정합니다.
 - 승인 메일은 Shopify 에서 회사가 다 이어졌을 때 한 번 나갑니다 — 그때부터 손님이 로그인해 가격을 봅니다. 로그인 방법 · 결제 · 우리 조건을 알려 줍니다.
-- 거절 메일은 거절이 실제로 실행될 때(**Reject** 10 ~ 20 분 뒤) 나갑니다. 적은 까닭은 절대 싣지 않습니다. 되돌린 거절에는 안 나갑니다.
+- 거절 메일은 거절이 실제로 실행될 때(**Reject** 10 ~ 20 분 뒤) 나갑니다. 글은 고른 사유를 따르고, 적은 메모는 절대 싣지 않습니다. 되돌린 거절에는 안 나갑니다.
+- 로그인 안내(**Close — already has an account**)와 회사에 붙였다는 메일(**Add as a contact**)도 같습니다. 누가 Shopify 에서 회사를 먼저 지웠어도 메일은 나갑니다.
 - 승인 메일은 **Approve as a new customer…** · **Connect to an existing customer…** 에서만 나갑니다 — 바꾸는 날 한꺼번에 이은 계정에는 안 나갑니다.
 - 숍의 메일이 꺼져 있는 동안은 체크 칸마다 "— emails are switched off for this store for now; nothing will be sent"(지금 이 숍은 메일이 꺼져 있다 · 아무것도 안 나간다)가 붙습니다. 꺼진 동안 정한 신청은 뒤에 켜도 메일이 안 나갑니다.
-- 신청의 **Notice to them**(안내 메일) 줄이 결과를 보여 줍니다: "Approval email sent …" · "Decline email sent …"(시각 · 주소와 함께 보냄) · "… queued …"(대기) · 빨간 글의 실패와 까닭 · "Approval email goes out when the Shopify company is fully connected"(회사가 다 이어지면 나감) · "Decline email goes out when the rejection is carried out"(거절이 실행되면 나감) · "No email (not chosen)"(안 고름). 실패했으면 IT 에 알립니다.
+- 신청의 **Notice to them**(안내 메일) 줄이 결과를 보여 줍니다: "Approval email sent …" · "Decline email sent …"(시각 · 주소와 함께 보냄) · "… queued …"(대기) · 빨간 글의 실패와 까닭 · "Approval email goes out when the Shopify company is fully connected"(회사가 다 이어지면 나감) · "Decline email goes out when the rejection is carried out"(거절이 실행되면 나감) · "No email (not chosen)"(안 고름) — 종류는 "Approval email" · "Decline email" · "Sign-in notice" · "Added-to-company email". 실패했으면 IT 에 알립니다.
 
 **주의**
 - 정리된 줄이나 신청은 저절로 목록에서 빠집니다.
 - 가격 등급과 꺼진 고객은 **Customers** 에서 매니저만 바꿉니다.
-- 중복 신청은 **Send decline email** 을 끕니다 — 이미 승인된 계정이 있으니 로그인만 하면 됩니다.
+- 이미 계정이 있는 사람은 거절하지 않습니다 — **Close — already has an account** 로 닫아 거절이 아닌 로그인 안내가 가게 합니다.
 
 <a id="sales-cancel"></a>
 ## 오더 취소
@@ -1542,4 +1587,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111 -->

@@ -428,7 +428,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-documents"></a>
 ## 문서
-<!-- screen: settings.html · BUILD 2026-12-07 · set v20 · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-15 · set v23 · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -467,11 +467,14 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 - 쓰는 양식이 스위치입니다: 팩킹 리스트 양식이 쓰는 중이 아니면 어느 인보이스 메일에도 붙지 않고 **Print ▾** › **Packing list** 도 찍지 않습니다. 다른 준비가 다 된 뒤 마지막에 올리고 **Use this version** 을 누릅니다.
 - 이 화면의 미리 보기는 창 안에 여백 없이 보입니다. 찍거나 메일로 가는 장은 양식에 정한 용지 · 여백을 씁니다.
 
-**Wholesale approval email · Wholesale decline email(도매 승인 메일 · 거절 메일)**
-**Document** 아래 두 종류는 메일뿐입니다 — 양식 · 미리 보기 · 켜고 끄기 · 버전이 없습니다. IMS 가 도매 신청한 사람에게 보내는 메일의 글을 담습니다([Shopify Accounts](01-sales.md#sales-shopify-accounts) 참고).
+**도매 메일**
+**Document** 아래 일곱 종류는 메일뿐입니다 — 양식 · 미리 보기 · 켜고 끄기 · 버전이 없습니다. IMS 가 도매 신청한 사람에게 보내는 메일의 글을 담습니다([Shopify Accounts](01-sales.md#sales-shopify-accounts) 참고).
 - **Wholesale approval email**: "Sent once when an approved wholesale sign-up is fully connected in Shopify (the customer can sign in and see prices). Staff can untick it in the approve window."(승인한 가입이 Shopify 에서 다 이어지면 한 번 · 손님이 로그인해 가격을 본다 · 직원이 승인 창에서 끌 수 있다)
-- **Wholesale decline email**: "Sent when a rejected wholesale sign-up is carried out. The staff's reason is never included. Staff can untick it in the reject window."(거절이 실행될 때 · 직원이 적은 까닭은 절대 안 실린다 · 거절 창에서 끌 수 있다)
-- 둘 다 평문입니다. "Replies go to info@asung.ca."(답장은 info@asung.ca 로)
+- **Wholesale decline email (Other)**: "Sent when a sign-up rejected with the reason Other is carried out. The staff's note is never included. Staff can untick it in the reject window."(사유 Other 로 거절한 가입이 실행될 때 · 직원 메모는 절대 안 실린다 · 거절 창에서 끌 수 있다)
+- **Decline — Not a business** · **Decline — Can't be verified** · **Decline — Outside our area**: 사유 Not a business · Business can't be verified · Outside our service area 의 거절 메일입니다. 직원이 거절 창에서 사유를 고르면 그 메일이 **Reject** 전에 보입니다.
+- **Already has an account**: "Sent when staff close a sign-up with Close — already has an account (the person only needs to log in). It never says declined."(이미 계정이 있어 닫을 때 · 로그인만 하면 된다 · 거절이라는 말은 없다)
+- **Added to company**: "Sent when staff add a sign-up's person to an existing customer's Shopify company and the login is linked."(있는 고객의 Shopify 회사에 붙이고 로그인이 이어지면)
+- 모두 평문입니다. "Replies go to info@asung.ca."(답장은 info@asung.ca 로)
 1. **Document** 에서 종류를 고릅니다.
 2. **Email subject**(제목) · **Email body**(본문)를 고칩니다. **Names you can use**(쓸 수 있는 이름)에 신청마다 채워지는 이름이 나옵니다 — 예: `{{application.contact_name}}` · `{{branch.phone}}` · `{{company.terms}}`(인보이스와 같은 조건). 목록에 없는 이름은 저장할 때 거부됩니다.
 3. **Save email wording** 을 누릅니다. "The subject and the body cannot be empty."(제목 · 본문은 비울 수 없다)
@@ -721,4 +724,4 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110 -->

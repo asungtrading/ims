@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-15 · cs shop v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -72,6 +72,12 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **Other store** shows "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)." — its name, price tier and how it was linked: "linked by hand", "linked when the web order's customer was created" or "linked when the sign-up was approved", with who and when. Click the name to open that customer. "Shown only — prices, balances and payment terms stay separate." Each shop's orders keep going to that shop's own customer.
 - A customer can be linked to one customer only. Two customers on the same shop's side cannot be linked — they are duplicates, not one person on two shops. A customer that is turned off, or was merged into another customer, cannot be linked.
 - **Display name** is also the customer's name in QuickBooks, so customers may see it on what QuickBooks sends. When it is empty, the name is used. The screen says: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send." Do not use a colon, a tab or a line break in it — QuickBooks refuses the name.
+
+**Item codes**
+Some customers order with their own item codes. Their detail then has an **Item codes** card: "The customer's own item codes and the SKU each one becomes on our orders — used by **Paste customer order** on a sales order." (see [Paste a customer's order](#sales-paste-customer-order)). A head office and its stores share one list — a change made from any of them is the same list.
+- **Find** a code, SKU or product name. **↓ CSV** downloads every code in the list — or only what you found — turned-off codes included.
+- **Pcs per jar** is how many of their pieces make one of our units. "1" means we sell it the way they order it. A **check** mark means the line needs a look.
+- With `sales` at write: **Edit** (our SKU, pieces per jar, check, note), **Turn off** ("Nothing is deleted — it stays in the list as turned off"), **Turn on…** for a turned-off code, and **+ Add codes** — paste code, SKU and pieces per jar, one per row (up to 300), press **Check**, then **Save**.
 
 **Watch out**
 - Changing **Bill to** changes new orders only. "Orders already created keep the bill-to they were made with."
@@ -164,6 +170,33 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 - "same SKU at another price — change that line instead": change the line that is already there.
 - A combo is changed or removed on its combo line. The component lines under it follow.
 - Web orders have no **Clear lines…**.
+
+<a id="sales-paste-customer-order"></a>
+## Paste a customer's order
+<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- who: sales -->
+
+**What it is**
+A customer that orders with its own item codes has a code list (see **Item codes** in [Find or add a customer](#sales-customers)). On that customer's draft, **Paste customer order** turns their order sheet into lines: "Their item codes become our SKUs from the customer's code list. Quantities are rounded the way the code list says: by the jar, and up to full cases where a case deal applies. Nothing is added until you press Add lines." Other customers do not have the button.
+
+**How**
+1. In the customer's spreadsheet, copy the whole order sheet with the header row ("Copy the order rows from the customer's spreadsheet — header row included (ILC · Quantity · UPC …)"). IMS finds the columns by their names.
+2. On the draft, press **Paste customer order**, paste, and press **Check**.
+3. Read the preview: **Their code**, **Our product**, **They** (what they ordered) and **We** (what goes on the order), with a **Status** for each row.
+4. Fix what needs it (below), press **Check** again, then **Add lines**. Large orders go in 500 lines at a time ("Adding … of …").
+5. **Left out — N** lists the rows that were not added. Press **Copy list** and send it to whoever handles them.
+
+**What the rows say**
+- "*a* → *b* · case of *n*" — rounded up to full cases because a case deal applies. Tick **keep** *a* to keep their quantity instead.
+- "*a* pcs → *b* jars · *n* per jar" — their pieces turned into our jars.
+- "found by barcode — check" (yellow) — the code is not in the list, but the barcode found a product. For a jar or display, type **pcs per jar** first — it is not added until you do.
+- "code not found" or "two products share this barcode — pick one" — type **our SKU** or pick a product, then **Save as code** (also for a row found by barcode). The code is saved in the list, so their next order finds it by itself.
+- "discontinued — not added" and "not for sale — not added" stay out — they go to **Left out**.
+- "check: …" — the code list marks this line to look at.
+
+**Watch out**
+- Copy the header row too. Without it IMS guesses the columns, and may say "Could not tell the columns — copy the rows together with the header row (ILC · Quantity …)."
+- Anyone who enters the order can fix the code list here — with **Save as code**, or in the customer's **Item codes**.
 
 <a id="sales-discounts-deals"></a>
 ## Discounts, deals and surcharges
@@ -593,7 +626,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -621,6 +654,7 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 - "Do not roll the order back or cancel it to get past this — follow the steps above."
 - When IMS does not know the refusal yet, it says so and the IMS administrator has already been told — leave the order as it is.
 - You can also ask Claude "Why can't SO-99001 book freight?" — it gives the same answer.
+- "The quote was made without a receiver name (ship-to Contact) — the carrier needs a person's name to book." — click **Change ship-to**, make sure **Contact** has the receiver's name and save, then **Quote again** and book. IMS fills the name by itself on web orders (the ship-to customer's main contact, or else the customer's name), so this is rare.
 
 **Several orders on one invoice**
 1. In the same window, open **Other packed orders for …** — finalized orders of the same bill-to and currency (up to 30).
@@ -1343,11 +1377,12 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-11 · sa v5a ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v34 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
 IMS gives each wholesale customer a company on the asung.ca Shopify shop, so their login sees their prices. **Sales ▾** › **Shopify Accounts** shows what this company sync could not settle by itself, and the wholesale applications sent from the website. It has two tabs, each with the number still to do: **Accounts to sort** and **Applications**.
+The number of applications waiting to be decided also shows in red on the **Sales** menu button and next to **Shopify Accounts** in the menu — the same number as **Waiting (to decide)**. It goes down as soon as you decide one.
 
 **Who**
 People with the `sales` key see it. Linking, creating, setting aside, approving and rejecting need `sales` at write. Changing a price tier or reactivating a customer is done by managers in **Customers** — the screen then says "Manager needed".
@@ -1406,14 +1441,23 @@ Wholesale applications sent with the form on the website. The line on top says "
 | Approved | The IMS customer is made or connected, and its Shopify company carries the IMS details. The login gets prices once the company is fully connected at the switch-over. |
 | Rejected — deleting soon | The company is deleted from Shopify 10 to 20 minutes after the rejection. Until then the rejection can be undone. |
 | Rejected | Rejected and deleted from Shopify. If the business applies again, a new application appears. |
+| Closed — already has an account | Closed with **Close — already has an account**. Only the new company the application made is deleted (10 to 20 minutes later — until then it can be undone). Their existing company and login are not touched. |
+| Added to *customer* | Added with **Add as a contact**. The new company is deleted and the login is linked to that customer. "Could not link to *customer*" means the login has to be linked by hand in **Accounts to sort**. |
 | Gone from Shopify | Someone deleted the company in Shopify before anyone decided. |
 
 1. Choose a status (**Waiting (to decide)** when the tab opens), or search **Company · contact · email**. Press an application.
-2. Under **Decide**: **Approve as a new customer…**, **Connect to an existing customer…** or **Reject…**. Under **Customers in IMS that look alike**, **Same customer — connect…** connects it to that customer.
+2. Under **Decide**: **Approve as a new customer…**, **Connect to an existing customer…**, **Close — already has an account…**, **Add as a contact to** *customer***…** (when shown) or **Reject…**. Under **Customers in IMS that look alike**, **Same customer — connect…** connects it to that customer.
 3. **Approve as a new customer…** — correct anything wrong in the fields first ("IMS is the master, so the corrected values go to Shopify"), press **Check**, then **Approve**. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)** is ticked at the start. The result window says what Shopify got. If it says "Shopify was not updated", press **Sync again** on the application.
 4. **Connect to an existing customer…** — search the customer, then **Connect**. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used." **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)** is not ticked at the start.
-5. **Reject…** — **Why** is optional ("kept in IMS"). **Send decline email — a short note that we can't approve it now (your reason above is never included). Untick for a duplicate.** is ticked at the start — not ticked when the email or account already has an approved account. Press **Reject**. **Undo the rejection…** works until the deletion starts.
-- "This email or Shopify account already has an approved account" — most likely the customer applied again instead of logging in. Reject it as a duplicate and tell them to log in with their approved account.
+5. **Reject…** — choose the **Reason (decides the email the customer gets)**: **Not a business**, **Business can't be verified**, **Outside our service area** or **Other**. Each time you choose, the email below changes to that reason's words — **Send decline email — the text below goes to the customer**. **Note (stays in IMS · optional · never in the email)** is for your own reason. Press **Reject**. **Undo the rejection…** works until the deletion starts.
+- The reason shows on the **Decided** line, and the **History** at the bottom of the application keeps every decision — also one that was undone.
+
+**Someone who already has an account**
+- "This person already has an account (…)" — the person who applied already has an approved account (IMS reads the applicant's email that Shopify writes in the company's note). Most often they applied again instead of logging in. Press **Close — already has an account…**, check **Send a sign-in notice — the text below goes to the customer** and press **Close the application**. They get a notice to log in with that email — never a decline. Only the new, empty company is deleted from Shopify; their existing company and login stay as they are.
+- "Close this application — they only need to log in. If they are opening another location or a separate business, look again before closing." Closing is never done by IMS on its own.
+- If IMS did not recognise them, **Close — already has an account…** is still under **Decide**. Tick "I checked — this person already has an account." before closing.
+- "*Customer* already has a company — if this is someone from the same business, add this person to it as a contact." — another person from a business that already has an account. Press **Add as a contact to** *customer***…**, then **Add as a contact**. The new company is deleted and their login is added to that customer's Shopify company. **Send an email that they were added — the text below goes to the customer** sends them a short notice once the login is linked.
+- **Undo the closing…** and **Undo adding this person…** work until the deletion starts, like **Undo the rejection…**.
 - A company with more than one location in Shopify: IMS connects only the first one. Tick the box after looking at the company in Shopify.
 
 **Approving as a new customer — three cases**
@@ -1428,15 +1472,16 @@ When you press **Check**, IMS looks for the application's email and for customer
 **Emails to the applicant**
 IMS emails the applicant when you approve or reject — from ims@asung.ca; replies go to info@asung.ca. The words are set in [Settings › Documents](07-settings.md#set-documents).
 - The approval email goes once, when the company is fully connected in Shopify — then the customer can sign in and see prices. It tells them how to sign in, the payment and our terms.
-- The decline email goes when the rejection is carried out (10 to 20 minutes after **Reject**). It never includes your reason. An undone rejection sends nothing.
+- The decline email goes when the rejection is carried out (10 to 20 minutes after **Reject**). Its words follow the reason you chose — never your note. An undone rejection sends nothing.
+- The sign-in notice (**Close — already has an account**) and the added-to-company email (**Add as a contact**) work the same way. If someone deleted the company in Shopify first, the email still goes.
 - The approval email goes only from **Approve as a new customer…** and **Connect to an existing customer…** — not to accounts connected in bulk at the switch-over.
 - While emails are switched off for the shop, each tick box says "— emails are switched off for this store for now; nothing will be sent". An application decided while they are off gets no email later, even after they are switched on.
-- The application's **Notice to them** line shows what happened: "Approval email sent …" or "Decline email sent …" with the time and the address, "… queued …", a failure in red with the reason, "Approval email goes out when the Shopify company is fully connected", "Decline email goes out when the rejection is carried out", or "No email (not chosen)". If one failed, tell IT.
+- The application's **Notice to them** line shows what happened: "Approval email sent …" or "Decline email sent …" with the time and the address, "… queued …", a failure in red with the reason, "Approval email goes out when the Shopify company is fully connected", "Decline email goes out when the rejection is carried out", or "No email (not chosen)" — the kind is "Approval email", "Decline email", "Sign-in notice" or "Added-to-company email". If one failed, tell IT.
 
 **Watch out**
 - A row or an application that is sorted leaves the list by itself.
 - Price tiers and inactive customers are changed only in **Customers**, by managers.
-- Tick **Send decline email** off for a duplicate — the person already has an approved account and should just sign in.
+- Do not reject someone who already has an account — use **Close — already has an account** so they get a sign-in notice, not a decline.
 
 <a id="sales-cancel"></a>
 ## Cancel an order
@@ -1542,4 +1587,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111 -->

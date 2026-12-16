@@ -149,7 +149,7 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 
 <a id="stock-families"></a>
 ## 패밀리
-<!-- screen: families.html · BUILD fam v7 ; ims-shop.js · shop v3 -->
+<!-- screen: families.html · BUILD fam v9a ; ims-shop.js · shop v3 -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -184,8 +184,21 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 - **Choose photo** 목록은 패밀리 사진("family photo")이 먼저, 그다음 변형 사진입니다. **Default** 는 첫 변형의 대표 사진으로 되돌립니다.
 - "The chosen photo is no longer an active photo of a variant or of the family — the default is used."(고른 사진이 꺼져 기본값을 쓴다) — 다른 사진을 고릅니다.
 
+**Website (Shopify) — 패밀리가 바뀔 때**
+IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 — 다만 누가 **Update family on Shopify** 를 눌렀을 때만입니다. "Adding or removing a member does not change the website by itself."(구성원을 더하거나 빼도 웹은 저절로 안 바뀐다) 그때까지 패밀리는 목록과 **Website (Shopify)** 카드에 **Website update pending**(웹 바꿀 것 남음)을 보이고, 그 패밀리 제품의 변경은 웹으로 안 나갑니다.
+- 단추 하나로 네 가지를 합니다: 낱개를 패밀리로 묶기 · 구성원 더하기 · 구성원 빼기("they become single products" · 낱개가 된다) · 패밀리 내리기("each item becomes a single product").
+- SKU 를 더할 때 IMS 가 지금 웹에 어떻게 있는지 알려 줍니다 — 예 "On asung.ca as a single product".
+1. 패밀리를 열고 **Website (Shopify)** 에서 그 스토어의 **Update family on Shopify…** 를 누릅니다.
+2. 미리 보기를 봅니다: **New on the website**(새로 만드는 제품 · 옛 제품의 판매 채널에 그대로 올라감) · **Taken off the website (archived — kept in Shopify)**(보관 · Shopify 에 남음) · 들어가고 나오는 변형 · **Old web addresses send visitors to**(옛 주소가 보내는 곳) · 이 제품이 든 열린 웹 오더 · B2B 가격표. "While it runs, the items are off the website for a few minutes."(도는 몇 분 동안 웹에 안 보인다)
+3. **Update family on Shopify** 를 누릅니다. 카드가 **Update waiting to start** → **Update running** 과 단계를 보입니다 — **Archive the old product** · **Unlink the old product in IMS** · **Unlink the variant in IMS** · **Clear the stock record** · **Send the family product** · **Send the single product** · **Put on sales channels** · **Redirect the old address**. 1 분쯤 걸립니다.
+4. 끝나면 카드에 **Website matches IMS** 가 보입니다.
+- 옛 제품은 지우지 않고 보관(Archive)합니다. 옛 주소로 온 사람은 새 제품으로 갑니다. 패밀리를 내리면 옛 패밀리 주소는 그 브랜드의 컬렉션 페이지로 — 스토어에 그 브랜드 컬렉션이 없으면 첫 구성원의 새 제품으로 갑니다.
+- **Update failed** 면 **Try again**. **Cancel…** › **Cancel the update** 로 멈춥니다 — "Steps that are already done are not undone."(끝난 단계는 되돌리지 않는다)
+- 누가: "Someone with the master permission can update the website."(master 권한이 있는 사람)
+- 하루 넘게 남아 있으면 IMS 관리자에게 알림이 갑니다.
+
 **조심할 것**
-- "A SKU already in another family moves out of it into this one — you will be asked to confirm. If that old family is on Shopify, the SKU drops from that Shopify product until this new family is listed."(다른 패밀리에 있던 SKU 는 이 패밀리로 옮겨진다 · 그 패밀리가 Shopify 에 있으면 새 패밀리가 올라갈 때까지 그 제품에서 빠진다)
+- "A SKU already in another family moves out of it into this one — you will be asked to confirm. The website does not change by itself: after creating, press **Update family on Shopify** on the new family (and on the old family, if a SKU moved out of it)."(다른 패밀리에 있던 SKU 는 이 패밀리로 옮겨진다 · 웹은 저절로 안 바뀐다 · 만든 뒤 새 패밀리에서 — SKU 가 빠져나간 옛 패밀리에서도 — Update family on Shopify)
 - "Two members of one family cannot have the same option values."(한 패밀리의 두 제품은 옵션 값이 같을 수 없다)
 
 <a id="stock-photo-candidates"></a>
@@ -435,4 +448,4 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 - [재고 찾기](#stock-availability)의 **↓ CSV** 는 필터에 맞는 제품을 모두 내려받습니다.
 - **Product Sheet** 는 반대 방향입니다: 엑셀에서 표로 붙여 넣습니다([Product Sheet](#stock-sheet)).
 
-<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945 -->
+<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945, 2096, 2097, 2098, 2099, 2100, 2101, 2102, 2103, 2104, 2105, 2106, 2112 -->
