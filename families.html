@@ -131,7 +131,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
      둘째 축이 있는 패밀리는 33개뿐 (Color×Size 22 · Size×Formula 11) · 셋째 축 없음
    ───────────────────────────────────────────────────────────── */
 
-const FAM_BUILD = "fam v8a · dk1";   // 대화 Claude — fam v8a(2026-11-24 · Caleb 화면: 사진 칸이 빈 패밀리 — 패밀리 사진만 있는 것): 대표 사진 셋째 단계 = 켜진 패밀리 사진(product_image.family_id) 중 sort_order 첫 장 — Shopify 도 변형 사진 뒤에 패밀리 사진을 싣는다 · 마우스 글 「First family photo」 · DB 무변 ← fam v8(2026-11-24 · Caleb 「family 목록에서 패밀리 대표사진이 보이게」): 넓은 목록 맨 앞에 사진 열 — 대표 = 웹 대표(product_family.web_image_id · 켜진 사진이고 이 패밀리의 사진 · 구성원 사진일 때) → 없으면 기본 = 켜진 낱개 구성원(is_active · sellable · 세트 제외) 중 SKU 가 앞선 것의 주 사진(is_primary · 판정 1238 · ims-shop.js fillWeb 의 「first variant's main photo」 와 같은 고르기) · 표를 먼저 그리고 사진은 뒤에 채운다(wideSeq) · 사진을 누르면 famZoom(줄은 안 열림) · 사진 없음 = 점선 빈 칸 · DB 무변(읽기만) ← fam v7(2026-11-14 · 판정 1185 ① · 1232 · Shopify 사진 가져오기 뒤): 상세에 「Family photos」 카드 — 패밀리 사진(product_image.family_id · 표지 · 패밀리 전체 사진) 보기 · 크게 보기 · Upload photos(저장소 <패밀리 id>/<uuid> → 창구 family_image_update op family_image_add · 저장 안 되면 올린 파일을 지운다) · ✕ 끄기(family_image_off · 웹 대표면 경고 family_web_image_off) · ◀ ▶ 순서(family_image_order · 패밀리 사진끼리 · Shopify 에서는 변형 사진 뒤) · ★ 웹 대표(shop_listing_set op family_web_image_set · shopify 쓰기 열쇠) · 쓰기 단추는 master 쓰기만 · ★ 는 shopify 쓰기만 · famCall(검사 → 경고 확인 → 저장 · 저장 여부를 돌려준다) · Shopify 카드의 웹 대표 표시는 ims-shop.js shop v3 가 패밀리 사진도 읽는다(deferred 599) ← fam v6(2026-11-11 · Caleb 「패밀리 네임을 수정해야 하는데, 수정하는 기능이 없어」 → 「나」): 상세 머리에 「Edit family…」(master 쓰기) — 창구 product_update op family_head_set 이 받는 칸 전부(이름 · 브랜드 · 카테고리 · 단위 · 옵션 이름(있는 축만 · 이름 바꾸기만) · 메모 · Active) · 바뀐 칸만 한 줄씩 · old = 연 순간의 값 · 검사 → 경고 확인 → 저장(famRun) · 저장 뒤 상세와 목록을 다시 · DB 무변(창구는 10-01 prod-4a 부터 있었다 · 판정 210 「머리 고치기 자리는 Families · 뒤 일」) ← fam v5c:   // 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 머리 칩 · 설명 카드(ims-desc v2 — Follow Cin7 셋 뺌) · 동작 무변 ← fam v5b: 대화 Claude — Caleb 「링크를 두자 · product 로 넘어가는 링크는 글자로만 되어 있어서 통일성이 없어」: 넓은 목록 오른쪽을 단추 셋으로 — Products(글자 링크였다) · New family (new SKUs)(products.html?new=family → Products 의 New family 창 · 판정 200 · master 쓰기만 보임) · New family from existing SKUs · 동작 무변 ← fam v5a: 대화 Claude — Caleb 「레이아웃이 좀 별로네 · 라인이 너무 강해서」: .sofield 가 공통 css 에 없어 브라우저 기본 테두리 → 이 화면 <style> 에 창 안 입력칸 꼴(Add member · Options · New family 모두) · New family 창 옵션 셋을 격자 한 줄(가로 넘침 · Option 3 잘림) · 안내는 선 없는 옅은 상자 · 동작 무변 ← fam v5: 대화 Claude — fam-new-1(판정 652 · 653): 넓은 목록의 「New family from existing SKUs」 — 머리(이름 · SKU 비우면 첫 SKU + FAM · 옵션 축 이름 1 ~ 3 · 메모 · 브랜드 · 분류 · 단위는 첫 SKU 에서) + 구성원(찾아 넣기 · SKU 마다 옵션 값) → product_family_from_skus 검사 → 확인(다른 family 에서 옮김 · 옛 family 가 빔) → 저장 → 새 family 열기 · Shopify 안내 한 줄 ← fam v4:   // 대화 Claude — Caleb 「지금 IMS내에서 기존의 패밀리 멤버를 추가하거나 빼려면 어떻게 해야 해?」 → 「지금쓰자」: 구성원 고치기(DB 는 prod-4a 부터 product_update op family_join · family_leave · family_option 이 있었고 부르는 화면이 없었다) — Members 카드에 「Add member…」(SKU · 이름 찾기 → 옵션 값 → 검사 → 경고 확인 → 저장) · 줄마다 「Options」(옵션 값 고치기 · old = 화면이 본 값) · 「Remove」(family_leave · old = family SKU) · master 쓰기만 · 표에 셋째 옵션 열 · 안내: 이어진 Shopify 상품은 다음 보내기에서 변형이 더해지고 빠진다(판정 557) ← fam v3: 대화 Claude — shop-2c(판정 404 ~ 415): Shopify 카드(ims-shop.js · 스토어마다 보냄 켜기 · 끄기 · Send now · Open in Shopify · Shopify 첫 사진 고르기 = web_image_id) ← fam v2b: 대화 Claude — 판정 381 · 401 · 402(desc-1b 9184853): 머리 카드 아래 Description 카드 — 이 화면의 첫 쓰기(설명만 · 그리기 · 편집기 · 저장은 ims-desc.js · master 만 단추) ← fam v2a
+const FAM_BUILD = "fam v9 · dk1";   // 대화 Claude — fam v9(fam-web-1c · 판정 2096 ~ 2106 · asung-wms 1a ce0afb1 · 1a2 158053a · 1a3 250c68b · 1b bd55511 · 계약 fam-web-1a2 · 1a3 · 1b contract.md): 상세에 「Website (Shopify)」 카드 — 스토어마다 옮길 것 남음(shop_family_web_todo) · 일감 상태(shop_family_web_job · _step 읽기) · 「Update family on Shopify…」(master · 미리 보기 shop_family_web_preview → 확정 shop_family_web_start p_old.fingerprint) · Cancel(shop_family_web_cancel · 시작 뒤에도) · Try again(shop_family_web_retry) · 넓은 · 좁은 목록에 「Website update pending」 표 · 구성원 더하기 · 새 패밀리 · 빼기 창에 웹 경고(shop_web_links_for_skus) · 구성원 카드 · 빼기 확인 글을 새 규칙으로(웹은 누를 때만 · 2105) · DB 무변 ← fam v8a(2026-11-24 · Caleb 화면: 사진 칸이 빈 패밀리 — 패밀리 사진만 있는 것): 대표 사진 셋째 단계 = 켜진 패밀리 사진(product_image.family_id) 중 sort_order 첫 장 — Shopify 도 변형 사진 뒤에 패밀리 사진을 싣는다 · 마우스 글 「First family photo」 · DB 무변 ← fam v8(2026-11-24 · Caleb 「family 목록에서 패밀리 대표사진이 보이게」): 넓은 목록 맨 앞에 사진 열 — 대표 = 웹 대표(product_family.web_image_id · 켜진 사진이고 이 패밀리의 사진 · 구성원 사진일 때) → 없으면 기본 = 켜진 낱개 구성원(is_active · sellable · 세트 제외) 중 SKU 가 앞선 것의 주 사진(is_primary · 판정 1238 · ims-shop.js fillWeb 의 「first variant's main photo」 와 같은 고르기) · 표를 먼저 그리고 사진은 뒤에 채운다(wideSeq) · 사진을 누르면 famZoom(줄은 안 열림) · 사진 없음 = 점선 빈 칸 · DB 무변(읽기만) ← fam v7(2026-11-14 · 판정 1185 ① · 1232 · Shopify 사진 가져오기 뒤): 상세에 「Family photos」 카드 — 패밀리 사진(product_image.family_id · 표지 · 패밀리 전체 사진) 보기 · 크게 보기 · Upload photos(저장소 <패밀리 id>/<uuid> → 창구 family_image_update op family_image_add · 저장 안 되면 올린 파일을 지운다) · ✕ 끄기(family_image_off · 웹 대표면 경고 family_web_image_off) · ◀ ▶ 순서(family_image_order · 패밀리 사진끼리 · Shopify 에서는 변형 사진 뒤) · ★ 웹 대표(shop_listing_set op family_web_image_set · shopify 쓰기 열쇠) · 쓰기 단추는 master 쓰기만 · ★ 는 shopify 쓰기만 · famCall(검사 → 경고 확인 → 저장 · 저장 여부를 돌려준다) · Shopify 카드의 웹 대표 표시는 ims-shop.js shop v3 가 패밀리 사진도 읽는다(deferred 599) ← fam v6(2026-11-11 · Caleb 「패밀리 네임을 수정해야 하는데, 수정하는 기능이 없어」 → 「나」): 상세 머리에 「Edit family…」(master 쓰기) — 창구 product_update op family_head_set 이 받는 칸 전부(이름 · 브랜드 · 카테고리 · 단위 · 옵션 이름(있는 축만 · 이름 바꾸기만) · 메모 · Active) · 바뀐 칸만 한 줄씩 · old = 연 순간의 값 · 검사 → 경고 확인 → 저장(famRun) · 저장 뒤 상세와 목록을 다시 · DB 무변(창구는 10-01 prod-4a 부터 있었다 · 판정 210 「머리 고치기 자리는 Families · 뒤 일」) ← fam v5c:   // 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 머리 칩 · 설명 카드(ims-desc v2 — Follow Cin7 셋 뺌) · 동작 무변 ← fam v5b: 대화 Claude — Caleb 「링크를 두자 · product 로 넘어가는 링크는 글자로만 되어 있어서 통일성이 없어」: 넓은 목록 오른쪽을 단추 셋으로 — Products(글자 링크였다) · New family (new SKUs)(products.html?new=family → Products 의 New family 창 · 판정 200 · master 쓰기만 보임) · New family from existing SKUs · 동작 무변 ← fam v5a: 대화 Claude — Caleb 「레이아웃이 좀 별로네 · 라인이 너무 강해서」: .sofield 가 공통 css 에 없어 브라우저 기본 테두리 → 이 화면 <style> 에 창 안 입력칸 꼴(Add member · Options · New family 모두) · New family 창 옵션 셋을 격자 한 줄(가로 넘침 · Option 3 잘림) · 안내는 선 없는 옅은 상자 · 동작 무변 ← fam v5: 대화 Claude — fam-new-1(판정 652 · 653): 넓은 목록의 「New family from existing SKUs」 — 머리(이름 · SKU 비우면 첫 SKU + FAM · 옵션 축 이름 1 ~ 3 · 메모 · 브랜드 · 분류 · 단위는 첫 SKU 에서) + 구성원(찾아 넣기 · SKU 마다 옵션 값) → product_family_from_skus 검사 → 확인(다른 family 에서 옮김 · 옛 family 가 빔) → 저장 → 새 family 열기 · Shopify 안내 한 줄 ← fam v4:   // 대화 Claude — Caleb 「지금 IMS내에서 기존의 패밀리 멤버를 추가하거나 빼려면 어떻게 해야 해?」 → 「지금쓰자」: 구성원 고치기(DB 는 prod-4a 부터 product_update op family_join · family_leave · family_option 이 있었고 부르는 화면이 없었다) — Members 카드에 「Add member…」(SKU · 이름 찾기 → 옵션 값 → 검사 → 경고 확인 → 저장) · 줄마다 「Options」(옵션 값 고치기 · old = 화면이 본 값) · 「Remove」(family_leave · old = family SKU) · master 쓰기만 · 표에 셋째 옵션 열 · 안내: 이어진 Shopify 상품은 다음 보내기에서 변형이 더해지고 빠진다(판정 557) ← fam v3: 대화 Claude — shop-2c(판정 404 ~ 415): Shopify 카드(ims-shop.js · 스토어마다 보냄 켜기 · 끄기 · Send now · Open in Shopify · Shopify 첫 사진 고르기 = web_image_id) ← fam v2b: 대화 Claude — 판정 381 · 401 · 402(desc-1b 9184853): 머리 카드 아래 Description 카드 — 이 화면의 첫 쓰기(설명만 · 그리기 · 편집기 · 저장은 ims-desc.js · master 만 단추) ← fam v2a
 let sb=null, q="", axis="", brand="", onlyActive=true, curId=null, canEdit=false;   // fam v4 — canEdit = master 쓰기
 const pg = imsPage(100);
 
@@ -234,7 +234,8 @@ async function loadWide(){
     const ph = ev.target.closest("[data-fzoom]"); if(ph){ famZoom(ph.dataset.fzoom); return; }   // fam v8 — 사진은 크게 보기 · 줄은 안 연다
     openFamily(tr.dataset.id); }; });
   pg.render({ range:"#wrange", prev:"#wprev", next:"#wnext" }, loadWide);
-  if(rows.length) fillWidePhotos(box, rows, mem, seq);   // fam v8 — 표를 먼저 · 사진은 뒤에(await 안 함)
+  if(rows.length) fillWidePhotos(box, rows, mem, seq);
+  if(rows.length) markWebPending(box, "tbody tr[data-id]", "td.sk");   // fam v9   // fam v8 — 표를 먼저 · 사진은 뒤에(await 안 함)
 }
 
 /* fam v8 — 넓은 목록 대표 사진. 웹 대표(web_image_id · 켜진 사진이고 이 패밀리 · 구성원 사진) → 기본 = 켜진 낱개 구성원 중 SKU 가 앞선 것의 주 사진(판정 1238)
@@ -300,6 +301,7 @@ async function loadList(){
   });
 
   pg.render({ range:"#range", prev:"#prev", next:"#next" }, loadList);
+  markWebPending(document.getElementById("rows"), ".row[data-id]", ".sk");   // fam v9
 }
 
 async function loadDetail(id){
@@ -344,7 +346,7 @@ async function loadDetail(id){
       ${edit ? `<div style="margin:0 0 8px"><button class="pobtn" data-fjoin="1">Add member…</button></div>` : ""}
       ${rows.length ? `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}${edit ? "<th></th>" : ""}</tr></thead>
       <tbody>${rows.map(x => row(x, edit)).join("")}</tbody></table>` : '<div class="msg">No members yet.</div>'}
-      ${edit ? `<div class="note">Adding or removing a member changes how the family appears in Shopify: once the family is linked and sent, the next push adds or removes that variant on the family's Shopify product. A removed SKU stays a product on its own.</div>` : ""}</div>` : "";
+      ${edit ? `<div class="note">Adding or removing a member does not change the website by itself. If the family or the item is on Shopify, the family shows <b>Website update pending</b> — then press <b>Update family on Shopify</b> (you see a preview first). Until then, changes to this family's items do not go to the website. A removed SKU stays a product on its own.</div>` : ""}</div>` : "";
 
   box.innerHTML = `
     <div class="card">
@@ -361,6 +363,7 @@ async function loadDetail(id){
       <div class="note">Family is a loose grouping — it decides how variants appear in Shopify.
         It does not affect stock or purchasing.</div>
     </div>
+    <div id="famWeb"></div>
     ${imsShop.card("family")}
     ${imsDesc.card("family", r)}
     ${famPhotoCard(r, fimgs, fimgsOff, fim.error)}
@@ -374,6 +377,7 @@ async function loadDetail(id){
   /* fam v4 — 구성원 고치기 */
   const reload = async () => { await loadDetail(id); };
   wireFamPhotos(box, r, fimgs, reload);   // fam v7
+  drawFamWeb(r, reload);   // fam v9 — 기다리지 않는다(카드는 뒤에 채운다)
   const eh = box.querySelector('[data-act="edithead"]'); if(eh) eh.onclick = () => openHead(r, async () => { await loadDetail(id); await loadList(); });   // fam v6 — 이름이 바뀌면 왼쪽 목록도
   const jb = box.querySelector("[data-fjoin]"); if(jb) jb.onclick = () => openJoin(r, axes, reload);
   box.querySelectorAll("[data-fopt]").forEach(b => { b.onclick = () => openOptions(r, axes, singles.find(x => x.id === b.dataset.fopt), reload); });
@@ -442,7 +446,8 @@ function openJoin(fam, axes, onDone){
       : '<div class="msg">No single product matches.</div>';
     box.querySelectorAll("[data-fp]").forEach(el => { el.onclick = () => {
       const p = data.find(x => x.id === el.dataset.fp); pick = p;
-      document.getElementById("fjPick").innerHTML = `Adding <b class="mono">${esc(p.sku)}</b> ${esc(p.name || "")}${p.family_id ? ' <span class="off">— already in a family: remove it there first</span>' : ""}`;
+      document.getElementById("fjPick").innerHTML = `Adding <b class="mono">${esc(p.sku)}</b> ${esc(p.name || "")}${p.family_id ? ' <span class="off">— already in a family: remove it there first</span>' : ""}<div class="dim" id="fjWeb" style="font-size:12px;margin-top:4px"></div>`;
+      webLinkText(p.sku).then(t => { const w = document.getElementById("fjWeb"); if(w && pick === p) w.textContent = t ? t + " — after adding, press Update family on Shopify on this family." : ""; });   // fam v9
       document.getElementById("fjGo").disabled = !axes.length;
     }; });
   };
@@ -558,7 +563,7 @@ function openNewFamily(){
       <input type="search" id="nfQ" placeholder="Find a SKU or product name to add" autocomplete="off" style="width:100%">
       <div id="nfHits" style="max-height:180px;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px" hidden></div>
       <div id="nfMem" style="margin-top:8px"></div>
-      <div class="hint" style="margin:12px 0 0">A SKU already in another family moves out of it into this one — you will be asked to confirm. If that old family is on Shopify, the SKU drops from that Shopify product until this new family is listed.</div>
+      <div class="hint" style="margin:12px 0 0">A SKU already in another family moves out of it into this one — you will be asked to confirm. The website does not change by itself: after creating, press <b>Update family on Shopify</b> on the new family (and on the old family, if a SKU moved out of it).</div>
     </div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="nfGo">Check and create</button></div>`);
   document.querySelector('#modalBox [data-m="close"]').onclick = closeModal;
@@ -568,7 +573,7 @@ function openNewFamily(){
     if(!st.mem.length){ box.innerHTML = '<div class="msg">No members yet — find SKUs above.</div>'; return; }
     box.innerHTML = `<table><thead><tr><th>SKU</th><th>Name</th>${ax.map(a => `<th>${esc(a)}</th>`).join("")}<th></th></tr></thead><tbody>${st.mem.map((m, i) => `<tr>
         <td class="mono">${esc(m.sku)}${i === 0 ? ' <span class="tag" title="The family takes its brand, category and unit from this SKU">first</span>' : ""}</td>
-        <td>${esc(m.name || "")}${m.fam ? `<div class="off" style="font-size:11.5px">moves out of ${esc(m.fam)}</div>` : ""}</td>
+        <td>${esc(m.name || "")}${m.fam ? `<div class="off" style="font-size:11.5px">moves out of ${esc(m.fam)}</div>` : ""}${m.web ? `<div class="dim" style="font-size:11.5px">${esc(m.web)}</div>` : ""}</td>
         ${ax.map((a, j) => `<td><input class="sofield" data-nfo="${i}:${j}" value="${esc(m.opts[j] || "")}" style="width:110px" autocomplete="off"></td>`).join("")}
         <td><button class="xbtn" data-nfrm="${i}" title="Remove">&#10005;</button></td></tr>`).join("")}</tbody></table>`;
     box.querySelectorAll("[data-nfo]").forEach(inp => { inp.oninput = () => { const [i, j] = inp.dataset.nfo.split(":").map(Number); st.mem[i].opts[j] = inp.value; }; });
@@ -591,8 +596,10 @@ function openNewFamily(){
       if(!p || st.mem.some(m => m.id === p.id)) return;
       let fam = "";
       if(p.family_id){ const f = await sb.from("product_family").select("sku,name").eq("id", p.family_id).maybeSingle(); fam = f.data ? `${f.data.name} (${f.data.sku})` : "another family"; }
-      st.mem.push({ id: p.id, sku: p.sku, name: p.name, fam: fam, opts: [] });
+      const mm = { id: p.id, sku: p.sku, name: p.name, fam: fam, opts: [], web: "" };
+      st.mem.push(mm);
       document.getElementById("nfQ").value = ""; hits.hidden = true; drawMem();
+      webLinkText(p.sku).then(t => { if(t){ mm.web = t; drawMem(); } });   // fam v9 — 웹 경고(2099)
       document.getElementById("nfQ").focus();
     }; });
   };
@@ -616,8 +623,170 @@ function openNewFamily(){
 }
 function leaveFamily(fam, m, onDone){
   if(!m) return;
-  if(!confirm(`Take ${m.sku} out of family ${fam.sku}?\n\nIt stays a product on its own (stock, prices and orders are not touched). Its option values are cleared. On Shopify, the next push of this family drops the variant.`)) return;
+  if(!confirm(`Take ${m.sku} out of family ${fam.sku}?\n\nIt stays a product on its own (stock, prices and orders are not touched). Its option values are cleared.\n\nThe website does not change by itself: if the family is on Shopify, press Update family on Shopify afterwards — the item then becomes a single product there. Until you do, changes to this family do not go to the website.`)) return;
   famRun([{ op: "family_leave", sku: m.sku, old: fam.sku }], onDone);
+}
+
+/* ══ fam v9 — 패밀리 웹 바꾸기(fam-web · 판정 2096 ~ 2106) ══
+   ⭐ 읽기: shop_family_web_todo(null, family) · shop_family_web_job · _step(select 허락) · shop_store_list · 쓰기 창구는 모두 master(DB 가 다시 본다 · 거부 글 그대로)
+   ⭐ 미리 보기(shop_family_web_preview) → 확정(shop_family_web_start p_old = {fingerprint}) · 「바뀌었다」 거부면 미리 보기를 다시
+   ⭐ 일을 실제로 하는 것은 EF 일꾼(킬 스위치 · cron) — 화면은 줄 세우기 · 취소 · 다시 시도 · 상태 보기만 */
+let FW_STORES = null, FW_PEND = null, FW_PEND_AT = 0;
+async function fwStores(){
+  if(FW_STORES) return FW_STORES;
+  const { data } = await sb.from("shop_store_list").select("id,code,label").order("code");
+  FW_STORES = {}; (data || []).forEach(s => { FW_STORES[s.id] = s; });
+  return FW_STORES;
+}
+async function fwPending(){   // family_id → true(옮길 것 남음 또는 열린 · 실패 일감) · 1 분 담아 둔다
+  if(FW_PEND && Date.now() - FW_PEND_AT < 60000) return FW_PEND;
+  const [t, j] = await Promise.all([ sb.rpc("shop_family_web_todo", { p_store_id: null, p_family_id: null }),
+    sb.from("shop_family_web_job").select("family_id,status").in("status", ["queued", "running", "failed"]).range(0, 999) ]);
+  const m = {};
+  if(!t.error) (t.data || []).forEach(x => { m[x.family_id] = m[x.family_id] || "pending"; });
+  if(!j.error) (j.data || []).forEach(x => { m[x.family_id] = x.status === "failed" ? "failed" : (m[x.family_id] === "failed" ? "failed" : "running"); });
+  FW_PEND = m; FW_PEND_AT = Date.now();
+  return m;
+}
+async function markWebPending(box, rowSel, cellSel){
+  try{
+    const m = await fwPending();
+    box.querySelectorAll(rowSel).forEach(el => {
+      const st = m[el.dataset.id]; if(!st) return;
+      const c = el.querySelector(cellSel); if(!c || c.querySelector(".fwtag")) return;
+      const t = st === "failed" ? ["Website update failed", "off"] : st === "running" ? ["Website update running", "disc"] : ["Website update pending", "disc"];
+      c.insertAdjacentHTML("beforeend", ` <span class="tag ${t[1]} fwtag">${t[0]}</span>`);
+    });
+  }catch(e){ console.warn("fam v9: website pending marks failed —", (e && e.message) || e); }
+}
+async function webLinkText(sku){   // 묶기 · 더하기 경고(2099) — 「asung.ca 에 낱개로 있음」
+  try{
+    const { data, error } = await sb.rpc("shop_web_links_for_skus", { p_skus: [sku] });
+    if(error || !Array.isArray(data) || !data.length) return "";
+    const st = data[0].stores || [];
+    const single = st.filter(s => s.as === "single").map(s => s.store_label || s.store_code);
+    const fam = st.filter(s => s.as === "family").map(s => `${s.store_label || s.store_code} (inside ${s.in_family_sku || "a family"})`);
+    const parts = [];
+    if(single.length) parts.push(`On ${single.join(", ")} as a single product`);
+    if(fam.length) parts.push(`On ${fam.join(", ")}`);
+    return parts.join(" · ");
+  }catch(e){ return ""; }
+}
+const FW_KIND = { add_single: "still on the website as a single product", remove_member: "left the family but is still in its Shopify product", add_from_family: "still sits in another family's Shopify product", dissolve: "the family has no members but is still on the website" };
+const FW_STEP = { archive_product: "Archive the old product", detach_product: "Unlink the old product in IMS", unlink_variant: "Unlink the variant in IMS", clear_stock: "Clear the stock record", push_family: "Send the family product", push_single: "Send the single product", redirect: "Redirect the old address" };
+const FW_CASE = { bundle: "Move the single products into one family product", add_member: "Add items to the family product", remove_member: "Take items out of the family product — they become single products", dissolve: "Take the family product down — each item becomes a single product" };
+async function drawFamWeb(r, reload){
+  const box = document.getElementById("famWeb"); if(!box) return;
+  try{
+    const [stores, t, j] = await Promise.all([ fwStores(),
+      sb.rpc("shop_family_web_todo", { p_store_id: null, p_family_id: r.id }),
+      sb.from("shop_family_web_job").select("id,store_id,status,cases,last_error,created_at,started_at,closed_at,cancel_reason").eq("family_id", r.id).order("created_at", { ascending: false }).range(0, 19) ]);
+    if(curId && curId !== r.id) return;
+    if(t.error || j.error){ box.innerHTML = `<div class="card"><h3>Website (Shopify)</h3><div class="msg err">${esc((t.error || j.error).message)}</div></div>`; return; }
+    const todo = t.data || [], jobs = j.data || [];
+    const sids = [...new Set([...todo.map(x => x.store_id), ...jobs.filter(x => ["queued", "running", "failed"].includes(x.status) || (x.closed_at && Date.now() - Date.parse(x.closed_at) < 7 * 864e5)).map(x => x.store_id)])];
+    if(!sids.length){ box.innerHTML = ""; return; }
+    const openJobs = jobs.filter(x => ["queued", "running", "failed"].includes(x.status));
+    const steps = {};
+    if(openJobs.length){
+      const s = await sb.from("shop_family_web_job_step").select("job_id,n,kind,status,attempts,last_error,target").in("job_id", openJobs.map(x => x.id)).order("n").range(0, 999);
+      (s.data || []).forEach(x => { (steps[x.job_id] = steps[x.job_id] || []).push(x); });
+    }
+    if(curId && curId !== r.id) return;
+    const rowsHtml = sids.map(sid => {
+      const s = stores[sid] || {}, lbl = s.label || s.code || "store";
+      const td = todo.filter(x => x.store_id === sid);
+      const oj = openJobs.find(x => x.store_id === sid);
+      const last = jobs.find(x => x.store_id === sid);
+      let h = `<div style="padding:10px 14px;border-top:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(lbl)}</b>`;
+      if(oj){
+        const chip = oj.status === "failed" ? ["Update failed", "bad"] : oj.status === "running" ? ["Update running", "warn"] : ["Update waiting to start", "warn"];
+        h += `<span class="chip ${chip[1]}">${chip[0]}</span><span class="dim" style="font-size:12px">since ${esc(imsTs(oj.created_at))}</span><span style="flex:1"></span>`;
+        if(canEdit && oj.status === "failed") h += `<button class="pobtn go" data-fwretry="${esc(oj.id)}">Try again</button>`;
+        if(canEdit) h += `<button class="pobtn" data-fwcancel="${esc(oj.id)}">Cancel…</button>`;
+        h += `</div>`;
+        if(oj.status === "failed" && oj.last_error) h += `<div class="off" style="font-size:12.5px;margin-top:6px">${esc(oj.last_error)}</div>`;
+        const ss = steps[oj.id] || [];
+        if(ss.length) h += `<div style="font-size:12.5px;line-height:1.7;margin-top:6px">${ss.map(x => {
+            const sku = x.target && (x.target.sku || x.target.from_sku) || "";
+            const stt = x.status === "done" ? '<span style="color:var(--good)">done</span>' : x.status === "failed" ? '<span class="off">failed</span>' : x.status === "running" ? '<span style="color:var(--warn)">running</span>' : x.status === "skipped" ? '<span class="dim">skipped</span>' : '<span class="dim">to do</span>';
+            return `<div>${x.n}. ${esc(FW_STEP[x.kind] || x.kind)}${sku ? ` <span class="mono dim">${esc(sku)}</span>` : ""} — ${stt}${x.last_error && x.status !== "done" ? ` <span class="dim">· ${esc(x.last_error)}</span>` : ""}</div>`; }).join("")}</div>`;
+      } else if(td.length){
+        h += `<span class="chip warn">Website update pending</span><span style="flex:1"></span>${canEdit ? `<button class="pobtn go" data-fwup="${esc(s.code || "")}">Update family on Shopify…</button>` : ""}</div>`;
+        h += `<div style="font-size:12.5px;line-height:1.7;margin-top:6px">${td.map(x => x.kind === "dissolve" ? `<div>${esc(FW_KIND.dissolve)}</div>` : `<div><span class="mono">${esc(x.sku || "")}</span> ${esc(x.name || "")} — ${esc(FW_KIND[x.kind] || x.kind)}</div>`).join("")}</div>`;
+        if(!canEdit) h += `<div class="dim" style="font-size:12px;margin-top:4px">Someone with the master permission can update the website.</div>`;
+      } else {
+        const done = last && last.status === "done";
+        h += `<span class="chip ${done ? "good" : ""}">${done ? "Website matches IMS" : "Last update " + esc(last ? last.status : "")}</span><span class="dim" style="font-size:12px">${last && last.closed_at ? "· " + esc(imsTs(last.closed_at)) : ""}${last && last.cancel_reason ? " · " + esc(last.cancel_reason) : ""}</span></div>`;
+      }
+      return h + `</div>`;
+    }).join("");
+    box.innerHTML = `<div class="card"><h3>Website (Shopify) <span class="n">${sids.length}</span></h3>${rowsHtml}
+      <div class="note">The website changes only when someone presses <b>Update family on Shopify</b> — you see a preview first. While it runs, the items are off the website for a few minutes. Until it runs, changes to this family's items do not go to the website.</div></div>`;
+    box.querySelectorAll("[data-fwup]").forEach(b => { b.onclick = () => openWebUpdate(r, b.dataset.fwup, reload); });
+    box.querySelectorAll("[data-fwcancel]").forEach(b => { b.onclick = () => cancelWebJob(b.dataset.fwcancel, reload); });
+    box.querySelectorAll("[data-fwretry]").forEach(b => { b.onclick = async () => {
+      b.disabled = true;
+      const { error } = await sb.rpc("shop_family_web_retry", { p_job_id: b.dataset.fwretry });
+      if(error){ b.disabled = false; alert(error.message); return; }
+      FW_PEND = null; await reload(); }; });
+  }catch(e){ box.innerHTML = `<div class="card"><h3>Website (Shopify)</h3><div class="msg err">${esc((e && e.message) || String(e))}</div></div>`; }
+}
+async function openWebUpdate(r, storeCode, reload){
+  showModal(`<h4>Update family on Shopify — <span class="mono">${esc(r.sku)}</span></h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_family_web_preview", { p_family_id: r.id, p_store: storeCode });
+  if(p.error){ famResult({ error: p.error.message }); return; }
+  const d = p.data || {}, st = d.store || {};
+  const sec = (title, items) => items.length ? `<div style="font-weight:600;margin:12px 0 4px">${title}</div><ul style="margin:0;padding-left:18px">${items.join("")}</ul>` : "";
+  const li = (x) => `<li style="font-size:12.5px;line-height:1.6">${x}</li>`;
+  const opt = (v) => (v.option_values || []).map(o => `${esc(o.name)} ${esc(o.value)}`).join(" · ");
+  const toTxt = (rd) => { const t = rd.to || {};
+    if(t.path) return `<span class="mono">${esc(t.path)}</span>`;
+    if(t.kind === "brand_collection") return `the ${esc(t.brand || "brand")} page`;
+    return `the new ${t.kind === "single_product" ? "product of " : "family product "}<span class="mono">${esc(t.sku || "")}</span> <span class="dim">(its address is known once it is on the website)</span>`; };
+  const via = (rd) => rd.via === "first_member" ? ` <span class="dim">— ${rd.why_not_brand_collection === "family_has_no_brand" ? "the family has no brand" : "no brand page on this store"}, so it goes to the first item</span>` : rd.via === "none" ? ' <span class="dim">— no redirect</span>' : "";
+  const body = `
+    <div style="font-size:13px;line-height:1.55">On <b>${esc(st.label || st.code || storeCode)}</b>: ${(d.cases || []).map(c => esc(FW_CASE[c] || c)).join(" · ") || "nothing to change"}.</div>
+    ${(d.blocks || []).length ? `<div style="margin-top:10px">${d.blocks.map(b => `<div class="off" style="font-size:12.5px">${esc(b.message)}</div>`).join("")}</div>` : ""}
+    ${sec("Taken off the website (archived — kept in Shopify)", (d.archive || []).map(a => li(`<span class="mono">${esc(a.sku)}</span> ${esc(a.name || "")} <span class="dim">· ${a.kind === "family" ? "family product" : "single product"}${a.listing_on === false ? " · was switched off" : ""}</span>`)))}
+    ${sec("New on the website", (d.create || []).map(c => li(c.kind === "family" ? `Family product <span class="mono">${esc(c.sku)}</span> with ${esc(String(c.variants))} variant${c.variants === 1 ? "" : "s"}${c.listing_on ? "" : ' <span class="dim">· stays switched off</span>'}` : `Single product <span class="mono">${esc(c.sku)}</span> ${esc(c.name || "")}${c.listing_on ? "" : ' <span class="dim">· stays switched off</span>'}`)))}
+    ${sec("Variants going into the family product", (d.variants_add || []).map(v => li(`<span class="mono">${esc(v.sku)}</span> ${esc(v.name || "")} <span class="dim">· ${opt(v)}${v.has_image ? "" : " · no photo"}</span>`)))}
+    ${sec("Variants coming out of the family product", (d.variants_remove || []).map(v => li(`<span class="mono">${esc(v.sku)}</span> ${esc(v.name || "")} <span class="dim">· becomes ${v.goes_to === "family" ? "part of family " + esc(v.to_family_sku || "") : "a single product"}</span>`)))}
+    ${sec("Old web addresses send visitors to", (d.redirects || []).map(rd => li(`<span class="mono">${esc(rd.from_path || "")}</span> → ${toTxt(rd)}${via(rd)}`)))}
+    ${sec("Open web orders with these items — they still ship", (d.open_orders || []).map(o => li(`${esc(o.so_number || o.order || "")} <span class="dim">· ${esc(o.status || "")} · ${esc((o.skus || []).join(", "))}</span>`)))}
+    ${sec("B2B price lists with these items — prices go to the new variants", (d.b2b_prices || []).map(b => li(`${esc(b.catalog_name || b.catalog_code || "")} <span class="dim">· ${esc((b.skus || []).join(", "))}</span>`)))}
+    ${d.notice && d.can_start ? `<div class="note" style="margin-top:12px">${esc(d.notice)}</div>` : ""}
+    <div id="fwErr"></div>`;
+  showModal(`<h4>Update family on Shopify — <span class="mono">${esc(r.sku)}</span></h4><div class="pbody" style="max-height:70vh;overflow:auto">${body}</div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="fwGo" ${d.can_start ? "" : "disabled"}>Update family on Shopify</button></div>`);
+  document.querySelector('#modalBox [data-m="close"]').onclick = closeModal;
+  document.getElementById("fwGo").onclick = async () => {
+    const go = document.getElementById("fwGo"); go.disabled = true;
+    const s2 = await sb.rpc("shop_family_web_start", { p_family_id: r.id, p_store: storeCode, p_old: { fingerprint: d.fingerprint } });
+    if(s2.error){
+      const again = /changed since the preview/i.test(s2.error.message);
+      document.getElementById("fwErr").innerHTML = `<div class="off" style="font-size:12.5px;margin-top:10px">${esc(s2.error.message)}</div>${again ? '<div style="margin-top:6px"><button class="pobtn" id="fwAgain">Open the preview again</button></div>' : ""}`;
+      const a = document.getElementById("fwAgain"); if(a) a.onclick = () => openWebUpdate(r, storeCode, reload);
+      if(!again) go.disabled = false;
+      return;
+    }
+    closeModal(); FW_PEND = null; await reload();
+  };
+}
+function cancelWebJob(jobId, reload){
+  showModal(`<h4>Cancel the website update</h4><div class="pbody"><div style="font-size:13px;line-height:1.55">Steps that are already done are not undone. Afterwards, open the family again: press Update family on Shopify if it is offered, otherwise switch the family or the item on for the store.</div>
+    <div class="frow" style="margin-top:10px"><label>Why</label><input class="sofield" id="fwWhy" style="flex:1" maxlength="200" autocomplete="off" placeholder="optional"></div><div id="fwCErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Keep it</button><button class="pobtn go" id="fwCGo">Cancel the update</button></div>`);
+  document.querySelector('#modalBox [data-m="close"]').onclick = closeModal;
+  document.getElementById("fwCGo").onclick = async () => {
+    const go = document.getElementById("fwCGo"); go.disabled = true;
+    const c = await sb.rpc("shop_family_web_cancel", { p_job_id: jobId, p_reason: document.getElementById("fwWhy").value.trim() || null });
+    if(c.error){ go.disabled = false; document.getElementById("fwCErr").innerHTML = `<div class="off" style="font-size:12.5px;margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    const m = (c.data || {}).message;
+    FW_PEND = null; await reload();
+    if(m){ showModal(`<h4>Cancelled</h4><div class="pbody"><div style="font-size:13px;line-height:1.55">${esc(m)}</div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Close</button></div>`); document.querySelector('#modalBox [data-m="close"]').onclick = closeModal; }
+    else closeModal();
+  };
 }
 
 /* ══ fam v7 — 패밀리 사진(판정 1185 ① · 1179 · 1186 ~ 1188 · 1232) ══
