@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>System Check · Asung IMS</title>
+<title>Health · Asung IMS</title>
 <link rel="stylesheet" href="ims-ui.css">
 <style>
   /* 점검 — 옛 index.html 의 두 카드(Signed in as · Database connection) + 권한 · 열린 화면 · 빌드 */
@@ -20,6 +20,30 @@
   .pill.r{border-color:var(--dk-ln-c7d2fe);background:var(--dk-bg-eef2ff);color:var(--dk-tx-3b5bdb)}
   .sclinks a{display:inline-block;margin:0 10px 4px 0;font-size:13px;color:var(--dk-tx-2f6df6);text-decoration:none}
   .sclinks a:hover{text-decoration:underline}
+  /* hl v1 — Health(판정 2124 ③) */
+  .hlhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hlmon{font-size:13px;color:var(--muted)} .hlmon.bad{color:var(--dk-tx-dc2626);font-weight:700}
+  .hlsum{display:flex;gap:8px;flex-wrap:wrap}
+  .hlchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--line)}
+  .hlchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .sev-red i{background:#e03131} .sev-orange i{background:#f08c00} .sev-grey i{background:#868e96}
+  .hlgrp{margin:6px 0 0;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .hlcard{border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:12px 14px;background:var(--card,#fff)}
+  .hlcard.sev-red{border-left-color:#e03131} .hlcard.sev-orange{border-left-color:#f08c00}
+  .hlttl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .hlttl b{font-size:14.5px;color:var(--ink);flex:1;min-width:220px}
+  .hlttl .when{font-size:12px;color:var(--muted);white-space:nowrap}
+  .hlkv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin-top:8px;font-size:13.5px}
+  .hlkv span:nth-child(odd){color:var(--muted);font-size:12px;text-transform:uppercase;font-family:var(--mono);padding-top:2px}
+  .hlopen{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:8px;border:1px solid var(--dk-ln-c7d2fe);background:var(--dk-bg-eef2ff);color:var(--dk-tx-3b5bdb);font-weight:700;font-size:13px;text-decoration:none}
+  .hlopen:hover{text-decoration:underline}
+  .hltech{margin-top:8px;font-size:12px} .hltech summary{cursor:pointer;color:var(--muted)}
+  .hltech pre{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:11.5px;background:var(--dk-bg-fafbfd);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0 0}
+  .hlempty{padding:18px;text-align:center;color:var(--dk-tx-16794a);font-weight:700}
+  .hlnote{font-size:13px;color:var(--muted)}
+  details.scmore>summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--ink);padding:4px 0}
+  details.scmore>div{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+  @media (max-width:760px){ .hlkv{grid-template-columns:1fr} }
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-e9f6ee:#e9f6ee;--dk-bg-eef2ff:#eef2ff;--dk-bg-fafbfd:#fafbfd;--dk-ln-b7e1c6:#b7e1c6;--dk-ln-c7d2fe:#c7d2fe;--dk-ln-eef1f5:#eef1f5;--dk-tx-16794a:#16794a;--dk-tx-2f6df6:#2f6df6;--dk-tx-3b5bdb:#3b5bdb;--dk-tx-dc2626:#dc2626}
@@ -38,13 +62,19 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 </header>
 
 <div class="scwrap">
-  <h1>System Check</h1>
+  <div class="hlhead"><h1>Health</h1><span class="hlmon" id="hlMon"></span><span style="flex:1"></span><button type="button" id="hlRefresh">Refresh</button></div>
+  <div class="hlnote">Things that are broken, out of step or late. Each item closes by itself once it is fixed. Day-to-day work (new customers, unpaid invoices, tasks) stays in Action Centre.</div>
+  <div class="hlsum" id="hlSum"></div>
+  <div id="hlBody"><div class="dim">Checking…</div></div>
+
+  <details class="scmore" id="scMore"><summary>System details (sign-in, access, database)</summary><div>
   <div class="card"><h3>Signed in as</h3><table class="sctbl" id="meTbl"></table></div>
   <div class="card"><h3>Access</h3><table class="sctbl" id="accTbl"></table></div>
   <div class="card"><h3>Screens open to you</h3><table class="sctbl" id="scrTbl"></table></div>
   <div class="card"><h3>Google Drive</h3><table class="sctbl" id="drvTbl"><tr><td class="dim">Checking…</td></tr></table></div>
   <div class="card"><h3>Database connection</h3><table class="sctbl" id="dbTbl"><tr><td class="dim">Checking…</td></tr></table></div>
   <div class="card"><h3>Build</h3><table class="sctbl" id="bldTbl"></table></div>
+  </div></details>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,7 +90,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 권한은 ims_access() 의 결과(imsAuth.access)를 보여 주기만 한다 — 화면이 다시 판정하지 않는다
    ⚠️ DB 칸은 옛 index 와 같은 다섯 표의 행 수(head count) — RLS 로 0 이 나오면 「표가 비었다」가 아니라 「이 사람에게 안 보인다」일 수 있다
    ───────────────────────────────────────────────────────────── */
-const SC_BUILD = "2026-10-26 · sc v2a · dk1";   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
+const SC_BUILD = "2026-12-16 · hl v1";   // 대화 Claude — health-ui-3(판정 2124 ③): 이 화면이 「Health」 — 위 = ops_issue_list() 의 문제 카드(My part → Everyone else → IT · 빨강 먼저) · 감시가 마지막으로 돈 때(15 분 넘으면 빨강) · 1 분마다 다시 읽기 · 메뉴 배지와 같은 수(window.imsHealthBadgeSet) · 아래 = 옛 System Check 카드 여섯을 「System details」 로 접음(내용 무변) · Technical detail 은 창구가 admin 에게만 싣는다(화면이 거르지 않는다) ← 2026-10-26 · sc v2a · dk1   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
 console.log("system-check.html build:", SC_BUILD);
 
 const row = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`;
@@ -71,6 +101,65 @@ const GROUP_NAME = { purchasing: "Purchasing", sales: "Sales", inventory: "Inven
 imsAuth.start({ changePw: true }, async (sb, me) => {
   imsHeader(me);
   document.getElementById("buildTag").textContent = SC_BUILD;
+
+  // ── Health(hl v1 · 판정 2124 ③) — 창구 ops_issue_list() 하나 · 거르기 · 글은 DB 가 한다
+  const PART = { warehouse: "Warehouse", office: "Office", sales: "Sales", accounting: "Accounting", manager: "Managers", it: "IT" };
+  const SEV = { red: "Needs action now", orange: "Today", grey: "Good to know" };
+  const fmtWhen = (t) => { if (!t) return ""; try { return new Date(t).toLocaleString("en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return String(t); } };
+  const hlCard = (it, admin) => {
+    const sev = ["red", "orange", "grey"].includes(it.severity) ? it.severity : "grey";
+    const owners = (it.owner || []).map(o => PART[o] || o).join(" · ");
+    const link = it.link && /^[a-z0-9-]+\.html(\?[^ ]*)?$/.test(it.link) ? `<a class="hlopen" href="${esc(it.link)}">Open →</a>` : "";
+    let tech = "";
+    if (admin && it.tech) {
+      const t = it.tech;
+      const lines = [ "kind: " + it.kind + (t.variant ? " / " + t.variant : "") + " · alert #" + (it.alert_no ?? it.id) + " · " + (t.mode || "") + " · hits " + (t.hits ?? "—"),
+                      t.subject ? "subject: " + t.subject : "", t.message ? "message: " + t.message : "",
+                      t.detail ? "detail: " + JSON.stringify(t.detail, null, 1) : "", t.fill_ok === false ? "note: some text slots could not be filled" : "" ].filter(Boolean).join("\n");
+      tech = `<details class="hltech"><summary>Technical detail</summary><pre>${esc(lines)}</pre></details>`;
+    }
+    return `<div class="hlcard sev-${sev}">
+      <div class="hlttl"><span class="hlchip sev-${sev}" title="${esc(SEV[sev])}"><i></i>${esc(SEV[sev])}</span><b>${esc(it.title || it.kind)}</b><span class="when">since ${esc(fmtWhen(it.since))}</span></div>
+      <div class="hlkv">${it.impact ? `<span>What happens</span><div>${esc(it.impact)}</div>` : ""}${it.todo ? `<span>To do</span><div>${esc(it.todo)}</div>` : ""}<span>For</span><div>${esc(owners || "—")}${it.group ? ` · <span class="dim">${esc(it.group)}</span>` : ""}</div></div>
+      ${link}${tech}</div>`;
+  };
+  let hlBusy = false;
+  async function loadHealth() {
+    if (hlBusy) return; hlBusy = true;
+    try {
+      const { data, error } = await sb.rpc("ops_issue_list");
+      const body = document.getElementById("hlBody"), mon = document.getElementById("hlMon"), sum = document.getElementById("hlSum");
+      if (error || !data) { body.innerHTML = `<div class="no">${esc(error ? error.message : "No answer")}</div>`; return; }
+      const v = data.viewer || {}, m = data.monitor || {}, c = data.counts || {}, list = data.issues || [];
+      const admin = !!v.admin, parts = v.parts || [];
+      mon.className = "hlmon" + (m.monitor_stopped ? " bad" : "");
+      mon.textContent = m.last_eval_at == null ? "Monitoring has not run yet"
+        : m.monitor_stopped ? `Monitoring stopped — last ran ${m.minutes_ago} min ago (tell IT)`
+        : `Monitoring last ran ${m.minutes_ago} min ago`;
+      sum.innerHTML = ["red", "orange", "grey"].map(k => `<span class="hlchip sev-${k}"><i></i>${esc(SEV[k])}: ${Number(c[k]) || 0}</span>`).join("");
+      if (window.imsHealthBadgeSet) window.imsHealthBadgeSet((Number(c.red) || 0) + (Number(c.orange) || 0), Number(c.red) || 0);
+      const mine = [], others = [], it = [];
+      for (const x of list) {
+        if (x.audience === "it") it.push(x);
+        else if ((x.owner || []).some(o => parts.includes(o))) mine.push(x);
+        else others.push(x);
+      }
+      let h = "";
+      if (!list.length) h += `<div class="card hlempty">Nothing needs attention.</div>`;
+      if (mine.length) h += `<div class="hlgrp">My part (${mine.length})</div>` + mine.map(x => hlCard(x, admin)).join("");
+      if (others.length) h += `<div class="hlgrp">Everyone else (${others.length})</div>` + others.map(x => hlCard(x, admin)).join("");
+      if (it.length) h += `<div class="hlgrp">IT (${it.length})</div>` + it.map(x => hlCard(x, admin)).join("");
+      if (!admin && Number(c.it_open) > 0) h += `<div class="hlnote">IT is looking at ${Number(c.it_open)} technical item${Number(c.it_open) === 1 ? "" : "s"}.</div>`;
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px">${h}</div>`;
+    } catch (e) {
+      document.getElementById("hlBody").innerHTML = `<div class="no">${esc(e.message || String(e))}</div>`;
+    } finally { hlBusy = false; }
+  }
+  document.getElementById("hlRefresh").onclick = loadHealth;
+  setInterval(() => { if (!document.hidden) loadHealth(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadHealth(); });
+  if (location.hash === "#details") document.getElementById("scMore").open = true;
+  await loadHealth();
 
   // Signed in as — 옛 index 와 같은 칸
   document.getElementById("meTbl").innerHTML =
