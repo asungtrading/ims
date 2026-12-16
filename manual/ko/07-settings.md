@@ -428,7 +428,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-documents"></a>
 ## 문서
-<!-- screen: settings.html · BUILD 2026-12-15 · set v23 · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -439,9 +439,16 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 - 양식 — 올리기와 **Use this version**: admin, 또는 Document templates 권한이 있는 supervisor
 
 **어떻게 — 회사 정보**
-1. **Name** · **HST no.** · **Website** · 두 브랜치(**Label** · **Street** · **City · province · postal** · **Phone** · **Email**) · **Terms & conditions** · **Date format** 을 채웁니다.
+1. **Name** · **HST no.** · **Website** · 두 브랜치(**Label** · **Street** · **City · province · postal** · **Phone** · **Email**) · **Terms & conditions** · **Date format** · **Line order on documents** 를 채웁니다.
 2. **Save company details** 를 누릅니다. "Both branches print at the top of every document. A branch with no street is left out."(두 브랜치가 모든 문서 위에 찍힌다 — 주소가 없는 브랜치는 빠진다)
 3. **Logo**: 2 MB 이하 PNG · JPEG 를 고르고 **Upload logo**. **Remove logo** 를 하면 회사 이름이 대신 찍힙니다.
+
+**Line order on documents(문서의 라인 순서)**
+- 고객이 받는 인보이스 · 판매 오더 · 크레딧 노트의 제품 라인 순서: **Product name (A → Z)**(이름순 — 이름이 브랜드로 시작해 같은 브랜드끼리 모인다) 또는 **Order entered**(넣은 순서). 처음 값은 Product name 입니다.
+- 종이만 바뀝니다. IMS 의 라인 번호와 Shopify · QuickBooks 로 가는 라인은 그대로입니다. 종이의 번호는 위에서부터 1, 2, 3 … 입니다.
+- 비용 · 서비스 · 운임 · 결제 · 크레딧은 제자리 그대로입니다. 콤보는 콤보 라인 하나로 찍힙니다.
+- 이미 만든 PDF 는 바뀌지 않습니다. 다시 인쇄하거나 다시 메일로 보내면 그때의 설정을 따릅니다.
+- 판매 오더 화면의 라인 정렬은 따로입니다 — 내 화면만 바뀝니다([라인 넣기](01-sales.md#sales-add-lines)).
 
 **어떻게 — 양식 고르기**
 1. **Document** 에서 문서 종류를 고릅니다.
@@ -475,6 +482,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 - **Already has an account**: "Sent when staff close a sign-up with Close — already has an account (the person only needs to log in). It never says declined."(이미 계정이 있어 닫을 때 · 로그인만 하면 된다 · 거절이라는 말은 없다)
 - **Added to company**: "Sent when staff add a sign-up's person to an existing customer's Shopify company and the login is linked."(있는 고객의 Shopify 회사에 붙이고 로그인이 이어지면)
 - 모두 평문입니다. "Replies go to info@asung.ca."(답장은 info@asung.ca 로)
+- 같은 목록에 **Order cancellation email**(오더 취소 메일)이 있습니다: 취소된 오더의 **Email cancellation…** 이 보내는 짧은 안내입니다([오더 취소](01-sales.md#sales-cancel)). 쓸 수 있는 이름에 `{{so.number}}` · `{{bill_to.name}}` · `{{branch.phone}}` · `{{branch.address}}` 가 있습니다 — 브랜치는 그 오더의 창고입니다. `{{so.store_line}}` · `{{so.store_suffix}}` 는 다른 고객에게 청구되는 매장의 오더일 때만 채워지고, 아니면 빈칸입니다. 직원은 메일 창에서 그 고객에게만 글을 바꿀 수 있습니다.
 1. **Document** 에서 종류를 고릅니다.
 2. **Email subject**(제목) · **Email body**(본문)를 고칩니다. **Names you can use**(쓸 수 있는 이름)에 신청마다 채워지는 이름이 나옵니다 — 예: `{{application.contact_name}}` · `{{branch.phone}}` · `{{company.terms}}`(인보이스와 같은 조건). 목록에 없는 이름은 저장할 때 거부됩니다.
 3. **Save email wording** 을 누릅니다. "The subject and the body cannot be empty."(제목 · 본문은 비울 수 없다)
@@ -703,11 +711,12 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-system-check"></a>
 ## System Check
-<!-- screen: system-check.html · BUILD 2026-10-26 · sc v2a -->
+<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a -->
 <!-- who: all -->
 
 **무엇인가**
 **System Check**(**Settings ▾** › **System Check**)는 IMS 가 나를 어떻게 보는지 보여 줍니다. 누구나 엽니다.
+**Health** 화면이 열립니다([Health](06-action-centre.md#action-health)). System Check 내용은 맨 아래 **System details (sign-in, access, database)** 에 접혀 있습니다 — 눌러 펼칩니다.
 
 **보이는 것**
 - **Signed in as** — 내 이름 · 이메일 · 역할
@@ -721,8 +730,8 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 화면이나 단추가 없을 때, IMS 가 제대로 열리지 않을 때
 
 **어떻게**
-1. **System Check** 를 엽니다.
+1. **System Check** 를 열고 **System details (sign-in, access, database)** 를 눌러 펼칩니다.
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134 -->

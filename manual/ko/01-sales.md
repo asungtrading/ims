@@ -122,7 +122,7 @@
 
 <a id="sales-add-lines"></a>
 ## 라인 넣기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -162,6 +162,10 @@
 
 **Clear lines…**
 **More ▾** › **Clear lines…**(구분선 아래)는 초안의 모든 라인을 한 번에 지웁니다. 창이 몇 라인이 지워지는지 알려 줍니다. 비용 라인은 남고, 쿠폰도 남아서 라인이 다시 들어오면 다시 걸립니다. **Remove … lines** 를 누르면 지웁니다.
+
+**화면의 라인 정렬**
+**Lines** 표 위에서 **Sort: #**(넣은 순서) · **Sort: Product name**(이름순 A → Z — 이름이 브랜드로 시작해 같은 브랜드끼리 모인다) · **Sort: SKU** 를 고릅니다. "Order of the lines on this screen only — line numbers and documents do not change."(이 화면의 순서만 · 라인 번호와 문서는 그대로) 고른 것은 이 브라우저가 기억합니다. 콤보 구성품은 늘 그 콤보 라인 밑에 있습니다.
+인쇄 · 메일 문서의 라인 순서는 **Settings** › **Documents** 에서 모두에게 한 번 정합니다([문서](07-settings.md#set-documents)).
 
 **서비스 오더**
 **Service** 초안에서 **Add a service** 를 누릅니다. **Service** 를 고르고 **Quantity** · **Unit price** 를 적고, 원하면 **Description** 을 적은 뒤 **Save** 를 누릅니다. **Amount** 는 수량 × 단가입니다.
@@ -808,7 +812,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **무엇인가**
@@ -893,14 +897,16 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 - 팩킹 리스트가 붙어야 하는데 없이 나간 인보이스 메일은 기록에 까닭이 남습니다: "packing list not attached — no layout in use" 또는 "packing list failed — …"(위 **인보이스 메일의 팩킹 리스트**)
 - 배송 영수증은 지역 배송용입니다 — 기사가 서명을 받습니다. 메일로 보내지 않습니다.
 - 콤보를 풀어 생긴 낱개 라인은 설명 아래 작은 줄 "from combo CB-99001 · (콤보 이름)" 과 함께 찍힙니다 — 판매 오더 · Ship Ready · 인보이스. 풀린 콤보 라인 자체는 찍히지 않습니다([콤보를 낱개로 풀기](#sales-break-combo)).
+- 판매 오더 · 인보이스 · 크레딧 노트의 제품 라인은 **Settings** › **Documents** › **Line order on documents** 에서 정한 순서로 찍힙니다 — 바꾸지 않았으면 제품 이름순(A → Z)([문서](07-settings.md#set-documents)). 종이의 라인 번호는 위에서부터 1, 2, 3 … 입니다.
+- 취소된 오더에는 보낼 판매 오더 · PROFORMA 가 없습니다 — **Email order…** 단추가 없고, 취소 전에 열어 둔 창에서 보내면 거부됩니다: "SO-99001 is cancelled — there is no sales order or pro forma to send — use Email cancellation to tell the customer — nothing was saved"(취소된 오더 — 고객에게 알리려면 Email cancellation). 고객에게 알리려면 **Email cancellation…** 을 씁니다([오더 취소](#sales-cancel)). 오더가 취소될 때 아직 기다리던 판매 오더 · PROFORMA 메일은 저절로 닫힙니다.
 
 <a id="sales-emails"></a>
 ## 보낸 문서 메일
-<!-- screen: so-emails.html · BUILD 2026-11-21 · em v1 -->
+<!-- screen: so-emails.html · BUILD 2026-12-16 · em v1b · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
-**Sales ▾** › **Emails** 는 IMS 에서 보낸 문서 메일 — 인보이스 · PROFORMA · 판매 오더 · 크레딧 노트 — 을 최근 것부터 보여 줍니다.
+**Sales ▾** › **Emails** 는 IMS 에서 보낸 문서 메일 — 인보이스 · PROFORMA · 판매 오더 · 크레딧 노트 · 취소 안내 — 을 최근 것부터 보여 줍니다.
 
 **언제**
 고객이 문서를 받았는지 볼 때, 무엇을 붙였는지 찾을 때, 안 나간 메일을 처리할 때.
@@ -910,11 +916,15 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 2. 목록을 좁힙니다: **Every status**(예: **Result unknown — needs a check** · **Failed** · **Making the PDF** · **Sent**) · **Every document** · **All customers**("Only one customer — the bill-to, or the store on the document" — 청구처이거나 문서의 매장인 고객 하나) · **Order number (SO-…)** · 만든 날짜. **Clear** 를 누르면 다시 전부 보입니다.
 3. 메일을 누릅니다. 누구에게 갔는지, 고객이 보는 그대로의 본문(글로 보려면 **Show plain text**), 첨부와 **Download**, 기록이 보입니다.
 4. 확인이 필요한 메일에는 쓸 수 있는 단추가 보입니다: **Close as sent**("I found it in the ims@asung.ca Sent folder." — 보낸편지함에서 찾았다) · **Send again**("It is not in the ims@asung.ca Sent folder." — 보낸편지함에 없다) · **Cancel**("The customer does not need this email." — 고객에게 필요 없다)
+5. **Failed**("This email could not be sent." — 보내지 못함)인 메일에는 **Close — not needed** 가 보입니다: "This email cannot or need not go out. It is closed and will not be emailed. Send a new one if the customer still needs it."(나갈 수 없거나 나갈 필요가 없다 · 닫고 보내지 않는다 · 고객에게 아직 필요하면 새로 보낸다) "Why is it not needed? (required)" 칸에 까닭을 적고 누릅니다. 메일은 cancelled 로 보이고, [Health](06-action-centre.md#action-health)의 그 줄은 몇 분 안에 닫힙니다.
 
 **알아 둘 것**
 - **Result unknown**: "The send was cut off, so we do not know if it went out."(보내다 끊겨 나갔는지 모른다) 단추를 누르기 전에 ims@asung.ca 보낸편지함을 봅니다.
 - 두 통으로 나간 문서(청구처 · 매장 — [인쇄와 메일](#sales-print-email))는 한 통에 한 줄씩 두 줄로 보입니다.
 - 오더의 History 와 오더 번호 옆 꼬리표는 두 통을 한 번으로 셉니다.
+- **Every document** 의 **Cancellation notice** 는 **Email cancellation…** 으로 보낸 짧은 안내를 찾습니다([오더 취소](#sales-cancel)). 첨부가 없습니다.
+- 닫은 메일은 다시 열 수 없습니다. 고객에게 아직 문서가 필요하면 새로 보냅니다.
+- 기록의 "closed — the order was cancelled": 판매 오더 · PROFORMA 메일이 기다리는 동안 오더가 취소돼 IMS 가 메일을 닫았다는 뜻입니다.
 
 <a id="sales-invoices"></a>
 ## 판매 인보이스
@@ -1491,7 +1501,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -1509,6 +1519,17 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 - 이 오더가 쓴 쿠폰은 다시 쓸 수 있습니다.
 - 오더가 **Cancelled** 로 보입니다. 되돌리기는 없습니다.
 - 아직 예약하지 않은 Freightcom 견적에 든 오더였다면 그 견적은 닫힙니다. 거기 든 다른 오더는 **Get freight quotes** 로 다시 견적합니다. 이미 예약된 운송은 그대로 두고, IMS 가 알림을 올립니다.
+- 아직 안 나간 이 오더의 판매 오더 · PROFORMA 메일은 닫힙니다 — 보내지 않습니다.
+
+**고객에게 알리기 — Email cancellation…**
+취소해도 고객에게는 아무것도 가지 않습니다. 알리려면:
+1. 취소된 오더에서 **More ▾** › **Email cancellation…** 을 누릅니다("Tell the customer by email that this order was cancelled — a short note, no attachment" — 오더가 취소됐다고 메일로 알림 · 짧은 안내 · 첨부 없음).
+2. 메일 창이 **To** · **Subject** · **Message** 가 채워진 채 열립니다: "No attachment — a short note that tells the customer the order was cancelled. Change the wording for everyone in Settings → Documents. The email goes out within a minute or two."(첨부 없음 · 모두에게 쓰는 글은 Settings → Documents 에서 · 1 ~ 2 분 안에 나간다)
+3. 이 고객에게만 글을 바꾸려면 고치고 **Send** 를 누릅니다.
+- 판매 오더 메일과 같은 사람들에게 갑니다([인쇄와 메일](#sales-print-email)). **Sales ▾** › **Emails** 에 **Cancellation notice** 로 보입니다.
+- sales(쓰기) 권한이 필요합니다. 나중에 다시 보낼 수 있습니다 — 다만 앞의 것이 아직 기다리는 동안에는 두 번째를 거부합니다.
+- 다른 오더에 합쳐져 닫힌 오더에는 **Email cancellation…** 이 없습니다 — 고객에게는 취소가 아니기 때문입니다: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email"
+- 모두에게 쓰는 글은 **Settings** › **Documents** › **Order cancellation email** 에 있습니다([문서](07-settings.md#set-documents)).
 
 **웹 오더 — IMS 에서 취소하면 Shopify 가 따라온다**
 - 웹 오더는 여기 IMS 에서 취소합니다. Shopify 에서 지우거나 취소하지 않습니다.
@@ -1593,4 +1614,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130 -->

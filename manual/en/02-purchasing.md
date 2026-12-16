@@ -189,6 +189,7 @@ When they differ by a few cents — usually the supplier rounded the tax differe
 - When **Confirm** splits the rest off to a new order, that order gets the percent discounts only: "The amount discount stays on the original order — the split-off order got the percent discounts only … If the supplier will take it off a later delivery, move it there by hand."
 
 **Good to know**
+- **An invoice in another currency (USD) needs an exchange rate to confirm.** If the invoice has none, **Confirm** takes the rate from the PO header. If the PO has none either, Confirm is refused: "Invoice 99001 is in USD but … no exchange rate — enter it on the PO header (Purchase Orders → Exchange rate, CAD per 1 USD), then confirm again — nothing was saved". Open the PO on **Purchase Orders**, type its **Exchange rate**, save, and press **Confirm** on the invoice again. When the invoice bills several POs, their rates must be the same (one document has one rate). A supplier credit note takes the rate of the invoice it points to, or else the PO's (see [Exchange rates on supplier invoices](#purch-exchange-rate)).
 - **More ▾** › **Reopen** (under the line) takes a confirmed invoice back to draft. "Quantities that confirming split off go back onto their original order."
 - When the payment term has an early-pay discount, a chip next to the due date shows it while it is open, for example "Pay by 2026-11-19 → save 142.71 · 10 days left". It turns orange at 3 days or less. The due date is separate: it is when the full amount is owed.
 - Confirm warns, but does not stop you, when "There is no due date and the payment term gives none — QuickBooks will use the document date as the due date." or "The due date differs from the payment term (document date + the term's net days). Check it is the date the money is owed — not the early-pay discount date."
@@ -459,12 +460,12 @@ The PO is "A marker only — it does not move money." Leave it empty when the PO
 
 <a id="purch-exchange-rate"></a>
 ## Exchange rates on supplier invoices
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
 <!-- who: accounting -->
 
 **What it is**
 A USD invoice carries two rates that are not the same, and that is normal.
-- **The invoice rate** sets the cost of the goods. The cost is fixed at the moment the warehouse receives against the invoice, using the rate on the invoice then. IMS does not fetch the day's rate by itself — **set the invoice rate before the goods are received**.
+- **The invoice rate** sets the cost of the goods. The cost is fixed at the moment the warehouse receives against the invoice, using the rate on the invoice then. IMS does not fetch the day's rate by itself. The invoice takes the rate on the PO header when it is created, and **Confirm** fills it from the PO header if it is still empty — a USD invoice with no rate on the invoice or the PO cannot be confirmed (see [Record the supplier's invoice](#purch-invoice)). **Put the rate on the PO header before the invoice is confirmed and the goods are received.**
 - **The payment rate** is the MTFX rate of the day the money was bought — on the payment or the supplier deposit.
 - The gap between the two is an exchange gain or loss, and QuickBooks books it. Do not change the payment rate to match the bill.
 
@@ -473,6 +474,7 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 **Good to know**
 - Changing the document date later (**Edit invoice details…**) does not change the rate or the cost.
+- Confirm never changes a rate that is already on the invoice, and the cost follows the invoice rate — so changing the PO's rate after the invoice was created does not change that invoice.
 - Once a bill has gone to QuickBooks, IMS does not send its rate again.
 - Which rate to use as the standard rate, and the cost rate for an order paid in advance, are questions for the accountant.
 
@@ -543,4 +545,4 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030, 2133 -->

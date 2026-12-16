@@ -122,7 +122,7 @@ When a customer orders by phone, by email or in person.
 
 <a id="sales-add-lines"></a>
 ## Add lines
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -162,6 +162,10 @@ Lines are the products on the order. You can pick them one by one, or paste many
 
 **Clear lines…**
 Press **More ▾** › **Clear lines…** (under the line) to remove every line of a draft at once. The window says how many lines go. Charges stay, and a coupon stays and applies again when lines come back. Press **Remove … lines** to do it.
+
+**Sort the lines on the screen**
+Above the **Lines** table, choose **Sort: #** (the order they were entered), **Sort: Product name** (A → Z — names start with the brand, so a brand's products sit together) or **Sort: SKU**. "Order of the lines on this screen only — line numbers and documents do not change." This browser remembers your choice. The parts of a combo stay under their combo line.
+The order of the lines on the printed and emailed documents is set once for everyone in **Settings** › **Documents** (see [Documents](07-settings.md#set-documents)).
 
 **Service orders**
 On a **Service** draft, press **Add a service**. Choose the **Service**, type **Quantity** and **Unit price**, add a **Description** if you want, and press **Save**. The **Amount** is quantity × unit price.
@@ -808,7 +812,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **What it is**
@@ -892,14 +896,16 @@ When a customer's **Final invoice emails** is **automatic** (see [Find or add a 
 - The order's **Email** line shows the customer's main email (and the bill-to's, when it is another one). "— no email on file —" means there is none — add a contact in [Customers](#sales-customers).
 - The delivery receipt is for local deliveries — the driver gets it signed. It is not emailed.
 - An item line that came from breaking a combo prints with a small line under its description — "from combo CB-99001 · (combo name)" — on the sales order, the Ship Ready and the invoice. The broken combo line itself does not print (see [Break a combo into items](#sales-break-combo)).
+- The product lines on the sales order, the invoice and the credit note print in the order set in **Settings** › **Documents** › **Line order on documents** — by product name (A → Z) unless changed (see [Documents](07-settings.md#set-documents)). The line numbers on the paper count 1, 2, 3 … down the page.
+- A cancelled order has no sales order or PROFORMA to send — **Email order…** is not offered on it, and a send from a window opened before the order was cancelled is refused: "SO-99001 is cancelled — there is no sales order or pro forma to send — use Email cancellation to tell the customer — nothing was saved". To tell the customer, use **Email cancellation…** (see [Cancel an order](#sales-cancel)). A sales order or PROFORMA email still waiting when the order is cancelled is closed by itself.
 
 <a id="sales-emails"></a>
 ## Sent document emails
-<!-- screen: so-emails.html · BUILD 2026-11-21 · em v1 -->
+<!-- screen: so-emails.html · BUILD 2026-12-16 · em v1b · dk1 -->
 <!-- who: office -->
 
 **What it is**
-**Sales ▾** › **Emails** lists the document emails sent from IMS — invoices, PROFORMAs, sales orders and credit notes — newest first.
+**Sales ▾** › **Emails** lists the document emails sent from IMS — invoices, PROFORMAs, sales orders, credit notes and cancellation notices — newest first.
 
 **When**
 To check that a customer got a document, to find what was attached, or to deal with an email that did not go out.
@@ -909,12 +915,16 @@ To check that a customer got a document, to find what was attached, or to deal w
 2. Narrow the list: **Every status** (for example **Result unknown — needs a check**, **Failed**, **Making the PDF**, **Sent**), **Every document**, **All customers** ("Only one customer — the bill-to, or the store on the document"), **Order number (SO-…)** and the created dates. **Clear** shows everything again.
 3. Click an email. You see who it went to, the message as the customer sees it (**Show plain text** for the text), the attachments with **Download**, and its history.
 4. An email that needs a check shows the buttons you can use: **Close as sent** ("I found it in the ims@asung.ca Sent folder."), **Send again** ("It is not in the ims@asung.ca Sent folder.") or **Cancel** ("The customer does not need this email.").
+5. An email that **Failed** ("This email could not be sent.") shows **Close — not needed**: "This email cannot or need not go out. It is closed and will not be emailed. Send a new one if the customer still needs it." Type why in "Why is it not needed? (required)" and press it. The email shows as cancelled, and its item on [Health](06-action-centre.md#action-health) closes within a few minutes.
 
 **Good to know**
 - **Result unknown**: "The send was cut off, so we do not know if it went out." Look in the ims@asung.ca Sent folder before you press a button.
 - A document that went out as two emails (bill-to and store — see [Print and email](#sales-print-email)) shows as two rows, one per email.
 - An invoice email that should carry a packing list but went without one says why in its history: "packing list not attached — no layout in use" or "packing list failed — …" (see [Print and email](#sales-print-email)).
 - The order's History and the tag next to the order number count the two as one email.
+- **Cancellation notice** under **Every document** finds the short notes sent with **Email cancellation…** (see [Cancel an order](#sales-cancel)). They have no attachment.
+- A closed email cannot be opened again. If the customer still needs the document, send a new one.
+- "closed — the order was cancelled" in the history: the order was cancelled while its sales order or PROFORMA email was still waiting, so IMS closed the email.
 
 <a id="sales-invoices"></a>
 ## Sales invoices
@@ -1491,7 +1501,7 @@ IMS emails the applicant when you approve or reject — from ims@asung.ca; repli
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -1509,6 +1519,17 @@ Cancelling closes an order for good and keeps it on record. It is for a confirme
 - A coupon used by the order can be used again.
 - The order shows **Cancelled**. There is no undo.
 - If the order was on a Freightcom quote that is not booked yet, that quote is closed. Other orders on it are quoted again with **Get freight quotes**. A booked shipment is left as it is, and IMS raises an alert.
+- A sales order or PROFORMA email of the order that has not gone out yet is closed — it is not sent.
+
+**Tell the customer — Email cancellation…**
+Cancelling sends the customer nothing. To tell them:
+1. On the cancelled order, press **More ▾** › **Email cancellation…** ("Tell the customer by email that this order was cancelled — a short note, no attachment").
+2. The email window opens with **To**, **Subject** and **Message** filled in: "No attachment — a short note that tells the customer the order was cancelled. Change the wording for everyone in Settings → Documents. The email goes out within a minute or two."
+3. Change the words for this customer if you want, and press **Send**.
+- It goes to the same people as the sales order email (see [Print and email](#sales-print-email)). It is listed on **Sales ▾** › **Emails** as **Cancellation notice**.
+- You need sales (write). You can send it again later; while one is still waiting to go, IMS refuses a second.
+- An order closed by merging into another order has no **Email cancellation…** — for the customer it was not cancelled: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email".
+- The wording for everyone is in **Settings** › **Documents** › **Order cancellation email** (see [Documents](07-settings.md#set-documents)).
 
 **Web orders — cancel in IMS, Shopify follows**
 - Cancel a web order here in IMS. Do not delete or cancel it in Shopify.
@@ -1593,4 +1614,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130 -->

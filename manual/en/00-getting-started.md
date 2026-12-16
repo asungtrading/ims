@@ -108,7 +108,7 @@ IMS has three modes. Each mode is a set of screens for one kind of work.
 
 <a id="start-menu"></a>
 ## The menu
-<!-- screen: ims-auth.js · BUILD nav v24 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **What it is**
@@ -121,6 +121,7 @@ In IMS mode, the menu runs along the top of the screen. Each word opens a list o
 | **Inventory ▾** | Stock Availability · Products · Product Sheet · Families · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
 | **Action Centre** | One screen — no list opens (see [Action Centre](06-action-centre.md#action-start)) |
 | **Analytics** | One screen — no list opens. Only for people with the `analytics` key (see [Analytics](11-calendar-analytics.md#an-start)) |
+| **Health** | One screen — no list opens. Things that are broken, out of step or late; the number on it is how many are red or orange for you (see [Health](06-action-centre.md#action-health)) |
 | **Integrations ▾** | QuickBooks (see [QuickBooks](01-sales.md#sales-quickbooks)) · Shopify Stores (see [Settings](07-settings.md#set-start)) · Freightcom (see [Freightcom — shipment board](01-sales.md#sales-freightcom)) |
 | **Settings ▾** | Settings · Surcharge Groups · Staff · Discount Rules · System Check (see [Settings](07-settings.md#set-start)) |
 
@@ -377,4 +378,4 @@ This manual describes how IMS works. If IMS does something different from what t
 - A screenshot of **System Check** (see [System Check](07-settings.md#set-system-check)).
 - What you pressed, what you expected, and what happened instead.
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134 -->

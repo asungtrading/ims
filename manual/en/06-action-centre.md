@@ -1,6 +1,6 @@
 # 6. Action Centre
 
-<!-- sections 1-8 written (manual-6 · docs-1106 added Pickups not scheduled · docs-1117 added My tasks) · one section per tab, in the order of the tabs -->
+<!-- sections 1-8 written (manual-6 · docs-1106 added Pickups not scheduled · docs-1117 added My tasks · doc-1216b added Health — its own screen, last) · one section per tab, in the order of the tabs -->
 <!-- out of this chapter: the work itself stays in its own chapter — sales orders and customers -> chapter 1 · stock adjustments -> chapter 3 · POS -> chapter 5 -->
 
 <a id="action-start"></a>
@@ -195,4 +195,40 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 <!-- SCREENSHOT: action-my-tasks-1 · My tasks with an overdue row and the Done button -->
 <!-- SCREENSHOT: action-my-tasks-2 · A notice to read with the Got it button above the tasks -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<a id="action-health"></a>
+## Health
+<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
+<!-- who: all -->
+
+**What it is**
+**Health** lists the things that are broken, out of step or late — for example an email that could not be sent, a QuickBooks document that failed, stock that does not add up, or warehouse work left unfinished. Each item closes by itself once it is fixed.
+Health is not the Action Centre: the Action Centre holds day-to-day work that comes up even when everything runs well (new customers, unpaid invoices, tasks). Health holds only what comes from a fault, a mismatch or a delay.
+
+**Who**
+Everyone who can sign in. You see the items for your part of the work and your warehouse; admins see every item. Technical items are for IT: admins see them in full; everyone else sees only "IT is looking at n technical items."
+
+**When**
+When the **Health** badge on the menu shows a number — and whenever something in IMS looks wrong.
+
+**How**
+1. Press **Health** on the menu (after **Analytics**). In WMS, press **Health** at the top of the screen. **Settings ▾** › **System Check** opens the same screen.
+2. Read the line at the top: "Monitoring last ran n min ago". Below it are the counts: **Needs action now** (red), **Today** (orange) and **Good to know** (grey).
+3. The items come in three groups: **My part**, **Everyone else** (another part of the work) and **IT**. Red items come first.
+4. Each item is one line: how urgent, the title, **since** when, and **Open →** (when there is a screen to go to). Red items are open already. Click any other line to open it.
+5. Read **What happens** (why it matters) and **To do** (what to do). **For** says whose part it is.
+6. Press **Open →** to go to the screen where you fix it. Do the **To do** there.
+
+**The badge**
+- The number on **Health** counts the red and orange items you can see. It is red when at least one item is red, and orange when they are all orange. Grey items are not counted.
+- The badge refreshes every 2 minutes. The Health screen itself reads again every minute; **Refresh** reads at once.
+
+**Good to know**
+- There is no "done" button. When the cause is fixed, the item closes the next time its check runs — most checks run every 5 minutes, some (such as the warehouse checks) once an hour.
+- "Monitoring stopped — last ran n min ago (tell IT)": the checks have not run for more than 15 minutes, so the list may be out of date. Tell IT.
+- **Technical detail** under an item is shown to admins only.
+- **System details (sign-in, access, database)** at the bottom holds what **System Check** used to show (see [System Check](07-settings.md#set-system-check)).
+- "Nothing needs attention." means there is nothing for you.
+
+<!-- SCREENSHOT: action-health-1 · Health with the monitoring line, the three counts and a red item open -->
+
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134 -->

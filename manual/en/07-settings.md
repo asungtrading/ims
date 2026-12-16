@@ -428,7 +428,7 @@ On the product, press **Edit** and choose the **Surcharge group** (see [Find and
 
 <a id="set-documents"></a>
 ## Documents
-<!-- screen: settings.html · BUILD 2026-12-15 · set v23 · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **What it is**
@@ -439,9 +439,16 @@ On the product, press **Edit** and choose the **Surcharge group** (see [Find and
 - Layouts — upload and **Use this version**: an admin, or a supervisor with the Document templates key.
 
 **How — company details**
-1. Fill **Name**, **HST no.**, **Website**, both branches (**Label**, **Street**, **City · province · postal**, **Phone**, **Email**), **Terms & conditions** and **Date format**.
+1. Fill **Name**, **HST no.**, **Website**, both branches (**Label**, **Street**, **City · province · postal**, **Phone**, **Email**), **Terms & conditions**, **Date format** and **Line order on documents**.
 2. Press **Save company details**. "Both branches print at the top of every document. A branch with no street is left out."
 3. **Logo**: choose a PNG or JPEG up to 2 MB and press **Upload logo**. **Remove logo** prints the company name instead.
+
+**Line order on documents**
+- The order of the product lines on the invoice, the sales order and the credit note the customer gets: **Product name (A → Z)** (names start with the brand, so a brand's products sit together) or **Order entered**. Product name is the starting value.
+- Only the paper changes. Line numbers in IMS, and the lines sent to Shopify and QuickBooks, stay as they are. The numbers on the paper count 1, 2, 3 … down the page.
+- Charges, services, freight, payments and credits keep their own place. A combo prints as its one combo line.
+- A PDF already made does not change. A document printed or emailed again follows the setting at that moment.
+- Sorting the lines on the sales order screen is separate — it changes only your screen (see [Add lines](01-sales.md#sales-add-lines)).
 
 **How — choose the layout**
 1. Under **Document**, choose the kind.
@@ -475,6 +482,7 @@ Seven kinds under **Document** are emails only — no layout, no preview, no swi
 - **Already has an account**: "Sent when staff close a sign-up with Close — already has an account (the person only needs to log in). It never says declined."
 - **Added to company**: "Sent when staff add a sign-up's person to an existing customer's Shopify company and the login is linked."
 - All are plain text. "Replies go to info@asung.ca."
+- **Order cancellation email** is in the same list: the short note sent with **Email cancellation…** on a cancelled order (see [Cancel an order](01-sales.md#sales-cancel)). Its names include `{{so.number}}`, `{{bill_to.name}}`, `{{branch.phone}}` and `{{branch.address}}` — the branch is the order's warehouse. `{{so.store_line}}` and `{{so.store_suffix}}` are filled in only when the order is for a store billed to another customer; otherwise they are empty. Staff can change the words in the email window for one customer.
 1. Choose the kind under **Document**.
 2. Change **Email subject** and **Email body**. **Names you can use** lists the names that are filled in for each applicant — for example `{{application.contact_name}}`, `{{branch.phone}}` or `{{company.terms}}` (the same terms as on invoices). A name not on the list is refused when you save.
 3. Press **Save email wording**. "The subject and the body cannot be empty."
@@ -703,11 +711,12 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 
 <a id="set-system-check"></a>
 ## System Check
-<!-- screen: system-check.html · BUILD 2026-10-26 · sc v2a -->
+<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a -->
 <!-- who: all -->
 
 **What it is**
 **System Check** (**Settings ▾** › **System Check**) shows how IMS sees you. Everyone can open it.
+It opens the **Health** screen (see [Health](06-action-centre.md#action-health)). What System Check shows is at the bottom, under **System details (sign-in, access, database)** — click it to open.
 
 **What it shows**
 - **Signed in as** — your name, email and role.
@@ -721,8 +730,8 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 When a screen or button is missing, or IMS does not open as it should.
 
 **How**
-1. Open **System Check**.
+1. Open **System Check** and click **System details (sign-in, access, database)**.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134 -->

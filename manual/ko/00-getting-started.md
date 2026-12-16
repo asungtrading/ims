@@ -110,7 +110,7 @@ IMS 에는 모드가 셋 있습니다. 모드마다 한 가지 일을 위한 화
 
 <a id="start-menu"></a>
 ## 메뉴
-<!-- screen: ims-auth.js · BUILD nav v24 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -123,6 +123,7 @@ IMS 모드에서는 메뉴가 화면 맨 위에 한 줄로 있습니다. 단어�
 | **Inventory ▾**(재고) | Stock Availability · Products · Product Sheet · Families · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
 | **Action Centre** | 화면 하나 — 펼쳐지지 않고 바로 열린다([Action Centre](06-action-centre.md#action-start)) |
 | **Analytics**(분석) | 화면 하나 — 펼쳐지지 않고 바로 열린다 · `analytics` 권한이 있는 사람에게만([Analytics](11-calendar-analytics.md#an-start)) |
+| **Health**(상태 점검) | 화면 하나 — 펼쳐지지 않고 바로 열린다 · 고장 · 어긋남 · 늦은 일 · 숫자 = 내게 보이는 빨강 · 주황 줄 수([Health](06-action-centre.md#action-health)) |
 | **Integrations ▾**(연동) | QuickBooks([QuickBooks](01-sales.md#sales-quickbooks)) · Shopify Stores([설정](07-settings.md#set-start)) · Freightcom([Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)) |
 | **Settings ▾**(설정) | Settings · Surcharge Groups · Staff · Discount Rules · System Check([설정](07-settings.md#set-start)) |
 
@@ -379,4 +380,4 @@ build 표시가 있으면 어느 버전을 쓰고 있었는지 바로 압니다.
 - **System Check** 화면 캡처([System Check](07-settings.md#set-system-check))
 - 무엇을 눌렀는지, 무엇을 기대했는지, 대신 무엇이 일어났는지
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134 -->

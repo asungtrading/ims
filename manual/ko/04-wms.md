@@ -474,7 +474,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-11-26 · wa v1.19 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -504,7 +504,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 - **Status** — 진행 중인 오더와 **Live now**: 누가 어떤 묶음을 쥐고 있나. **Release** 는 자리를 비운 사람의 묶음을 한 것은 남긴 채 기다리는 목록으로 돌려놓습니다.
 - **Discrepancy** — 작업자별 실수(short pick · over-pick …). **✓ Resolved** 로 닫습니다.
 - **Finalized** — Finalize 된 오더의 패킹리스트를 다시 냅니다: **🖨 Print** · **⬇ PDF** · **⬇ CSV** · 목록은 오피스를 기다리는 오더만 보입니다. 이미 Ship & invoice 된 오더의 패킹리스트를 다시 내려면 **Include shipped & invoiced** 를 켭니다 — 그 오더에는 **Fulfilled** 또는 **Shipped** 꼬리표가 붙습니다.
-- **Health** — 늘 맞아야 하는 검사. "a red card means the rule broke and needs review" — IMS 관리자에게 알립니다.
+- **Health** — 늘 맞아야 하는 검사. "a red card means the rule broke and needs review" — IMS 관리자에게 알립니다. 같은 검사가 1 시간마다 돌아 **Health** 화면에 뜹니다 — 탭 맨 위 **Health screen →** 이 그 화면으로 갑니다([Health](06-action-centre.md#action-health)).
 - **Stats** — **Today** · **This week** · **This month** · **All** 의 묶음 · 시간 · 실수
 - **Trace** — 누가 언제 어디서 그 오더를 다뤘나
 - **Put back** — 오피스가 팩된 오더에서 뺀 물건 · 돌려놓을 때까지 박스 안 — [Put back](#wms-put-back)
@@ -534,4 +534,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 트랜스퍼에는 **Finalized** 가 없습니다. 창고가 Finalize 하면 곧장 **In transit** 이 됩니다.
 오피스 화면의 말은 [상태의 뜻](03-inventory.md#stock-statuses)을 봅니다.
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124 -->

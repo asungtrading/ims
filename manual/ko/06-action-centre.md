@@ -1,6 +1,6 @@
 # 6. Action Centre(할 일 모음)
 
-<!-- sections 1-8 written (manual-6 · docs-1106 added Pickups not scheduled · docs-1117 added My tasks) · one section per tab, in the order of the tabs -->
+<!-- sections 1-8 written (manual-6 · docs-1106 added Pickups not scheduled · docs-1117 added My tasks · doc-1216b added Health — its own screen, last) · one section per tab, in the order of the tabs -->
 <!-- out of this chapter: the work itself stays in its own chapter — sales orders and customers -> chapter 1 · stock adjustments -> chapter 3 · POS -> chapter 5 -->
 
 <a id="action-start"></a>
@@ -195,4 +195,40 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 <!-- SCREENSHOT: action-my-tasks-1 · 지난 줄과 Done 단추가 있는 My tasks -->
 <!-- SCREENSHOT: action-my-tasks-2 · Task 위에 Got it 단추가 있는 읽을 공지 -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<a id="action-health"></a>
+## Health(상태 점검)
+<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
+<!-- who: all -->
+
+**무엇인가**
+**Health** 는 고장 난 것 · 서로 안 맞는 것 · 늦어진 것을 모아 보여 줍니다 — 예를 들어 보내지 못한 메일, QuickBooks 로 못 간 문서, 맞지 않는 재고, 끝나지 않은 창고 작업. 고쳐지면 줄은 저절로 닫힙니다.
+Health 는 Action Centre 와 다릅니다: Action Centre 는 다 제대로 돌아도 생기는 매일의 일(새 손님 · 안 받은 돈 · Task)을 담고, Health 는 고장 · 어긋남 · 늦음 때문에만 생기는 것을 담습니다.
+
+**누가**
+로그인한 사람 누구나. 내 몫의 일과 내 창고의 줄이 보입니다 · admin 은 모든 줄을 봅니다. 기술 줄은 IT 몫입니다: admin 은 전부 보고, 그 밖의 사람에게는 "IT is looking at n technical items."(IT 가 기술 항목 n 개를 보고 있음)만 보입니다.
+
+**언제**
+메뉴의 **Health** 배지에 숫자가 보일 때 — 그리고 IMS 에서 무언가 이상해 보일 때.
+
+**어떻게**
+1. 메뉴의 **Health**(**Analytics** 다음)를 누릅니다. WMS 에서는 화면 맨 위의 **Health** 를 누릅니다. **Settings ▾** › **System Check** 도 같은 화면을 엽니다.
+2. 맨 위 줄 "Monitoring last ran n min ago"(감시가 n 분 전에 돌았음)를 봅니다. 그 아래가 수입니다: **Needs action now**(빨강 · 지금 손봐야 함) · **Today**(주황 · 오늘 안에) · **Good to know**(회색 · 알고만 있으면 됨).
+3. 줄은 세 묶음입니다: **My part**(내 몫) · **Everyone else**(다른 몫의 일) · **IT**. 빨강이 먼저 옵니다.
+4. 줄 하나 = 급한 정도 · 제목 · **since**(언제부터) · **Open →**(갈 화면이 있을 때). 빨강 줄은 이미 펼쳐져 있습니다. 다른 줄은 누르면 펼쳐집니다.
+5. **What happens**(왜 문제인가)와 **To do**(할 일)를 읽습니다. **For** 는 누구 몫인지입니다.
+6. **Open →** 을 누르면 고칠 화면으로 갑니다. 거기서 **To do** 를 합니다.
+
+**배지**
+- **Health** 의 숫자 = 내게 보이는 빨강 + 주황 줄 수입니다. 빨강이 하나라도 있으면 빨간 배지, 모두 주황이면 주황 배지입니다. 회색은 세지 않습니다.
+- 배지는 2 분마다 새로 읽습니다. Health 화면은 1 분마다 다시 읽고, **Refresh** 는 바로 읽습니다.
+
+**알아 둘 것**
+- 「끝냄」 단추는 없습니다. 원인을 고치면 그 점검이 다음에 돌 때 줄이 닫힙니다 — 대부분 5 분마다, 일부(창고 점검 등)는 1 시간마다 돕니다.
+- "Monitoring stopped — last ran n min ago (tell IT)": 점검이 15 분 넘게 안 돌았다는 뜻 — 목록이 낡았을 수 있습니다. IT 에 알립니다.
+- 줄 아래 **Technical detail**(기술 정보)은 admin 에게만 보입니다.
+- 맨 아래 **System details (sign-in, access, database)** 에는 예전 **System Check** 내용이 있습니다([System Check](07-settings.md#set-system-check)).
+- "Nothing needs attention."(볼 것 없음)은 내 몫이 없다는 뜻입니다.
+
+<!-- SCREENSHOT: action-health-1 · 감시 줄 · 수 셋 · 펼친 빨간 줄이 있는 Health -->
+
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134 -->

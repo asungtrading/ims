@@ -189,6 +189,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 - **Confirm** 이 나머지를 새 오더로 나누면 그 오더에는 % 할인만 따라갑니다: "The amount discount stays on the original order — the split-off order got the percent discounts only … If the supplier will take it off a later delivery, move it there by hand."(금액 할인은 원래 오더에 남는다 · 나중 배송에서 빼 준다면 손으로 옮긴다)
 
 **알아 둘 것**
+- **다른 통화(USD) 인보이스는 환율이 있어야 확정됩니다.** 인보이스에 환율이 없으면 **Confirm** 이 PO 머리의 환율을 가져옵니다. PO 에도 없으면 확정이 거부됩니다: "Invoice 99001 is in USD but … no exchange rate — enter it on the PO header (Purchase Orders → Exchange rate, CAD per 1 USD), then confirm again — nothing was saved"(PO 머리에 환율을 넣고 다시 확정). **Purchase Orders** 에서 그 PO 를 열어 **Exchange rate** 를 넣고 저장한 뒤, 인보이스에서 **Confirm** 을 다시 누릅니다. 인보이스가 여러 PO 를 청구하면 그 PO 들의 환율이 같아야 합니다(문서 하나 = 환율 하나). 공급처 크레딧 노트는 가리키는 인보이스의 환율을, 없으면 PO 의 환율을 가져옵니다([공급처 인보이스의 환율](#purch-exchange-rate)).
 - **More ▾** › **Reopen**(선 아래)은 확정된 인보이스를 초안으로 돌립니다. "Quantities that confirming split off go back onto their original order."(확정 때 나뉜 수량은 원래 오더로 돌아간다)
 - 결제 조건에 조기 결제 할인이 있으면 할인이 열려 있는 동안 지급 기한 옆 칩이 보입니다. 예: "Pay by 2026-11-19 → save 142.71 · 10 days left"(이 날까지 내면 142.71 절약 · 10 일 남음). 3 일 이하면 주황입니다. 지급 기한은 따로입니다 — 전액을 내야 하는 날입니다.
 - **Confirm** 은 다음 때 경고하지만 막지 않습니다: "There is no due date and the payment term gives none — QuickBooks will use the document date as the due date."(기한도 조건도 없음 — QuickBooks 는 문서 날짜를 기한으로 씀) · "The due date differs from the payment term (document date + the term's net days). Check it is the date the money is owed — not the early-pay discount date."(기한이 조건과 다름 — 할인 기한이 아니라 돈을 낼 날인지 확인)
@@ -459,12 +460,12 @@ PO 는 "A marker only — it does not move money."(표시일 뿐 · 돈을 옮�
 
 <a id="purch-exchange-rate"></a>
 ## 공급처 인보이스의 환율
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
 <!-- who: accounting -->
 
 **무엇인가**
 USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입니다.
-- **인보이스 환율**이 물건의 원가를 정합니다. 창고가 그 인보이스로 받는 순간 그때 인보이스에 적힌 환율로 원가가 굳습니다. IMS 는 그날 환율을 저절로 가져오지 않습니다 — **물건을 받기 전에 인보이스 환율을 맞춥니다.**
+- **인보이스 환율**이 물건의 원가를 정합니다. 창고가 그 인보이스로 받는 순간 그때 인보이스에 적힌 환율로 원가가 굳습니다. IMS 는 그날 환율을 저절로 가져오지 않습니다. 인보이스는 만들 때 PO 머리의 환율을 가져오고, 그때까지 비어 있으면 **Confirm** 이 PO 머리에서 채웁니다 — 인보이스에도 PO 에도 환율이 없는 USD 인보이스는 확정되지 않습니다([공급처 인보이스 넣기](#purch-invoice)). **인보이스를 확정하고 물건을 받기 전에 PO 머리에 환율을 넣습니다.**
 - **결제 환율**은 돈을 산 날의 MTFX 환율입니다 — 결제나 공급처 선급금에 적습니다.
 - 둘의 차이는 환차손익이고 QuickBooks 가 처리합니다. 결제 환율을 Bill 환율에 맞추지 않습니다.
 
@@ -473,6 +474,7 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 **알아 둘 것**
 - 나중에 문서 날짜를 고쳐도(**Edit invoice details…**) 환율 · 원가는 바뀌지 않습니다.
+- Confirm 은 인보이스에 이미 적힌 환율을 바꾸지 않고, 원가는 인보이스 환율을 따릅니다 — 인보이스를 만든 뒤 PO 환율을 바꿔도 그 인보이스는 바뀌지 않습니다.
 - QuickBooks 로 이미 간 Bill 의 환율은 IMS 가 다시 보내지 않습니다.
 - 기준 환율을 무엇으로 할지, 선급한 오더의 원가 환율은 회계사에게 확인할 거리입니다.
 
@@ -543,4 +545,4 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 - **Reorder Planner** 의 **↓ CSV**(주문 목록 · 전체 제품 — 공급처 하나 또는 전체) · **↓ Dead Stock CSV** · **↓ Forecast CSV**
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030, 2133 -->
