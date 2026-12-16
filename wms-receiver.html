@@ -372,7 +372,7 @@
    ㉒ 트랜스퍼: ± 대화 상자에도 「Only what was sent …」 · 스캔 칸 안내에서 off-PO 문장 없앰 · 인보이스 번호는 po_receipt_detail 에 키가 없어 머리에 안 보인다(ⓘ · 보고) · 판매 · 트랜스퍼 갈래 · 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · 돌려보내기는 입고와 따로 ⇒ 「Rejected — take it off」 그룹 · Removed · 요약의 「Rejected … still on a shelf」 는 옛 off_po 행에만 · off_invoice 결정 표시는 「accepted — in stock」 하나
    ⭐ 판정 100(inv-basis-6): 더 온 몫이 두 칸에 나뉘면 창고 Complete(wms_recv_complete)가 먼저 거부한다 — 문장은 창구가 내고 화면은 alert + 토스트로 그대로(입고가 열려 있으니 창고가 한 칸으로 옮기고 다시 Complete) · 오피스 확정의 같은 검사는 안전띠 */
-const RC_BUILD="2026-12-16 · rc v2.3b";   // 대화 Claude — rc v2.3b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) ← 대화 Claude — rc v2.3a(Caleb 12-09 화면: 받기 목록 맨 아래 제품이 안 보임): 목록 · 풋어웨이 칸 아래 여유 140px(바닥 단추 칸 .foot 에 가리지 않게) · 스캔 칸 포커스 되돌리기 preventScroll — 피커 pk v1.5b 와 같은 고침 · 동작 무변 ← rc v2.3 · 대화 Claude — rc v2.3(route-3 · 판정 2015 · asung-wms route-1a 0f1f111): 풋어웨이 칸 고르기 목록 = 동선 순서 — 그 창고의 wms_route_list 를 한 번 읽어 두고(창고마다 · 화면이 열린 동안) 동선 위 칸(순번 순) → 동선 밖 · 뺀 칸(이름 순) · 거르기 = 이름에 든 글자 · 300 개까지 · 존 머리 줄은 존이 바뀔 때마다 · 못 읽으면 옛 길(ref_bin 이름 순 · 존 → 이름) · 스캔 · 타이핑(binByName) · 저장 · Last bin 제안 무변 ← 2026-11-11 · rc v2.2 · 대화 Claude — rc v2.2(에드먼턴 TRF-00003 · RCV-00124 「Barcode lookup failed: Bad Request」 · 스캔 전부 안 됨): buildBcMap 이 제품 id 목록을 주소(URL)에 통째로 실어 324 줄 트랜스퍼에서 주소가 길이 한도를 넘었다(콘솔 실측 — or 질문 300 개 200 OK · 324 개 400) → 긴 id 목록은 100 개 묶음으로 나눠 묻고 합친다(rcInChunks) · 줄 제품과 off-PO SKU 는 or 대신 따로 · 바코드도 묶음이라 PostgREST 1,000 행 캡에도 안 걸린다 · 뜻 · 결과 무변 ← 2026-11-02 · rc v2.1:   // 대화 Claude — 판정 954(Caleb 2026-11-02 · tf-combo-1b a4e991a): 트랜스퍼 콤보 받기 = SO 픽킹과 같은 방식 — 콤보 줄은 목록에 없고(tf_receipt_detail 이 뺀다) 구성품 줄에 「for 콤보 · combos n/m」 칩 · 박스 바코드(combo_barcodes) 한 번 = 그 콤보 하나 → 구성품 줄마다 combo_qty × pack_factor EA 를 wms_recv_scan 으로(픽 화면 comboScan 과 같은 셈 · 낱개 · 세트 바코드가 먼저) · 보낸 것보다 많아지면 한 번 묻는다(판정 74 · 남는 몫은 오피스) · 콤보 줄 자체는 셀 수 없다(창구가 거부) ← 2026-10-31 · rc v2.0:   // 대화 Claude — tf-pallet-1(asung-wms a0f9555 · 판정 897 · 898): 트랜스퍼를 팔렛 단위로 받기 — 팔렛 라벨 스캔(PLT-<id> → tf_pallet_lookup → wms_recv_start(id, 팔렛)) · 팔렛이 있는 트랜스퍼의 Start = 팔렛 고르기 창(tf_pallets · 상태 waiting · receiving · done) · 열린 입고가 있어도 트랜스퍼 카드는 숨기지 않는다(다른 팔렛을 시작해야 한다) · 받는 화면 머리에 팔렛 이름 · n of N · Complete 안내 = 이 팔렛만 · 끝나면 「n of N 팔렛 받음 · 나머지는 운송 중」 · 트랜스퍼 카드 · 받는 화면에 운송 정보(운송사 · 운송장 · ETA · 판정 898 · 읽기만) · 팔렛 없는 트랜스퍼 · PO 는 그대로 ← rc v1.9: 대화 Claude — rcv-3(asung-wms 103865e · 판정 598 ~ 600): 남은 몫이 있는 확정은 PO 를 열어 둔다 → Complete 안내를 그 뜻으로 · 확정 창에 오피스와 같은 안내(po_receipt_keep_open 미리 보기: short 줄 · 「PO stays open — N can still be received」 / 「closes」 · 되돌릴 수 없음) · 확정 뒤 po_kept_open / po_closed 를 글로 · 확정 스위치 주석 정정(열쇠 8 명) ← rc v1.8: 대화 Claude — fb-0 6번 이견 0-1: PO 의 Complete 안내 글이 지금 동작과 반대였다(「안 받은 것은 오더에 남는다」) — 판정 88 ⑤ ⑥ 뒤로 오피스 확정은 PO 를 닫고 안 센 몫은 short 로 남는다 · 이어 받을 길 없음 ⇒ 다 센 뒤 Complete · 일부만 먼저는 아직 없다(판정 대기) ← rc v1.7: wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움 · 새로 고침에도 보존) · inv-basis-4 — 인보이스 기준 · Off-invoice(위 머리 주석) · tf-3(판정 83) — 트랜스퍼 도착 갈래
+const RC_BUILD="2026-12-16 · rc v2.4";   // 대화 Claude — rc v2.4(판정 2120 · recv-lazy-1 · 2121 ② · tf-over-0): Start · PO 스캔 · 팔렛 고르기는 보기만(wms_recv_preview · 초안 · RCV 번호 0 — 빈 초안이 쌓이던 것) · 첫 스캔 · 첫 수량 · 첫 off-invoice 가 wms_recv_begin 으로 초안을 만든다(번호는 그때) · 미리 보기 동안 Hold = 그냥 나가기 · 신고 · 놓기는 「먼저 세라」 · 남이 먼저 시작하면 refreshLines 가 그 초안으로 갈아탄다 · 기대보다 많이 세기(이미 다 찬 줄에 박스 · 큰 수 입력 · + · 넘치는 콤보 박스)는 늘어날 총량(콤보는 OVER)을 다시 쳐야 저장 ← 대화 Claude — rc v2.3b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) ← 대화 Claude — rc v2.3a(Caleb 12-09 화면: 받기 목록 맨 아래 제품이 안 보임): 목록 · 풋어웨이 칸 아래 여유 140px(바닥 단추 칸 .foot 에 가리지 않게) · 스캔 칸 포커스 되돌리기 preventScroll — 피커 pk v1.5b 와 같은 고침 · 동작 무변 ← rc v2.3 · 대화 Claude — rc v2.3(route-3 · 판정 2015 · asung-wms route-1a 0f1f111): 풋어웨이 칸 고르기 목록 = 동선 순서 — 그 창고의 wms_route_list 를 한 번 읽어 두고(창고마다 · 화면이 열린 동안) 동선 위 칸(순번 순) → 동선 밖 · 뺀 칸(이름 순) · 거르기 = 이름에 든 글자 · 300 개까지 · 존 머리 줄은 존이 바뀔 때마다 · 못 읽으면 옛 길(ref_bin 이름 순 · 존 → 이름) · 스캔 · 타이핑(binByName) · 저장 · Last bin 제안 무변 ← 2026-11-11 · rc v2.2 · 대화 Claude — rc v2.2(에드먼턴 TRF-00003 · RCV-00124 「Barcode lookup failed: Bad Request」 · 스캔 전부 안 됨): buildBcMap 이 제품 id 목록을 주소(URL)에 통째로 실어 324 줄 트랜스퍼에서 주소가 길이 한도를 넘었다(콘솔 실측 — or 질문 300 개 200 OK · 324 개 400) → 긴 id 목록은 100 개 묶음으로 나눠 묻고 합친다(rcInChunks) · 줄 제품과 off-PO SKU 는 or 대신 따로 · 바코드도 묶음이라 PostgREST 1,000 행 캡에도 안 걸린다 · 뜻 · 결과 무변 ← 2026-11-02 · rc v2.1:   // 대화 Claude — 판정 954(Caleb 2026-11-02 · tf-combo-1b a4e991a): 트랜스퍼 콤보 받기 = SO 픽킹과 같은 방식 — 콤보 줄은 목록에 없고(tf_receipt_detail 이 뺀다) 구성품 줄에 「for 콤보 · combos n/m」 칩 · 박스 바코드(combo_barcodes) 한 번 = 그 콤보 하나 → 구성품 줄마다 combo_qty × pack_factor EA 를 wms_recv_scan 으로(픽 화면 comboScan 과 같은 셈 · 낱개 · 세트 바코드가 먼저) · 보낸 것보다 많아지면 한 번 묻는다(판정 74 · 남는 몫은 오피스) · 콤보 줄 자체는 셀 수 없다(창구가 거부) ← 2026-10-31 · rc v2.0:   // 대화 Claude — tf-pallet-1(asung-wms a0f9555 · 판정 897 · 898): 트랜스퍼를 팔렛 단위로 받기 — 팔렛 라벨 스캔(PLT-<id> → tf_pallet_lookup → wms_recv_start(id, 팔렛)) · 팔렛이 있는 트랜스퍼의 Start = 팔렛 고르기 창(tf_pallets · 상태 waiting · receiving · done) · 열린 입고가 있어도 트랜스퍼 카드는 숨기지 않는다(다른 팔렛을 시작해야 한다) · 받는 화면 머리에 팔렛 이름 · n of N · Complete 안내 = 이 팔렛만 · 끝나면 「n of N 팔렛 받음 · 나머지는 운송 중」 · 트랜스퍼 카드 · 받는 화면에 운송 정보(운송사 · 운송장 · ETA · 판정 898 · 읽기만) · 팔렛 없는 트랜스퍼 · PO 는 그대로 ← rc v1.9: 대화 Claude — rcv-3(asung-wms 103865e · 판정 598 ~ 600): 남은 몫이 있는 확정은 PO 를 열어 둔다 → Complete 안내를 그 뜻으로 · 확정 창에 오피스와 같은 안내(po_receipt_keep_open 미리 보기: short 줄 · 「PO stays open — N can still be received」 / 「closes」 · 되돌릴 수 없음) · 확정 뒤 po_kept_open / po_closed 를 글로 · 확정 스위치 주석 정정(열쇠 8 명) ← rc v1.8: 대화 Claude — fb-0 6번 이견 0-1: PO 의 Complete 안내 글이 지금 동작과 반대였다(「안 받은 것은 오더에 남는다」) — 판정 88 ⑤ ⑥ 뒤로 오피스 확정은 PO 를 닫고 안 센 몫은 short 로 남는다 · 이어 받을 길 없음 ⇒ 다 센 뒤 Complete · 일부만 먼저는 아직 없다(판정 대기) ← rc v1.7: wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움 · 새로 고침에도 보존) · inv-basis-4 — 인보이스 기준 · Off-invoice(위 머리 주석) · tf-3(판정 83) — 트랜스퍼 도착 갈래
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, zoneSeq={}, whById={}, staffName={};
 let myReceipts=[], openPos=[];
@@ -518,10 +518,11 @@ function flash(kind,msg){
       picker/packer 배치 라벨로 해석하므로, receiver 가 넣으면 배치 활동이 잘못 표시된다.
    stage = "receiving"|"putaway" — admin LIVE NOW 가 검수/풋어웨이 단계를 표시하는 데 쓴다.
    화면 전환 시점에 한 번씩만 재-track (타이머 금지 — 규칙 22). */
-function presenceKey(){ return me.name+"|receiver:"+(receipt?receipt.id:""); }
+function recvKey(){ return receipt?(receipt.id||("doc:"+receipt.doc_id+(receipt.pallet_id?":"+receipt.pallet_id:""))):""; }   // rc v2.4 · 판정 2120 — 미리 보기(번호 없음)는 문서 키
+function presenceKey(){ return me.name+"|receiver:"+recvKey(); }
 let presStage="receiving";
 function presencePayload(){
-  return { name:me.name, screen:"receiver", receipt:receipt.id,
+  return { name:me.name, screen:"receiver", receipt:recvKey(),
            po:receipt.po_number, stage:presStage, at:new Date().toISOString() };
 }
 function presenceStage(stage){
@@ -550,7 +551,7 @@ function readPresence(){
   Object.keys(st).forEach(k=>{
     if(k===mineKey) return;
     (st[k]||[]).forEach(m=>{
-      if(m&&m.screen==="receiver"&&receipt&&String(m.receipt)===String(receipt.id)) out.push(m);
+      if(m&&m.screen==="receiver"&&receipt&&String(m.receipt)===String(recvKey())) out.push(m);
     });
   });
   presOthers=out;
@@ -741,10 +742,10 @@ async function startPo(i){
   }
   document.getElementById("lLoading").style.display="block";
   try{
-    const {data,error}=await sb.rpc("wms_recv_start",{p_po_id:p.id});
+    const {data,error}=await sb.rpc("wms_recv_preview",{p_po_id:p.id, p_pallet_id:null});   // rc v2.4 · 판정 2120 — 보기만(초안 · 번호 0) · 첫 저장이 초안을 만든다(wms_recv_begin)
     if(error) throw error;
-    if(data&&data.existing) toast("Continuing "+(data.receipt_number||"the open receipt")+" for "+p.po_number);
-    await openReceipt(data.id);
+    if(data&&data.existing){ toast("Continuing "+(data.receipt_number||"the open receipt")+" for "+p.po_number); await openReceipt(data.id); }
+    else await openPreview(data, p.id, null);
   }catch(e){ toast("Failed to start PO: "+rpcMsg(e),true); }
   finally{ document.getElementById("lLoading").style.display="none"; }
 }
@@ -753,11 +754,11 @@ async function startPo(i){
 async function startPallet(transferId, palletId, display){
   document.getElementById("lLoading").style.display="block";
   try{
-    const {data,error}=await sb.rpc("wms_recv_start",{p_po_id:transferId, p_pallet_id:palletId});
+    const {data,error}=await sb.rpc("wms_recv_preview",{p_po_id:transferId, p_pallet_id:palletId});   // rc v2.4 · 판정 2120
     if(error) throw error;
-    if(data&&data.existing) toast("Continuing "+(data.receipt_number||"the open receipt")+" for "+(display||"this pallet"));
-    else if(data&&data.resolved_from_box) toast("That was a box label — receiving its whole pallet "+((data.pallet&&data.pallet.display)||""));
-    await openReceipt(data.id);
+    if(data&&data.resolved_from_box) toast("That was a box label — receiving its whole pallet "+((data.pallet&&data.pallet.display)||""));
+    if(data&&data.existing){ toast("Continuing "+(data.receipt_number||"the open receipt")+" for "+(display||"this pallet")); await openReceipt(data.id); }
+    else await openPreview(data, transferId, (data&&data.pallet_id!=null)?data.pallet_id:palletId);
   }catch(e){ beep("err"); toast("Failed to start the pallet: "+rpcMsg(e),true); }
   finally{ document.getElementById("lLoading").style.display="none"; }
 }
@@ -865,10 +866,23 @@ async function openReceipt(rid){
   let d,s;
   try{ ({d,s}=await loadDetail(rid)); }catch(e){ toast("Receipt not found: "+rpcMsg(e),true); loadMyReceipts(); return; }
   if(!d||!d.header){toast("Receipt not found",true);loadMyReceipts();return;}
+  return showReceipt(d, s, null);
+}
+/* rc v2.4 · 판정 2120(recv-lazy-1) — 미리 보기: Start 는 보기만 한다(초안 · RCV 번호 0). 첫 스캔 · 첫 수량 · 첫 off-invoice 가 wms_recv_begin 으로 초안을 만든다(writeLine · offPoScan).
+   receipt.id = null 인 동안: Hold = 그냥 나가기 · 신고 · 사진 신고 · 놓기는 「먼저 하나라도 세라」 · refreshLines = 미리 보기를 다시 읽고 남이 먼저 시작했으면 그 초안으로 갈아탄다. */
+function isPreview(){ return !!(receipt&&!receipt.id); }
+async function openPreview(pv, docId, palletId){
+  if(!pv||!pv.detail){ toast("Could not read this document",true); loadMyReceipts(); return; }
+  const d=pv.is_transfer?tfDetailAsPo(pv.detail):pv.detail;
+  if(!d||!d.header){ toast("Could not read this document",true); loadMyReceipts(); return; }
+  return showReceipt(d, pv.state||{}, {doc_id:pv.doc_id||docId, pallet_id:(pv.pallet_id!=null?pv.pallet_id:palletId)});
+}
+function recvTitleNo(){ return receipt.receipt_number||"not started — counting opens a receipt"; }
+async function showReceipt(d, s, pv){
   const h=d.header;
-  if(h.status!=="draft"){ toast(h.receipt_number+" is "+h.status+" — this receipt is closed.",true); loadMyReceipts(); return; }
-  if(!inWhId(h.warehouse_id)){ toast(h.receipt_number+" is at another warehouse — you are not set up for it.",true); loadMyReceipts(); return; }
-  receipt={ id:h.id, receipt_number:h.receipt_number, po_id:h.po_id, po_number:h.po_number, supplier_name:h.supplier_name||"",
+  if(!pv&&h.status!=="draft"){ toast(h.receipt_number+" is "+h.status+" — this receipt is closed.",true); loadMyReceipts(); return; }
+  if(!inWhId(h.warehouse_id)){ toast((h.receipt_number||h.po_number||"This document")+" is at another warehouse — you are not set up for it.",true); loadMyReceipts(); return; }
+  receipt={ id:pv?null:h.id, receipt_number:pv?null:h.receipt_number, doc_id:pv?pv.doc_id:(h.transfer_id||h.po_id), pallet_id:pv?pv.pallet_id:((h.pallet&&h.pallet.id)||null), po_id:h.po_id, po_number:h.po_number, supplier_name:h.supplier_name||"",
             warehouse_id:h.warehouse_id, warehouse_name:h.warehouse_name||whOf(h.warehouse_id).name, wh:whKey(h.warehouse_name||whOf(h.warehouse_id).name),
             created_by:h.created_by, completed:!!s.completed, completed_by:s.completed_by||null, completed_at:s.completed_at||null };
   receipt.is_transfer=!!h.transfer_id; receipt.transfer_id=h.transfer_id||null; receipt.from_name=h.from_warehouse||"";   // tf-3
@@ -876,7 +890,7 @@ async function openReceipt(rid){
   unconfirmed.clear(); writeChain.clear();   // 새 receipt — 이전 세션의 미확인분은 이어받지 않는다
   putawayFailed.clear(); lastOpenCheck=0;
   receiptClosed=receipt.completed;           // 판정 30 — 창고 Complete 뒤에는 읽기 전용(매니저 Reopen 까지)
-  if(s.held&&!receipt.completed){
+  if(!pv&&s.held&&!receipt.completed){
     // 보류 이력 닫기(서버 시계) — 운영 openReceipt 의 「held → 재개」 가지 · 실패해도 화면은 연다(hold_leak 검사 몫)
     sb.rpc("wms_recv_resume",{p_receipt_id:rid}).then(r=>{ if(r.error) console.warn("hold close failed", r.error); });
   }
@@ -887,12 +901,12 @@ async function openReceipt(rid){
   document.getElementById("listView").style.display="none";
   document.getElementById("putView").style.display="none";
   document.getElementById("recvView").style.display="block";
-  document.getElementById("rTitle").textContent=receipt.po_number+" · "+receipt.receipt_number;
+  document.getElementById("rTitle").textContent=receipt.po_number+" · "+recvTitleNo();
   document.getElementById("rMeta").textContent=whLabel(receipt.wh)+" · "+(receipt.supplier_name||"");
   if(receipt.is_transfer) document.getElementById("rMeta").textContent=whLabel(receipt.wh)+" · from "+(receipt.from_name||"—")+" · Transfer — expected = sent";   // tf-3
   if(receipt.pallet){   // rc v2.0 · tf-pallet-1 — 팔렛 받기: 제목 = 팔렛 이름 · 기대 = 이 팔렛에 담긴 것
     const pa=receipt.pallet;
-    document.getElementById("rTitle").textContent=(pa.display||receipt.po_number)+" · "+receipt.receipt_number;
+    document.getElementById("rTitle").textContent=(pa.display||receipt.po_number)+" · "+recvTitleNo();
     document.getElementById("rMeta").textContent=whLabel(receipt.wh)+" · from "+(receipt.from_name||"—")+" · Pallet "+(pa.index||"?")+" of "+(pa.count||receipt.pallet_count||"?")+" — expected = what is on this pallet";
   }
   if(receipt.is_transfer&&receipt.ship) document.getElementById("rMeta").textContent+=" · "+receipt.ship;   // 판정 898
@@ -901,7 +915,7 @@ async function openReceipt(rid){
     : "Waiting for scan · box scan = ×factor units · item not on this PO → off-invoice (put it away · the office decides later)";
   renderClosed();
   renderRecv(); focusScan();
-  if(HAS_IMAGES) loadImageFlags();   // ⚑ Image differs 눌린 상태 복원 (독립 — 실패해도 리시빙 뷰는 뜬다)
+  if(HAS_IMAGES&&receipt.id) loadImageFlags();   // ⚑ Image differs 눌린 상태 복원 (독립 — 실패해도 리시빙 뷰는 뜬다)
   if(HAS_IMAGES) fillPhotos();       // 판정 224 — 사진은 늦게 와도 된다(그려진 칸만 채운다 · 다시 그리지 않는다 · 독립)
   await buildBcMap();   // 바코드 맵 + Last bin enrich (독립)
   renderRecv(); focusScan();
@@ -921,6 +935,16 @@ function renderClosed(){
 /* 서버 값을 내 화면에 다시 읽는다(작업 줄 병합 · 남의 스캔 · 승인). 미확인 쓰기가 걸린 줄의 received 는 건드리지 않는다(applyDetail). */
 async function refreshLines(){
   if(!receipt) return false;
+  if(isPreview()){   // rc v2.4 · 판정 2120 — 미리 보기를 다시 읽는다 · 남이 먼저 셌으면(existing) 그 초안으로 갈아탄다
+    try{
+      const {data,error}=await sb.rpc("wms_recv_preview",{p_po_id:receipt.doc_id, p_pallet_id:receipt.pallet_id});
+      if(error) throw error;
+      if(data&&data.existing){ toast("Someone started "+(data.receipt_number||"this receipt")+" — continuing it"); await openReceipt(data.id); return true; }
+      const d=data&&(data.is_transfer?tfDetailAsPo(data.detail):data.detail);
+      if(d&&d.lines){ applyDetail(d); return true; }
+      return false;
+    }catch(e){ console.warn("preview refresh failed",e); return false; }
+  }
   try{
     const {d,s}=await loadDetail(receipt.id);
     if(!d||!d.header) return false;
@@ -1298,6 +1322,13 @@ function autoAdvance(){
   for(let k=0;k<ord.length;k++){ const l=lines[ord[k]]; if(l.expected>0&&l.received<l.expected){ curIdx=ord[k]; return; } }
 }
 document.getElementById("sortSel").onchange=e=>{ sortMode=e.target.value; renderRecv(); focusScan(); };
+/* rc v2.4 · 판정 2121 ② — 기대보다 많이 세는 것은 OK 한 번으로 넘기지 않는다: 늘어날 총량을 다시 쳐야 저장(TRF-00010 · 96 → 192 가 OK 한 번으로 들어갔다) */
+function confirmOver(sku, total, expected, why){
+  const v=prompt(`${sku} — ${why}\nExpected ${expected}. ${overNote()}\n\nCount again. If there really are ${total}, type ${total} to confirm:`, "");
+  if(v===null) return false;
+  if(parseInt(String(v).trim(),10)!==total){ beep("err"); toast("Not saved — the number you typed is not "+total,true); return false; }
+  return true;
+}
 /* 수량 직접 입력은 절대값이라 스캔(delta)처럼 자동 병합할 수 없다.
    "실제는 12개다"라는 사람의 선언이므로, 그 사이 값이 바뀌었으면 자동 재시도하지 않고 묻는다.
    창구 wms_recv_count 가 「화면이 본 총량」 과 지금 총량이 다르면 거부한다 — 그 문장을 받아 여기서 묻는다. presence 로 후보만 보여준다. */
@@ -1335,7 +1366,7 @@ async function manualSet(id){
   const v=prompt(`${l.order_sku} Enter quantity received:`, l.received);
   if(v===null){focusScan();return;}
   let n=parseInt(v,10); if(isNaN(n)||n<0)n=0;
-  if(n>l.expected&&!confirm(`${l.order_sku} — exceeds expected quantity (${n} > ${l.expected}).\n${overNote()}\nContinue?`)){focusScan();return;}
+  if(n>l.expected&&n>before&&!confirmOver(l.order_sku, n, l.expected, `more than expected (${n} > ${l.expected})`)){focusScan();return;}   // rc v2.4 · 판정 2121 ②
   if(n>l.expected) toast(overNote(),true);   // tf-3 판정 74 · inv-basis-4: PO 도(off-invoice)
   await setCount(l, n, before);
   if(l.expected>0&&l.received>=l.expected) autoAdvance();
@@ -1384,8 +1415,7 @@ async function processScan(code){
     hit=cands.find(c=>c.l.is_off_po)||cands[0];
     const l=hit.l;
     if(!l.is_off_po){
-      const msg=`${l.order_sku} — expected quantity already met (${l.received}/${l.expected}).\n${overNote()}\nReceive ${hit.factor} more anyway?`;
-      if(!confirm(msg)){ focusScan(); return; }
+      if(!confirmOver(l.order_sku, l.received+hit.factor, l.expected, `already met (${l.received}/${l.expected}) — this scan adds ${hit.factor}`)){ focusScan(); return; }   // rc v2.4 · 판정 2121 ②
     }
   }
   const l=hit.l, f=hit.factor;
@@ -1417,8 +1447,8 @@ async function comboScanRecv(code){
   if(!await ensureReceiptOpen()){ focusScan(); return; }
   const overs=pick.filter(p=>p.received+comboNeedEa(p)>p.expected);
   if(overs.length){
-    const msg=`Box ${pick[0]._combo||""} — ${overs.map(p=>`${p.order_sku} ${p.received}/${p.expected}`).join(", ")} would go over what was sent.\n${overNote()}\nReceive this box anyway?`;
-    if(!confirm(msg)){ focusScan(); return; }
+    const v=prompt(`Box ${pick[0]._combo||""} — ${overs.map(p=>`${p.order_sku} ${p.received}/${p.expected}`).join(", ")} would go over what was sent.\n${overNote()}\n\nCount again. If this box really is extra, type OVER to confirm:`, "");   // rc v2.4 · 판정 2121 ②
+    if(v===null||String(v).trim().toUpperCase()!=="OVER"){ if(v!==null){ beep("err"); toast("Not saved — type OVER to receive this box",true); } focusScan(); return; }
   }
   pick.forEach(p=>{ const f=comboNeedEa(p); p.received+=f; p.vmethod="scanned"; saveLine(p,f,"scanned"); });
   curIdx=lines.indexOf(pick[0]);
@@ -1442,6 +1472,14 @@ async function offPoScan(code){
     const f=p.parent_product_id?(Number(p.pack_factor)||1):1;   // 세트를 스캔했으면 낱개 ×factor 로 적는다(창구는 낱개 제품에 적는다)
     const stockPid=p.parent_product_id||p.id;
     if(!confirm(`${p.sku} — not on this PO.\nAdd as OFF-INVOICE (not on this PO)?\nPut it away as usual — the office accepts or rejects it later.\n+${f} unit(s) will be recorded.`)){ focusScan(); return; }
+    if(isPreview()){   // rc v2.4 · 판정 2120 — 첫 저장이 off-invoice 면 초안을 만들며 넣고 줄은 서버에서 다시 읽는다
+      const b=await sb.rpc("wms_recv_begin",{p_po_id:receipt.doc_id, p_kind:"offpo", p_pallet_id:receipt.pallet_id, p_line_id:null, p_qty:f, p_seen_total:null, p_count_method:"scanned", p_product_id:stockPid});
+      if(b.error) throw b.error;
+      adoptReceipt(b.data||{});
+      await refreshLines(); await buildBcMap(); if(HAS_IMAGES) fillPhotos();
+      flash("okbox",`✓ off-invoice ${p.sku} +${f} — put it away, the manager decides later`);
+      renderRecv(); focusScan(); return;
+    }
     const {data,error}=await sb.rpc("wms_recv_off_po",{p_receipt_id:receipt.id,p_product_id:stockPid,p_qty_ea:f});
     if(error) throw error;
     const id="d:"+data.diff_id;
@@ -1476,6 +1514,7 @@ function saveOffPo(l,qty){
    ============================================================ */
 async function reportIssueRecv(kind, id){
   const l=lineById(id); if(!l){ focusScan(); return; }
+  if(isPreview()){ toast("Count at least one item first — then you can report",true); focusScan(); return; }   // rc v2.4 · 판정 2120 — 신고는 영수증에 붙는다
   let kindDb, note, okMsg;
   if(kind==="box"){
     // 박스(×factor) 바코드 업데이트 — 스캔 값이 리포트의 본체라 필수
@@ -1526,7 +1565,7 @@ async function loadImageFlags(){
 async function toggleImageReport(id){
   const l=lineById(id); if(!l||imgBusy||!HAS_IMAGES) return;   // 판정 224 — 사진(HAS_IMAGES)이 켜져 있을 때만
   const rid=receipt?receipt.id:null;
-  if(!rid){ toast("Cannot report — receipt unknown",true); focusScan(); return; }
+  if(!rid){ toast("Count at least one item first — then you can report",true); focusScan(); return; }
   const key=rid+"|"+(l.order_sku||""), on=imgFlags.has(key);
   imgBusy=true; renderRecv();
   try{
@@ -1554,7 +1593,7 @@ async function manualAdjust(id,delta){
   if(l.is_off_po){ toast("Off-PO / off-invoice quantity can only be added by scanning — ask a manager to reject the item if it is wrong",true); return; }
   if(!await ensureReceiptOpen()) return;
   const nv=Math.max(0,l.received+delta);
-  if(nv>l.expected&&delta>0&&!confirm(`${l.order_sku} — exceeds expected quantity (${nv} > ${l.expected}).\n${overNote()}\nContinue?`)) return;
+  if(nv>l.expected&&delta>0&&!confirmOver(l.order_sku, nv, l.expected, `more than expected (${nv} > ${l.expected})`)) return;   // rc v2.4 · 판정 2121 ②
   if(delta>0&&nv>l.expected) toast(overNote(),true);   // tf-3 판정 74 · inv-basis-4: PO 도(off-invoice)
   if(nv===l.received)return;
   const old=l.received;
@@ -1582,10 +1621,25 @@ function whyOf(msg){
   if(/permission|cannot change|cannot view/i.test(m)) return "denied";
   return "error";
 }
+/* rc v2.4 · 판정 2120 — 미리 보기에서 첫 저장: 잠금 → 초안 → 첫 줄을 한 트랜잭션에(wms_recv_begin) · 둘이 동시면 뒤 사람이 앞 사람의 초안에 붙는다 */
+function adoptReceipt(d){
+  if(!receipt||receipt.id||!d||!d.receipt_id) return;
+  receipt.id=d.receipt_id; receipt.receipt_number=d.receipt_number||receipt.receipt_number;
+  const t=document.getElementById("rTitle"); if(t) t.textContent=((receipt.pallet&&receipt.pallet.display)||receipt.po_number)+" · "+recvTitleNo();
+  toast((receipt.receipt_number||"Receipt")+" opened — counting is saved");
+  presenceJoin();
+  if(HAS_IMAGES) loadImageFlags();
+}
 async function writeLine(l,op){
   let res;
   try{
-    if(op.kind==="scan")         res=await sb.rpc("wms_recv_scan",{p_receipt_id:receipt.id,p_po_line_id:l.id,p_delta_ea:op.delta,p_count_method:op.method||"scanned"});
+    if(isPreview()&&(op.kind==="scan"||op.kind==="count"||op.kind==="offpo")){
+      const q=op.kind==="scan"?op.delta:(op.kind==="count"?op.total:op.qty);
+      res=await sb.rpc("wms_recv_begin",{p_po_id:receipt.doc_id, p_kind:op.kind, p_pallet_id:receipt.pallet_id, p_line_id:(op.kind==="offpo"?null:l.id), p_qty:q,
+        p_seen_total:(op.kind==="count"?op.seen:null), p_count_method:op.method||(op.kind==="count"?"manual":"scanned"), p_product_id:(op.kind==="offpo"?op.product_id:null)});
+      if(!res.error) adoptReceipt(res.data||{});
+    }
+    else if(op.kind==="scan")         res=await sb.rpc("wms_recv_scan",{p_receipt_id:receipt.id,p_po_line_id:l.id,p_delta_ea:op.delta,p_count_method:op.method||"scanned"});
     else if(op.kind==="count")   res=await sb.rpc("wms_recv_count",{p_receipt_id:receipt.id,p_po_line_id:l.id,p_total_ea:op.total,p_seen_total:op.seen,p_count_method:op.method||"manual"});
     else if(op.kind==="putaway") res=await sb.rpc("wms_recv_putaway",{p_work_id:op.work_id,p_bin_id:op.bin_id,p_done:!!op.done});
     else if(op.kind==="offpo")   res=await sb.rpc("wms_recv_off_po",{p_receipt_id:receipt.id,p_product_id:op.product_id,p_qty_ea:op.qty});
@@ -1666,6 +1720,7 @@ function saveLine(l,delta,method){
 async function ensureReceiptOpen(){
   if(!receipt) return false;
   if(receiptClosed){ toast("This receipt is completed — ask a manager to reopen it",true); return false; }
+  if(isPreview()) return true;   // rc v2.4 — 아직 초안이 없다(첫 저장이 만든다)
   const now=performance.now();
   if(now-lastOpenCheck<3000) return true;
   lastOpenCheck=now;
@@ -1698,6 +1753,7 @@ async function savePutaway(w,bin_id,done){
 /* ---------- Hold (창구 wms_recv_hold — 문서 status 는 draft 그대로 · 보류 행 하나) ---------- */
 document.getElementById("holdBtn").onclick=async ()=>{
   if(!receipt||receiptClosed)return;
+  if(isPreview()){ toast("Nothing was counted — no receipt was opened"); exitToList(); return; }   // rc v2.4 · 판정 2120
   if(!confirm("Hold this receiving?\nProgress is saved. Resume from the list anytime.")) return;
   try{
     const f=await flushUnconfirmed();
@@ -1756,6 +1812,7 @@ function bayOfBin(bin){
 function zOrder(z){ const k=receipt.warehouse_id+"|"+(z||""); return zoneSeq[k]!=null?zoneSeq[k]:9999; }
 
 function showPutaway(){
+  if(isPreview()){ toast("Nothing counted yet — nothing to put away",true); focusScan(); return; }   // rc v2.4 · 판정 2120
   document.getElementById("recvView").style.display="none";
   document.getElementById("putView").style.display="block";
   document.getElementById("pTitle").textContent=receipt.po_number+" · Putaway";
