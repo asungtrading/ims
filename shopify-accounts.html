@@ -163,7 +163,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
    ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const SA_BUILD = "2026-12-15 · sa v6";   // 대화 Claude — sa v6(판정 2095 · nav v34): 탭 숫자를 그릴 때 메뉴 숫자(Sales · Shopify Accounts)도 같은 값으로(스토어가 하나일 때) ← sa v5a(accts-cand-0 · 12-11): possible_duplicate 카드에 「Link to a customer…」(기존 검색 창 searchCustomer → shop_company_link 미리 보기 → Link) — 후보는 멈춘 때 저장된 값이라 같은 이름 묶음의 둘째 줄부터 후보가 안 뜬다 · DB 무변 ← sa v5 · 대화 Claude — sa v5(app-mail-1 · 판정 1946 ~ 1952 · asung-wms 20261207234000 · EF shop-company send_mail): 승인 창 「Send approval email」(새 손님 기본 켜짐 · 기존 손님 기본 꺼짐 → EF send_mail) · 거절 창 「Send decline email」(기본 켜짐 → shop_application_reject p_send_mail) · 스토어 메일 스위치가 꺼져 있으면 두 체크 옆에 「Emails are switched off」 · 상세에 「Email」 줄(보냄 · 대기 · 실패 · 연결되면 나감 · 고르지 않음) · DB 무변 ← sa v4 · 대화 Claude — sa v4(cust-2ch-3b · 판정 1937 · 1940 · asung-wms a6a93c1 · EF shop-company same_person_id): 가입 승인(새 손님)의 중복 의심 칸에 다른 스토어 같은 이메일 후보마다 「Same person as <이름> (<등급>) — separate customer for this store」 고르기 → p_same_person_id 로 다시 미리 보기(답의 can_approve · blocked · needs_ack 를 따른다 — 다른 닮은 후보가 남으면 「the other look-alikes are different businesses」 확인) · 승인 EF 에 same_person_id · 후보에 「linked to … on the other store」 · DB 무변 ← sa v3 · 대화 Claude — sa v3(cust-2ch-1 · 판정 1917 · 1922 · 1926 · 1927 · asung-wms 20261207200000 · 화면 계약 contract.md §2 · §3): ① 회사 동기화 possible_duplicate 후보 글에 email_other_channel = 「same email, other store」 + 등급 · ② 가입 승인(새 손님) — 창구가 blocked possible_duplicate · needs_ack 로 답하면(그 이메일이 다른 스토어 쪽 손님에만 있거나 이름 · 전화가 겹칠 때) 「Cannot approve yet」 대신 후보 목록(Open · 같은 스토어 쪽 손님은 「Connect to this customer…」 = 기존 손님에 잇기) + 확인 칸 → 켜면 p_ack_duplicate true 로 다시 미리 보기 · 승인 때 ack_duplicate true · DB 무변 ← sa v2a · 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
+const SA_BUILD = "2026-12-15 · sa v7";   // 대화 Claude — sa v7(app-dup-1a · 1b · 판정 2107 ~ 2110 · asung-wms 4bbf471 · 화면 계약 app-dup-1/contract.md): 신청 알아보기(recognize.kind same_person · other_person) — 같은 사람이면 「Close — already has an account…」(shop_application_close_existing · needs_ack 면 확인 칸) · 다른 사람이면 look-alike 의 Shopify 회사에 「Add as a contact…」(shop_application_attach) · 신청에 연락처가 없으면(has_contact false) Approve · Connect · Add 를 감춘다 · 거절 창에 사유 고르기(reject_reasons · p_code) + 고를 때마다 미리 보기로 손님이 받을 메일 글 · 직원 글은 「Note (stays in IMS)」 · 「Untick for a duplicate」 뺌 · 상태 글을 decided_as(declined · has_account · attach)로 가름 · Decided 줄에 사유 · 아래 History(Undo 뒤에도 남는다) · Applied by(메모에서 읽은 이메일) · 메일 줄 kind 넷 · DB 무변 ← sa v6(판정 2095 · nav v34): 탭 숫자를 그릴 때 메뉴 숫자(Sales · Shopify Accounts)도 같은 값으로(스토어가 하나일 때) ← sa v5a(accts-cand-0 · 12-11): possible_duplicate 카드에 「Link to a customer…」(기존 검색 창 searchCustomer → shop_company_link 미리 보기 → Link) — 후보는 멈춘 때 저장된 값이라 같은 이름 묶음의 둘째 줄부터 후보가 안 뜬다 · DB 무변 ← sa v5 · 대화 Claude — sa v5(app-mail-1 · 판정 1946 ~ 1952 · asung-wms 20261207234000 · EF shop-company send_mail): 승인 창 「Send approval email」(새 손님 기본 켜짐 · 기존 손님 기본 꺼짐 → EF send_mail) · 거절 창 「Send decline email」(기본 켜짐 → shop_application_reject p_send_mail) · 스토어 메일 스위치가 꺼져 있으면 두 체크 옆에 「Emails are switched off」 · 상세에 「Email」 줄(보냄 · 대기 · 실패 · 연결되면 나감 · 고르지 않음) · DB 무변 ← sa v4 · 대화 Claude — sa v4(cust-2ch-3b · 판정 1937 · 1940 · asung-wms a6a93c1 · EF shop-company same_person_id): 가입 승인(새 손님)의 중복 의심 칸에 다른 스토어 같은 이메일 후보마다 「Same person as <이름> (<등급>) — separate customer for this store」 고르기 → p_same_person_id 로 다시 미리 보기(답의 can_approve · blocked · needs_ack 를 따른다 — 다른 닮은 후보가 남으면 「the other look-alikes are different businesses」 확인) · 승인 EF 에 same_person_id · 후보에 「linked to … on the other store」 · DB 무변 ← sa v3 · 대화 Claude — sa v3(cust-2ch-1 · 판정 1917 · 1922 · 1926 · 1927 · asung-wms 20261207200000 · 화면 계약 contract.md §2 · §3): ① 회사 동기화 possible_duplicate 후보 글에 email_other_channel = 「same email, other store」 + 등급 · ② 가입 승인(새 손님) — 창구가 blocked possible_duplicate · needs_ack 로 답하면(그 이메일이 다른 스토어 쪽 손님에만 있거나 이름 · 전화가 겹칠 때) 「Cannot approve yet」 대신 후보 목록(Open · 같은 스토어 쪽 손님은 「Connect to this customer…」 = 기존 손님에 잇기) + 확인 칸 → 켜면 p_ack_duplicate true 로 다시 미리 보기 · 승인 때 ack_duplicate true · DB 무변 ← sa v2a · 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
 console.log("shopify-accounts.html build:", SA_BUILD);
 
 let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
@@ -503,6 +503,19 @@ const AST = {   // [이름, 칩 색, 할 일]
 };
 const AML = { email: "same email", account: "same Shopify account", phone: "same phone", name: "same name", similar: "similar name", address: "same address" };
 const astChip = (st) => `<span class="chip ${(AST[st] || [st, ""])[1]}">${esc((AST[st] || [st])[0])}</span>`;
+/* sa v7 — 판정 2107 · 2110: 거절 · 닫기 · 붙이기는 같은 상태(reject_pending → rejected)를 타고 decided_as 가 가른다 */
+function astOf(a){
+  const da = a.decided_as, cn = a.attach_customer_name || "the customer";
+  if(da === "has_account" && a.status === "reject_pending") return ["Closed (has an account) — deleting soon", "", "Closed — this person already has an account. The new company this application made is deleted from Shopify 10 to 20 minutes after closing — until then it can be undone. Their existing company and login are not touched."];
+  if(da === "has_account" && a.status === "rejected") return ["Closed — already has an account", "", "Closed — this person already has an account. The new company this application made was deleted from Shopify; their existing company and login were not touched."];
+  if(da === "attach" && a.status === "reject_pending") return [`Adding to ${cn} — deleting soon`, "", `This person is being added to ${cn}. The new company this application made is deleted from Shopify 10 to 20 minutes after the decision — until then it can be undone. Then the login is linked to ${cn} and the next company sync adds it to their Shopify company as a contact (ordering only).`];
+  if(da === "attach" && a.status === "rejected" && a.attach_error) return [`Could not link to ${cn}`, "bad", `The new company was deleted, but the login could not be linked to ${cn}. Link it by hand in Accounts to sort.`];
+  if(da === "attach" && a.status === "rejected") return [`Added to ${cn}`, "good", `Added — the new company this application made was deleted and the login was linked to ${cn}. The company sync adds it to their Shopify company as a contact.`];
+  return AST[a.status] || [a.status, "", ""];
+}
+const astChipA = (a, short) => { const t = astOf(a); const AS = { has_account: { reject_pending: "Closing (has account)", rejected: "Closed (has account)" }, attach: { reject_pending: "Adding to company", rejected: a.attach_error ? "Link failed" : "Added to company" } }; const lb = short && AS[a.decided_as] && AS[a.decided_as][a.status] || t[0]; return `<span class="chip ${t[1]}">${esc(lb)}</span>`; };   // short = 좁은 목록
+const HEV = { rejected: "Rejected", closed: "Closed — already has an account", attach: "Add as a contact", undone: "Undone", deleted: "Company deleted in Shopify", attached: "Login linked", attach_failed: "Could not link the login" };
+let REJREASONS = [];
 const isOpen = (a) => a.status === "pending" || a.status === "hold";
 const appKey = (a) => a.id;
 const aPlace = (a) => { const x = a.address || {}; return [x.city, x.zoneCode, x.countryCode && x.countryCode !== "CA" ? x.countryCode : null].filter(Boolean).join(", "); };
@@ -536,7 +549,8 @@ function mailChk(id, label, on){
 }
 function mailLine(a){
   const m = a.mail;
-  const kind = m && m.kind === "wholesale_declined" ? "Decline email" : "Approval email";
+  const KN = { wholesale_approved: "Approval email", wholesale_declined: "Decline email", wholesale_has_account: "Sign-in notice", wholesale_contact_added: "Added-to-company email" };   // sa v7
+  const kind = (m && KN[m.kind]) || "Approval email";
   if(m){
     if(m.status === "sent") return `${kind} sent ${esc(imsTs(m.sent_at || m.queued_at))} to ${esc(m.to || a.email || "")}`;
     if(m.status === "queued" || m.status === "sending") return `${kind} queued ${esc(imsTs(m.queued_at))} to ${esc(m.to || a.email || "")}`;
@@ -544,7 +558,10 @@ function mailLine(a){
   }
   if(a.send_mail === false) return '<span class="dim">No email (not chosen)</span>';
   if(a.send_mail === true && a.status === "approved") return `<span class="dim">Approval email goes out when the Shopify company is fully connected${APPMAILON ? "" : " — emails are switched off for this store for now"}</span>`;
-  if(a.send_mail === true && a.status === "reject_pending") return `<span class="dim">Decline email goes out when the rejection is carried out${APPMAILON ? "" : " — emails are switched off for this store for now"}</span>`;
+  if(a.send_mail === true && a.status === "reject_pending"){
+    const w = a.decided_as === "has_account" ? "Sign-in notice goes out when the closing is carried out" : a.decided_as === "attach" ? "Added-to-company email goes out once the login is linked" : "Decline email goes out when the rejection is carried out";   // sa v7
+    return `<span class="dim">${w}${APPMAILON ? "" : " — emails are switched off for this store for now"}</span>`;
+  }
   return "";
 }
 async function loadApps(){
@@ -553,14 +570,15 @@ async function loadApps(){
   const d = data || {};
   APPS = d.rows || []; APPSCAN = d.scan || null; APPCNT = d.counts || {}; APPCAN = !!d.can_write && canSales();
   APPMAILON = d.mail_on === true;   // sa v5 — 판정 1949 스토어 스위치
+  REJREASONS = Array.isArray(d.reject_reasons) ? d.reject_reasons : [];   // sa v7 — 판정 2109
   const sc = APPSCAN || {}, c = APPCNT, n = (k) => Number(c[k] || 0);
   const read = !sc.scan_on ? '<span class="dim">Reading applications from Shopify is off.</span>'
     : sc.last_scan_error ? `<span class="err">Last read failed — ${esc(sc.last_scan_error)}</span>`
     : `Read from Shopify every 10 minutes · last ${sc.last_scan_at ? esc(imsTs(sc.last_scan_at)) : "—"}${sc.last_scan_complete === false ? ' <span class="err">(not complete)</span>' : ""}`;
   document.getElementById("aSum").innerHTML = `<b>${n("pending") + n("hold")}</b> to decide` + (n("hold") ? ` · <b>${n("hold")}</b> to check first` : "")
-    + (n("reject_pending") ? ` · ${n("reject_pending")} rejected, deleting soon` : "") + ` · ${n("approved")} approved`
+    + (n("reject_pending") ? ` · ${n("reject_pending")} rejected or closed, deleting soon` : "") + ` · ${n("approved")} approved`
     + `<div style="margin-top:3px">${read}</div>`;
-  const opts = [["open", "Waiting (to decide)", n("pending") + n("hold")], ["hold", "Check first", n("hold")], ["pending", "Waiting — no overlap", n("pending")], ["reject_pending", "Rejected — deleting soon", n("reject_pending")], ["approved", "Approved", n("approved")], ["rejected", "Rejected", n("rejected")], ["gone", "Gone from Shopify", n("gone")], ["", "All", APPS.length]];
+  const opts = [["open", "Waiting (to decide)", n("pending") + n("hold")], ["hold", "Check first", n("hold")], ["pending", "Waiting — no overlap", n("pending")], ["reject_pending", "Rejected or closed — deleting soon", n("reject_pending")], ["approved", "Approved", n("approved")], ["rejected", "Rejected or closed", n("rejected")], ["gone", "Gone from Shopify", n("gone")], ["", "All", APPS.length]];
   ["aSt", "anSt"].forEach(id => { const el = document.getElementById(id), v = el.value || "open"; el.innerHTML = opts.map(o => `<option value="${o[0]}">${esc(o[1])} (${o[2]})</option>`).join(""); el.value = v; });
   tabCounts();
   renderApps();
@@ -578,7 +596,7 @@ function renderApps(){
     const box = document.getElementById("anRows");
     box.innerHTML = rows.length ? rows.map(a => `<div class="row ${a.id === curApp ? "cur" : ""}" data-a="${esc(a.id)}">
         <span class="l"><div class="pn">${esc(a.company_name || "—")}</div><div class="sn">${esc(a.contact_name || "")}${a.email ? " · " + esc(a.email) : ""}</div><div class="sn">${esc(aPlace(a))}</div></span>
-        <span class="r">${astChip(a.status)}${(a.matches || []).length ? `<span class="dim" style="font-size:11px">${(a.matches || []).length} look alike</span>` : ""}</span></div>`).join("")
+        <span class="r">${astChipA(a, true)}${(a.matches || []).length ? `<span class="dim" style="font-size:11px">${(a.matches || []).length} look alike</span>` : ""}</span></div>`).join("")
       : '<div class="msg">Nothing here.</div>';
     box.querySelectorAll("[data-a]").forEach(el => { el.onclick = () => { window.scrollTo(0, 0); openApp(el.dataset.a); }; });
     return;
@@ -587,12 +605,12 @@ function renderApps(){
   if(!rows.length){ box.innerHTML = `<div class="msg">${APPS.length ? "No application matches." : "No applications yet."}</div>`; return; }
   box.innerHTML = `<table><thead><tr><th>Status</th><th>Company</th><th>Contact</th><th>Email</th><th>Phone</th><th>Place</th><th>Applied</th><th>Look alike · decided</th></tr></thead><tbody>
     ${rows.map(a => `<tr data-a="${esc(a.id)}">
-      <td>${astChip(a.status)}</td>
+      <td>${astChipA(a)}</td>
       <td><b>${esc(a.company_name || "—")}</b>${Number(a.location_count) > 1 ? ` <span class="miss">${esc(String(a.location_count))} locations</span>` : ""}</td>
       <td>${dv(a.contact_name)}${a.contact_title ? ` <span class="dim">· ${esc(a.contact_title)}</span>` : ""}</td>
       <td>${dv(a.email)}</td><td>${dv(a.phone)}</td><td>${dv(aPlace(a))}</td>
       <td>${aDay(a.submitted_at)}</td>
-      <td>${a.already_approved ? '<span class="miss">already has an account</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11.5px">${esc((a.matches || []).slice(0, 2).map(m => m.name).join(", "))}${(a.matches || []).length > 2 ? " …" : ""}</span>` : ""}${!isOpen(a) && a.decided_by ? `<span class="dim" style="font-size:11.5px">${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}</span>` : ""}</td>
+      <td>${a.already_approved ? '<span class="miss">already has an account</span>' : (a.recognize && a.recognize.kind === "other_person") ? '<span class="miss">business already has a company</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11.5px">${esc((a.matches || []).slice(0, 2).map(m => m.name).join(", "))}${(a.matches || []).length > 2 ? " …" : ""}</span>` : ""}${!isOpen(a) && a.decided_by ? `<span class="dim" style="font-size:11.5px">${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}</span>` : ""}</td>
     </tr>`).join("")}</tbody></table>`;
   box.querySelectorAll("tr[data-a]").forEach(tr => { tr.onclick = () => { window.scrollTo(0, 0); openApp(tr.dataset.a); }; });
 }
@@ -614,9 +632,11 @@ function openApp(id){
   const a = APPS.find(x => x.id === id);
   if(!a){ box.innerHTML = '<div class="card"><div class="msg">This application is no longer in the list. Pick another one.</div></div>'; return; }
   const can = APPCAN, ms = a.matches || [], cu = coUrl(a.company_gid), au = acctUrl(a.contact_customer_gid);
+  const rc = a.recognize || {};   // sa v7 — 판정 2107 · 2110(대기 줄에만 · 그 밖은 null)
   const kv = `<div>Company</div><div><b>${esc(a.company_name || "")}</b>${cu ? ` <a class="lnk" href="${esc(cu)}" target="_blank" rel="noopener">Open in Shopify</a>` : ""}</div>
     <div>Contact</div><div>${dv(a.contact_name)}${a.contact_title ? ` <span class="dim">· ${esc(a.contact_title)}</span>` : ""}${au ? ` <a class="lnk" href="${esc(au)}" target="_blank" rel="noopener">Shopify account</a>` : ""}</div>
     <div>Email</div><div>${dv(a.email)}</div>
+    ${!a.email && a.submitter_email ? `<div>Applied by</div><div>${esc(a.submitter_email)} <span class="dim">· from the note Shopify wrote on the company</span></div>` : ""}
     <div>Phone</div><div>${dv(a.phone)}</div>
     <div>Address</div><div>${aAddr(a.address) || '<span class="dim">—</span>'}</div>
     ${Number(a.location_count) > 1 ? `<div>Locations</div><div><span class="miss">${esc(String(a.location_count))} locations in Shopify</span> <span class="dim">— IMS connects only the first one</span></div>` : ""}
@@ -624,7 +644,8 @@ function openApp(id){
     ${a.tax_id ? `<div>Tax ID</div><div>${esc(a.tax_id)}</div>` : ""}
     <div>Applied</div><div>${aDay(a.submitted_at)} <span class="dim">· first read ${a.first_seen_at ? esc(imsTs(a.first_seen_at)) : "—"}</span></div>
     ${a.customer_id ? `<div>IMS customer</div><div><a class="lnk" href="customers.html?id=${encodeURIComponent(a.customer_id)}" target="_blank" rel="noopener">${esc(a.customer_name || "Open")}</a> <span class="dim">· ${esc(a.approved_how === "existing" ? "connected to an existing customer" : "made new")}${a.dup_ack ? " · overlap checked" : ""}</span></div>` : ""}
-    ${!isOpen(a) && a.decided_by ? `<div>Decided</div><div>${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}${a.reject_reason ? ` <span class="dim">— ${esc(a.reject_reason)}</span>` : ""}</div>` : ""}
+    ${!isOpen(a) && a.decided_by ? `<div>Decided</div><div>${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}${a.decided_as === "has_account" ? " — closed: already has an account" : a.decided_as === "attach" ? ` — added to ${esc(a.attach_customer_name || "a customer")}` : a.decided_as === "declined" && a.reject_label ? ` — rejected: ${esc(a.reject_label)}` : ""}${a.reject_reason ? ` <span class="dim">· note: ${esc(a.reject_reason)}</span>` : ""}</div>` : ""}
+    ${a.attach_error ? `<div>Link</div><div class="err">${esc(a.attach_error)} — link it by hand in Accounts to sort</div>` : ""}
     ${a.status === "reject_pending" && (a.delete_attempts || a.delete_error) ? `<div>Deleting</div><div class="err">${esc(String(a.delete_attempts || 0))} tries${a.delete_error ? " — " + esc(a.delete_error) : ""}</div>` : ""}
     ${a.deleted_at ? `<div>Deleted in Shopify</div><div>${esc(imsTs(a.deleted_at))}</div>` : ""}
     ${a.gone_at ? `<div>Gone</div><div>${esc(imsTs(a.gone_at))}</div>` : ""}
@@ -635,32 +656,42 @@ function openApp(id){
         <span class="dim" style="font-size:12px">${esc([m.price_tier, ...(m.match || []).map(x => AML[x] || x)].filter(Boolean).join(" · "))}${m.is_active === false ? " · inactive" : ""}${m.has_company ? " · already has a Shopify company" : ""}</span>
         <span class="sp"></span>
         <a class="lnk" href="customers.html?id=${encodeURIComponent(m.customer_id)}" target="_blank" rel="noopener">Open</a>
-        ${isOpen(a) && can ? (m.has_company ? '<span class="dim" style="font-size:12px">has an account — reject as a duplicate</span>' : m.is_active === false ? '<span class="dim" style="font-size:12px">inactive — reactivate first</span>' : `<button class="pobtn" data-con="${esc(m.customer_id)}" data-cn="${esc(m.name || "")}">Same customer — connect…</button>`) : ""}</div>`).join("") + `</div>`;
+        ${isOpen(a) && can ? (m.has_company ? (rc.kind === "same_person" ? '<span class="dim" style="font-size:12px">this person already has an account — use Close below</span>' : rc.has_contact === false ? '<span class="dim" style="font-size:12px">already has a Shopify company</span>' : rc.in_company ? '<span class="dim" style="font-size:12px">this login is already in that company</span>' : `<button class="pobtn" data-att="${esc(m.customer_id)}" data-atn="${esc(m.name || "")}">Add as a contact…</button>`) : m.is_active === false ? '<span class="dim" style="font-size:12px">inactive — reactivate first</span>' : `<button class="pobtn" data-con="${esc(m.customer_id)}" data-cn="${esc(m.name || "")}">Same customer — connect…</button>`) : ""}</div>`).join("") + `</div>`;
   }
   let act = "";
   if(isOpen(a) && can){
     act = `<div class="sasec"><h4>Decide</h4>
-      ${a.already_approved ? `<div class="mgr" style="margin:0 0 8px"><b>This email or Shopify account already has an approved account.</b> Most likely the customer applied again instead of logging in. Reject it as a duplicate and tell them to log in with their approved account.</div>` : ""}
+      ${rc.kind === "same_person" || a.already_approved ? `<div class="mgr" style="margin:0 0 8px"><b>This person already has an account${(rc.customers || []).length ? ` (${esc(rc.customers.map(c => c.name).join(", "))})` : ""}.</b> Close this application — they only need to log in. If they are opening another location or a separate business, look again before closing.</div>` : ""}
+      ${rc.kind === "other_person" ? `<div class="mgr" style="margin:0 0 8px"><b>${esc((rc.attach_to || []).map(c => c.name).join(", "))} already ${(rc.attach_to || []).length > 1 ? "have" : "has"} a company</b> — if this is someone from the same business, add this person to it as a contact.</div>` : ""}
+      ${rc.has_contact === false ? `<div class="dim" style="font-size:12.5px;margin:0 0 8px">Shopify did not add a contact to this application's company, so it cannot be approved, connected or added to a company — only closed or rejected.</div>` : ""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="pobtn go" id="apNew">Approve as a new customer…</button>
-        <button class="pobtn" id="apEx">Connect to an existing customer…</button>
+        ${rc.kind === "same_person" ? '<button class="pobtn go" id="apClose">Close — already has an account…</button>' : ""}
+        ${rc.kind === "other_person" && rc.has_contact !== false && !rc.in_company ? (rc.attach_to || []).map(c => `<button class="pobtn go" data-att="${esc(c.customer_id)}" data-atn="${esc(c.name || "")}">Add as a contact to ${esc(c.name || "")}…</button>`).join("") : ""}
+        ${rc.has_contact !== false ? `<button class="pobtn${rc.kind === "same_person" || rc.kind === "other_person" ? "" : " go"}" id="apNew">Approve as a new customer…</button>
+        <button class="pobtn" id="apEx">Connect to an existing customer…</button>` : ""}
         <span class="sp"></span>
+        ${rc.kind !== "same_person" ? '<button class="pobtn" id="apClose">Close — already has an account…</button>' : ""}
         <button class="pobtn" id="apRej">Reject…</button></div></div>`;
   } else if(a.status === "approved" && can){
     act = `<div class="sasec"><h4>Shopify</h4><div class="dim" style="font-size:12.5px">If the approval did not reach Shopify, send it again — it only updates the company from IMS.</div><div style="margin-top:8px"><button class="pobtn" id="apSync">Sync again</button></div></div>`;
   } else if(a.status === "reject_pending" && can){
-    act = `<div class="sasec"><h4>Changed your mind?</h4><div class="dim" style="font-size:12.5px">Until the deletion starts, the rejection can be undone — the application goes back to the list.</div><div style="margin-top:8px"><button class="pobtn" id="apUndo">Undo the rejection…</button></div></div>`;
+    const uw = a.decided_as === "has_account" ? "the closing" : a.decided_as === "attach" ? "adding this person" : "the rejection";   // sa v7
+    act = `<div class="sasec"><h4>Changed your mind?</h4><div class="dim" style="font-size:12.5px">Until the deletion starts, ${uw} can be undone — the application goes back to the list.</div><div style="margin-top:8px"><button class="pobtn" id="apUndo">Undo ${uw}…</button></div></div>`;
   }
+  const hs = a.history || [];   // sa v7 — Undo 뒤에도 남는다
+  const hist = hs.length ? `<div class="sasec"><h4>History</h4>${hs.map(h => `<div style="font-size:12.5px;line-height:1.6">${esc(imsTs(h.at))} · ${esc(h.by || "IMS")} · <b>${esc(HEV[h.event] || h.event)}</b>${h.code ? ` <span class="dim">(${esc((REJREASONS.find(r => r.code === h.code) || {}).label || h.code)})</span>` : ""}${h.note ? ` <span class="dim">— ${esc(h.note)}</span>` : ""}${h.send_mail === false ? ' <span class="dim">· no email</span>' : ""}</div>`).join("")}</div>` : "";
   box.innerHTML = `<div class="card">
-    <div class="sabar"><h3>${esc(a.company_name || "—")}</h3>${astChip(a.status)}<span class="sp"></span><button class="pobtn" id="aToWide">☰ List</button></div>
-    <div class="sasec" style="border-top:0"><div class="todo">${esc((AST[a.status] || [a.status, "", ""])[2])}</div></div>
-    <div class="kv">${kv}</div>${alike}${act}</div>`;
+    <div class="sabar"><h3>${esc(a.company_name || "—")}</h3>${astChipA(a)}<span class="sp"></span><button class="pobtn" id="aToWide">☰ List</button></div>
+    <div class="sasec" style="border-top:0"><div class="todo">${esc(astOf(a)[2])}</div></div>
+    <div class="kv">${kv}</div>${alike}${act}${hist}</div>`;
   document.getElementById("aToWide").onclick = showAppsWide;
   box.querySelectorAll("[data-con]").forEach(b => { b.onclick = () => approveExisting(a, b.dataset.con, b.dataset.cn); });
   const q = (i) => document.getElementById(i);
   if(q("apNew")) q("apNew").onclick = () => approveNew(a);
   if(q("apEx")) q("apEx").onclick = () => pickExisting(a);
   if(q("apRej")) q("apRej").onclick = () => rejectApp(a);
+  if(q("apClose")) q("apClose").onclick = () => closeApp(a);   // sa v7
+  box.querySelectorAll("[data-att]").forEach(b => { b.onclick = () => attachApp(a, b.dataset.att, b.dataset.atn); });
   if(q("apSync")) q("apSync").onclick = () => syncAgain(a);
   if(q("apUndo")) q("apUndo").onclick = () => undoReject(a);
 }
@@ -827,34 +858,108 @@ async function syncAgain(a){
   await afterApp(); efResult("Sync again", r);
 }
 
-/* 거절 · 되돌리기(1864) */
+/* 거절 · 되돌리기(1864) · sa v7 — 사유 고르기(판정 2109) · 닫기(2107) · 붙이기(2110) */
+const mailPv = (m) => m && m.body_text ? `<div class="dim" style="font-size:12px;margin-top:10px">What the customer gets — to ${esc(m.to || "—")} · <b>${esc(m.subject || "")}</b></div>
+  <div style="white-space:pre-wrap;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px;max-height:220px;overflow:auto">${esc(m.body_text)}</div>` : "";
+function mailChkM(id, label, m){
+  if(m && m.to_ok === false) return `<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px"><input type="checkbox" id="${id}" disabled> <span class="dim">No email address — no email will be sent</span></label>`;
+  return mailChk(id, label, true);
+}
 async function rejectApp(a){
   modalOpen(`<h4>Reject — ${esc(a.company_name || "")}</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
-  const p = await sb.rpc("shop_application_reject", { p_id: a.id, p_reason: null, p_commit: false });
+  const pv = (code) => sb.rpc("shop_application_reject", { p_id: a.id, p_reason: null, p_commit: false, p_code: code });
+  const p = await pv("other");
   if(p.error){ modalErr("Cannot reject", p.error); return; }
   const d = p.data || {};
+  const rs = REJREASONS.length ? REJREASONS : [{ code: "other", label: "Other" }];
   modalOpen(`<h4>Reject — ${esc(a.company_name || "")}</h4>
     <div class="pbody"><div style="font-size:13px;line-height:1.55">${esc(d.message || "")}</div>
-      ${d.already_approved || a.already_approved ? `<div class="mgr">This email or account already has an approved account — tell the customer to log in with it.</div>` : ""}
-      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="rjNote">Why (kept in IMS · optional)</label>
-      <textarea id="rjNote" maxlength="400" placeholder="e.g. duplicate — already a customer · not a business"></textarea>
-      ${mailChk("rjMail", "Send decline email — a short note that we can't approve it now (your reason above is never included). Untick for a duplicate.", !(d.already_approved || a.already_approved))}
+      ${d.already_approved || a.already_approved ? `<div class="mgr">This person already has an account — use <b>Close — already has an account</b> instead, so they get a sign-in notice rather than a decline.</div>` : ""}
+      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="rjCode">Reason (decides the email the customer gets)</label>
+      <select id="rjCode" style="width:100%;margin-top:4px">${rs.map(r => `<option value="${esc(r.code)}"${r.code === "other" ? " selected" : ""}>${esc(r.label)}</option>`).join("")}</select>
+      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="rjNote">Note (stays in IMS · optional · never in the email)</label>
+      <textarea id="rjNote" maxlength="400" placeholder="e.g. no business licence on file"></textarea>
+      <div id="rjMailBox"></div>
       <div id="rjErr"></div></div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="rjGo">Reject</button></div>`);
   wireClose();
-  document.getElementById("rjGo").onclick = async () => {
-    const go = document.getElementById("rjGo"); go.disabled = true;
-    const c = await sb.rpc("shop_application_reject", { p_id: a.id, p_reason: document.getElementById("rjNote").value.trim() || null, p_commit: true, p_send_mail: !!(document.getElementById("rjMail") && document.getElementById("rjMail").checked) });   // sa v5
+  const drawMail = (m) => { document.getElementById("rjMailBox").innerHTML = mailChkM("rjMail", "Send decline email — the text below goes to the customer", m) + mailPv(m); };
+  drawMail(d.mail);
+  const sel = document.getElementById("rjCode"), go = document.getElementById("rjGo");
+  sel.onchange = async () => {
+    go.disabled = true; const code = sel.value;
+    const r = await pv(code);
+    if(sel.value !== code) return;
+    if(r.error){ document.getElementById("rjErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(r.error.message)}</div>`; return; }
+    document.getElementById("rjErr").innerHTML = ""; drawMail((r.data || {}).mail); go.disabled = false;
+  };
+  go.onclick = async () => {
+    go.disabled = true;
+    const mc = document.getElementById("rjMail");
+    const c = await sb.rpc("shop_application_reject", { p_id: a.id, p_reason: document.getElementById("rjNote").value.trim() || null, p_commit: true, p_send_mail: !!(mc && mc.checked), p_code: sel.value });
     if(c.error){ go.disabled = false; document.getElementById("rjErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
     modalClose(); await afterApp();
   };
 }
+/* 닫기 — 이미 계정 있음(판정 2107 · 2108 · 직원이 누를 때만) */
+async function closeApp(a){
+  const T = `Close — already has an account — ${esc(a.company_name || "")}`;
+  modalOpen(`<h4>${T}</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_application_close_existing", { p_id: a.id, p_note: null, p_commit: false });
+  if(p.error){ modalErr("Cannot close", p.error); return; }
+  const d = p.data || {}, r = d.recognize || {};
+  modalOpen(`<h4>${T}</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.55">${esc(d.message || "")}</div>
+      ${(r.customers || []).length ? `<div style="font-size:12.5px;margin-top:8px">Their account: <b>${esc(r.customers.map(c => c.name).join(", "))}</b>${r.submitter_email ? ` <span class="dim">· ${esc(r.submitter_email)}</span>` : ""}</div>` : ""}
+      ${d.needs_ack ? `<label class="ack"><input type="checkbox" id="clAck"> <span>IMS could not find an approved account for this person. <b>I checked — this person already has an account.</b></span></label>` : ""}
+      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="clNote">Note (stays in IMS · optional)</label>
+      <textarea id="clNote" maxlength="400"></textarea>
+      ${mailChkM("clMail", "Send a sign-in notice — the text below goes to the customer", d.mail)}${mailPv(d.mail)}
+      <div id="clErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="clGo" ${d.needs_ack ? "disabled" : ""}>Close the application</button></div>`);
+  wireClose();
+  const go = document.getElementById("clGo"), ak = document.getElementById("clAck");
+  if(ak) ak.onchange = () => { go.disabled = !ak.checked; };
+  go.onclick = async () => {
+    go.disabled = true;
+    const mc = document.getElementById("clMail");
+    const c = await sb.rpc("shop_application_close_existing", { p_id: a.id, p_note: document.getElementById("clNote").value.trim() || null, p_commit: true, p_send_mail: !!(mc && mc.checked), p_ack: !!(ak && ak.checked) });
+    if(c.error){ go.disabled = !!(ak && !ak.checked); document.getElementById("clErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterApp();
+  };
+}
+/* 붙이기 — 같은 가게의 다른 사람을 기존 회사 연락처로(판정 2110) */
+async function attachApp(a, cid, cname){
+  const T = `Add as a contact — ${esc(cname || "")}`;
+  modalOpen(`<h4>${T}</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_application_attach", { p_id: a.id, p_customer_id: cid, p_note: null, p_commit: false });
+  if(p.error){ modalErr("Cannot add", p.error); return; }
+  const d = p.data || {}, ps = d.person || {};
+  modalOpen(`<h4>${T}</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.55"><b>${esc(ps.name || a.contact_name || "This person")}</b>${ps.email ? ` <span class="dim">(${esc(ps.email)})</span>` : ""} joins <b>${esc(d.customer_name || cname || "")}</b>'s Shopify company as a contact.</div>
+      <div style="font-size:12.5px;line-height:1.55;margin-top:6px">${esc(d.message || "")}</div>
+      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="atNote">Note (stays in IMS · optional)</label>
+      <textarea id="atNote" maxlength="400"></textarea>
+      ${mailChkM("atMail", "Send an email that they were added — the text below goes to the customer", d.mail)}${mailPv(d.mail)}
+      <div id="atErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="atGo">Add as a contact</button></div>`);
+  wireClose();
+  const go = document.getElementById("atGo");
+  go.onclick = async () => {
+    go.disabled = true;
+    const mc = document.getElementById("atMail");
+    const c = await sb.rpc("shop_application_attach", { p_id: a.id, p_customer_id: cid, p_note: document.getElementById("atNote").value.trim() || null, p_commit: true, p_send_mail: !!(mc && mc.checked) });
+    if(c.error){ go.disabled = false; document.getElementById("atErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterApp();
+  };
+}
 async function undoReject(a){
-  modalOpen(`<h4>Undo the rejection</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const uw = a.decided_as === "has_account" ? "the closing" : a.decided_as === "attach" ? "adding this person" : "the rejection";   // sa v7
+  modalOpen(`<h4>Undo ${uw}</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
   const p = await sb.rpc("shop_application_reject_undo", { p_id: a.id, p_commit: false });
   if(p.error){ modalErr("Cannot undo", p.error); return; }
   const d = p.data || {};
-  modalOpen(`<h4>Undo the rejection — ${esc(a.company_name || "")}</h4>
+  modalOpen(`<h4>Undo ${uw} — ${esc(a.company_name || "")}</h4>
     <div class="pbody"><div style="font-size:13px">The application goes back to <b>${esc(d.back_to === "hold" ? "Check first" : "Waiting")}</b> and its company stays in Shopify.</div><div id="udaErr"></div></div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="udaGo">Undo</button></div>`);
   wireClose();
