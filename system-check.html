@@ -28,13 +28,18 @@
   .hlchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
   .sev-red i{background:#e03131} .sev-orange i{background:#f08c00} .sev-grey i{background:#868e96}
   .hlgrp{margin:6px 0 0;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .hlcard{border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:12px 14px;background:var(--card,#fff)}
+  .hlcard{border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:8px 14px;background:var(--card,#fff)}
+  .hlcard>summary{list-style:none;cursor:pointer} .hlcard>summary::-webkit-details-marker{display:none}
+  .hlcard>summary .car{color:var(--muted);font-size:11px;width:12px;display:inline-block} .hlcard[open]>summary .car{transform:rotate(90deg)}
+  .hlbody{padding:2px 0 6px 22px}
+  .hlttl .hlopen{margin-top:0;padding:3px 10px}
   .hlcard.sev-red{border-left-color:#e03131} .hlcard.sev-orange{border-left-color:#f08c00}
   .hlttl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-  .hlttl b{font-size:14.5px;color:var(--ink);flex:1;min-width:220px}
+  .hlttl b{font-size:14px;color:var(--ink);flex:1;min-width:220px}
+  .hlttl{align-items:center}
   .hlttl .when{font-size:12px;color:var(--muted);white-space:nowrap}
   .hlkv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin-top:8px;font-size:13.5px}
-  .hlkv span:nth-child(odd){color:var(--muted);font-size:12px;text-transform:uppercase;font-family:var(--mono);padding-top:2px}
+  .hlkv>span{color:var(--muted);font-size:12px;text-transform:uppercase;font-family:var(--mono);padding-top:2px}
   .hlopen{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:8px;border:1px solid var(--dk-ln-c7d2fe);background:var(--dk-bg-eef2ff);color:var(--dk-tx-3b5bdb);font-weight:700;font-size:13px;text-decoration:none}
   .hlopen:hover{text-decoration:underline}
   .hltech{margin-top:8px;font-size:12px} .hltech summary{cursor:pointer;color:var(--muted)}
@@ -90,7 +95,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 권한은 ims_access() 의 결과(imsAuth.access)를 보여 주기만 한다 — 화면이 다시 판정하지 않는다
    ⚠️ DB 칸은 옛 index 와 같은 다섯 표의 행 수(head count) — RLS 로 0 이 나오면 「표가 비었다」가 아니라 「이 사람에게 안 보인다」일 수 있다
    ───────────────────────────────────────────────────────────── */
-const SC_BUILD = "2026-12-16 · hl v1";   // 대화 Claude — health-ui-3(판정 2124 ③): 이 화면이 「Health」 — 위 = ops_issue_list() 의 문제 카드(My part → Everyone else → IT · 빨강 먼저) · 감시가 마지막으로 돈 때(15 분 넘으면 빨강) · 1 분마다 다시 읽기 · 메뉴 배지와 같은 수(window.imsHealthBadgeSet) · 아래 = 옛 System Check 카드 여섯을 「System details」 로 접음(내용 무변) · Technical detail 은 창구가 admin 에게만 싣는다(화면이 거르지 않는다) ← 2026-10-26 · sc v2a · dk1   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
+const SC_BUILD = "2026-12-16 · hl v1a";   // 대화 Claude — hl v1a(Caleb 캡처 14:20): 카드를 한 줄로 접음(급함 · 제목 · since · Open → · 누르면 What happens · To do · For · Technical detail) · 빨강만 펼친 채 · 1 분 다시 읽기에도 펼친 카드는 펼친 채 · For 줄의 묶음 이름이 이름표 꼴(대문자 mono)로 나오던 선택자 고침(.hlkv>span) ← hl v1 · health-ui-3(판정 2124 ③): 이 화면이 「Health」 — 위 = ops_issue_list() 의 문제 카드(My part → Everyone else → IT · 빨강 먼저) · 감시가 마지막으로 돈 때(15 분 넘으면 빨강) · 1 분마다 다시 읽기 · 메뉴 배지와 같은 수(window.imsHealthBadgeSet) · 아래 = 옛 System Check 카드 여섯을 「System details」 로 접음(내용 무변) · Technical detail 은 창구가 admin 에게만 싣는다(화면이 거르지 않는다) ← 2026-10-26 · sc v2a · dk1   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
 console.log("system-check.html build:", SC_BUILD);
 
 const row = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`;
@@ -106,7 +111,7 @@ imsAuth.start({ changePw: true }, async (sb, me) => {
   const PART = { warehouse: "Warehouse", office: "Office", sales: "Sales", accounting: "Accounting", manager: "Managers", it: "IT" };
   const SEV = { red: "Needs action now", orange: "Today", grey: "Good to know" };
   const fmtWhen = (t) => { if (!t) return ""; try { return new Date(t).toLocaleString("en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return String(t); } };
-  const hlCard = (it, admin) => {
+  const hlCard = (it, admin) => {   // hl v1a — 접힌 한 줄
     const sev = ["red", "orange", "grey"].includes(it.severity) ? it.severity : "grey";
     const owners = (it.owner || []).map(o => PART[o] || o).join(" · ");
     const link = it.link && /^[a-z0-9-]+\.html(\?[^ ]*)?$/.test(it.link) ? `<a class="hlopen" href="${esc(it.link)}">Open →</a>` : "";
@@ -118,10 +123,10 @@ imsAuth.start({ changePw: true }, async (sb, me) => {
                       t.detail ? "detail: " + JSON.stringify(t.detail, null, 1) : "", t.fill_ok === false ? "note: some text slots could not be filled" : "" ].filter(Boolean).join("\n");
       tech = `<details class="hltech"><summary>Technical detail</summary><pre>${esc(lines)}</pre></details>`;
     }
-    return `<div class="hlcard sev-${sev}">
-      <div class="hlttl"><span class="hlchip sev-${sev}" title="${esc(SEV[sev])}"><i></i>${esc(SEV[sev])}</span><b>${esc(it.title || it.kind)}</b><span class="when">since ${esc(fmtWhen(it.since))}</span></div>
-      <div class="hlkv">${it.impact ? `<span>What happens</span><div>${esc(it.impact)}</div>` : ""}${it.todo ? `<span>To do</span><div>${esc(it.todo)}</div>` : ""}<span>For</span><div>${esc(owners || "—")}${it.group ? ` · <span class="dim">${esc(it.group)}</span>` : ""}</div></div>
-      ${link}${tech}</div>`;
+    return `<details class="hlcard sev-${sev}"${sev === "red" ? " open" : ""}>
+      <summary class="hlttl"><span class="car" aria-hidden="true">▸</span><span class="hlchip sev-${sev}" title="${esc(SEV[sev])}"><i></i>${esc(SEV[sev])}</span><b>${esc(it.title || it.kind)}</b><span class="when">since ${esc(fmtWhen(it.since))}</span>${link}</summary>
+      <div class="hlbody"><div class="hlkv">${it.impact ? `<span>What happens</span><div>${esc(it.impact)}</div>` : ""}${it.todo ? `<span>To do</span><div>${esc(it.todo)}</div>` : ""}<span>For</span><div>${esc(owners || "—")}${it.group ? ` · <span class="dim">${esc(it.group)}</span>` : ""}</div></div>
+      ${tech}</div></details>`;
   };
   let hlBusy = false;
   async function loadHealth() {
@@ -150,7 +155,9 @@ imsAuth.start({ changePw: true }, async (sb, me) => {
       if (others.length) h += `<div class="hlgrp">Everyone else (${others.length})</div>` + others.map(x => hlCard(x, admin)).join("");
       if (it.length) h += `<div class="hlgrp">IT (${it.length})</div>` + it.map(x => hlCard(x, admin)).join("");
       if (!admin && Number(c.it_open) > 0) h += `<div class="hlnote">IT is looking at ${Number(c.it_open)} technical item${Number(c.it_open) === 1 ? "" : "s"}.</div>`;
-      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px">${h}</div>`;
+      const wasOpen = new Set(Array.from(body.querySelectorAll("details.hlcard[open]")).map(d => d.dataset.k));
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px">${h}</div>`;
+      body.querySelectorAll("details.hlcard").forEach((d, i) => { const x = [...mine, ...others, ...it][i]; d.dataset.k = x ? String(x.id) : ""; if (wasOpen.has(d.dataset.k)) d.open = true; });
     } catch (e) {
       document.getElementById("hlBody").innerHTML = `<div class="no">${esc(e.message || String(e))}</div>`;
     } finally { hlBusy = false; }
