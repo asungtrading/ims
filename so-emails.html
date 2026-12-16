@@ -105,7 +105,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    쓰기: mail_outbox_close_sent · mail_outbox_retry · mail_outbox_cancel (p_id, p_note) — 단추는 창구의 can_* 칸으로만(so-backorders.html 과 같은 길 · 판정 514 · 516)
    내려받기: source upload = mail-files 서명 URL(120 초) · source doc = EF doc {action:"url", doc_file_id}
    ⭐ 본문 HTML 은 sandbox iframe(srcdoc · 스크립트 없음)으로만 보인다 */
-const EM_BUILD = "2026-11-21 · em v1 · dk1";   // 대화 Claude — em v1(판정 1496 A · mail-att-a3 · asung-wms 16fb86c): 문서 메일 목록 · 거르기(상태 · 문서 · 손님 · 오더 번호 · 기간) · 상세(받는 이 · 본문 · 첨부 내려받기 · History) · 결과 모름 · 실패 단추
+const EM_BUILD = "2026-12-16 · em v1a · dk1";   // 대화 Claude — em v1a(mail-close-1 · 판정 2128 · 2129): 실패한 메일에 「Close — not needed」(상세 can_close_failed · doc_mail_cancel p_outbox_id · 메모 필수 · cancelled 로 닫힘 → Health mail_failed 줄도 다음 틱에 닫힘) · failed 안내 글 · History 에 so_cancelled(「closed — the order was cancelled」 · 오더 취소 때 트리거가 닫은 줄) ← 2026-11-21 · em v1 · dk1 · 대화 Claude — em v1(판정 1496 A · mail-att-a3 · asung-wms 16fb86c): 문서 메일 목록 · 거르기(상태 · 문서 · 손님 · 오더 번호 · 기간) · 상세(받는 이 · 본문 · 첨부 내려받기 · History) · 결과 모름 · 실패 단추
 
 let sb = null, me = null;
 const PAGE = 100;
@@ -124,7 +124,7 @@ const M_ST = {
 };
 const mSt = (s) => (M_ST[s] ? M_ST[s][0] : esc(s || ""));
 const EV_LBL = { queued: "queued", claimed: "picked up to send", sent: "sent", failed: "failed", unknown: "result unknown", retry: "will try again",
-  stale_recovered: "send was cut off", close_sent: "closed as sent", resend: "sent again", cancel: "cancelled", pdf: "PDF made", pdf_failed: "PDF failed" };
+  stale_recovered: "send was cut off", close_sent: "closed as sent", resend: "sent again", cancel: "cancelled", pdf: "PDF made", pdf_failed: "PDF failed", so_cancelled: "closed — the order was cancelled" };   // em v1a · 판정 2129
 function fmtTs(ts){
   if(!ts) return '<span class="dim">—</span>';
   return esc(new Date(ts).toLocaleString("en-CA", { timeZone: "America/Toronto", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
@@ -203,9 +203,10 @@ async function detailOpen(id){
   if(m.can_close_sent) acts.push(["close", "Close as sent", "I found it in the ims@asung.ca Sent folder."]);
   if(m.can_retry) acts.push(["retry", "Send again", "It is not in the ims@asung.ca Sent folder."]);
   if(m.can_cancel) acts.push(["cancel", "Cancel", "The customer does not need this email. It will not be emailed again."]);
+  if(m.can_close_failed) acts.push(["closefail", "Close — not needed", "This email cannot or need not go out. It is closed and will not be emailed. Send a new one if the customer still needs it."]);   // em v1a · 판정 2128
   const actBox = acts.length ? `<div class="mact">
-      <p><b>${m.status === "unknown" ? "We do not know if this email went out." : "This email has not gone out."}</b> ${m.status === "unknown" ? "Before you press a button, open the ims@asung.ca Sent folder and look for it: closing it as sent when it did not go means the customer never gets it; sending again when it did go means they get it twice." : ""}</p>
-      <textarea id="mNote" placeholder="What did you check? (required)"></textarea>
+      <p><b>${m.status === "unknown" ? "We do not know if this email went out." : m.status === "failed" ? "This email could not be sent." : "This email has not gone out."}</b> ${m.status === "unknown" ? "Before you press a button, open the ims@asung.ca Sent folder and look for it: closing it as sent when it did not go means the customer never gets it; sending again when it did go means they get it twice." : m.status === "failed" ? "Read the last error below. If the email is not needed (for example the order was cancelled), close it. If the customer still needs it, fix the cause and send a new email from the document." : ""}</p>
+      <textarea id="mNote" placeholder="${m.status === "failed" ? "Why is it not needed? (required)" : "What did you check? (required)"}"></textarea>
       <div class="btns">${acts.map(a => `<button class="pobtn${a[0] === "close" ? " go" : ""}" data-act="${a[0]}" title="${esc(a[2])}">${esc(a[1])}</button>`).join("")}</div>
       <div id="mActMsg" style="font-size:12.5px;margin-top:6px"></div>
     </div>` : "";
@@ -251,7 +252,9 @@ async function resolve(act, id){
   const fn = { close: "mail_outbox_close_sent", retry: "mail_outbox_retry", cancel: "mail_outbox_cancel" }[act];
   document.querySelectorAll("#modalBox [data-act]").forEach(b => { b.disabled = true; });
   say("mActMsg", "", "Saving…");
-  const { error } = await sb.rpc(fn, { p_id: id, p_note: note });
+  const { error } = act === "closefail"
+    ? await sb.rpc("doc_mail_cancel", { p_outbox_id: id, p_note: note })   // em v1a · 판정 2128 — 인자 이름이 p_outbox_id
+    : await sb.rpc(fn, { p_id: id, p_note: note });
   if(error){ say("mActMsg", "err", error.message); document.querySelectorAll("#modalBox [data-act]").forEach(b => { b.disabled = false; }); return; }
   load();
   detailOpen(id);
