@@ -77,8 +77,8 @@
      읽는 사람이 페이지 헤더까지 되짚어야 한다 — 현장 피드백(P2 에 소계 행이 없어 대조 불가).
      형식은 여기 한 곳에서만 만든다: 유닛별 인쇄 · 스토어별 종합 · admin Print/PDF/CSV 가 같은 줄. */
   function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {   // 2026-12-16 health-0 #19 — 작은따옴표도
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
   var CAP_MONO = "ui-monospace,'SF Mono','DM Mono',Menlo,monospace";
