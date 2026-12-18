@@ -233,7 +233,7 @@ If their email address is not a company address, the email has only the link —
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -258,7 +258,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-periods"></a>
 ## The periods
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What you see**
@@ -287,7 +287,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-overview"></a>
 ## The sales overview
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What you see**
@@ -317,7 +317,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-customers"></a>
 ## The Customers tab
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What you see**
@@ -345,7 +345,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-risk"></a>
 ## Customers at risk
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -370,7 +370,7 @@ The **usual gap** is the middle value of the days between their order days in th
 
 <a id="an-customer"></a>
 ## One customer
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **How**
@@ -398,7 +398,7 @@ The **usual gap** is the middle value of the days between their order days in th
 
 <a id="an-products"></a>
 ## The Products tab
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -428,7 +428,7 @@ Click a product to see its net sales by month ("Faded bar = month so far"), the 
 
 <a id="an-channels"></a>
 ## The Channels tab
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -472,7 +472,7 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 
 <a id="an-net-sales"></a>
 ## What "net sales" means
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **Net sales** = product lines, after line discounts, before tax, in CAD — minus product credits.
@@ -502,7 +502,7 @@ The old system's sales reports kept some sales lines without a product. They sho
 
 <a id="an-gaps"></a>
 ## About these numbers
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -529,7 +529,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-export"></a>
 ## CSV, Print and PDF
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **How**
@@ -541,7 +541,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -581,6 +581,7 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 3. The total at the top is the number you pressed. **CSV** downloads the list.
 - The **Period** column has no list. Zero, empty and "—" cannot be pressed.
 - A list shows up to 1,000 rows: "Showing the first 1,000 of …". The total still counts them all.
+- The list behind **Open at end of day** has an **Open for (days)** column — how long each order had been open by that day, from the day it was made: **same day** (green), 1 to 3 days (amber), more (red), as on **Sales Orders**. The oldest orders come first.
 
 **Good to know**
 - Operations counts from **Nov 1, 2026**. An earlier start is cut: "Counted from Nov 1, 2026 — the IMS has no operations record before that." A period longer than 93 days is cut to the 93 days ending on its last day.

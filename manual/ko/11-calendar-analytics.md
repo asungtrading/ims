@@ -235,7 +235,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -260,7 +260,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-periods"></a>
 ## 기간 목록
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -289,7 +289,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-overview"></a>
 ## 매출 개요
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -319,7 +319,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-customers"></a>
 ## Customers 탭(손님)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -347,7 +347,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-risk"></a>
 ## 끊길 위험(Customers at risk)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -372,7 +372,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-customer"></a>
 ## 손님 한 곳
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **어떻게**
@@ -400,7 +400,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-products"></a>
 ## Products 탭(제품)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -430,7 +430,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-channels"></a>
 ## Channels 탭(판매 채널)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -474,7 +474,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-net-sales"></a>
 ## 「순매출」의 뜻
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **Net sales**(순매출) = 제품 줄 · 줄 할인 뒤 · 세전 · CAD — 에서 제품 크레딧을 뺀 것.
@@ -504,7 +504,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-gaps"></a>
 ## About these numbers(이 숫자에 대해)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -531,7 +531,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-export"></a>
 ## CSV · 인쇄 · PDF
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **어떻게**
@@ -543,7 +543,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -583,6 +583,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 3. 위의 합계가 누른 숫자입니다. **CSV** 는 목록을 내려받습니다.
 - **Period** 칸은 목록이 없습니다. 0 · 빈칸 · "—" 는 누를 수 없습니다.
 - 목록은 1,000 줄까지 보입니다: "Showing the first 1,000 of …". 합계는 전부를 셉니다.
+- **Open at end of day** 의 목록에는 **Open for (days)** 칸이 있습니다 — 그날까지 오더가 만든 날부터 며칠째 열려 있었는지: **same day**(초록) · 1 ~ 3 일(호박) · 넘으면(빨강), **Sales Orders** 와 같은 색. 오래된 오더가 위에 옵니다.
 
 **알아 둘 것**
 - Operations 는 **2026 년 11 월 1 일**부터 셉니다. 더 이른 시작은 잘립니다: "Counted from Nov 1, 2026 — the IMS has no operations record before that."(11 월 1 일 앞은 기록이 없다) 93 일보다 긴 기간은 끝 날까지의 93 일로 줄어듭니다.
