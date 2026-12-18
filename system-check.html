@@ -28,7 +28,7 @@
   .hlchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
   .sev-red i{background:#e03131} .sev-orange i{background:#f08c00} .sev-grey i{background:#868e96}
   .hlgrp{margin:6px 0 0;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .hlcard{border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:8px 14px;background:var(--card,#fff)}
+  .hlcard{border:1px solid var(--line);border-left:5px solid #868e96;border-radius:10px;padding:8px 14px;background:var(--ims-surface)}
   .hlcard>summary{list-style:none;cursor:pointer} .hlcard>summary::-webkit-details-marker{display:none}
   .hlcard>summary .car{color:var(--muted);font-size:11px;width:12px;display:inline-block} .hlcard[open]>summary .car{transform:rotate(90deg)}
   .hlbody{padding:2px 0 6px 22px}
@@ -95,7 +95,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 권한은 ims_access() 의 결과(imsAuth.access)를 보여 주기만 한다 — 화면이 다시 판정하지 않는다
    ⚠️ DB 칸은 옛 index 와 같은 다섯 표의 행 수(head count) — RLS 로 0 이 나오면 「표가 비었다」가 아니라 「이 사람에게 안 보인다」일 수 있다
    ───────────────────────────────────────────────────────────── */
-const SC_BUILD = "2026-12-16 · hl v1a";   // 대화 Claude — hl v1a(Caleb 캡처 14:20): 카드를 한 줄로 접음(급함 · 제목 · since · Open → · 누르면 What happens · To do · For · Technical detail) · 빨강만 펼친 채 · 1 분 다시 읽기에도 펼친 카드는 펼친 채 · For 줄의 묶음 이름이 이름표 꼴(대문자 mono)로 나오던 선택자 고침(.hlkv>span) ← hl v1 · health-ui-3(판정 2124 ③): 이 화면이 「Health」 — 위 = ops_issue_list() 의 문제 카드(My part → Everyone else → IT · 빨강 먼저) · 감시가 마지막으로 돈 때(15 분 넘으면 빨강) · 1 분마다 다시 읽기 · 메뉴 배지와 같은 수(window.imsHealthBadgeSet) · 아래 = 옛 System Check 카드 여섯을 「System details」 로 접음(내용 무변) · Technical detail 은 창구가 admin 에게만 싣는다(화면이 거르지 않는다) ← 2026-10-26 · sc v2a · dk1   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
+const SC_BUILD = "2026-12-17 · hl v1b";   // 대화 Claude — hl v1b(Caleb 캡처 19:02 · 다크에서 카드 글씨 안 보임): 카드 바탕 var(--card,#fff) → var(--ims-surface) — --card 는 ims-ui.css 에 없어 다크에서도 흰 바탕 · 라이트 값은 #fff 그대로 ← 2026-12-16 · hl v1a(Caleb 캡처 14:20): 카드를 한 줄로 접음(급함 · 제목 · since · Open → · 누르면 What happens · To do · For · Technical detail) · 빨강만 펼친 채 · 1 분 다시 읽기에도 펼친 카드는 펼친 채 · For 줄의 묶음 이름이 이름표 꼴(대문자 mono)로 나오던 선택자 고침(.hlkv>span) ← hl v1 · health-ui-3(판정 2124 ③): 이 화면이 「Health」 — 위 = ops_issue_list() 의 문제 카드(My part → Everyone else → IT · 빨강 먼저) · 감시가 마지막으로 돈 때(15 분 넘으면 빨강) · 1 분마다 다시 읽기 · 메뉴 배지와 같은 수(window.imsHealthBadgeSet) · 아래 = 옛 System Check 카드 여섯을 「System details」 로 접음(내용 무변) · Technical detail 은 창구가 admin 에게만 싣는다(화면이 거르지 않는다) ← 2026-10-26 · sc v2a · dk1   // 대화 Claude — cost-1(cost-1b 뒤 product_supplier 의 cost · fixed_cost 는 authenticated 가 못 읽는다): 행 수 세기를 select("*") 대신 select("id") 로 — 다섯 표 모두 같은 꼴 ← 2026-10-24 · sc v2: 대화 Claude — drive-3: Google Drive 카드(drive_status · 시작 날짜 비면 경고 · 실패 목록 · Settings 로 가는 고리) ← sc v1.1 갈래 이름 Action Centre(Caleb 2026-10-01) ← sc v1
 console.log("system-check.html build:", SC_BUILD);
 
 const row = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`;
