@@ -711,7 +711,7 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 
 <a id="set-system-check"></a>
 ## System Check
-<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a -->
+<!-- screen: system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: all -->
 
 **What it is**

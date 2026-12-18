@@ -376,6 +376,7 @@ A transfer moves stock from one warehouse to the other. It goes through the ware
 3. Press **Release to WMS**. The warehouse picks, checks and packs it (see [Pick an order](04-wms.md#wms-picking) and [Fulfillment](04-wms.md#wms-fulfillment)).
 4. When the warehouse finalizes it, it leaves — **in transit**.
 5. The to warehouse counts it on **Receiving** and completes it — **received** (see [Receive a PO or a transfer](04-wms.md#wms-receiving)). No office confirm is needed.
+   Finish receiving the same day you start — start only when you can count and confirm today; the office confirms a completed PO receipt the same day.
 
 **When it does not match — needs the Stock adjustments key**
 - **Less arrived**: press **More ▾** › **Settle in transit** (under the line). For each line choose **Lost** or **Returned to sender** (back into a bin at the from warehouse), then **Save settlement**.

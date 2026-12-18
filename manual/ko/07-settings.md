@@ -711,7 +711,7 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-system-check"></a>
 ## System Check
-<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a -->
+<!-- screen: system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: all -->
 
 **무엇인가**

@@ -335,7 +335,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-receiving"></a>
 ## PO · 트랜스퍼 받기
-<!-- screen: wms-receiver.html · BUILD 2026-12-16 · rc v2.4 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -343,6 +343,8 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 **언제**
 오피스가 공급처 인보이스를 확정한 PO 만 받을 수 있습니다([공급처 인보이스 넣기](02-purchasing.md#purch-invoice)): "No POs with a confirmed invoice to receive — the office confirms the supplier invoice first."
+
+받기는 시작한 그날 확정까지 끝냅니다 — 오늘 세고 확정할 수 있을 때 시작하고, 창고가 Complete 한 PO 입고는 사무실이 그날 확정합니다.
 
 **어떻게**
 1. **Receiving** 을 엽니다. PO 바코드를 스캔하거나, **↻ POs** 를 눌러 고릅니다(예: Supplier B 의 PO-99001). **Start**(또는 **Resume**)를 누릅니다. 팔레트로 온 트랜스퍼는 대신 **팔레트 라벨(PLT-…)** 을 스캔합니다 — 그 팔레트가 열립니다(아래).

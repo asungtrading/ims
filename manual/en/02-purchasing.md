@@ -309,6 +309,7 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 **Confirm the receipt**
 1. When the warehouse has finished, press **Confirm**.
 2. The window says how much is received, how much is already in stock, which lines are short or over, and whether the PO stays open. "This cannot be undone." Press OK.
+- Finish receiving the same day you start — start only when you can count and confirm today; the office confirms a completed PO receipt the same day.
 
 **Settle the differences**
 - **Short** — press **Settle** and choose why:

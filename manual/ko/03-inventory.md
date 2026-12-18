@@ -376,6 +376,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 3. **Release to WMS** 를 누릅니다. 창고가 픽 · 검수 · 포장합니다([오더 픽하기](04-wms.md#wms-picking) · [상자 · 팔레트에 담기](04-wms.md#wms-fulfillment)).
 4. 창고가 Finalize 하면 떠납니다 — **in transit**
 5. 도착 창고가 **Receiving** 에서 세고 끝내면 — **received**([PO · 트랜스퍼 받기](04-wms.md#wms-receiving)). 오피스 확정은 없습니다.
+   받기는 시작한 그날 확정까지 끝냅니다 — 오늘 세고 확정할 수 있을 때 시작하고, 창고가 Complete 한 PO 입고는 사무실이 그날 확정합니다.
 
 **맞지 않을 때 — Stock adjustments 권한 필요**
 - **덜 왔다**: **More ▾** › **Settle in transit**(선 아래)을 누릅니다. 라인마다 **Lost**(잃음) 또는 **Returned to sender**(출발 창고 bin 으로 돌아감)를 고르고 **Save settlement** 를 누릅니다.

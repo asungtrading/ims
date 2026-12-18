@@ -197,7 +197,7 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 
 <a id="action-health"></a>
 ## Health(상태 점검)
-<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
+<!-- screen: system-check.html · BUILD 2026-12-17 · hl v1b ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
 <!-- who: all -->
 
 **무엇인가**

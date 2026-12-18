@@ -335,7 +335,7 @@ As soon as the band shows up. The office cannot **Ship & invoice** that order un
 
 <a id="wms-receiving"></a>
 ## Receive a PO or a transfer
-<!-- screen: wms-receiver.html · BUILD 2026-12-16 · rc v2.4 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -343,6 +343,8 @@ Receiving counts what arrived against the PO or the transfer. Then you put it aw
 
 **When**
 Only POs whose supplier invoice the office has confirmed can be received (see [Record the supplier's invoice](02-purchasing.md#purch-invoice)): "No POs with a confirmed invoice to receive — the office confirms the supplier invoice first."
+
+Finish receiving the same day you start — start only when you can count and confirm today; the office confirms a completed PO receipt the same day.
 
 **How**
 1. Open **Receiving**. Scan the PO barcode, or press **↻ POs** and choose one (for example PO-99001 from Supplier B). Press **Start** (or **Resume**). For a transfer that came on pallets, scan the **pallet label (PLT-…)** instead — it opens that pallet (see below).

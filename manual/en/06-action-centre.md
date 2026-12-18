@@ -197,7 +197,7 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-health"></a>
 ## Health
-<!-- screen: system-check.html · BUILD 2026-12-16 · hl v1a ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
+<!-- screen: system-check.html · BUILD 2026-12-17 · hl v1b ; ims-auth.js · BUILD nav v36 ; wms-admin.html · BUILD wa v1.20 -->
 <!-- who: all -->
 
 **What it is**
