@@ -85,7 +85,7 @@
 
 <a id="sales-new-order"></a>
 ## 새 판매 오더
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -122,7 +122,7 @@
 
 <a id="sales-add-lines"></a>
 ## 라인 넣기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -177,7 +177,7 @@
 
 <a id="sales-paste-customer-order"></a>
 ## 고객 오더 붙여 넣기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -204,7 +204,7 @@
 
 <a id="sales-discounts-deals"></a>
 ## 할인 · 딜 · 추가 요금
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -240,7 +240,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 
 <a id="sales-price-list"></a>
 ## 오더의 고객 가격표
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -275,7 +275,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 
 <a id="sales-coupons"></a>
 ## 쿠폰 쓰기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -308,7 +308,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 쿠폰은 **Discount Rules** 화면에서 만듭니다 — [쿠폰](07-settings.md#set-coupons)을 보세요.
 <a id="sales-confirm"></a>
 ## 오더 확정
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -355,7 +355,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-release"></a>
 ## 창고로 보내기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -384,7 +384,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-undo"></a>
 ## 오더 되돌리기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -429,7 +429,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-divide-merge"></a>
 ## 오더 나누기 · 합치기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **나누기(Divide) — 매니저 이상**
@@ -538,7 +538,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-break-combo"></a>
 ## 콤보를 낱개로 풀기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: manager, office -->
 
 **무엇인가**
@@ -593,7 +593,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-charges"></a>
 ## 운임과 그 밖의 비용
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -631,7 +631,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -699,7 +699,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-take-off"></a>
 ## 팩된 오더에서 물건 빼기(Take off)
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -740,7 +740,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-change-ship-to"></a>
 ## 팩된 오더의 배송지 바꾸기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -779,7 +779,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -813,7 +813,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -968,7 +968,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-payments"></a>
 ## 고객 결제와 선수금
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -1264,7 +1264,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1355,7 +1355,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-web-order-changes"></a>
 ## 웹 오더 고치기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
 <!-- who: office, sales -->
 
 **무엇인가**
@@ -1388,7 +1388,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-portal-orders"></a>
 ## 고객 포털에서 들어온 오더
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -1532,7 +1532,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-doc.js · doc v7a -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -1574,7 +1574,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-statuses"></a>
 ## 상태의 뜻
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: all -->
 
 **상태 — 배지와 필터**
@@ -1606,6 +1606,8 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 **끝나기까지 걸린 날**
 Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 보입니다: **same day**(초록) · 1~3 일(호박색) · 3 일 넘음(빨강)
+아직 끝나지 않은 오더(Fulfilled · Cancelled 가 아닌 것)에는 대신 며칠째 열려 있는지가 같은 색으로 보입니다 — **open today** · **open 2d** 등. 마우스를 올리면 오더를 만든 시각이 나옵니다. 쪼개져 나온 오더(예: 백오더)는 쪼개진 날부터 셉니다.
+가장 오래 기다린 오더부터 보려면 상태 거르기 옆에서 **Oldest first** 를 고릅니다(보통은 **Newest first**). **Clear** 를 누르면 **Newest first** 로 돌아갑니다.
 
 **수량 합계**
 - 오더의 **Lines** 머리에 줄 수와 **Qty** 합이 보입니다. 세트 줄(×N)이 있으면 낱개 합이 뒤에 붙습니다: "Set lines (×N) counted in single units"(세트 줄을 낱개로 셈). 나간 뒤에는 **Out** 도 보입니다. 콤보 구성품은 두 번 세지 않습니다 — 콤보 줄이 세트 수를 셉니다.
@@ -1617,7 +1619,7 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 
 <a id="sales-csv"></a>
 ## CSV 내려받기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **무엇인가**

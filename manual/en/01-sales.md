@@ -85,7 +85,7 @@ Some customers order with their own item codes. Their detail then has an **Item 
 
 <a id="sales-new-order"></a>
 ## Start a new sales order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -122,7 +122,7 @@ When a customer orders by phone, by email or in person.
 
 <a id="sales-add-lines"></a>
 ## Add lines
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -177,7 +177,7 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 
 <a id="sales-paste-customer-order"></a>
 ## Paste a customer's order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -204,7 +204,7 @@ A customer that orders with its own item codes has a code list (see **Item codes
 
 <a id="sales-discounts-deals"></a>
 ## Discounts, deals and surcharges
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -240,7 +240,7 @@ A surcharge (for example a US tariff) is charged per unit on top of the price an
 
 <a id="sales-price-list"></a>
 ## A customer's price list on orders
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -275,7 +275,7 @@ Use it when a draft already has lines with prices or discounts typed by hand, or
 
 <a id="sales-coupons"></a>
 ## Use a coupon
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -308,7 +308,7 @@ A coupon is a code that gives an order discount. Each coupon belongs to one cust
 - Coupons are made on the **Discount Rules** screen — see [Coupons](07-settings.md#set-coupons).
 <a id="sales-confirm"></a>
 ## Confirm an order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -355,7 +355,7 @@ SO-99001 for Customer A asks for 30 of product X. The warehouse has 18 free.
 
 <a id="sales-release"></a>
 ## Send an order to the warehouse
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -384,7 +384,7 @@ A hold releases the order's reserved stock for other orders and keeps the order 
 
 <a id="sales-undo"></a>
 ## Take an order back
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -429,7 +429,7 @@ Press **More ▾** › **Reopen as draft**. "Reserved stock is released."
 
 <a id="sales-divide-merge"></a>
 ## Divide or merge orders
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales, office -->
 
 **Divide — Managers and above**
@@ -538,7 +538,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 
 <a id="sales-break-combo"></a>
 ## Break a combo into items
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: manager, office -->
 
 **What it is**
@@ -593,7 +593,7 @@ It works on a draft or a confirmed order (backorder orders too), before **Releas
 
 <a id="sales-charges"></a>
 ## Shipping fees and other charges
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -631,7 +631,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -699,7 +699,7 @@ Press **Take off…** first — see [Take items off a packed order](#sales-take-
 
 <a id="sales-take-off"></a>
 ## Take items off a packed order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -740,7 +740,7 @@ Only on a **Finalized** order. Before the warehouse starts (**Confirmed**), chan
 
 <a id="sales-change-ship-to"></a>
 ## Change the ship-to of a packed order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -779,7 +779,7 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -813,7 +813,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: office -->
 
 **What it is**
@@ -968,7 +968,7 @@ Deposits and money on account that attached themselves when the invoice was issu
 
 <a id="sales-payments"></a>
 ## Customer payments and deposits
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -1264,7 +1264,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1355,7 +1355,7 @@ A web order's sales order has the tag **Shopify** and a card with the Shopify de
 
 <a id="sales-web-order-changes"></a>
 ## Changing a web order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
 <!-- who: office, sales -->
 
 **What it is**
@@ -1388,7 +1388,7 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-portal-orders"></a>
 ## Orders from the customer portal
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -1532,7 +1532,7 @@ IMS emails the applicant when you approve or reject — from ims@asung.ca; repli
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-doc.js · doc v7a -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -1574,7 +1574,7 @@ Cancelling sends the customer nothing. To tell them:
 
 <a id="sales-statuses"></a>
 ## What each status means
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
 <!-- who: all -->
 
 **Status — badge and filter**
@@ -1606,6 +1606,8 @@ Other filters: **Open** — the default, at the top: everything not finished, le
 
 **Days to fulfil**
 A fulfilled order shows how long it took from the day it was made to the day it was fulfilled: **same day** (green), 1 to 3 days (amber), more than 3 days (red).
+An order that is not finished yet (not fulfilled or cancelled) shows how long it has been open instead — **open today**, **open 2d** and so on — with the same colours. Point at it to see when the order was made. A split-off order (for example a backorder) counts from the day it was split off.
+To see the orders that have waited longest first, choose **Oldest first** next to the status filter (**Newest first** is the usual order). **Clear** puts it back to **Newest first**.
 
 **Quantity totals**
 - On an order, the **Lines** heading shows the number of lines and the **Qty** total. When there are set lines (×N), the total in single units follows: "Set lines (×N) counted in single units". After shipping it also shows **Out**. Combo parts are not counted twice — the combo line counts the sets.
@@ -1617,7 +1619,7 @@ At the bottom of an order, press **Show history**: who confirmed, moved, split, 
 
 <a id="sales-csv"></a>
 ## CSV downloads
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **What it is**
