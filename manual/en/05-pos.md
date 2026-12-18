@@ -5,7 +5,7 @@
 
 <a id="pos-start"></a>
 ## Start the POS
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 ; ims-auth.js · BUILD nav v19 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: sales -->
 
 **What it is**
@@ -31,7 +31,7 @@ Everyone who works on sales orders. There is no extra key for the POS. Only one 
 
 <a id="pos-sale"></a>
 ## Ring up a sale
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -66,7 +66,7 @@ IMS does not sell without a customer account. Make the account first: press **IM
 
 <a id="pos-prices"></a>
 ## Prices, discounts and coupons
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -97,7 +97,7 @@ The **COUPON** box shows only when the customer has a coupon they can use, or a 
 
 <a id="pos-bgrade"></a>
 ## Sell B-grade
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -121,7 +121,7 @@ The item now shows "B-grade · bin … · Final sale — no return, no refund".
 
 <a id="pos-final-sale"></a>
 ## Sell final-sale items (no barcode)
-<!-- screen: pos.html · BUILD 2026-11-14 · pos svc v1 ; so.html · BUILD 2026-11-14 · so svc v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -144,7 +144,7 @@ On a counter order in **Sales**, use **Final sale item** in the same way.
 
 <a id="pos-pay"></a>
 ## Take the payment
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -183,7 +183,7 @@ Use it when a payment was recorded wrong — the wrong amount, the wrong method,
 
 <a id="pos-finish"></a>
 ## Finish and print the invoice
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 ; ims-doc.js -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-doc.js -->
 <!-- who: sales -->
 
 **What it is**
@@ -200,6 +200,8 @@ Use it when a payment was recorded wrong — the wrong amount, the wrong method,
 **Good to know**
 - "Finish hands the goods over and issues the invoice now. It does not stop you if something is still owed — that stays on the invoice." The rest is paid on the customer's payment term.
 - The invoice is the customer's paper. There is no separate till slip.
+- A credit that is waiting to go back to the customer's card through Shopify is not used at the counter: "⚠ Credit … is not used here — it goes back to the customer's card through Shopify."
+- The amounts in the **Finish** window are worked out the same way as the real invoice — what you see there is what the invoice will say.
 - If more goes out than the books show, Finish still goes; the [Action Centre](06-action-centre.md#action-sold-short) shows it.
 
 **Watch out**
@@ -207,7 +209,7 @@ Use it when a payment was recorded wrong — the wrong amount, the wrong method,
 
 <a id="pos-park"></a>
 ## Park a sale and pick it up again
-<!-- screen: pos.html · BUILD 2026-11-10 · pos fs v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -243,7 +245,7 @@ A confirmed sale, or a sale that was confirmed once and reopened, is cancelled �
 
 <a id="pos-statuses"></a>
 ## What each status means
-<!-- screen: pos.html · BUILD 2026-11-10 · pos fs v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: all -->
 
 The sale number at the top shows its status, for example "SO-99001 · draft".

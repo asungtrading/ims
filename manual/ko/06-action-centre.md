@@ -5,11 +5,11 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2026-11-16 · ml v1.8 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
-**Action Centre** 는 매니저가 볼 것을 모읍니다: 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
+**Action Centre** 는 매니저가 볼 것을 모읍니다: 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업, 고객 포털 주문, 정리할 Shopify 계정. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
 
 **누가**
 판매 오더를 다루는 사람은 모두 엽니다. 매니저 이상: **Sold without stock** 의 **Mark checked…**
@@ -32,12 +32,14 @@
 - [New customers to review](#action-new-customers)(확인할 새 고객)
 - [Pickups not scheduled](#action-pickups)(잡히지 않은 픽업)
 - [My tasks](#action-my-tasks)(내 할 일)
+- [Portal orders](#action-portal-orders)(포털 주문)
+- [Shopify accounts to sort](#action-shopify-accounts)(정리할 Shopify 계정)
 
-<!-- SCREENSHOT: action-start-1 · 탭 다섯과 배지가 있는 Action Centre -->
+<!-- SCREENSHOT: action-start-1 · 탭과 배지가 있는 Action Centre -->
 
 <a id="action-sold-short"></a>
 ## Sold without stock(재고 없이 나감)
-<!-- screen: manager-list.html · BUILD 2026-10-25 · ml v1.3 ; 2026-11-11 · ml v1.6 (Count & check) -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; 2026-11-11 · ml v1.6 (Count & check) -->
 <!-- who: manager -->
 
 **여기 뜨는 것**
@@ -72,7 +74,7 @@
 
 <a id="action-unpaid"></a>
 ## Unpaid at hand-over(건넸는데 덜 받음)
-<!-- screen: manager-list.html · BUILD 2026-11-03 · ml v1.4 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, accounting -->
 
 **여기 뜨는 것**
@@ -90,7 +92,7 @@
 
 <a id="action-pos"></a>
 ## POS not finished(끝내지 않은 POS)
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **여기 뜨는 것**
@@ -109,7 +111,7 @@
 
 <a id="action-counter"></a>
 ## Counter orders(counter 오더)
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager -->
 
 **여기 뜨는 것**
@@ -126,7 +128,7 @@
 
 <a id="action-new-customers"></a>
 ## New customers to review(확인할 새 고객)
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager -->
 
 **여기 뜨는 것**
@@ -148,7 +150,7 @@ IMS 에서 만들었고 매니저가 아직 확인하지 않은 고객입니다.
 
 <a id="action-pickups"></a>
 ## Pickups not scheduled(잡히지 않은 픽업)
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **여기 뜨는 것**
@@ -172,7 +174,7 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 
 <a id="action-my-tasks"></a>
 ## My tasks(내 할 일)
-<!-- screen: manager-list.html · BUILD 2026-11-30 · ml v1.10 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: manager, sales -->
 
 **여기 나오는 것**
@@ -194,6 +196,38 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 
 <!-- SCREENSHOT: action-my-tasks-1 · 지난 줄과 Done 단추가 있는 My tasks -->
 <!-- SCREENSHOT: action-my-tasks-2 · Task 위에 Got it 단추가 있는 읽을 공지 -->
+
+<a id="action-portal-orders"></a>
+## Portal orders(포털 주문)
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- who: manager, sales, office -->
+
+**여기 나오는 것**
+손님이 고객 포털에서 낸 주문 가운데 아직 직원을 기다리는 것. 하나하나가 draft 세일즈 오더입니다. 줄마다 **Placed**(낸 시각 · 포털 계정) · **Customer**("bill to …") · **Order**(오더와 상태) · **Lines**(줄 수 · 낼 때 모자랐던 **short** 수) · **Your PO number** · **Note** · **Emails** 가 나옵니다. **merged** 는 다른 오더와 합쳐졌다는 뜻입니다.
+
+**어떻게**
+1. **Open**(또는 오더 번호)을 눌러 세일즈 오더를 엽니다.
+2. 거기서 줄 · 가격 · 재고를 보고, 바꿀 것은 손님과 정한 뒤 **Confirm**(manager) 하거나 **Decline…** 합니다 — [고객 포털에서 들어온 오더](01-sales.md#sales-portal-orders).
+
+**알아 둘 것**
+- 탭의 빨간 숫자는 기다리는 포털 주문 수입니다. 브랜치를 고르면 그 브랜치 오더만 보입니다.
+- **Emails** 는 **sent**(보냄) 또는 메일이 나가지 못했을 때 빨간 꼬리표입니다 — 손님에게 연락합니다. 목록 아래 **Emails that could not be sent — last 7 days** 에는 이미 기다림에서 빠진 오더의 메일 문제도 나옵니다.
+- "No portal orders waiting." 은 할 일이 없다는 뜻입니다.
+
+<a id="action-shopify-accounts"></a>
+## Shopify accounts to sort(정리할 Shopify 계정)
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
+<!-- who: manager, sales -->
+
+**여기 나오는 것**
+Shopify 회사 동기화가 건너뛴 계정 · 손님 수를 까닭별로 — **To sort**(정리할 것) · **Set aside**(제쳐 둠) · **Left out by rule**(규칙으로 뺌). 탭의 빨간 숫자는 아직 정리할 수입니다. 이 수를 볼 수 있는 사람에게만 탭이 보입니다.
+
+**어떻게**
+정리는 **Sales ▾** › **Shopify Accounts** 에서 합니다 — 탭 아래쪽 링크를 누릅니다([Shopify Accounts](01-sales.md#sales-shopify-accounts)).
+
+**알아 둘 것**
+- 숫자는 모든 브랜치의 합입니다 — Shopify 계정에는 브랜치가 없습니다.
+- "Nothing skipped." 는 정리할 것이 없다는 뜻입니다.
 
 <a id="action-health"></a>
 ## Health(상태 점검)
@@ -231,4 +265,4 @@ Health 는 Action Centre 와 다릅니다: Action Centre 는 다 제대로 돌�
 
 <!-- SCREENSHOT: action-health-1 · 감시 줄 · 수 셋 · 펼친 빨간 줄이 있는 Health -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134 -->
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134, 1822, 1977, 1995 -->

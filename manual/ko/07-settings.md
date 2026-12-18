@@ -5,11 +5,11 @@
 
 <a id="set-start"></a>
 ## Settings 에 있는 것
-<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-12-09 · set v22 · dk1 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: manager, admin -->
 
 **무엇인가**
-**Settings ▾** 에는 IMS 의 다른 곳이 쓰는 목록과 스위치가 있습니다: 직원 · 브랜드 · bin · bin 동선 · 운송사 · 창고 · 딜 · 문서 양식 · 운임 견적 · QuickBooks 연결. 웹 가게는 **Integrations ▾** › **Shopify Stores** 에 있습니다. 대부분은 보기만 하고, 몇 사람만 바꿉니다.
+**Settings ▾** 에는 IMS 의 다른 곳이 쓰는 목록과 스위치가 있습니다: 직원 · 고객 포털 계정 · 브랜드 · bin · bin 동선 · 운송사 · 창고 · 딜 · 문서 양식 · 운임 견적 · QuickBooks 연결. 웹 가게는 **Integrations ▾** › **Shopify Stores** 에 있습니다. 대부분은 보기만 하고, 몇 사람만 바꿉니다.
 
 **누가 무엇을 바꾸나**
 
@@ -22,6 +22,7 @@
 | **Settings** — QuickBooks | `master` 권한 | admin 만 |
 | **Surcharge Groups** | `master` 권한 | admin 만 |
 | **Staff** | `staff` 권한 | `staff` 권한 write · 나보다 낮은 역할의 사람만 |
+| **Customer Portal** | `master` 권한 | `master` 권한 write |
 | **Discount Rules** | `master` 권한 | `master` 권한 write |
 | **Price Lists** | `master` 권한(`sales` 권한은 고객의 **Price list** 링크로) | `master` 권한 write |
 | **Settings** — QuickBooks matching(Supplier invoice lines 포함) | `master` 권한과 QuickBooks 권한(`qbo`) | QuickBooks 권한 write — 거기 **Rounding limit** 은 `master` 권한 write |
@@ -31,7 +32,7 @@
 권한 자체는 [역할과 권한](00-getting-started.md#start-roles-keys)을 봅니다.
 
 **절**
-- [직원](#set-staff)
+- [직원](#set-staff) · [고객 포털 계정](#set-customer-portal)
 - [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](#set-master) · [Bin route(bin 동선)](#set-bin-route)
 - [운임 견적](#set-shipping-quotes) · [운송사 픽업](#set-carrier-pickups)
 - [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons) · [가격표](#set-price-lists)
@@ -86,9 +87,48 @@
 
 <!-- SCREENSHOT: set-staff-1 · Role · Access · Location 이 보이는 Staff 의 한 사람 -->
 
+<a id="set-customer-portal"></a>
+## 고객 포털 계정(Customer Portal)
+<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- who: manager, admin -->
+
+**무엇인가**
+**Settings ▾** › **Customer Portal** 에는 고객 포털 계정이 있습니다. "A portal account lets a customer sign in … and see its own sales, orders, reorder ideas and price list."(포털 계정이 있으면 손님이 로그인해 자기 매출 · 주문 · 재주문 추천 · 가격표를 본다) 계정 하나가 여러 손님 — 본사와 그 매장들 — 을 덮을 수 있습니다. 포털의 가격은 매장마다 자기 것입니다: 가격 등급 · 손님 할인 · 딜, 세일즈 오더와 같습니다. 손님은 거기서 주문도 낼 수 있습니다([고객 포털에서 들어온 오더](01-sales.md#sales-portal-orders)).
+
+**누가**
+`master` 권한(Settings)이 있는 직원만 — "Only staff with the Settings permission can use this page." 보기면 목록만 보고, 쓰기면 계정을 만들고 고칩니다.
+
+**목록**
+줄마다 **Login ID**(로그인 아이디) · **Name**(이름 · 메모) · **Stores**(매장 · 기본 매장) · **Status** · **Last sign-in**(마지막 로그인) · **Open sessions**(열린 세션 수). 상태 칩: **Temporary password**(손님이 아직 자기 비밀번호를 정하지 않음) · **Locked**(비밀번호를 너무 많이 틀림) · **Switched off**(꺼짐) · **Inactive store**(고른 손님이 IMS 에서 꺼짐) · **OK**. **Search login, name or store** 로 좁히고, 꺼진 계정은 **Show switched off** 를 체크하면 보입니다.
+
+**어떻게 — 계정 만들기**
+1. **New account** 를 누릅니다.
+2. **Login ID** — "The customer types this to sign in (not case sensitive). It cannot be changed later."(손님이 로그인 때 치는 것 · 대소문자 구분 없음 · 나중에 못 바꾼다) 영문 · 숫자 · 점 · 대시 · 밑줄.
+3. **Display name** — 손님이 보는 상호.
+4. **Customers** — 손님을 찾아(2 글자 이상) **Add**, 또는 **Add with its stores** 로 그 손님과 아래 매장 전부를 넣습니다. **Picked** 에 계정에 든 것이 보이고 **Remove** 로 뺍니다. **default** 표시 매장이 포털이 먼저 여는 매장입니다.
+5. **Note** 는 직원만 봅니다. **Create account** 를 누릅니다.
+6. IMS 가 **Temporary password — shown only now**(임시 비밀번호 — 지금만 보임)를 보여 줍니다. "Send it to the customer with the sign-in link; the portal asks them to set their own."(로그인 링크와 함께 손님에게 보낸다 · 포털이 자기 비밀번호를 정하게 한다) **Copy password** · **Copy link** · **Copy link + login + password** 로 복사합니다. 비밀번호는 다시 볼 수 없습니다 — 잃어버리면 초기화합니다.
+- "Prices for the new stores are prepared within about 10 minutes — until then the Price List tab says it is being prepared."(새 매장의 가격은 10 분쯤 안에 준비된다)
+
+**어떻게 — 계정 돌보기**
+- **✎** — 이름 · 매장 · 메모 고치기. 로그인 아이디는 못 바꿉니다.
+- **Reset password** — 손님이 비밀번호를 잊었을 때. 새 임시 비밀번호가 나오고, 지금 비밀번호는 바로 막히며 이 계정의 열린 포털 세션이 모두 끝납니다. 새 비밀번호를 위처럼 보냅니다.
+- **Unlock**(**Locked** 계정에만) — "The customer can sign in again with their current password."(지금 비밀번호로 다시 로그인할 수 있다)
+- **Switch off** — "The customer can no longer sign in and every open portal session of this account ends. Nothing is deleted — switching it back on restores the account as it was."(로그인이 막히고 세션이 끝난다 · 지우는 것은 없다 · 다시 켜면 그대로) **Switch on** 으로 되살립니다.
+- **Copy link** — 이 계정의 로그인 링크를 복사합니다.
+
+**손님으로 보기(View as customer)**
+- **View as customer** 는 그 계정으로 포털을 새 탭에 엽니다(비밀번호 없이) — "read only, 60 minutes, recorded below"(읽기만 · 60 분 · 아래에 기록). 손님이 무엇을 보는지 확인할 때 씁니다. 손님 비밀번호를 건드리지 않고, 이 상태로는 주문을 낼 수 없습니다.
+- 브라우저가 새 탭을 막으면 IMS 가 **Open the portal** 링크를 보여 줍니다.
+- 맨 아래 **Staff views** 에 "Who opened a portal account as the customer — newest first"(누가 손님으로 열었나 · 최근 먼저)가 나옵니다: **Opened** · **Account** · **Staff** · **Ends**.
+
+**알아 둘 것**
+- **Customers** 의 손님 상세에 **Customer portal** 줄(master 권한)이 있습니다 — 그 손님이 든 포털 계정. 누르면 이 화면이 그 계정으로 찾아진 채 열립니다.
+- 비밀번호를 초기화하거나 계정을 끄면 그 계정의 직원 보기도 끝납니다.
+
 <a id="set-master"></a>
 ## 목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -171,7 +211,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-bin-route"></a>
 ## Bin route(bin 동선)
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -200,7 +240,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-shipping-quotes"></a>
 ## 운임 견적(Shipping quotes)
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -229,7 +269,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-carrier-pickups"></a>
 ## 운송사 픽업(Carrier pickups)
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -258,7 +298,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-deals"></a>
 ## 할인 규칙과 딜
-<!-- screen: discount-rules.html · BUILD dr v4 ; ims-export.js · export v2 -->
+<!-- screen: discount-rules.html · BUILD dr v6a · dk1 ; ims-export.js · export v2 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -268,8 +308,9 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 `master` 권한이 있으면 딜을 봅니다. `master` 권한 write 이면 만들고 바꿉니다.
 
 **어떻게 — 딜 찾기**
-1. **Live (on · not ended)**(켜져 있고 끝나지 않음) · **Off or ended**(꺼졌거나 끝남) · **All**, 그리고 **Line discounts** · **Order discounts** 를 고릅니다.
-2. **Search deal name** 에 적습니다. 딜을 누르면 열립니다.
+1. **Live now**(지금 살아 있음) · **Upcoming (not started)**(아직 시작 전) · **Ended**(끝남) · **Off**(꺼짐) · **All**, 그리고 **All types** · **Line discounts** · **Order discounts** 를 고릅니다.
+2. **Deal name · SKU · product · barcode** 에 적습니다. 딜 이름이면 그 딜이, SKU · 제품 이름 · 바코드면 그 제품에 닿는 모든 딜이 그 줄과 % 와 함께 나옵니다 — 세트는 낱개로 셉니다. 딜을 누르면 열립니다.
+   "These are the rules as written. On an order the biggest of the customer's own discount · a rule · a set discount wins, and a customer with a price list gets that price instead — use Price check for one customer."(적힌 규칙 그대로다 · 오더에서는 손님 할인 · 규칙 · 세트 할인 중 가장 큰 것이 이기고, 가격표가 있는 손님은 그 가격 — 한 손님은 Price check 로)
 3. **Price check…** 는 한 고객이 한 제품에 낼 값을 보입니다: **Customer** · **Product** · **Quantity** · **Order date** 를 고르고 **Check**. "Line discounts only — the biggest one wins."(라인 할인만 — 가장 큰 것이 이긴다)
 
 **어떻게 — 라인 할인 만들기**
@@ -303,6 +344,12 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 - 딜은 지울 수 없습니다. 끕니다.
 - 딜의 **Products** 목록에서 세트는 접혀 있습니다. **▸ sets** 를 누르면 보입니다: "Sets get the same deal as their single (a set line counts its singles)"(세트는 낱개와 같은 딜을 받는다 · 세트 줄은 낱개로 센다)
 
+**asung.ca 의 SALE 리본**
+라인 할인은 asung.ca 의 그 제품에 **SALE** 리본을 띄울 수 있습니다. **Edit** 의 **Website (asung.ca)** 상자:
+- **SALE ribbon on** — "Puts this deal's products in the IMS Sale collection — the SALE ribbon on asung.ca. Only deals for every Wholesale customer with a plain (no minimum) line show it."(딜 제품을 IMS Sale 컬렉션에 넣는다 = asung.ca 의 SALE 리본 · 모든 Wholesale 손님 대상이고 최소 수량 없는 줄이 있는 딜만) 웹에 안 띄우려면 체크를 뺍니다.
+- **Show end date as** — "What customers see in “Sale ends”. Leave empty to use To. Prices still follow From – To."(손님이 보는 「Sale ends」 날짜 · 비우면 To · 가격은 그대로 From – To 를 따른다)
+- 목록의 **Website SALE** 칸은 리본이 켜져 있으면 **SALE**. **—** 에 마우스를 올리면 까닭이 나옵니다 — 예: "Order discounts never show on the website"(오더 할인은 웹에 안 나감) · "Coupon deals never show on the website"(쿠폰 딜도) · "Only quantity or case lines — one unit is not cheaper, so no ribbon"(수량 · 케이스 줄만) · "Limited to some customers or a branch — no ribbon"(일부 손님 · 브랜치 한정) · "Not for the Wholesale price tier — no ribbon" · "Not in its dates today"(오늘이 기간 밖).
+
 **딜 내보내기**
 - 넓은 목록의 **↓ Export rules…** 는 "one row for each discount line of the deals on this list now"(지금 목록에 있는 딜의 할인 줄마다 한 줄), **↓ Export products…** 는 "one row for each active product the deals on this list reach today"(그 딜이 오늘 닿는 켜진 제품마다 한 줄)입니다. 둘 다 지금 걸어 둔 거르기를 따릅니다.
 - 딜 하나에서 **↓ Rule CSV…** 는 그 딜을 적힌 그대로, **↓ Products CSV…** 는 오늘 닿는 켜진 제품 전부를 받습니다(라인 할인만).
@@ -315,7 +362,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-coupons"></a>
 ## 쿠폰
-<!-- screen: discount-rules.html · BUILD dr v4 -->
+<!-- screen: discount-rules.html · BUILD dr v6a · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -344,7 +391,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-price-lists"></a>
 ## 가격표(Price lists)
-<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-11-26 · cs pl v1 ; ims-auth.js · BUILD nav v29 -->
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -496,19 +543,19 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-mail"></a>
 ## 백오더 메일(Backorder emails)
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin -->
 
 **무엇인가**
 **Settings** › **Backorder emails** 는 백오더 물건이 들어왔다고 고객에게 알리는 메일을 다룹니다.
 
 **누가**
-칸마다 누가 바꿀 수 있는지 보입니다: "Only an admin can change this." 또는 "Only a manager with the master permission can change this." 칸마다 마지막으로 바꾼 사람도 보입니다.
+칸마다 누가 바꿀 수 있는지 보입니다: "Only an admin can change this." 또는 "Only staff with master rights can change this." 칸마다 마지막으로 바꾼 사람도 보입니다.
 
 **어떻게**
 1. **Emails** — **Turn on** · **Turn off**. 켜짐: "Runs start on the scheduled mornings and emails go out."(정한 아침마다 돌고 메일이 나간다) 꺼짐: "Emails that are already waiting stay waiting until this is on."(기다리는 메일은 켤 때까지 기다린다)
 2. **Customer mail is live** — **Live**: "This database sends real customer mail."(실제 고객에게 메일을 보낸다) **Not live**: "every email must go to the Test mode address below (an @asung.ca address)."(모든 메일이 아래 Test mode 주소로 가야 한다 · @asung.ca 주소) **Make live** · **Make not live** 로 바꿉니다.
-3. **Test mode — send every email to** — "every email — invoices, credit notes, orders and backorder emails — goes to it instead of the customer, and the customer's address goes in the subject."(인보이스 · 크레딧 노트 · 오더 · 백오더 메일 모두 고객 대신 이 주소로 · 고객 주소는 제목에) 실제 고객에게 보내려면 비웁니다. "It can be empty only while customer mail is live."(Customer mail 이 Live 일 때만 비울 수 있다)
+3. **Test mode — send every email to** — "every email — invoices, credit notes, orders and backorder emails — goes to it instead of the customer, and the customer's address goes in the subject."(인보이스 · 크레딧 노트 · 오더 · 백오더 메일 모두 고객 대신 이 주소로 · 고객 주소는 제목에) 실제 고객에게 보내려면 비웁니다. "It can be empty only while customer mail is live; while not live it must be an @asung.ca address."(Customer mail 이 Live 일 때만 비울 수 있다)
 4. **Sent from** — 고객이 보는 보낸 주소. 회사 메일함에 "Send mail as" 주소로 설정돼 있어야 합니다.
 5. **Sender name** · **Replies go to**("Empty = replies go to the "sent from" address" — 비면 답장은 보낸 주소로)
 6. **Schedule** — 브랜치마다 **Send for this branch** 와 요일 · 시각 · 시간대를 고르고 **Save schedule** 을 누릅니다.
@@ -520,7 +567,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-drive"></a>
 ## Google Drive
-<!-- screen: settings.html · BUILD 2026-11-12 · set v18a -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -598,7 +645,7 @@ admin 만 바꿉니다. 다른 사람에게는 "Only an admin can change this." 
 
 <a id="set-qbo-connect"></a>
 ## QuickBooks — 연결
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin, accounting -->
 
 **관리자 · 회계 담당용.** 대부분의 직원은 이 페이지를 쓸 일이 없습니다.
@@ -630,7 +677,7 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-qbo-matching"></a>
 ## QuickBooks matching(짝짓기)
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: accounting, admin -->
 
 **관리자 · 회계 담당용.**
@@ -680,7 +727,7 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — 공급처 인보이스 줄
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: accounting, admin -->
 
 **무엇인가**
@@ -734,4 +781,4 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134, 1557, 1558, 1559, 1824, 1825, 1838, 1839, 1848 -->

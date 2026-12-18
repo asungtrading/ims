@@ -69,6 +69,7 @@
 - Action Centre 열기 → [Action Centre 란](06-action-centre.md#action-start)
 - 끝내지 않은 POS 판매 찾기 → [POS not finished(끝내지 않은 POS)](06-action-centre.md#action-pos)
 - 아직 잡히지 않은 Freightcom 픽업 찾기 → [Pickups not scheduled(잡히지 않은 픽업)](06-action-centre.md#action-pickups)
+- 손님이 포털에서 낸 주문 보기 → [Portal orders(포털 주문)](06-action-centre.md#action-portal-orders)
 
 **권한**: `sales` 권한([역할과 권한](00-getting-started.md#start-roles-keys))
 
@@ -256,10 +257,13 @@
 - counter 오더 훑어보기 → [Counter orders(counter 오더)](06-action-centre.md#action-counter)
 - 새 고객 확인 → [New customers to review(확인할 새 고객)](06-action-centre.md#action-new-customers)
 - 아직 잡히지 않은 Freightcom 픽업 찾기 → [Pickups not scheduled(잡히지 않은 픽업)](06-action-centre.md#action-pickups)
+- 손님이 포털에서 낸 주문 보기 → [Portal orders(포털 주문)](06-action-centre.md#action-portal-orders)
+- 회사 동기화가 건너뛴 Shopify 계정 정리 → [Shopify accounts to sort(정리할 Shopify 계정)](06-action-centre.md#action-shopify-accounts)
 
 ### 설정
 - Settings 에서 누가 무엇을 바꾸나 보기 → [Settings 에 있는 것](07-settings.md#set-start)
 - 직원 더하기 · 고치기 → [직원(Staff)](07-settings.md#set-staff)
+- 고객 포털 계정 만들기 · 돌보기 → [고객 포털 계정](07-settings.md#set-customer-portal)
 - 목록 관리: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스 → [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](07-settings.md#set-master)
 - bin 을 걷는 순서 정하기 → [Bin route(bin 동선)](07-settings.md#set-bin-route)
 - Freightcom 견적에 붙는 고객 마크업 정하기 → [운임 견적(Shipping quotes)](07-settings.md#set-shipping-quotes)
@@ -282,6 +286,7 @@ admin 은 매니저의 일도 합니다 — [매니저](#role-manager)를 봅니
 ### 설정
 - Settings 에서 누가 무엇을 바꾸나 보기 → [Settings 에 있는 것](07-settings.md#set-start)
 - Staff 에서 누구든 더하기 · 고치기 → [직원(Staff)](07-settings.md#set-staff)
+- 고객 포털 계정 만들기 · 돌보기 → [고객 포털 계정](07-settings.md#set-customer-portal)
 - Surcharge 그룹 만들기 · 고치기 → [Surcharge 그룹](07-settings.md#set-surcharge)
 - 회사 정보 · 문서 양식 정하기 → [문서](07-settings.md#set-documents)
 - 백오더 메일 설정 → [백오더 메일(Backorder emails)](07-settings.md#set-mail)

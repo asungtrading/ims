@@ -19,7 +19,7 @@
 2. **Active only**(활성만)는 처음에 체크돼 있습니다. 꺼진 고객도 보려면 체크를 풉니다.
 3. **New — not reviewed** 를 체크하면 매니저가 아직 확인하지 않은 새 고객만 보입니다. [Action Centre](06-action-centre.md#action-new-customers) 에도 나옵니다.
 4. 받을 돈이 큰 고객부터 보려면 **Sort** 를 고릅니다: **Open A/R — largest first**(받을 돈 큰 순) · **Overdue — latest first**(가장 오래 늦은 순) · **Credit / on account — largest first**(크레딧 · 받아 둔 돈 큰 순). 열 제목을 눌러도 됩니다. 이 정렬은 그 칸에 값이 있는 고객만 보여 줍니다.
-5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Shopify**, **Other store**(다른 숍), **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
+5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Shopify**, **Other store**(다른 숍), **Customer portal**(master 권한만 — 그 손님의 포털 계정 · [고객 포털 계정](07-settings.md#set-customer-portal) 으로 이어짐), **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
 
 넓은 목록의 **↓ Export…** 는 필터에 맞는 고객을 내가 고른 칸으로 내려받습니다 — [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -85,7 +85,7 @@
 
 <a id="sales-new-order"></a>
 ## 새 판매 오더
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -122,7 +122,7 @@
 
 <a id="sales-add-lines"></a>
 ## 라인 넣기
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -177,7 +177,7 @@
 
 <a id="sales-paste-customer-order"></a>
 ## 고객 오더 붙여 넣기
-<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -204,7 +204,7 @@
 
 <a id="sales-discounts-deals"></a>
 ## 할인 · 딜 · 추가 요금
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -240,7 +240,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 
 <a id="sales-price-list"></a>
 ## 오더의 고객 가격표
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -275,7 +275,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 
 <a id="sales-coupons"></a>
 ## 쿠폰 쓰기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -308,7 +308,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 쿠폰은 **Discount Rules** 화면에서 만듭니다 — [쿠폰](07-settings.md#set-coupons)을 보세요.
 <a id="sales-confirm"></a>
 ## 오더 확정
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -355,7 +355,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-release"></a>
 ## 창고로 보내기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -384,7 +384,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-undo"></a>
 ## 오더 되돌리기
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -429,7 +429,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-divide-merge"></a>
 ## 오더 나누기 · 합치기
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **나누기(Divide) — 매니저 이상**
@@ -537,7 +537,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-break-combo"></a>
 ## 콤보를 낱개로 풀기
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: manager, office -->
 
 **무엇인가**
@@ -592,7 +592,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-charges"></a>
 ## 운임과 그 밖의 비용
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -630,7 +630,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -698,7 +698,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-take-off"></a>
 ## 팩된 오더에서 물건 빼기(Take off)
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -739,7 +739,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-change-ship-to"></a>
 ## 팩된 오더의 배송지 바꾸기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -778,7 +778,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -812,7 +812,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -967,7 +967,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-payments"></a>
 ## 고객 결제와 선수금
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -1105,11 +1105,11 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — 인보이스 · 크레딧 노트 보내기
-<!-- screen: qbo-send.html · BUILD 2026-12-15 · qs fx v1 · dk1 -->
+<!-- screen: qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**
-**Integrations ▾** › **QuickBooks**(QuickBooks 권한(`qbo`) — 보기만이면 **Preview** 만 · 보내지 못함)는 북키퍼가 IMS 인보이스와 크레딧 노트를 QuickBooks 로 보내는 곳입니다. "Invoices and credit notes issued in IMS wait here until you send them to QuickBooks."(IMS 에서 발행한 문서는 보낼 때까지 여기서 기다린다) 2026-11-02 부터 발행한 문서가 저절로 여기에 옵니다. 2026-12-16 부터 판매 인보이스 · 크레딧 노트(그 고객 · 품목 · void 포함)는 IMS 가 **5 분마다 저절로** QuickBooks 로 보냅니다 — **Send** 를 누르지 않아도 됩니다. 결제와 크레딧 붙임도 저절로 나갑니다(아래). **공급처 문서**(bill · 공급처 크레딧 · 공급처 결제)는 여전히 누군가 **Send** 를 눌러야 나갑니다.
+**Integrations ▾** › **QuickBooks**(QuickBooks 권한(`qbo`) — 보기만이면 **Preview** 만 · 보내지 못함)는 북키퍼가 IMS 인보이스와 크레딧 노트를 QuickBooks 로 보내는 곳입니다. "Invoices and credit notes issued in IMS go to QuickBooks on their own every 5 minutes. Supplier documents (bills, vendor credits, bill payments) still wait here until you send them."(IMS 인보이스 · 크레딧 노트는 5 분마다 저절로 나가고, 공급처 문서는 보낼 때까지 여기서 기다린다) 2026-11-02 부터 발행한 문서가 저절로 여기에 옵니다. 2026-12-16 부터 판매 인보이스 · 크레딧 노트(그 고객 · 품목 · void 포함)는 IMS 가 **5 분마다 저절로** QuickBooks 로 보냅니다 — **Send** 를 누르지 않아도 됩니다. 결제와 크레딧 붙임도 저절로 나갑니다(아래). **공급처 문서**(bill · 공급처 크레딧 · 공급처 결제)는 여전히 누군가 **Send** 를 눌러야 나갑니다.
 먼저 QuickBooks 가 연결되어 있어야 합니다(관리자가 **Settings** › **QuickBooks** 에서).
 
 **하나 보내는 법**
@@ -1199,7 +1199,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-quickbooks-cost"></a>
 ## QuickBooks — 판매 원가(하루 분개)
-<!-- screen: qbo-send.html · BUILD 2026-11-09 · qs cost v1a -->
+<!-- screen: qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -1263,7 +1263,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1354,7 +1354,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-web-order-changes"></a>
 ## 웹 오더 고치기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
 <!-- who: office, sales -->
 
 **무엇인가**
@@ -1385,9 +1385,39 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 - 웹 라인의 Shopify 할인은 그대로 남습니다. 수량을 바꿔도 할인은 같습니다.
 - 카드로 낸 웹 오더의 돈은 크레딧 노트의 **Refund to card (Shopify)…** 로 돌려줍니다 — [크레딧 노트](#sales-credits).
 
+<a id="sales-portal-orders"></a>
+## 고객 포털에서 들어온 오더
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- who: sales, office, manager -->
+
+**무엇인가**
+고객 포털 계정이 있는 도매 손님은 포털에서 직접 주문을 낼 수 있습니다. 포털 주문은 IMS 에 **draft** 세일즈 오더로 들어오고 **From customer portal** 표시가 붙습니다. 그다음은 저절로 되는 것이 없습니다 — 직원이 보고 **Confirm** 하거나 **Decline** 합니다. 포털은 가격을 정하지 않습니다 — 세일즈 오더가 평소처럼 줄 가격을 매깁니다. 포털 주문은 확정되기 전에는 재고를 잡지 않습니다.
+
+**어디서 보나**
+- **Action Centre** › **Portal orders** — 직원을 기다리는 포털 주문 목록(탭에 숫자): 낸 시각과 포털 계정 · 손님("bill to …") · 오더와 상태 · 줄 수와 **short**(모자람) 수 · **Your PO number**(손님 PO 번호) · 손님 **Note** · 메일이 나갔는지. **merged** 꼬리표는 다른 오더와 합쳐졌다는 뜻입니다. **Open** 은 그 세일즈 오더를 엽니다.
+- 세일즈 오더의 **Customer portal** 카드 — 그 오더에 든 포털 주문마다 **Status**(**Waiting for Confirm** 확정 기다림 · **Confirmed** · **Declined / cancelled**) · **Placed** · **Customer** · **Your PO number** · **Note** · **Lines**.
+
+**어떻게 — 포털 주문 확정**
+1. **Action Centre** › **Portal orders** 에서 오더를 엽니다(또는 **Sales Orders** 에서 찾습니다).
+2. 줄 · 가격 · 재고를 봅니다. **Short when placed** 에는 손님이 주문한 순간에 모자랐던 줄이 나옵니다 — **Asked**(주문 수) · **Available then**(그때 가용) · **Short**(모자람). "agree backorder, fewer or a substitute with the customer before Confirm"(확정 전에 백오더 · 줄이기 · 대체품을 손님과 정한다).
+3. 손님과 정한 것이 있으면 다른 draft 처럼 오더를 고칩니다.
+4. 오더를 **Confirm** 합니다(manager 이상 — [오더 확정](#sales-confirm)). 손님에게 "confirmed" 메일이 저절로 갑니다.
+
+**어떻게 — 포털 주문 거절**
+1. 오더 위쪽의 **Decline…** 을 누릅니다(또는 **Customer portal** 카드의 **Decline this portal order…**).
+2. 오더에 포털 주문이 둘 이상이면 "This order holds … portal orders. Which one?" — 하나를 고릅니다.
+3. 창이 무엇이 일어날지 말합니다: 오더에 이 포털 주문만 있으면 "The draft order … is deleted."(draft 오더가 지워진다), 다른 주문이 함께 있거나 더는 포털만의 draft 가 아니면 오더가 "stays as it is"(그대로) — 필요하면 줄을 손으로 뺍니다.
+4. **Reason**(사유 — 필수 · 직원만 봄 · 손님 메일에 없음)을 적고 **Decline** 을 누릅니다. 손님에게 "cancelled" 메일이 갑니다.
+
+**알아 둘 것**
+- 포털 draft 에는 **Delete draft** 가 없습니다 — **Decline…** 을 씁니다. 오더를 Cancel 해도 그 포털 주문이 닫히고 손님에게 메일이 갑니다.
+- 손님이 바꾸거나 취소하고 싶으면 메일이나 전화로 옵니다 — 포털에는 고치는 단추가 없습니다.
+- **Customer "confirmed" email not sent** · **Staff alert not sent** 같은 빨간 꼬리표는 그 메일이 나가지 못했다는 뜻입니다. 손님에게 직접 연락합니다. **Action Centre** › **Portal orders** 아래에 지난 7 일 동안 나가지 못한 메일도 나옵니다.
+- 포털 계정은 **Settings ▾** › **Customer Portal** 에서 만듭니다([고객 포털 계정](07-settings.md#set-customer-portal)).
+
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v34 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
@@ -1501,7 +1531,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; ims-doc.js · doc v7a -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -1543,7 +1573,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-statuses"></a>
 ## 상태의 뜻
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **상태 — 배지와 필터**
@@ -1586,7 +1616,7 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 
 <a id="sales-csv"></a>
 ## CSV 내려받기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -1614,4 +1644,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130, 1977, 1979, 1984, 1995, 1997, 1998, 1999, 2000, 2001, 2002 -->

@@ -94,7 +94,7 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 
 <a id="purch-new-po"></a>
 ## Start a PO
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -126,7 +126,7 @@ Purchasing screens have no **Print ▾** — the rest is in **More ▾** (see [L
 
 <a id="purch-confirm"></a>
 ## Confirm a PO and send it
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -150,7 +150,7 @@ Purchasing screens have no **Print ▾** — the rest is in **More ▾** (see [L
 
 <a id="purch-invoice"></a>
 ## Record the supplier's invoice
-<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -228,7 +228,7 @@ For a confirmed supplier invoice whose number or date was typed wrong — for ex
 
 <a id="purch-documents"></a>
 ## Upload the supplier's documents
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; charges.html · BUILD 2026-11-23 · chg due v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -359,7 +359,7 @@ A supplier credit note lowers what we owe — for goods that did not come or a p
 
 <a id="purch-payments"></a>
 ## Pay suppliers
-<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -400,7 +400,7 @@ Some of a supplier invoice or charge may already be settled in QuickBooks by han
 
 <a id="purch-deposits"></a>
 ## Supplier deposits
-<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 ; qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -481,7 +481,7 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 <a id="purch-undo"></a>
 ## Cancel, restore or delete
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: office -->
 
 **Purchase orders**
@@ -513,7 +513,7 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 <a id="purch-statuses"></a>
 ## What each status means
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: all -->
 
 **Purchase orders**
@@ -537,7 +537,7 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 
 <a id="purch-csv"></a>
 ## CSV downloads
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
 - On the **Purchase Orders** list: **↓ CSV ▾** › **Orders** (one row per PO) or **Lines** (one row per PO line — up to 500 POs). Every PO that matches the filters downloads — all pages, not only the one on screen.

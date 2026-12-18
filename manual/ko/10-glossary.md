@@ -42,10 +42,12 @@
 | Confirmed | 확정됨 — 다음은 창고로 보내기. | [상태의 뜻](01-sales.md#sales-statuses) |
 | Counter | 계산대에서 건네는 오더 — 매니저 이상이 만든다. | [새 판매 오더](01-sales.md#sales-new-order) |
 | Credit note | 인보이스에 대해 고객에게 돈을 돌려준다. | [크레딧 노트](01-sales.md#sales-credits) |
+| Decline… (portal order) | 손님의 포털 주문을 거절한다 — 손님에게 "cancelled" 메일이 가고 사유는 직원만 본다. | [고객 포털에서 들어온 오더](01-sales.md#sales-portal-orders) |
 | Draft | 오피스가 오더를 쓰는 중. | [상태의 뜻](01-sales.md#sales-statuses) |
 | Draft — reprice suggested (filter) | 만든 뒤 딜이 바뀐 초안. | [상태의 뜻](01-sales.md#sales-statuses) |
 | Expired | 처음 오더 날짜에서 90일 동안 아무도 진행하지 않았다. | [백오더](01-sales.md#sales-backorders) |
 | Finalized (badge) / Finalized — waiting for the office (filter) | 준비됨 — 오피스가 Ship & invoice 를 해야 한다. | [상태의 뜻](01-sales.md#sales-statuses) |
+| From customer portal | 손님이 고객 포털에서 낸 draft 오더. 직원이 보고 Confirm 하거나 Decline 한다. | [고객 포털에서 들어온 오더](01-sales.md#sales-portal-orders) |
 | Fulfilled | 끝남. | [상태의 뜻](01-sales.md#sales-statuses) |
 | Get freight quotes | 포장된 상자 · 팔레트의 운임을 Freightcom 에 묻는다. | [Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom) |
 | Held for orders | 인보이스가 나올 때까지 오더에 잡아 둔 선수금. | [고객 결제와 선수금](01-sales.md#sales-payments) |

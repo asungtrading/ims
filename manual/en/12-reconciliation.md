@@ -6,7 +6,7 @@ This chapter is for the people who check each day's sales and money: accounting 
 
 <a id="recon-start"></a>
 ## Open a day
-<!-- screen: recon.html · BUILD 2026-11-30 · rc v5b ; ims-auth.js · BUILD nav v30 -->
+<!-- screen: recon.html · BUILD 2026-11-30 · rc v5b ; ims-auth.js · BUILD nav v36 -->
 <!-- who: accounting, manager -->
 
 **What it is**

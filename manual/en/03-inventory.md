@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## Find and change a product
-<!-- screen: products.html · BUILD 2026-11-08 · pr bc v1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -70,7 +70,7 @@
 
 <a id="stock-labels"></a>
 ## Print barcode labels
-<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-11-08 · pr bc v1 ; settings.html · BUILD 2026-11-11 · set v18 ; wms-stock.html · BUILD 2026-10-27 · ws v1c -->
+<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -104,7 +104,7 @@ The screen remembers the last size, the fields and the turn on this computer. On
 
 <a id="stock-new-product"></a>
 ## Add a new product, sets and combos
-<!-- screen: products.html · BUILD pr v5k ; combos.html · BUILD 2026-10-31 · cb v2 -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -149,7 +149,7 @@ Which one to use: if the bundle is sold by scanning its own case or pack barcode
 
 <a id="stock-families"></a>
 ## Families
-<!-- screen: families.html · BUILD fam v9a ; ims-shop.js · shop v3 -->
+<!-- screen: families.html · BUILD fam v9a · dk1 ; ims-shop.js · shop v3 -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -203,7 +203,7 @@ Changing a family in IMS changes the website the same way — but only when some
 
 <a id="stock-photo-candidates"></a>
 ## Photo candidates
-<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -275,7 +275,7 @@ Without the `cost` key the bar says "Price formulas work from supplier costs, so
 
 <a id="stock-descriptions"></a>
 ## Descriptions, photos, tags and the web shop
-<!-- screen: products.html · BUILD 2026-11-08 · pr bc v1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v7 -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v9a · dk1 -->
 <!-- who: office, manager -->
 
 **Description**
@@ -306,7 +306,7 @@ Each store has a row on the product's Shopify card.
 
 <a id="stock-adjustments"></a>
 ## Stock adjustments
-<!-- screen: stock-adjustments.html · BUILD 2026-10-01 · adj thumb v1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
+<!-- screen: stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
 <!-- who: manager -->
 
 **What it is**
@@ -364,7 +364,7 @@ The same people as stock adjustments — admins, and managers or supervisors wit
 
 <a id="stock-transfers"></a>
 ## Transfers between warehouses
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -424,7 +424,7 @@ A combo goes on a transfer the same way as on a sales order: one combo line, wit
 
 <a id="stock-statuses"></a>
 ## What each status means
-<!-- screen: transfers.html · BUILD 2026-11-21 · tf am v1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
 <!-- who: all -->
 
 **Transfers** (office screen)

@@ -19,7 +19,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 2. **Active only** is ticked at the start. Untick it to see customers that were turned off.
 3. Tick **New — not reviewed** to see only new customers a manager has not checked yet. They also show on the [Action Centre](06-action-centre.md#action-new-customers).
 4. To find who owes the most, choose **Sort**: **Open A/R — largest first**, **Overdue — latest first** or **Credit / on account — largest first** (or click the column title). These sorts show only the customers that have something in that column.
-5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Shopify**, **Other store**, **Order history**, **Addresses** and **Contacts**.
+5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Shopify**, **Other store**, **Customer portal** (people with the master key — the customer's portal accounts, linked to [Customer Portal](07-settings.md#set-customer-portal)), **Order history**, **Addresses** and **Contacts**.
 
 **↓ Export…** on the wide list downloads the customers that match the filters, with the columns you pick — see [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -85,7 +85,7 @@ Some customers order with their own item codes. Their detail then has an **Item 
 
 <a id="sales-new-order"></a>
 ## Start a new sales order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -122,7 +122,7 @@ When a customer orders by phone, by email or in person.
 
 <a id="sales-add-lines"></a>
 ## Add lines
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -177,7 +177,7 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 
 <a id="sales-paste-customer-order"></a>
 ## Paste a customer's order
-<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -204,7 +204,7 @@ A customer that orders with its own item codes has a code list (see **Item codes
 
 <a id="sales-discounts-deals"></a>
 ## Discounts, deals and surcharges
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -240,7 +240,7 @@ A surcharge (for example a US tariff) is charged per unit on top of the price an
 
 <a id="sales-price-list"></a>
 ## A customer's price list on orders
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -275,7 +275,7 @@ Use it when a draft already has lines with prices or discounts typed by hand, or
 
 <a id="sales-coupons"></a>
 ## Use a coupon
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -308,7 +308,7 @@ A coupon is a code that gives an order discount. Each coupon belongs to one cust
 - Coupons are made on the **Discount Rules** screen — see [Coupons](07-settings.md#set-coupons).
 <a id="sales-confirm"></a>
 ## Confirm an order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -355,7 +355,7 @@ SO-99001 for Customer A asks for 30 of product X. The warehouse has 18 free.
 
 <a id="sales-release"></a>
 ## Send an order to the warehouse
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -384,7 +384,7 @@ A hold releases the order's reserved stock for other orders and keeps the order 
 
 <a id="sales-undo"></a>
 ## Take an order back
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -429,7 +429,7 @@ Press **More ▾** › **Reopen as draft**. "Reserved stock is released."
 
 <a id="sales-divide-merge"></a>
 ## Divide or merge orders
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales, office -->
 
 **Divide — Managers and above**
@@ -537,7 +537,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 
 <a id="sales-break-combo"></a>
 ## Break a combo into items
-<!-- screen: so.html · BUILD 2026-12-12 · so cb v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: manager, office -->
 
 **What it is**
@@ -592,7 +592,7 @@ It works on a draft or a confirmed order (backorder orders too), before **Releas
 
 <a id="sales-charges"></a>
 ## Shipping fees and other charges
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -630,7 +630,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-12-15 · so cl v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -698,7 +698,7 @@ Press **Take off…** first — see [Take items off a packed order](#sales-take-
 
 <a id="sales-take-off"></a>
 ## Take items off a packed order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -739,7 +739,7 @@ Only on a **Finalized** order. Before the warehouse starts (**Confirmed**), chan
 
 <a id="sales-change-ship-to"></a>
 ## Change the ship-to of a packed order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -778,7 +778,7 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -812,7 +812,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: office -->
 
 **What it is**
@@ -967,7 +967,7 @@ Deposits and money on account that attached themselves when the invoice was issu
 
 <a id="sales-payments"></a>
 ## Customer payments and deposits
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -1105,11 +1105,11 @@ Money you give a customer that is not for goods — a sponsorship, a goodwill ge
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — send invoices and credit notes
-<!-- screen: qbo-send.html · BUILD 2026-12-15 · qs fx v1 · dk1 -->
+<!-- screen: qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
-**Integrations ▾** › **QuickBooks** (the QuickBooks key (`qbo`) — view-only staff can open **Preview** but not send) is where the bookkeeper sends IMS invoices and credit notes to QuickBooks. "Invoices and credit notes issued in IMS wait here until you send them to QuickBooks." Documents issued from 2026-11-02 on come here by themselves. Since 2026-12-16 IMS sends sales invoices and credit notes (with their customers and items, and voids) to QuickBooks **every 5 minutes on its own** — you do not need to press **Send** for them. Payments and credits applied to invoices also go by themselves (see below). **Supplier documents** (bills, supplier credits and supplier payments) still wait until someone presses **Send**.
+**Integrations ▾** › **QuickBooks** (the QuickBooks key (`qbo`) — view-only staff can open **Preview** but not send) is where the bookkeeper sends IMS invoices and credit notes to QuickBooks. "Invoices and credit notes issued in IMS go to QuickBooks on their own every 5 minutes. Supplier documents (bills, vendor credits, bill payments) still wait here until you send them." Documents issued from 2026-11-02 on come here by themselves. Since 2026-12-16 IMS sends sales invoices and credit notes (with their customers and items, and voids) to QuickBooks **every 5 minutes on its own** — you do not need to press **Send** for them. Payments and credits applied to invoices also go by themselves (see below). **Supplier documents** (bills, supplier credits and supplier payments) still wait until someone presses **Send**.
 QuickBooks must be connected first (an administrator does this in **Settings** › **QuickBooks**).
 
 **How — one document**
@@ -1199,7 +1199,7 @@ Invoice 99001 → **Preview** shows the item for CB-99001 will be created first 
 
 <a id="sales-quickbooks-cost"></a>
 ## QuickBooks — cost of goods (daily journal)
-<!-- screen: qbo-send.html · BUILD 2026-11-09 · qs cost v1a -->
+<!-- screen: qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -1263,7 +1263,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-14 · so as v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1354,7 +1354,7 @@ A web order's sales order has the tag **Shopify** and a card with the Shopify de
 
 <a id="sales-web-order-changes"></a>
 ## Changing a web order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 -->
 <!-- who: office, sales -->
 
 **What it is**
@@ -1385,9 +1385,39 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 - The Shopify discount stays on the web lines; a quantity change keeps the same discount.
 - Money back on a web order paid by card goes from a credit note with **Refund to card (Shopify)…** — see [Credit notes](#sales-credits).
 
+<a id="sales-portal-orders"></a>
+## Orders from the customer portal
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- who: sales, office, manager -->
+
+**What it is**
+Wholesale customers with a customer portal account can place an order on the portal themselves. Each portal order comes into IMS as a **draft** sales order marked **From customer portal**. Nothing happens on its own after that: staff check it and **Confirm** it, or **Decline** it. The portal does not set prices — the sales order prices the lines the usual way. A portal order does not hold stock until it is confirmed.
+
+**Where you see them**
+- **Action Centre** › **Portal orders** lists the portal orders waiting for staff, with the number on the tab: when it was placed and by which portal account, the customer (and "bill to …"), the order with its status, the number of lines and how many were **short**, **Your PO number**, the customer's **Note** and whether the emails went out. A **merged** tag means the order was merged with another one. **Open** opens the sales order.
+- On the sales order, the **Customer portal** card shows each portal order on it: **Status** (**Waiting for Confirm**, **Confirmed** or **Declined / cancelled**), **Placed**, **Customer**, **Your PO number**, **Note** and **Lines**.
+
+**How — confirm a portal order**
+1. Open the order from **Action Centre** › **Portal orders** (or search it on **Sales Orders**).
+2. Check the lines, prices and stock. Under **Short when placed** the card lists the lines that were short at the moment the customer placed the order — **Asked**, **Available then** and **Short**. "agree backorder, fewer or a substitute with the customer before Confirm".
+3. Change the order if you agreed something with the customer, as for any draft.
+4. **Confirm** the order (a manager or higher — see [Confirm an order](#sales-confirm)). The customer gets a "confirmed" email by itself.
+
+**How — decline a portal order**
+1. On the order press **Decline…** at the top (or **Decline this portal order…** in the **Customer portal** card).
+2. If the order holds more than one portal order: "This order holds … portal orders. Which one?" — pick it.
+3. The window says what will happen: "The draft order … is deleted." when the order holds only this portal order, or that the order "stays as it is" when it holds other orders too or is no longer a portal-only draft — then remove its lines by hand if needed.
+4. Type a **Reason** (required · staff only — not in the customer's email) and press **Decline**. The customer gets a "cancelled" email.
+
+**Good to know**
+- A portal draft has no **Delete draft** — use **Decline…**. Cancelling the order also closes its portal order and emails the customer.
+- If the customer asks to change or cancel an order, it comes by email or phone — the portal has no change button.
+- Red tags such as **Customer "confirmed" email not sent** or **Staff alert not sent** mean that email could not be sent. Contact the customer yourself. **Action Centre** › **Portal orders** also lists the emails that could not be sent in the last 7 days.
+- Portal accounts themselves are made in **Settings ▾** › **Customer Portal** (see [Customer Portal accounts](07-settings.md#set-customer-portal)).
+
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v34 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-15 · sa v7 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
@@ -1501,7 +1531,7 @@ IMS emails the applicant when you approve or reject — from ims@asung.ca; repli
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-12-16 · so cx v1 · dk2 ; ims-doc.js · doc v7a -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-doc.js · doc v7a -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -1543,7 +1573,7 @@ Cancelling sends the customer nothing. To tell them:
 
 <a id="sales-statuses"></a>
 ## What each status means
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **Status — badge and filter**
@@ -1586,7 +1616,7 @@ At the bottom of an order, press **Show history**: who confirmed, moved, split, 
 
 <a id="sales-csv"></a>
 ## CSV downloads
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -1614,4 +1644,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089, 2090, 2091, 2092, 2093, 2094, 2095, 2107, 2108, 2109, 2110, 2111, 1800, 2115, 2123, 2128, 2129, 2130, 1977, 1979, 1984, 1995, 1997, 1998, 1999, 2000, 2001, 2002 -->

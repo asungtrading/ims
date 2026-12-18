@@ -39,7 +39,7 @@ IMS 는 Asung 이 직접 만든 시스템입니다. 판매 · 구매 · 재고 �
 
 <a id="start-sign-in"></a>
 ## 로그인
-<!-- screen: index.html · BUILD 2026-09-30 · door v1 ; ims-auth.js · BUILD nav v19 -->
+<!-- screen: index.html · BUILD 2026-09-30 · door v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -86,7 +86,7 @@ IMS 는 Asung 이 직접 만든 시스템입니다. 판매 · 구매 · 재고 �
 
 <a id="start-modes"></a>
 ## 모드: IMS · WMS · POS
-<!-- screen: ims-auth.js · BUILD nav v23 ; dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -119,20 +119,27 @@ IMS 모드에서는 메뉴가 화면 맨 위에 한 줄로 있습니다. 단어�
 | 메뉴 | 들어 있는 화면 |
 |---|---|
 | **Purchasing ▾**(구매) | Purchase Orders · Purchase Invoices & Credits · Charges · Supplier Payments · Purchase Receipts · Suppliers · Reorder Planner |
-| **Sales ▾**(판매) | Sales Orders · Web Orders · Sales Invoices · Customer Payments · Credit Notes · Backorders · Customers |
-| **Inventory ▾**(재고) | Stock Availability · Products · Product Sheet · Families · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
+| **Sales ▾**(판매) | Sales Orders · Web Orders · Sales Invoices · Customer Payments · Credit Notes · Daily Reconciliation · Backorders · Emails · Customers · Shopify Accounts |
+| **Inventory ▾**(재고) | Stock Availability · Products · Product Sheet · Families · Photo candidates · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
 | **Action Centre** | 화면 하나 — 펼쳐지지 않고 바로 열린다([Action Centre](06-action-centre.md#action-start)) |
 | **Analytics**(분석) | 화면 하나 — 펼쳐지지 않고 바로 열린다 · `analytics` 권한이 있는 사람에게만([Analytics](11-calendar-analytics.md#an-start)) |
 | **Health**(상태 점검) | 화면 하나 — 펼쳐지지 않고 바로 열린다 · 고장 · 어긋남 · 늦은 일 · 숫자 = 내게 보이는 빨강 · 주황 줄 수([Health](06-action-centre.md#action-health)) |
 | **Integrations ▾**(연동) | QuickBooks([QuickBooks](01-sales.md#sales-quickbooks)) · Shopify Stores([설정](07-settings.md#set-start)) · Freightcom([Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)) |
-| **Settings ▾**(설정) | Settings · Surcharge Groups · Staff · Discount Rules · System Check([설정](07-settings.md#set-start)) |
+| **Settings ▾**(설정) | Settings · Surcharge Groups · Staff · Customer Portal · Discount Rules · Price Lists · System Check([설정](07-settings.md#set-start)) |
 
 **어떻게**
 1. 메뉴 단어를 누릅니다. 예: **Sales ▾**
 2. 원하는 화면을 누릅니다. 예: **Sales Orders**
 
+어떤 화면은 그 권한이 있는 사람에게만 보입니다 — 예: **Daily Reconciliation**(`recon`) · **Photo candidates**(`photo`) · **Customer Portal**(`master`).
+
+**메뉴의 숫자**
+- **Action Centre** — 거기서 나를 기다리는 일의 수
+- **Health** — 내게 보이는 빨강 · 주황 줄 수
+- **Sales ▾** 와 그 안의 **Shopify Accounts** 줄 — 기다리는 Shopify 가입 신청 수([Shopify Accounts](01-sales.md#sales-shopify-accounts))
+
 **탭 줄**
-**Purchasing** 과 **Sales** 의 문서 화면에서는 메뉴 아래에 탭이 한 줄 더 있습니다. 같은 메뉴의 다른 문서 화면들입니다. 옆 화면으로 한 번에 건너갈 때 씁니다 — 예: **Sales Orders** 에서 **Sales Invoices** 로. 좁은 화면에서는 탭이 둘째 줄로 내려갑니다.
+**Purchasing** · **Sales** · **Integrations** 의 문서 화면에서는 메뉴 아래에 탭이 한 줄 더 있습니다. 같은 메뉴의 다른 문서 화면들입니다. 옆 화면으로 한 번에 건너갈 때 씁니다 — 예: **Sales Orders** 에서 **Sales Invoices** 로. 좁은 화면에서는 탭이 둘째 줄로 내려갑니다.
 
 **폰에서는**
 메뉴 줄이 맨 위에 붙어 있지 않고 화면과 함께 위로 올라갑니다. 메뉴를 쓰려면 맨 위로 다시 올립니다. 메뉴 목록과 내 이름 목록은 화면 안에 펼쳐지고, 카드 안의 넓은 표는 옆으로 밀어 봅니다.
@@ -146,10 +153,11 @@ IMS 모드에서는 오른쪽 위에 내 이름과 역할("이름 · 역할 ▾"
 **WMS 모드에서는**
 창고 화면이 탭으로 보이고, **☰ Menu** 단추에도 같은 화면이 있습니다.
 WMS 화면에서는 **☰ Menu** 맨 끝에 **Manual** 이 있습니다.
+WMS 머리에는 **Health**(IMS 와 같은 숫자)와 **Tasks**(내게 맡겨진 Task 와 공지)도 있습니다([WMS 의 Task 와 공지](04-wms.md#wms-start)).
 
 <a id="start-theme"></a>
 ## 화면 밝기: 라이트 · 다크
-<!-- screen: ims-auth.js · BUILD nav v23 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -176,7 +184,7 @@ IMS 와 POS 화면을 밝게(흰 바탕에 짙은 글씨) 또는 어둡게(짙�
 
 <a id="start-list-detail"></a>
 ## 목록과 상세
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; customers.html · BUILD 2026-10-23 · cs v6 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -208,7 +216,7 @@ IMS 와 POS 화면을 밝게(흰 바탕에 짙은 글씨) 또는 어둡게(짙�
 
 <a id="start-search-filter"></a>
 ## 검색 · 필터 · 페이지 · CSV
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; ims-export.js · BUILD 2026-10-27 · export v2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-export.js · BUILD 2026-10-27 · export v2 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -286,12 +294,13 @@ IMS 에서 무엇을 보고 할 수 있는지는 둘이 정합니다: **역할**
 | `freight_booking` | Freight booking — Freightcom 운송 예약 · 취소 · 다시 예약([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)) |
 | `qbo` | QuickBooks — 짝짓기 · 목록 새로 읽기 · 보내기 줄([QuickBooks matching](07-settings.md#set-qbo-matching)) |
 | `claude` | Claude 커넥터 — Claude 에게 오더 · 재고 · 손님 · PO · 백오더를 묻는다(읽기만) |
+| `photo` | Photo candidates — 사진 앱이 올린 사진을 승인하거나 거절([사진 후보](03-inventory.md#stock-photo-candidates)) |
 | `analytics` | Analytics — 회사 전체 매출 · GP · 추세(읽기만 · [Analytics](11-calendar-analytics.md#an-start)) |
 | `recon` | Daily Reconciliation — 그날 매출 · 받은 돈 · TD 카드 단말기 파일. 쓰기면 TD 파일 올리기 · 짝 짓기 · 대사 완료 표시도([일일 대사](12-reconciliation.md#recon-start)) |
 
 매니저 이상만 받을 수 있는 권한이 있습니다: `shopify` · `wms_manage` · `wms_receiving_confirm` · `stock_adjust`. `doc_template`(문서 양식) 권한은 supervisor 와 admin 몫입니다. 몇몇 권한은 매니저가 그 사람에게 켜 주기 전까지 누구에게나 꺼져 있습니다.
 - `freight_booking` 은 supervisor · admin 이 늘 가집니다. 다른 사람은 한 사람씩 켭니다.
-- `qbo` · `claude` · `analytics` · `recon` 은 한 사람씩 켭니다 — admin · supervisor 도 켜야 합니다.
+- `qbo` · `claude` · `analytics` · `recon` · `photo` 는 한 사람씩 켭니다 — admin · supervisor 도 켜야 합니다.
 - 두 모드가 함께 쓰는 권한(예: `freight_booking`)은 **Staff** 화면에서 **WMS** 아래에도 **IMS** 아래에도 보입니다. 같은 권한입니다.
 
 **예**
@@ -325,14 +334,14 @@ IMS 의 「오늘」은 토론토의 오늘입니다. 오늘 발행한 인보이
 
 <a id="start-build-tag"></a>
 ## build 표시
-<!-- screen: ims-auth.js · BUILD nav v19 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **무엇인가**
 **build 표시**는 지금 쓰는 화면의 버전을 알려 주는 작은 회색 글입니다.
 둘이 있습니다.
 - 화면 자신의 표시. 예: `2026-10-22 · so csv v3`
-- 메뉴의 표시. 예: `nav v19`
+- 메뉴의 표시. 예: `nav v36`
 
 **어디에 있나**
 - **IMS 화면**: 오른쪽 위 내 이름("이름 · 역할 ▾")을 누릅니다. 펼친 목록 맨 아래, **Change Password** · **Sign Out** 밑에 두 표시가 있습니다.
@@ -380,4 +389,4 @@ build 표시가 있으면 어느 버전을 쓰고 있었는지 바로 압니다.
 - **System Check** 화면 캡처([System Check](07-settings.md#set-system-check))
 - 무엇을 눌렀는지, 무엇을 기대했는지, 대신 무엇이 일어났는지
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134, 2095 -->

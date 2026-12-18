@@ -69,6 +69,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Open the Action Centre → [What the Action Centre is](06-action-centre.md#action-start)
 - Find POS sales not finished → [POS not finished](06-action-centre.md#action-pos)
 - Find Freightcom pickups not scheduled yet → [Pickups not scheduled](06-action-centre.md#action-pickups)
+- Check orders customers placed on the portal → [Portal orders](06-action-centre.md#action-portal-orders)
 
 **Keys**: the `sales` key (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
@@ -256,10 +257,13 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Look through counter orders → [Counter orders](06-action-centre.md#action-counter)
 - Review new customers → [New customers to review](06-action-centre.md#action-new-customers)
 - Find Freightcom pickups not scheduled yet → [Pickups not scheduled](06-action-centre.md#action-pickups)
+- Check orders customers placed on the portal → [Portal orders](06-action-centre.md#action-portal-orders)
+- Sort Shopify accounts the company sync skipped → [Shopify accounts to sort](06-action-centre.md#action-shopify-accounts)
 
 ### Settings
 - See who can change what in Settings → [What is in Settings](07-settings.md#set-start)
 - Add or change staff → [Staff](07-settings.md#set-staff)
+- Make and look after customer portal accounts → [Customer Portal accounts](07-settings.md#set-customer-portal)
 - Keep the lists: brands, units, payment terms, bins, carriers, services → [Lists: brands, units, payment terms, bins, carriers, services](07-settings.md#set-master)
 - Set the walking order of bins → [Bin route](07-settings.md#set-bin-route)
 - Set the customer markup on Freightcom quotes → [Shipping quotes](07-settings.md#set-shipping-quotes)
@@ -282,6 +286,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 ### Settings
 - See who can change what in Settings → [What is in Settings](07-settings.md#set-start)
 - Add or change anyone on Staff → [Staff](07-settings.md#set-staff)
+- Make and look after customer portal accounts → [Customer Portal accounts](07-settings.md#set-customer-portal)
 - Make and change surcharge groups → [Surcharge groups](07-settings.md#set-surcharge)
 - Set the company details and choose document layouts → [Documents](07-settings.md#set-documents)
 - Set up backorder emails → [Backorder emails](07-settings.md#set-mail)

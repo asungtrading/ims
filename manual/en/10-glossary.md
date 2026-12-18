@@ -42,10 +42,12 @@ Words are written as the screens show them. Where two screens use different word
 | Confirmed | Confirmed — next: release to the warehouse. | [What each status means](01-sales.md#sales-statuses) |
 | Counter | Handed over at the counter; made by managers and above. | [Start a new sales order](01-sales.md#sales-new-order) |
 | Credit note | Gives money back to the customer against an invoice. | [Credit notes](01-sales.md#sales-credits) |
+| Decline… (portal order) | Turns down a customer's portal order — the customer gets a "cancelled" email; the reason is staff only. | [Orders from the customer portal](01-sales.md#sales-portal-orders) |
 | Draft | The office is writing the order. | [What each status means](01-sales.md#sales-statuses) |
 | Draft — reprice suggested (filter) | Drafts whose deals changed after they were made. | [What each status means](01-sales.md#sales-statuses) |
 | Expired | 90 days after the original order date, nobody proceeded it. | [Backorders](01-sales.md#sales-backorders) |
 | Finalized (badge) / Finalized — waiting for the office (filter) | Ready — the office must Ship & invoice. | [What each status means](01-sales.md#sales-statuses) |
+| From customer portal | A draft order the customer placed on the customer portal. Staff check it, then Confirm or Decline. | [Orders from the customer portal](01-sales.md#sales-portal-orders) |
 | Fulfilled | Done. | [What each status means](01-sales.md#sales-statuses) |
 | Get freight quotes | Asks Freightcom for rates for the packed boxes and pallets. | [Freightcom — quote, book and label](04-wms.md#wms-freightcom) |
 | Held for orders | A deposit kept for an order until its invoice comes. | [Customer payments and deposits](01-sales.md#sales-payments) |

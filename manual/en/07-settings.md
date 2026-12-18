@@ -5,11 +5,11 @@
 
 <a id="set-start"></a>
 ## What is in Settings
-<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-12-09 · set v22 · dk1 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: manager, admin -->
 
 **What it is**
-**Settings ▾** holds the lists and switches the rest of IMS uses: staff, brands, bins, the bin route, carriers, warehouses, deals, document layouts, freight quotes and the QuickBooks connection. The web shops are under **Integrations ▾** › **Shopify Stores**. Most people only look; a few can change.
+**Settings ▾** holds the lists and switches the rest of IMS uses: staff, customer portal accounts, brands, bins, the bin route, carriers, warehouses, deals, document layouts, freight quotes and the QuickBooks connection. The web shops are under **Integrations ▾** › **Shopify Stores**. Most people only look; a few can change.
 
 **Who can change what**
 
@@ -22,6 +22,7 @@
 | **Settings** — QuickBooks | the `master` key | admins only |
 | **Surcharge Groups** | the `master` key | admins only |
 | **Staff** | the `staff` key | the `staff` key at write, for people below your role |
+| **Customer Portal** | the `master` key | the `master` key at write |
 | **Discount Rules** | the `master` key | the `master` key at write |
 | **Price Lists** | the `master` key (with the `sales` key, from a customer's **Price list** link) | the `master` key at write |
 | **Settings** — QuickBooks matching, with Supplier invoice lines | the `master` key and the QuickBooks key (`qbo`) | the QuickBooks key at write — the **Rounding limit** there: the `master` key at write |
@@ -31,7 +32,7 @@
 For the keys themselves, see [Roles and keys](00-getting-started.md#start-roles-keys).
 
 **The sections**
-- [Staff](#set-staff)
+- [Staff](#set-staff) · [Customer Portal accounts](#set-customer-portal)
 - [Lists: brands, units, payment terms, bins, carriers, services](#set-master) · [Bin route](#set-bin-route)
 - [Shipping quotes](#set-shipping-quotes) · [Carrier pickups](#set-carrier-pickups)
 - [Discount rules and deals](#set-deals) · [Coupons](#set-coupons) · [Price lists](#set-price-lists)
@@ -86,9 +87,48 @@ The new person signs in and sets their own password with **Change Password** (se
 
 <!-- SCREENSHOT: set-staff-1 · a person open on Staff with Role, Access and Location -->
 
+<a id="set-customer-portal"></a>
+## Customer Portal accounts
+<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- who: manager, admin -->
+
+**What it is**
+**Settings ▾** › **Customer Portal** holds the customer portal accounts. "A portal account lets a customer sign in … and see its own sales, orders, reorder ideas and price list." One account can cover several customers — a head office and its stores. Prices on the portal are each store's own: its price tier, customer discount and deals, the same as on a sales order. Customers can also place orders there (see [Orders from the customer portal](01-sales.md#sales-portal-orders)).
+
+**Who**
+Only staff with the `master` key (Settings) — "Only staff with the Settings permission can use this page." With the key at read you see the list; at write you make and change accounts.
+
+**The list**
+Each row: **Login ID**, **Name** (and the note), **Stores** (and the default store), **Status**, **Last sign-in** and **Open sessions**. Status chips: **Temporary password** ("The customer has not set their own password yet"), **Locked** (too many wrong passwords), **Switched off**, **Inactive store** ("A picked customer is switched off in IMS"), or **OK**. **Search login, name or store** narrows the list; tick **Show switched off** to see accounts that are off.
+
+**How — make an account**
+1. Press **New account**.
+2. **Login ID** — "The customer types this to sign in (not case sensitive). It cannot be changed later." Letters, digits, dot, dash and underscore.
+3. **Display name** — the business name the customer sees.
+4. **Customers** — search a customer (2 letters or more) and press **Add**, or **Add with its stores** to add the customer and every store under it. Under **Picked** you see what is on the account; **Remove** takes one off. The store marked **default** is the one the portal opens first.
+5. **Note** is for staff only. Press **Create account**.
+6. IMS shows the **Temporary password — shown only now**. "Send it to the customer with the sign-in link; the portal asks them to set their own." **Copy password**, **Copy link** or **Copy link + login + password** puts it on the clipboard. The password cannot be shown again — if it is lost, reset it.
+- "Prices for the new stores are prepared within about 10 minutes — until then the Price List tab says it is being prepared."
+
+**How — look after an account**
+- **✎** — "Change name, stores or note". The login ID cannot change.
+- **Reset password** — when the customer forgot it. The customer gets a new temporary password; "Their current password stops working right away and every open portal session of this account ends". Send the new one as above.
+- **Unlock** (shows only on a **Locked** account) — "The customer can sign in again with their current password."
+- **Switch off** — "The customer can no longer sign in and every open portal session of this account ends. Nothing is deleted — switching it back on restores the account as it was." **Switch on** brings it back.
+- **Copy link** — copies the sign-in link for this account.
+
+**View as customer**
+- **View as customer** opens the portal in a new tab as that account, without its password — "read only, 60 minutes, recorded below". Use it to see what the customer sees. It does not touch their password, and you cannot place an order in it.
+- If the browser blocks the new tab, IMS shows **Open the portal** to click instead.
+- **Staff views** at the bottom lists "Who opened a portal account as the customer — newest first": **Opened**, **Account**, **Staff**, **Ends**.
+
+**Good to know**
+- On **Customers**, the customer's detail has a **Customer portal** row (master key) with the portal accounts that hold this customer. It opens this screen searched to that account.
+- Resetting the password or switching the account off also ends any open staff view of it.
+
 <a id="set-master"></a>
 ## Lists: brands, units, payment terms, bins, carriers, services
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -171,7 +211,7 @@ Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched
 
 <a id="set-bin-route"></a>
 ## Bin route
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager -->
 
 **What it is**
@@ -200,7 +240,7 @@ Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched
 
 <a id="set-shipping-quotes"></a>
 ## Shipping quotes
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -229,7 +269,7 @@ The account, phone and contact are set under **Warehouse** (see [Lists](#set-mas
 
 <a id="set-carrier-pickups"></a>
 ## Carrier pickups
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -258,7 +298,7 @@ One table for each active warehouse, with its time zone and closing time ("close
 
 <a id="set-deals"></a>
 ## Discount rules and deals
-<!-- screen: discount-rules.html · BUILD dr v4 ; ims-export.js · export v2 -->
+<!-- screen: discount-rules.html · BUILD dr v6a · dk1 ; ims-export.js · export v2 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -268,8 +308,9 @@ One table for each active warehouse, with its time zone and closing time ("close
 Everyone with the `master` key sees the deals. The `master` key at write makes and changes them.
 
 **How — find a deal**
-1. Choose **Live (on · not ended)**, **Off or ended** or **All**, and **Line discounts** or **Order discounts**.
-2. Type in **Search deal name**. Click a deal to open it.
+1. Choose **Live now**, **Upcoming (not started)**, **Ended**, **Off** or **All**, and **All types**, **Line discounts** or **Order discounts**.
+2. Type in **Deal name · SKU · product · barcode**. A deal name finds the deal. A SKU, a product name or a barcode finds every deal that reaches that product, with the line that covers it and its % — sets count as their single. Click a deal to open it.
+   "These are the rules as written. On an order the biggest of the customer's own discount · a rule · a set discount wins, and a customer with a price list gets that price instead — use Price check for one customer."
 3. **Price check…** shows what one customer would pay for one product: choose **Customer**, **Product**, **Quantity** and **Order date**, then **Check**. "Line discounts only — the biggest one wins."
 
 **How — make a line discount**
@@ -303,6 +344,12 @@ A line with **Discount (%)** 30, **Minimum** **At least** 6 each, **Applies to**
 - A deal cannot be deleted. Switch it off.
 - On a deal's **Products** list, sets are folded. Press **▸ sets** to show them: "Sets get the same deal as their single (a set line counts its singles)".
 
+**The SALE ribbon on asung.ca**
+A line discount can show a **SALE** ribbon on its products on asung.ca. In **Edit**, the box **Website (asung.ca)** holds:
+- **SALE ribbon on** — "Puts this deal's products in the IMS Sale collection — the SALE ribbon on asung.ca. Only deals for every Wholesale customer with a plain (no minimum) line show it." Untick it to keep a deal off the website.
+- **Show end date as** — "What customers see in “Sale ends”. Leave empty to use To. Prices still follow From – To."
+- The list's **Website SALE** column shows **SALE** when the ribbon is on. A **—** tells why not when you point at it — for example "Order discounts never show on the website", "Coupon deals never show on the website", "Only quantity or case lines — one unit is not cheaper, so no ribbon", "Limited to some customers or a branch — no ribbon", "Not for the Wholesale price tier — no ribbon" or "Not in its dates today".
+
 **Export the deals**
 - On the wide list, **↓ Export rules…** gives "one row for each discount line of the deals on this list now", and **↓ Export products…** "one row for each active product the deals on this list reach today". Both follow the filters you have set.
 - On one deal, **↓ Rule CSV…** gives that deal as written, and **↓ Products CSV…** every active product it reaches today (line discounts only).
@@ -315,7 +362,7 @@ A line with **Discount (%)** 30, **Minimum** **At least** 6 each, **Applies to**
 
 <a id="set-coupons"></a>
 ## Coupons
-<!-- screen: discount-rules.html · BUILD dr v4 -->
+<!-- screen: discount-rules.html · BUILD dr v6a · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -344,7 +391,7 @@ The `master` key at write.
 
 <a id="set-price-lists"></a>
 ## Price lists
-<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-11-26 · cs pl v1 ; ims-auth.js · BUILD nav v29 -->
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -496,19 +543,19 @@ Seven kinds under **Document** are emails only — no layout, no preview, no swi
 
 <a id="set-mail"></a>
 ## Backorder emails
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin -->
 
 **What it is**
 **Settings** › **Backorder emails** controls the emails that tell customers their backordered goods have arrived.
 
 **Who**
-Each setting shows who can change it: "Only an admin can change this." or "Only a manager with the master permission can change this." Each one shows who changed it last.
+Each setting shows who can change it: "Only an admin can change this." or "Only staff with master rights can change this." Each one shows who changed it last.
 
 **How**
 1. **Emails** — **Turn on** or **Turn off**. On: "Runs start on the scheduled mornings and emails go out." Off: "Emails that are already waiting stay waiting until this is on."
 2. **Customer mail is live** — **Live**: "This database sends real customer mail." **Not live**: "every email must go to the Test mode address below (an @asung.ca address)." **Make live** and **Make not live** switch it.
-3. **Test mode — send every email to** — "every email — invoices, credit notes, orders and backorder emails — goes to it instead of the customer, and the customer's address goes in the subject." Leave it empty for real customers. "It can be empty only while customer mail is live."
+3. **Test mode — send every email to** — "every email — invoices, credit notes, orders and backorder emails — goes to it instead of the customer, and the customer's address goes in the subject." Leave it empty for real customers. "It can be empty only while customer mail is live; while not live it must be an @asung.ca address."
 4. **Sent from** — the address customers see. It must be set up as a "Send mail as" address in the company mailbox.
 5. **Sender name** and **Replies go to** ("Empty = replies go to the "sent from" address").
 6. **Schedule** — for each branch tick **Send for this branch**, the days, the hour and the time zone. Press **Save schedule**.
@@ -520,7 +567,7 @@ Each setting shows who can change it: "Only an admin can change this." or "Only 
 
 <a id="set-drive"></a>
 ## Google Drive
-<!-- screen: settings.html · BUILD 2026-11-12 · set v18a -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin -->
 
 **What it is**
@@ -598,7 +645,7 @@ The web shops are already live. Do not press **Stop live…** or **Go live…** 
 
 <a id="set-qbo-connect"></a>
 ## QuickBooks — the connection
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: admin, accounting -->
 
 **Admins and bookkeeping.** Most staff never need this page.
@@ -630,7 +677,7 @@ If it says something else — for example "The connect link expired or was alrea
 
 <a id="set-qbo-matching"></a>
 ## QuickBooks matching
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: accounting, admin -->
 
 **Admins and bookkeeping.**
@@ -680,7 +727,7 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — Supplier invoice lines
-<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
 <!-- who: accounting, admin -->
 
 **What it is**
@@ -734,4 +781,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134, 1557, 1558, 1559, 1824, 1825, 1838, 1839, 1848 -->

@@ -37,7 +37,7 @@ A sales order, the stock it takes, the invoice and the payment are all in IMS, a
 
 <a id="start-sign-in"></a>
 ## Sign in
-<!-- screen: index.html · BUILD 2026-09-30 · door v1 ; ims-auth.js · BUILD nav v19 -->
+<!-- screen: index.html · BUILD 2026-09-30 · door v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **What it is**
@@ -84,7 +84,7 @@ The first time you open IMS on a computer or tablet. After that IMS remembers yo
 
 <a id="start-modes"></a>
 ## Modes: IMS, WMS and POS
-<!-- screen: ims-auth.js · BUILD nav v23 ; dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **What it is**
@@ -117,20 +117,27 @@ In IMS mode, the menu runs along the top of the screen. Each word opens a list o
 | Menu | Screens in it |
 |---|---|
 | **Purchasing ▾** | Purchase Orders · Purchase Invoices & Credits · Charges · Supplier Payments · Purchase Receipts · Suppliers · Reorder Planner |
-| **Sales ▾** | Sales Orders · Web Orders · Sales Invoices · Customer Payments · Credit Notes · Backorders · Customers |
-| **Inventory ▾** | Stock Availability · Products · Product Sheet · Families · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
+| **Sales ▾** | Sales Orders · Web Orders · Sales Invoices · Customer Payments · Credit Notes · Daily Reconciliation · Backorders · Emails · Customers · Shopify Accounts |
+| **Inventory ▾** | Stock Availability · Products · Product Sheet · Families · Photo candidates · Combos · Stock Adjustments · B-grade Stock · Transfers · Bin Moves (office) |
 | **Action Centre** | One screen — no list opens (see [Action Centre](06-action-centre.md#action-start)) |
 | **Analytics** | One screen — no list opens. Only for people with the `analytics` key (see [Analytics](11-calendar-analytics.md#an-start)) |
 | **Health** | One screen — no list opens. Things that are broken, out of step or late; the number on it is how many are red or orange for you (see [Health](06-action-centre.md#action-health)) |
 | **Integrations ▾** | QuickBooks (see [QuickBooks](01-sales.md#sales-quickbooks)) · Shopify Stores (see [Settings](07-settings.md#set-start)) · Freightcom (see [Freightcom — shipment board](01-sales.md#sales-freightcom)) |
-| **Settings ▾** | Settings · Surcharge Groups · Staff · Discount Rules · System Check (see [Settings](07-settings.md#set-start)) |
+| **Settings ▾** | Settings · Surcharge Groups · Staff · Customer Portal · Discount Rules · Price Lists · System Check (see [Settings](07-settings.md#set-start)) |
 
 **How**
 1. Press a menu word, for example **Sales ▾**.
 2. Press the screen you want, for example **Sales Orders**.
 
+Some screens appear only for people with their key — for example **Daily Reconciliation** (`recon`), **Photo candidates** (`photo`) and **Customer Portal** (`master`).
+
+**Numbers on the menu**
+- **Action Centre** shows how many things are waiting for you there.
+- **Health** shows how many red or orange items you can see.
+- **Sales ▾** and its **Shopify Accounts** line show how many Shopify sign-up applications are waiting (see [Shopify Accounts](01-sales.md#sales-shopify-accounts)).
+
 **The tab row**
-On the document screens of **Purchasing** and **Sales**, a second row of tabs sits under the menu. The tabs are the other document screens of the same menu. Use them to move sideways — for example from **Sales Orders** to **Sales Invoices** — in one click. On a narrow screen the tabs wrap onto a second line.
+On the document screens of **Purchasing**, **Sales** and **Integrations**, a second row of tabs sits under the menu. The tabs are the other document screens of the same menu. Use them to move sideways — for example from **Sales Orders** to **Sales Invoices** — in one click. On a narrow screen the tabs wrap onto a second line.
 
 **On a phone**
 The menu bar does not stay fixed at the top — it scrolls up with the page. Scroll back to the top to use the menu. Menu lists and your name's list stay inside the screen, and a wide table inside a card scrolls sideways.
@@ -144,10 +151,11 @@ You only see the screens you have a key for. A menu word appears only when you h
 **In WMS mode**
 The warehouse screens show as tabs, and the **☰ Menu** button lists the same screens.
 On WMS screens, **Manual** is at the end of the **☰ Menu**.
+The WMS header also has **Health** (with the same number as in IMS) and **Tasks** — the tasks and notices given to you (see [Tasks and notices in WMS](04-wms.md#wms-start)).
 
 <a id="start-theme"></a>
 ## Theme: light and dark
-<!-- screen: ims-auth.js · BUILD nav v23 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **What it is**
@@ -174,7 +182,7 @@ The screen changes at once and the list stays open, so you can see the result.
 
 <a id="start-list-detail"></a>
 ## Lists and details
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; customers.html · BUILD 2026-10-23 · cs v6 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
 <!-- who: all -->
 
 **What it is**
@@ -206,7 +214,7 @@ Many screens — for example **Sales Orders**, **Sales Invoices**, **Customer Pa
 
 <a id="start-search-filter"></a>
 ## Search, filters, pages and CSV
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; ims-export.js · BUILD 2026-10-27 · export v2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; ims-export.js · BUILD 2026-10-27 · export v2 -->
 <!-- who: all -->
 
 **What it is**
@@ -284,12 +292,13 @@ The keys, with the words the **Staff** screen shows:
 | `freight_booking` | Freight booking — book, cancel and re-book Freightcom shipments (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)) |
 | `qbo` | QuickBooks — matching, list refresh, send queue (see [QuickBooks matching](07-settings.md#set-qbo-matching)) |
 | `claude` | Claude connector — ask Claude about orders, stock, customers, POs and backorders (read only) |
+| `photo` | Photo candidates — approve or reject photos from the photo app (see [Photo candidates](03-inventory.md#stock-photo-candidates)) |
 | `analytics` | Analytics — company-wide sales, GP and trends (read only · see [Analytics](11-calendar-analytics.md#an-start)) |
 | `recon` | Daily Reconciliation — the day's sales, money received and the TD card terminal file; with write, also upload TD files, match lines and mark days reconciled (see [Daily Reconciliation](12-reconciliation.md#recon-start)) |
 
 Some keys are for managers and above only: `shopify`, `wms_manage`, `wms_receiving_confirm`, `stock_adjust`. The `doc_template` key (document layouts) is for supervisors and admins. Several keys are off for everyone until a manager switches them on for a person.
 - Supervisors and admins always have `freight_booking`. Everyone else gets it person by person.
-- `qbo`, `claude`, `analytics` and `recon` are switched on person by person — for admins and supervisors too.
+- `qbo`, `claude`, `analytics`, `recon` and `photo` are switched on person by person — for admins and supervisors too.
 - A key used in both modes, such as `freight_booking`, shows under **WMS** and under **IMS** on the **Staff** screen. It is the same key.
 
 **Examples**
@@ -323,14 +332,14 @@ A date without a time (for example a due date or an order date) is just a date. 
 
 <a id="start-build-tag"></a>
 ## The build tag
-<!-- screen: ims-auth.js · BUILD nav v19 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: all -->
 
 **What it is**
 The **build tag** is small grey text that tells which version of a screen you are using.
 There are two tags:
 - The screen's own tag, for example `2026-10-22 · so csv v3`.
-- The menu's tag, for example `nav v19`.
+- The menu's tag, for example `nav v36`.
 
 **Where it is**
 - **IMS screens**: press your name at the top right ("name · role ▾"). The two tags are at the bottom of the list, under **Change Password** and **Sign Out**.
@@ -378,4 +387,4 @@ This manual describes how IMS works. If IMS does something different from what t
 - A screenshot of **System Check** (see [System Check](07-settings.md#set-system-check)).
 - What you pressed, what you expected, and what happened instead.
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733, 2124, 2134, 2095 -->

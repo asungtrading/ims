@@ -5,11 +5,11 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2026-11-16 · ml v1.8 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **What it is**
-The **Action Centre** collects things a manager should look at: sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers and Freightcom pickups that are not scheduled. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
+The **Action Centre** collects things a manager should look at: sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers, Freightcom pickups that are not scheduled, orders from the customer portal and Shopify accounts to sort. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
 
 **Who**
 Everyone who works on sales orders can open it. Managers and above: **Mark checked…** on **Sold without stock**.
@@ -32,12 +32,14 @@ Managers open it once a day.
 - [New customers to review](#action-new-customers)
 - [Pickups not scheduled](#action-pickups)
 - [My tasks](#action-my-tasks)
+- [Portal orders](#action-portal-orders)
+- [Shopify accounts to sort](#action-shopify-accounts)
 
-<!-- SCREENSHOT: action-start-1 · Action Centre with the five tabs and their badges -->
+<!-- SCREENSHOT: action-start-1 · Action Centre with the tabs and their badges -->
 
 <a id="action-sold-short"></a>
 ## Sold without stock
-<!-- screen: manager-list.html · BUILD 2026-10-25 · ml v1.3 ; 2026-11-11 · ml v1.6 (Count & check) -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; 2026-11-11 · ml v1.6 (Count & check) -->
 <!-- who: manager -->
 
 **What shows here**
@@ -72,7 +74,7 @@ Each open row has two buttons (managers and above):
 
 <a id="action-unpaid"></a>
 ## Unpaid at hand-over
-<!-- screen: manager-list.html · BUILD 2026-11-03 · ml v1.4 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, accounting -->
 
 **What shows here**
@@ -90,7 +92,7 @@ Each row shows **Invoice**, **Issued** (and how many days ago), **Customer**, **
 
 <a id="action-pos"></a>
 ## POS not finished
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -109,7 +111,7 @@ Each row shows **Sale**, **Customer**, **Branch**, **Confirmed** (when and who),
 
 <a id="action-counter"></a>
 ## Counter orders
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager -->
 
 **What shows here**
@@ -126,7 +128,7 @@ Each row shows **Order**, **Status**, **Ordered**, **Customer**, **Branch** and 
 
 <a id="action-new-customers"></a>
 ## New customers to review
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager -->
 
 **What shows here**
@@ -148,7 +150,7 @@ Each row shows **Customer**, **City**, **Created** (when and who), **Terms now**
 
 <a id="action-pickups"></a>
 ## Pickups not scheduled
-<!-- screen: manager-list.html · BUILD 2026-11-11 · ml v1.6 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -172,7 +174,7 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-my-tasks"></a>
 ## My tasks
-<!-- screen: manager-list.html · BUILD 2026-11-30 · ml v1.10 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -194,6 +196,38 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <!-- SCREENSHOT: action-my-tasks-1 · My tasks with an overdue row and the Done button -->
 <!-- SCREENSHOT: action-my-tasks-2 · A notice to read with the Got it button above the tasks -->
+
+<a id="action-portal-orders"></a>
+## Portal orders
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- who: manager, sales, office -->
+
+**What shows here**
+Orders customers placed on the customer portal that are still waiting for staff. Each one is a draft sales order. Each row shows **Placed** (and the portal account), **Customer** (and "bill to …"), **Order** with its status, **Lines** (and how many were **short** when placed), **Your PO number**, **Note** and **Emails**. **merged** means the order was merged with another one.
+
+**How**
+1. Press **Open** (or the order number) to open the sales order.
+2. Check the lines, prices and stock there, agree any change with the customer, then **Confirm** (manager) or **Decline…** — see [Orders from the customer portal](01-sales.md#sales-portal-orders).
+
+**Good to know**
+- The red number on the tab counts the portal orders waiting. The branch you choose narrows the list to that branch's orders.
+- **Emails** shows **sent**, or a red tag when an email could not be sent — contact the customer. Under the list, **Emails that could not be sent — last 7 days** lists those problems even for orders that are no longer waiting.
+- "No portal orders waiting." means there is nothing to do.
+
+<a id="action-shopify-accounts"></a>
+## Shopify accounts to sort
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
+<!-- who: manager, sales -->
+
+**What shows here**
+How many Shopify accounts and customers the company sync skipped, by reason — **To sort**, **Set aside** and **Left out by rule**. The red number on the tab is how many are still to sort. The tab shows only to people who can see this count.
+
+**How**
+The sorting itself is done on **Sales ▾** › **Shopify Accounts** — press the link at the bottom of the tab (see [Shopify Accounts](01-sales.md#sales-shopify-accounts)).
+
+**Good to know**
+- The count is for every branch — Shopify accounts have no branch.
+- "Nothing skipped." means there is nothing to sort.
 
 <a id="action-health"></a>
 ## Health
@@ -231,4 +265,4 @@ When the **Health** badge on the menu shows a number — and whenever something 
 
 <!-- SCREENSHOT: action-health-1 · Health with the monitoring line, the three counts and a red item open -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134 -->
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2124, 2134, 1822, 1977, 1995 -->

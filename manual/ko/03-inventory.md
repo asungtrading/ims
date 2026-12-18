@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## 제품 찾기 · 고치기
-<!-- screen: products.html · BUILD 2026-11-08 · pr bc v1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -70,7 +70,7 @@
 
 <a id="stock-labels"></a>
 ## 바코드 라벨 찍기
-<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-11-08 · pr bc v1 ; settings.html · BUILD 2026-11-11 · set v18 ; wms-stock.html · BUILD 2026-10-27 · ws v1c -->
+<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -104,7 +104,7 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 
 <a id="stock-new-product"></a>
 ## 새 제품 · 세트 · 콤보 만들기
-<!-- screen: products.html · BUILD pr v5k ; combos.html · BUILD 2026-10-31 · cb v2 -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -149,7 +149,7 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 
 <a id="stock-families"></a>
 ## 패밀리
-<!-- screen: families.html · BUILD fam v9a ; ims-shop.js · shop v3 -->
+<!-- screen: families.html · BUILD fam v9a · dk1 ; ims-shop.js · shop v3 -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -203,7 +203,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 
 <a id="stock-photo-candidates"></a>
 ## 사진 후보(Photo candidates)
-<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -275,7 +275,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 
 <a id="stock-descriptions"></a>
 ## 설명 · 사진 · 태그 · 웹 숍
-<!-- screen: products.html · BUILD 2026-11-08 · pr bc v1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v7 -->
+<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v9a · dk1 -->
 <!-- who: office, manager -->
 
 **설명**
@@ -306,7 +306,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 
 <a id="stock-adjustments"></a>
 ## 재고 조정
-<!-- screen: stock-adjustments.html · BUILD 2026-10-01 · adj thumb v1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
+<!-- screen: stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -364,7 +364,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-transfers"></a>
 ## 창고 간 트랜스퍼
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -424,7 +424,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-statuses"></a>
 ## 상태의 뜻
-<!-- screen: transfers.html · BUILD 2026-11-21 · tf am v1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
 <!-- who: all -->
 
 **트랜스퍼**(오피스 화면)

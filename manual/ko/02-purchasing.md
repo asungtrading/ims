@@ -94,7 +94,7 @@
 
 <a id="purch-new-po"></a>
 ## PO 시작하기
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -126,7 +126,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 <a id="purch-confirm"></a>
 ## PO 확정하고 보내기
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -150,7 +150,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 <a id="purch-invoice"></a>
 ## 공급처 인보이스 넣기
-<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -228,7 +228,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 <a id="purch-documents"></a>
 ## 공급처 서류 올리기
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; charges.html · BUILD 2026-11-23 · chg due v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -359,7 +359,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-payments"></a>
 ## 공급처 결제
-<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -400,7 +400,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-deposits"></a>
 ## 공급처 선급금
-<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 ; qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -481,7 +481,7 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-undo"></a>
 ## 취소 · 되살리기 · 지우기
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: office -->
 
 **PO**
@@ -513,7 +513,7 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-statuses"></a>
 ## 상태의 뜻
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: all -->
 
 **PO**
@@ -537,7 +537,7 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-csv"></a>
 ## CSV 내려받기
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
 - **Purchase Orders** 목록의 **↓ CSV ▾** › **Orders**(PO 하나에 한 줄) · **Lines**(PO 라인 하나에 한 줄 — PO 500 개까지). 필터에 맞는 PO 가 모두 내려옵니다 — 화면의 한 쪽만이 아니라 모든 쪽.

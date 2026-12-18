@@ -18,6 +18,9 @@
 - [Customers 탭(손님)](#an-customers)
 - [끊길 위험(Customers at risk)](#an-risk)
 - [손님 한 곳](#an-customer)
+- [Products 탭(제품)](#an-products)
+- [Channels 탭(판매 채널)](#an-channels)
+- [Website 탭(웹 방문)](#an-website)
 - [「순매출」의 뜻](#an-net-sales)
 - [About these numbers(이 숫자에 대해)](#an-gaps)
 - [CSV · 인쇄 · PDF](#an-export)
@@ -25,7 +28,7 @@
 
 <a id="cal-start"></a>
 ## 달력
-<!-- screen: dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -52,7 +55,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-views"></a>
 ## Month · Week · Day
-<!-- screen: dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -74,7 +77,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-colors"></a>
 ## 색과 칩의 뜻
-<!-- screen: dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **색**
@@ -98,6 +101,8 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 - **Received** — 그날 손님에게서 받은 결제. "post-dated" 는 날짜를 앞으로 적은 결제입니다.
 - **Refunded** — 그날 손님에게 돌려준 환불.
 - **Paid out** — 그날 공급처에 낸 지급.
+- **Paid by deposit** — 그날 먼저 보낸 선급금으로 갚은 공급처 bill(마우스를 올리면 어느 선급금인지).
+- **Deposit sent** — 그날 공급처에 보낸 선급금. 아직 bill 에 쓰지 않은 몫은 칩에 "… unapplied" · "not applied" 로 보입니다. 선급금은 공급처 화면에서 적고 붙입니다([공급처 선급금](02-purchasing.md#purch-deposits)).
 
 **알아 둘 것**
 - 이월 인보이스(IMS 전부터 남아 있던 것)도 들어 있고, 목록에 **Carried over** 로 표시됩니다.
@@ -106,7 +111,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-day"></a>
 ## Day 보기
-<!-- screen: dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -120,7 +125,8 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | **Payments received** | 그날 받은 손님 결제(**Method**) |
 | **Refunds** | 그날의 환불(있을 때만) |
 | **Supplier bills and charges due** | 그날 기한인 청구서 · 비용 청구서 — **Kind** · **Number** · **Due** · **Amount** · **Left** · **State** |
-| **Supplier payments** | 그날의 공급처 지급(**Paid against** · **Discount**) |
+| **Supplier payments** | 그날의 공급처 지급(**Paid against** · **Discount**) — 선급금으로 갚은 bill 도 |
+| **Supplier deposits sent** | 그날 공급처에 보낸 선급금마다 — **Supplier** · **Deposit** · **Amount** · **Applied** 또는 **Not applied yet** |
 
 **어떻게**
 줄을 누르면 그 인보이스 · 청구서 · 비용 청구서가 원래 화면에서 열립니다.
@@ -229,7 +235,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 ; ims-auth.js · BUILD nav v24 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -254,7 +260,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-periods"></a>
 ## 기간 목록
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -272,6 +278,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | **Last year**(지난해) | 지난해 1 월 1 일 ~ 12 월 31 일 | 한 해 전 같은 날들 |
 | **All history (2022 –)**(전체 이력) | 이력 처음 ~ 오늘 | — |
 | **Custom months…**(달 고르기) | 시작 달 ~ 끝 달 | — |
+| **Custom dates…**(날짜 고르기) | 시작 날 ~ 끝 날 — 93 일까지. 더 길면 끝 날에서 93 일로 줄이고 알려 줍니다 | 바로 앞 같은 날 수 · 지난해 같은 날들 |
 
 **알아 둘 것**
 - 주는 일요일에 시작합니다. 「지난해 같은 주」 는 364 일 전의 주라 그것도 일요일에 시작합니다.
@@ -282,7 +289,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-overview"></a>
 ## 매출 개요
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -297,6 +304,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | **Year against year** | 해마다 선 하나와 달별 표. 이번 달은 오늘까지 잘라 그 밑에 지난해 같은 날까지. "·" 는 자료 없음 |
 | **By branch** | 브랜치마다 순매출 · 비율 · 오더 · 평균 오더 |
 | **Top brands** | 큰 브랜드 20 개 + 나머지 브랜드 합 |
+| **Sales billed in USD** | USD 판매 — 위 CAD 순매출에는 넣지 않습니다: **USD product sales** ≈ **In CAD — Bank of Canada rate on each day**(그날 캐나다 은행 환율), 거기에 + **CAD net sales** = **Net sales incl. USD, in CAD**. 운임 등 다른 USD 줄은 따로 적습니다. 표가 이력의 시기별로 나눕니다. USD 판매가 있을 때만 보입니다 |
 | **About these numbers** | 자료의 빈 곳과 시기마다의 출처([About these numbers](#an-gaps)) |
 
 **어떻게**
@@ -311,7 +319,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-customers"></a>
 ## Customers 탭(손님)
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -339,7 +347,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-risk"></a>
 ## 끊길 위험(Customers at risk)
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -364,7 +372,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-customer"></a>
 ## 손님 한 곳
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **어떻게**
@@ -390,9 +398,83 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <!-- SCREENSHOT: an-customer-1 · 손님 한 곳: At risk 가 붙은 맨 위 줄 · 카드 두 줄 · All history 그래프 -->
 
+<a id="an-products"></a>
+## Products 탭(제품)
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- who: manager, admin, accounting -->
+
+**무엇인가**
+**Products** 탭은 어떤 제품이 팔리는지, 매출의 얼마가 신제품에서 나오는지, 어떤 제품이 손님 몇에게 기대거나 팔리지 않게 됐는지를 보여 줍니다. 기간 · 브랜치 · 브랜드는 다른 탭과 같고, **Category**(카테고리)로 더 좁힙니다.
+
+**신제품**
+- 제품의 **출시 분기**는 그 제품의 분기 태그(예: Q3 2026)입니다. 태그가 없으면 첫 입고 분기를 씁니다 — 그런 제품에는 "No quarter tag — taken from the first receipt" 가 붙습니다.
+- **A product counts as new for** — **1 quarter** · **2 quarters** · **4 quarters**(출시 분기 포함) 동안 신제품으로 셉니다. 탭 위에서 고릅니다.
+- **New products sold** · **Customers who bought new products** 는 신제품의 매출 몫과 산 손님 수입니다. **Missing launch-quarter tag** 는 태그 없이 팔린 제품입니다.
+
+**보이는 것**
+
+| 부분 | 보여 주는 것 |
+|---|---|
+| **Products by net sales** | 순위 · 순매출 · 몫 · 앞 기간 · 앞 순위 · **GP %**(`cost` 권한). **New** 는 신제품. 제품을 누르면 그 제품 화면 |
+| **Brands** · **Categories** | 같은 것을 브랜드별 · 카테고리별로 |
+| **Products that rely on a few customers** | 상위 200 제품 가운데 손님 셋이 대부분을 사는 제품 — **Biggest customer**(가장 큰 손님) |
+| **Stopped selling** | 비교 기간에는 팔렸고 이번 기간에는 안 팔린 제품. 주 · 달 · 해 기간을 고릅니다 — "stopped products are found against the comparison period" |
+| **Launch-quarter cohorts** | 출시 분기마다 그 제품들의 순매출을 출시 뒤 달마다 — "all history (the period above does not change this table)"(전체 이력 · 위 기간과 무관) |
+
+**제품 하나**
+제품을 누르면 달별 순매출("Faded bar = month so far" — 흐린 막대 = 이번 달 지금까지) · 팔린 팩 크기(**Sold (packs)** · **Units (base)**) · 브랜치 · 그 기간에 산 손님과 **Last order**(마지막 주문)가 보입니다.
+
+**알아 둘 것**
+- "Units are in base units (packs counted by their size)"(수량은 낱개 기준 · 팩은 크기만큼).
+- 제품 GP 는 판매마다 맞춘 원가만 셉니다.
+
+<a id="an-channels"></a>
+## Channels 탭(판매 채널)
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- who: manager, admin, accounting -->
+
+**무엇인가**
+**Channels** 탭은 순매출을 어디서 팔렸는지로 나눕니다: **Asung web**(asung.ca) · **Aone web**(aonebeauty.com) · **B2B**(직원이 넣은 오더 · counter · 서비스 오더) · **POS** · **Unknown**(옛 이력에서 가를 수 없는 것). 채널을 다 더하면 회사 합계입니다.
+
+**보이는 것**
+- 채널마다 카드 — 순매출 · 몫 · 비교 기간 대비 변화.
+- **Net sales by month and channel** — 달마다 채널을 쌓은 막대.
+- **By channel** — 채널마다 순매출 · 몫 · 손님 · GP(`cost` 권한). "Customers are counted once per head office · the total counts each customer once even if they bought in several channels."(손님은 본사 하나로 · 합계는 여러 채널에서 산 손님도 한 번)
+- **Aone web** 손님: **Customers who bought**(산 손님) · **Repeat buyers**(다시 산 손님) · **Repeat rate**. 다시 산 손님 = 그 기간에 Aone web 으로 샀고 Aone web 오더가 모두 둘 이상. 새 손님과 다시 산 손님은 겹치므로 더해도 산 손님 수가 되지 않습니다. Aone 손님 숫자는 2025-11-01 부터 셉니다.
+
+**Aone web 상세**
+**Open Aone detail ›** 을 누릅니다. 몇 초 걸립니다.
+- **Aone web buyers by month** — 달마다 새 손님 · 전에 산 손님 · 오더 · 평균 오더.
+- **Median days to 2nd order** · **Came back within … days** — "Share of new customers who placed a second Aone web order within 30, 60 and 90 days · · = not enough days yet."(새 손님 중 30 · 60 · 90 일 안에 두 번째 오더를 낸 몫 · 「·」 = 아직 날이 모자람) 이 표는 거르기와 상관없이 전체 이력입니다.
+- **Order size**(오더 크기) · **Top brands** · **Top products** · **Where buyers are**(주별).
+
+<a id="an-website"></a>
+## Website 탭(웹 방문)
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
+<!-- who: manager, admin, accounting -->
+
+**무엇인가**
+**Website** 탭은 asung.ca 와 aonebeauty.com 을 사람들이 어떻게 쓰는지 보여 줍니다: 누가 오는지, 무엇을 보고 찾는지, 누가 와서 주문하지 않는지. 탭 위에서 스토어를 고릅니다. 이 탭에는 브랜치 · 브랜드 거르기가 없습니다. 직원 브라우저의 방문은 뺍니다.
+
+**부분**
+
+| 부분 | 보여 주는 것 |
+|---|---|
+| **Overview** | **Visitors**(방문자) · **Signed-in visitors**(로그인 방문자) · **Accounts that ordered**(주문한 계정) · **Page views** · **Product views** · **Searches** · **Added to cart** · 결제 · 주문 · **Visitors by day** |
+| **Visitors** | 로그인한 계정 — 본 수 · 장바구니 · 마지막 주문 · 그 기간 주문 여부. **Approved** / **Not approved**, **Never ordered** / **Ordered inside this period** 로 거릅니다. 계정을 누르면 **Visit history (last 180 days)** |
+| **Pages & products** | **Page groups** · **Top pages** · **Brands viewed** · **Products viewed** · **Collections viewed** — **Bought within 14 days of viewing**(본 뒤 14 일 안에 삼). **Who viewed this product** 는 본 계정 목록 |
+| **Searches** | **What people searched for**(찾은 말) · **Searches worth a look** — "Found nothing, or no product was opened after it"(아무것도 못 찾았거나 찾은 뒤 제품을 열지 않음) |
+| **Where** | **In Canada** · 브랜치 지역 · **By province** · **Top cities** 별 계정 |
+| **Not ordering** | **Visited but did not order**(왔지만 주문 안 함) · **Possible price watchers**(가격 보러 오는 듯한 계정) · **Customers who stopped visiting**(오지 않게 된 손님) · **Customers who never visited**(한 번도 안 온 손님) |
+
+**알아 둘 것**
+- **Not ordering** 에서는 "An order on any channel counts (order date, invoiced or not)."(어느 채널이든 주문 날짜로 · 인보이스 여부 무관).
+- **Possible price watchers** 는 도매 승인 계정 가운데 주문 없이 여러 날에 걸쳐 제품을 많이 본 계정입니다. "Browsing pattern looks automated" · "Browsing pattern may be automated" 표시는 사람이 아니라 프로그램일 수 있다는 뜻입니다.
+- 이메일은 로그인한 계정만 보입니다. Aone web 매출 자체는 **Channels** 탭에 있습니다.
+
 <a id="an-net-sales"></a>
 ## 「순매출」의 뜻
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **Net sales**(순매출) = 제품 줄 · 줄 할인 뒤 · 세전 · CAD — 에서 제품 크레딧을 뺀 것.
@@ -422,7 +504,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-gaps"></a>
 ## About these numbers(이 숫자에 대해)
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -449,7 +531,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-export"></a>
 ## CSV · 인쇄 · PDF
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **어떻게**
@@ -461,7 +543,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14b -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -488,12 +570,15 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | POS | **POS** |
 | Stock and shipping(재고 · 배송) | **PO receipts**(PO 입고) · **Transfers**(트랜스퍼) · **Stock adjustments**(재고 조정) · **Freightcom shipments**(Freightcom 예약) |
 
-- 항목 줄에는 그 항목의 첫 칸이 보입니다. **▸** 를 누르면 나머지 칸이 열립니다(예: **Orders in** 의 스토어별 · **Open at end of day** 의 단계별). **Orders in** 과 **Open at end of day** 는 처음부터 열려 있습니다. **Expand all** · **Collapse all** 은 모든 항목을 열거나 닫습니다.
+- 항목 줄에는 그 항목의 첫 칸이 보입니다. **▸** 를 누르면 나머지 칸이 열립니다(예: **Orders in** 의 스토어별 · **Open at end of day** 의 단계별). 모든 항목은 닫힌 채로 시작합니다. **Expand all** · **Collapse all** 은 모든 항목을 열거나 닫습니다.
 - 항목 옆 **ⓘ** 에 마우스를 올리면 그 항목이 무엇을 세는지 나옵니다.
 - 표 아래 알림 글은 고른 기간에 알아 둘 것을 말합니다.
 
+**표 옆 차트**
+줄 이름을 누르면 차트가 그려집니다: 날마다 막대 하나와 기간 합계. 그 줄을 **▸** 로 열어 두었으면 나눔 칸이 선으로 보입니다. 다른 줄 이름을 누르면 그 줄로 바뀝니다. "Click a row name to chart it · a day's number to see its list."(줄 이름 = 차트 · 날짜 숫자 = 목록)
+
 **숫자 뒤 목록**
-1. 날짜 칸의 파란 숫자를 누릅니다. 그 숫자를 만든 오더 · 손님 · 라인 · 문서 목록 창이 열립니다 — "Click a blue number to see that day's list."(파란 숫자를 누르면 그날 목록)
+1. 날짜 칸의 숫자를 누릅니다(마우스를 올리면 파랗게 바뀝니다). 그 숫자를 만든 오더 · 손님 · 라인 · 문서 목록 창이 열립니다 — "Click a blue number to see that day's list."(파란 숫자를 누르면 그날 목록)
 2. 줄마다 그 화면으로 가는 링크가 있습니다(판매 오더 · 인보이스 · 크레딧 노트 · 결제 · 입고 · 트랜스퍼 · 재고 조정 · 손님). 링크는 새 탭에서 열려 Analytics 는 그대로 남습니다.
 3. 위의 합계가 누른 숫자입니다. **CSV** 는 목록을 내려받습니다.
 - **Period** 칸은 목록이 없습니다. 0 · 빈칸 · "—" 는 누를 수 없습니다.
@@ -511,4 +596,4 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 - 라인 수량을 고친 것은 아직 기록되지 않아 **Changes after confirm** 에 나오지 않습니다.
 - 위의 **CSV** 는 표 전체를 내려받습니다(항목의 칸마다 한 줄).
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613 -->

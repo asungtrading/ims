@@ -4,7 +4,7 @@
 
 <a id="wms-start"></a>
 ## WMS 에 들어가기
-<!-- screen: ims-auth.js · BUILD nav v19 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -16,6 +16,7 @@ WMS 는 IMS 의 창고 모드입니다. 화면이 태블릿과 바코드 스캐�
 3. 화면은 탭 한 줄로 있습니다: **Split & Waves** · **Picking** · **Packing** · **Fulfillment** · **Receiving** · **Bin Moves** · **Stock Lookup** · **WMS Admin**. 권한이 있는 것만 보입니다.
 4. 첫 화면은 매니저면 **Split & Waves**, 아니면 **Picking** 입니다.
 5. **☰ Menu** 에도 같은 화면이 있습니다. 맨 끝의 **Manual** 은 이 매뉴얼을 새 탭에 엽니다.
+6. 이름 옆에 **Health** 와 **Tasks** 가 있습니다. **Health** 는 Health 화면을 엽니다 — 빨간 숫자는 내게 보이는 빨강 · 주황 줄 수입니다([Health](06-action-centre.md#action-health)). **Tasks** 는 내게 맡겨진 Task 와 공지를 보여 줍니다(아래).
 
 **스캔하기와 누르기**
 - 「스캔한다」는 스캐너를 바코드에 대는 것입니다. 화면이 스캔 칸을 늘 준비해 두므로 먼저 누를 필요가 없습니다.
@@ -29,7 +30,7 @@ WMS 는 IMS 의 창고 모드입니다. 화면이 태블릿과 바코드 스캐�
 
 <a id="wms-tasks"></a>
 ## WMS 에서 내 Task
-<!-- screen: ims-auth.js · BUILD nav v30 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -51,7 +52,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-waves"></a>
 ## 오더를 묶음과 웨이브로 나누기
-<!-- screen: wms-manager.html · BUILD 2026-12-14 · wm v1.6b ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-16 · wm v1.6c ; wms-picklist.js -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -83,7 +84,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-picking"></a>
 ## 오더 픽하기
-<!-- screen: wms-picker.html · BUILD 2026-12-09 · pk v1.8a -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -127,7 +128,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-pick-short"></a>
 ## 물건이 모자랄 때
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 ; wms-confirm-modal.js -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -161,6 +162,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 **조심할 것**
 - 선언하지 않은 부족은 내 실수로 셉니다. 선반에 정말 모자라면 꼭 **⚠ Not enough stock** 을 누릅니다.
 - 라인이 모자라면 **Pick complete** 는 되지 않습니다 — "There are short lines. Press 'Complete as incomplete'."
+- 선언하기 전에 계획 칸 전체를 확인합니다. 나중에 팩커가 바로 그 칸에서 모자란 물건을 찾으면 **Not enough stock** 을 선언했어도 픽커 실수로 셉니다.
 
 <a id="wms-packing"></a>
 ## 뽑은 오더 검수(Packing)
@@ -177,6 +179,13 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 4. 픽이 모자랐으면 화면에 "⚠ Pick incomplete — Find and fill the quantities below from other locations"(다른 자리에서 찾아 채워라)가 나옵니다. 다른 bin 에서 모자란 물건을 가져와 스캔합니다.
 5. **Complete pack** 을 누릅니다.
 6. 오더의 묶음이 모두 검수되면 IMS 가 그 오더가 "is ready to be finalized" 라고 알립니다 — **Fulfillment** 로 넘어갑니다.
+
+**모자란 라인 채우기 — FOUND IT?**
+픽커가 가져온 것보다 더 채우면 IMS 가 **FOUND IT?** 을 묻습니다: "If you found the rest, scan or type the bin you took it from"(나머지를 찾았으면 가져온 칸을 스캔하거나 적는다). 칸에는 픽커의 계획 칸이 미리 들어 있습니다.
+- **실제로** 가져온 칸을 적거나 스캔합니다. 다른 사람이 가져왔으면 어느 칸인지 물어봅니다.
+- **계획 칸** — 물건이 거기 있었다: 픽커가 놓친 것으로 셉니다.
+- **다른 칸** — 재고가 엉뚱한 자리에 있었다: 매니저에게 위치 신고가 가고(WMS Admin 의 **Reports**) 픽커 실수로 세지 않습니다.
+- 계획 칸을 그대로 두는 것은 정말 거기서 가져왔을 때만입니다.
 
 **너무 많이 스캔됐을 때**
 라인이 넘치면 "⚠ Over-scan — count the items"(물건을 세어라)가 나옵니다. 실제로 있는 것을 세고 그 라인에서 고릅니다:
@@ -200,7 +209,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-fulfillment"></a>
 ## 상자 · 팔레트에 담기(Fulfillment)
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-10 · fu v1.11 ; wms-packing.js -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-packing.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -231,12 +240,14 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 **알아 둘 것**
 - 짐의 **Delete** 는 그 제품을 안 담은 쪽으로 돌려놓습니다.
 - "A box can only go on a pallet."(상자는 팔레트 위에만)
+- 사무실이 팩 끝난 오더에서 물건을 빼면 맨 위에 주황색 **📦 Put back (n)** 띠가 나옵니다 — 박스에서 꺼내 제자리 칸에 돌려놓습니다([되돌려 놓기](#wms-put-back)).
+- **Freight** 칸 아래의 **Shipping check** 는 오더를 왜 아직 견적 · 예약할 수 없는지와 다음에 할 일을 알려 줍니다([Freightcom — 견적 · 예약 · 라벨](#wms-freightcom)).
 
 <!-- SCREENSHOT: wms-fulfillment-1 · Fulfillment 보드: 팔레트 · 얹은 상자 · Unassigned products -->
 
 <a id="wms-freightcom"></a>
 ## Freightcom — 견적 · 예약 · 라벨
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-09 · fu v1.13 ; so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: warehouse, office -->
 
 **무엇인가**
@@ -305,7 +316,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-put-back"></a>
 ## Put back — 오피스가 뺀 물건
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-26 · fu v1.12 ; wms-admin.html · BUILD 2026-11-26 · wa v1.19 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -386,7 +397,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-putaway"></a>
 ## 풋어웨이(제자리에 넣기)
-<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -515,7 +526,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-statuses"></a>
 ## 상태의 뜻(창고)
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 ; wms-packer.html · BUILD 2026-10-30 · pa v1.7 ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **판매 오더**
@@ -536,4 +547,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 트랜스퍼에는 **Finalized** 가 없습니다. 창고가 Finalize 하면 곧장 **In transit** 이 됩니다.
 오피스 화면의 말은 [상태의 뜻](03-inventory.md#stock-statuses)을 봅니다.
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124, 2140, 2141 -->

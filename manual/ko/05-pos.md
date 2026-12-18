@@ -5,7 +5,7 @@
 
 <a id="pos-start"></a>
 ## POS 시작하기
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 ; ims-auth.js · BUILD nav v19 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -31,7 +31,7 @@
 
 <a id="pos-sale"></a>
 ## 판매 찍기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -66,7 +66,7 @@ IMS 는 고객 계정 없이 팔지 않습니다. 계정을 먼저 만듭니다:
 
 <a id="pos-prices"></a>
 ## 가격 · 할인 · 쿠폰
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -97,7 +97,7 @@ DEMO-001 의 정가가 10.00 입니다. **Price each** 에 8.50 을 적으면 8.
 
 <a id="pos-bgrade"></a>
 ## B급 팔기
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -121,7 +121,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-final-sale"></a>
 ## 떨이(final sale) 팔기 — 바코드 없는 물건
-<!-- screen: pos.html · BUILD 2026-11-14 · pos svc v1 ; so.html · BUILD 2026-11-14 · so svc v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -144,7 +144,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-pay"></a>
 ## 결제 받기
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -183,7 +183,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-finish"></a>
 ## 끝내고 인보이스 인쇄하기
-<!-- screen: pos.html · BUILD 2026-11-12 · pos cxpay v1 ; ims-doc.js -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-doc.js -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -200,6 +200,8 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 **알아 둘 것**
 - "Finish hands the goods over and issues the invoice now. It does not stop you if something is still owed — that stays on the invoice."(남은 돈이 있어도 막지 않는다 — 인보이스에 남는다) 남은 돈은 고객의 결제 조건대로 받습니다.
 - 고객에게 주는 종이는 인보이스입니다. 따로 계산대 영수증은 없습니다.
+- Shopify 를 통해 손님 카드로 돌아갈 크레딧은 계산대에서 쓰지 않습니다: "⚠ Credit … is not used here — it goes back to the customer's card through Shopify."
+- **Finish** 창의 금액은 실제 인보이스와 같은 방식으로 셉니다 — 거기 보이는 금액이 인보이스에 찍힙니다.
 - 장부보다 많이 나가도 Finish 는 됩니다. [Action Centre](06-action-centre.md#action-sold-short) 에 나옵니다.
 
 **조심할 것**
@@ -207,7 +209,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-park"></a>
 ## 판매를 잠시 두고 다시 잡기
-<!-- screen: pos.html · BUILD 2026-11-10 · pos fs v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -243,7 +245,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-statuses"></a>
 ## 상태의 뜻
-<!-- screen: pos.html · BUILD 2026-11-10 · pos fs v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
 <!-- who: all -->
 
 위의 판매 번호 옆에 상태가 나옵니다. 예: "SO-99001 · draft"

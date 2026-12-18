@@ -4,7 +4,7 @@
 
 <a id="wms-start"></a>
 ## Get into WMS
-<!-- screen: ims-auth.js · BUILD nav v19 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -16,6 +16,7 @@ WMS is the warehouse mode of IMS. Its screens are made for tablets and barcode s
 3. The screens sit in a row of tabs: **Split & Waves** · **Picking** · **Packing** · **Fulfillment** · **Receiving** · **Bin Moves** · **Stock Lookup** · **WMS Admin**. You only see the ones you have a key for.
 4. Your first screen is **Split & Waves** if you are a manager, otherwise **Picking**.
 5. **☰ Menu** lists the same screens. **Manual** at the end of it opens this manual in a new tab.
+6. Next to your name sit **Health** and **Tasks**. **Health** opens the Health screen — the red number is how many red or orange items you can see (see [Health](06-action-centre.md#action-health)). **Tasks** shows the tasks and notices given to you (see below).
 
 **Scan or press**
 - "Scan" means: point the scanner at the barcode. The screen keeps its scan box ready, so you do not need to tap it first.
@@ -29,7 +30,7 @@ WMS is the warehouse mode of IMS. Its screens are made for tablets and barcode s
 
 <a id="wms-tasks"></a>
 ## Your tasks in WMS
-<!-- screen: ims-auth.js · BUILD nav v30 -->
+<!-- screen: ims-auth.js · BUILD nav v36 -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -51,7 +52,7 @@ Tasks given to you and notices sent to you on the IMS calendar also show in WMS,
 
 <a id="wms-waves"></a>
 ## Split orders into batches and waves
-<!-- screen: wms-manager.html · BUILD 2026-12-14 · wm v1.6b ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-16 · wm v1.6c ; wms-picklist.js -->
 <!-- who: manager -->
 
 **What it is**
@@ -83,7 +84,7 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 
 <a id="wms-picking"></a>
 ## Pick an order
-<!-- screen: wms-picker.html · BUILD 2026-12-09 · pk v1.8a -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -127,7 +128,7 @@ Each one goes to [WMS Admin](#wms-admin). You keep picking.
 
 <a id="wms-pick-short"></a>
 ## When an item is short
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 ; wms-confirm-modal.js -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -161,6 +162,7 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 **Watch out**
 - A shortage you do not declare is counted as your mistake. Press **⚠ Not enough stock** whenever the shelf really is short.
 - **Pick complete** does not work while a line is short — "There are short lines. Press 'Complete as incomplete'."
+- Check the whole planned bin before you declare. If the packer later finds the missing items in that same bin, it counts as a picker mistake — even when **Not enough stock** was declared.
 
 <a id="wms-packing"></a>
 ## Check a picked order (Packing)
@@ -177,6 +179,13 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 4. If the picker was short, the screen says "⚠ Pick incomplete — Find and fill the quantities below from other locations". Get the missing items from another bin and scan them.
 5. Press **Complete pack**.
 6. When every batch of the order is checked, IMS says the order "is ready to be finalized" — it moves on to **Fulfillment**.
+
+**Filling a short line — FOUND IT?**
+When you fill a line past what the picker pulled, IMS asks **FOUND IT?**: "If you found the rest, scan or type the bin you took it from". The box starts with the picker's planned bin.
+- Type or scan the bin you **really** took it from. If someone else fetched it, ask them which bin.
+- **The planned bin** — the items were there after all: it counts as the picker missed them.
+- **Another bin** — the stock was in the wrong place: IMS sends a location report to the manager (**Reports** on WMS Admin) and it is not counted as the picker's mistake.
+- Leave the planned bin only when the items really came from it.
 
 **Too many scanned**
 If a line goes over, the screen shows "⚠ Over-scan — count the items". Count what is really there and choose for that line:
@@ -200,7 +209,7 @@ If a line goes over, the screen shows "⚠ Over-scan — count the items". Count
 
 <a id="wms-fulfillment"></a>
 ## Pack into boxes and pallets (Fulfillment)
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-10 · fu v1.11 ; wms-packing.js -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-packing.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -231,12 +240,14 @@ An order appears here only when all its batches are checked on **Packing** — "
 **Good to know**
 - **Delete** on a unit returns its products to unassigned.
 - "A box can only go on a pallet."
+- When the office takes items off a packed order, the orange **📦 Put back (n)** band shows at the top — take them out of the box and back to their bins (see [Put back](#wms-put-back)).
+- **Shipping check** under the **Freight** box tells why an order cannot be quoted or booked yet and what to do next (see [Freightcom — quote, book and label](#wms-freightcom)).
 
 <!-- SCREENSHOT: wms-fulfillment-1 · Fulfillment board with a pallet, a nested box and Unassigned products -->
 
 <a id="wms-freightcom"></a>
 ## Freightcom — quote, book and label
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-09 · fu v1.13 ; so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: warehouse, office -->
 
 **What it is**
@@ -305,7 +316,7 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 
 <a id="wms-put-back"></a>
 ## Put back — items the office took off
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-26 · fu v1.12 ; wms-admin.html · BUILD 2026-11-26 · wa v1.19 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -386,7 +397,7 @@ Finish receiving the same day you start — start only when you can count and co
 
 <a id="wms-putaway"></a>
 ## Put away
-<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -515,7 +526,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-statuses"></a>
 ## Warehouse statuses
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 ; wms-packer.html · BUILD 2026-10-30 · pa v1.7 ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **Sales orders**
@@ -536,4 +547,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 A transfer has no **Finalized**. When the warehouse finalizes it, it goes straight to **In transit**.
 The office words for the same steps: see [What each status means](03-inventory.md#stock-statuses).
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124, 2140, 2141 -->
