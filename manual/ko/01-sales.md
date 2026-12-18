@@ -475,7 +475,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -510,6 +510,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 **Insights(분석)**
 백오더로 잃는 금액(**Lost sales**)과 자꾸 모자라는 SKU 를 보여 줍니다. SKU 를 누르면 그 오더들이 보입니다.
 - 매니저 이상: **mark…** 는 진짜 수요가 아니었던 잃은 판매를 셈에서 뺍니다(**Staff error** · **Duplicate entry** · **Test** · **Other**). **unmark** 는 다시 넣습니다.
+- **↓ CSV** 는 지금 고른 거르기 · 정렬 그대로 SKU 목록을 내려받습니다 — 화면의 처음 200 개만이 아니라 전부. 첫 줄에 기간, 마지막 줄에 잃은 세일 합계가 들어갑니다.
 
 **Emails(메일)**
 고객에게 가는 입고 알림 메일입니다. 정해진 아침마다 브랜치별로 한 번씩 돕니다. **Only runs with a problem** 은 확인이 필요한 것만 보여 줍니다.
@@ -537,7 +538,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-break-combo"></a>
 ## 콤보를 낱개로 풀기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: manager, office -->
 
 **무엇인가**
@@ -1616,7 +1617,7 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 
 <a id="sales-csv"></a>
 ## CSV 내려받기
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **무엇인가**

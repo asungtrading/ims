@@ -475,7 +475,7 @@ What a merge does:
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -510,6 +510,7 @@ Emails the customer by hand that backordered items can ship. "Orders from aonebe
 **Insights**
 How much we lose to backorders (**Lost sales**) and which SKUs keep missing. Click a SKU to see its orders.
 - Managers and above: **mark…** takes a lost sale out of the count when it was not real demand (**Staff error**, **Duplicate entry**, **Test**, **Other**). **unmark** puts it back.
+- **↓ CSV** downloads the SKU list for the filters and sort you set — every SKU, not only the first 200 on the screen — with the period on the first line and the lost-sales totals on the last.
 
 **Emails**
 Arrival emails to customers, one run per branch on each scheduled morning. **Only runs with a problem** shows what needs a check.
@@ -537,7 +538,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 
 <a id="sales-break-combo"></a>
 ## Break a combo into items
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: manager, office -->
 
 **What it is**
@@ -1616,7 +1617,7 @@ At the bottom of an order, press **Show history**: who confirmed, moved, split, 
 
 <a id="sales-csv"></a>
 ## CSV downloads
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-12 · bo cb v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
 <!-- who: office, accounting -->
 
 **What it is**
