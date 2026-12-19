@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en" data-ims-mode="wms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Warehouse Map · Asung IMS</title>
+<link rel="stylesheet" href="ims-ui.css">
+<style>
+  /* wm2 v1(대화 Claude · 2026-12-19) — 창고 지도를 IMS 안에(wh-map-2 · 판정 2176 ~ 2184 · 2189 · 2192 ~ 2194 · asung-wms wh-map-1a ff67da5).
+     모양은 wms-stock.html(ws v3)의 카드 · 숫자를 본떴다. 헤더 · 로그인 · 메뉴는 IMS 공통(ims-ui.css · ims-auth.js). */
+  :root{
+    --ink:#12161c; --line:#e5e9ef; --paper:#f7f8fa; --card:#ffffff; --mut:#6b7686; --mut-2:#9aa4b2;
+    --accent:#2f6df6; --ok:#16a34a; --warn:#d9820a; --warn-bg:#fdf6ec; --danger:#dc2626; --danger-bg:#fdecec;
+    --stock:#e8f0ff; --stock-2:#c9dafc; --new:#7c3aed;
+    --radius:12px; --shadow:0 1px 2px rgba(16,22,30,.04),0 4px 16px rgba(16,22,30,.05);
+    --mono:ui-monospace,"SF Mono","DM Mono",Menlo,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overscroll-behavior:none}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mut-2)}
+  .dot.on{background:var(--ok)} .dot.err{background:var(--danger)}
+  main{max-width:1200px;margin:0 auto;padding:14px 16px 120px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .ttl{font-family:var(--mono);font-weight:800;font-size:17px}
+  .sp{flex:1}
+  select,.inp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .inp{font-family:var(--mono);min-width:0}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer;color:var(--ink);white-space:nowrap}
+  .btn:active{background:#f2f5fb}
+  a.btn{text-decoration:none;display:inline-block}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.warn{border-color:#f0c36d;color:#a86400}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;cursor:pointer;color:var(--mut)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .meta{font-size:12px;color:var(--mut);margin:2px 2px 10px;display:flex;gap:12px;flex-wrap:wrap}
+  .meta b{color:var(--ink);font-family:var(--mono)}
+  .meta .stale{color:var(--danger);font-weight:700}
+  .err{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:13px}
+  .note{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:#8a5300;font-size:13px}
+  .empty{padding:18px 14px;color:var(--mut);font-size:13px;text-align:center}
+  .crumb{display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+  .crumb .here{font-family:var(--mono);font-weight:800;font-size:18px}
+  .crumb .sub{font-size:12.5px;color:var(--mut)}
+
+  /* 찾기 */
+  .find{position:relative;flex:1 1 220px;max-width:360px}
+  .find .inp{width:100%}
+  .hits{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:50;max-height:320px;overflow:auto}
+  .hits button{display:flex;gap:8px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 10px;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+  .hits button:first-child{border-top:0}
+  .hits button:hover,.hits button.sel{background:#f2f6ff}
+  .hits .n{font-family:var(--mono);font-weight:800}
+  .hits .w{font-size:11.5px;color:var(--mut)}
+  .hits .q{margin-left:auto;font-family:var(--mono);font-weight:700}
+
+  /* 바닥 지도 */
+  .floor{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;touch-action:none}
+  .floor svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+  .zone rect.body{fill:#f4f7fc;stroke:#b9c6dc;stroke-width:2;cursor:pointer}
+  .zone.has rect.body{fill:var(--stock)}
+  .zone.hot rect.body{fill:var(--stock-2)}
+  .zone.neg rect.body{stroke:var(--danger)}
+  .zone.unplaced rect.body{stroke-dasharray:10 8}
+  .zone.nobins rect.body{fill:#fafbfc;stroke:#dde3ec}
+  .zone:hover rect.body{stroke:var(--accent)}
+  .zone text{pointer-events:none;font-family:var(--mono)}
+  .zone .zl{font-weight:800;fill:var(--ink)}
+  .zone .zs{fill:var(--mut)}
+  .zone .zw{fill:var(--accent);font-weight:800}
+  .struct rect{fill:#eceef2;stroke:#cdd3dc;stroke-width:2;stroke-dasharray:6 6}
+  .struct text{fill:var(--mut);font-family:var(--sans);pointer-events:none}
+  .edit .zone rect.body,.edit .struct rect{cursor:move}
+  .edit .struct rect{fill:#e6e9ef}
+  .grip{fill:var(--accent);cursor:nwse-resize}
+  .selx rect.body,.selx > rect{stroke:var(--accent)!important;stroke-width:4!important}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:8px 2px 0}
+  .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;border:1px solid #b9c6dc;vertical-align:-1px;margin-right:4px}
+  .editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:10px 12px;border-radius:10px;background:#eef3ff;border:1px solid #c9dafc;font-size:13px}
+  .editbar .inp{width:160px;font-family:var(--sans)}
+
+  /* 존 화면 — 랙 카드 */
+  .racks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .rack{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px}
+  .rack .rh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .rack .rn{font-family:var(--mono);font-weight:800;font-size:16px}
+  .rack .rs{font-size:11.5px;color:var(--mut)}
+  .walk{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:1px 7px}
+  .walk.off{background:#c3cad6}
+  .grid{display:grid;gap:4px}
+  .gh{font-family:var(--mono);font-size:10px;color:var(--mut);text-align:center;font-weight:700}
+  .gl{font-family:var(--mono);font-size:10px;color:var(--mut);display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font-weight:700}
+  .cell{border:1px solid var(--line);background:#fff;border-radius:7px;min-height:44px;padding:3px 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:var(--ink)}
+  .cell.has{background:var(--stock);border-color:#b9cdf3}
+  .cell.neg{border-color:var(--danger);background:var(--danger-bg)}
+  .cell.bg{box-shadow:inset 0 -3px 0 #f0c36d}
+  .cell.hit{outline:3px solid var(--warn);outline-offset:1px}
+  .cell.none{visibility:hidden}
+  .cell .q{font-family:var(--mono);font-weight:800;font-size:15px;line-height:1.1}
+  .cell .p{font-size:9.5px;color:var(--mut);line-height:1.1}
+  .cell .k{position:absolute;top:1px;right:3px;font-family:var(--mono);font-size:8.5px;color:var(--mut-2)}
+  .cell .dash{color:var(--mut-2);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 9px;font:inherit;cursor:pointer;display:flex;gap:8px;align-items:baseline;color:var(--ink)}
+  .chip.has{background:var(--stock);border-color:#b9cdf3}
+  .chip.neg{border-color:var(--danger);background:var(--danger-bg)}
+  .chip.hit{outline:3px solid var(--warn)}
+  .chip .n{font-family:var(--mono);font-weight:800;font-size:12.5px}
+  .chip .q{font-family:var(--mono);font-weight:800}
+  .chip .k{font-family:var(--mono);font-size:10px;color:var(--mut-2)}
+  .offmap{margin-top:14px}
+  .offmap h4{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+
+  /* 칸 상세 — 옆 판(넓은 화면) · 아래 판(좁은 화면) */
+  .shade{position:fixed;inset:0;background:rgba(16,22,30,.25);z-index:4000}
+  .panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:4001;box-shadow:-8px 0 30px rgba(16,22,30,.15);display:flex;flex-direction:column}
+  .panel[hidden],.shade[hidden]{display:none}
+  .panel .ph{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .panel .pn{font-family:var(--mono);font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .panel .pw{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .panel .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{display:inline-block;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700}
+  .tag.bg{border-color:#f0c36d;color:#a86400}
+  .tag.new{border-color:var(--new);color:#fff;background:var(--new)}
+  .tag.off{border-color:var(--line);color:var(--mut-2)}
+  .panel .tot{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+  .tot .n{display:flex;flex-direction:column}
+  .tot .n b{font-family:var(--mono);font-size:16px}
+  .tot .n.big b{font-size:22px;color:var(--ok)}
+  .tot .n span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .panel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .panel .pb{flex:1;overflow:auto;padding:4px 16px 24px}
+  .it{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+  .it:first-child{border-top:0}
+  .it .g{flex:1;min-width:0}
+  .it .s{font-family:var(--mono);font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .it .m{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .it .bp{font-size:11px;color:var(--mut);font-family:var(--mono)}
+  .it .q{font-family:var(--mono);font-weight:800;font-size:22px;flex:0 0 auto;text-align:right;min-width:56px}
+  .it .q.neg{color:var(--danger)}
+  .it a{color:var(--accent);font-size:11.5px;text-decoration:none;font-weight:700}
+  .it .ims-thumb{flex:0 0 40px}
+  @media (max-width:640px){
+    .panel{top:auto;left:0;width:100%;height:82vh;border-radius:16px 16px 0 0}
+    .racks{grid-template-columns:1fr}
+    .find{max-width:none;flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">ASUNG IMS</span>
+  <span class="dim" style="font-size:10.5px" id="buildTag"></span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <span class="dot" id="dot" title="Connection"></span>
+  <button title="Main menu">☰ Menu</button>
+  <button id="logoutBtn">Sign Out</button>
+</header>
+
+<main id="app" style="display:none">
+  <div class="top">
+    <span class="ttl">Warehouse Map</span>
+    <select id="wh" title="Warehouse"></select>
+    <div class="find">
+      <input class="inp" id="find" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Find a bin — scan or type…">
+      <div class="hits" id="hits" hidden></div>
+    </div>
+    <span class="sp"></span>
+    <span class="seg" id="sortSeg" title="Order of racks and bins"><button type="button" data-s="walk" class="on">Walk order</button><button type="button" data-s="name">Name</button></span>
+    <button class="btn" id="reload" type="button" title="Read the stock again">↻ Refresh</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div id="err" class="err" hidden></div>
+  <div id="view"><div class="empty">Loading the map…</div></div>
+</main>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="panel" id="panel" hidden aria-label="Bin">
+  <div class="ph" id="pHead"></div>
+  <div class="pb" id="pBody"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ims-config.js"></script>
+<script src="ims-ui.js"></script>
+<script src="ims-auth.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   Warehouse Map — floor → zone → rack → bin, read from the IMS itself (rulings 2176 ~ 2184 · 2189 · 2192 ~ 2194).
+   Read only, except the floor layout (master + that warehouse — ruling 2178 · 2192).
+
+   Windows (asung-wms wh-map-1a 20261219174252 · ff67da5 · all definer):
+     wh_map_bins(p_warehouse_id) → {warehouse_id, warehouse, as_of, layout{v, zpos{Z:{x,y,w,h}}, structs[{id,label,x,y,w,h}]}, layout_version,
+                                    counts{bins, active, with_stock, on_route, not_on_map}, bins[]}
+        each bin: bin_id · name · is_active · is_bgrade · zone · rack · bay · level · pallet_no · kind(shelf | pallet | special) · placed · why
+                  · route_seq · walk_no · products · shelf · book · picked · has_negative
+        door = active staff + ims_can_warehouse(that warehouse) — a person who sees only Edmonton cannot open Toronto (ruling 2192)
+     wh_map_bin_detail(p_bin_id) → {bin{…}, as_of, today, totals{products, shelf, book, picked}, items[]}
+        each item: product_id · sku · name · product_is_active · shelf · book · picked · is_new · barcode — no cost, no customers (ruling 2184)
+     wh_map_layout_set(p_warehouse_id, p_layout, p_version) → {warehouse_id, version} — master + that warehouse · the version read must be current
+   ⭐ Numbers: shelf = book − picked (picked = picked but not shipped yet) — the same numbers as Stock Adjustments (ruling 2176). Shelf is drawn big.
+   ⭐ Walk order (ruling 2179 A): racks and bins sorted by walk_no (the walking route · wms_bin_route) · the tag on a rack is its place in the walk ·
+      bins off the route (and all of Edmonton for now — ruling 2182) come after, by name, with a grey tag.
+   ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting is wh-map-1b (not on this screen yet).
+   ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
+   ───────────────────────────────────────────────────────────── */
+const WM_BUILD = "2026-12-19 · wm2 v1";   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+console.log("wms-map.html build:", WM_BUILD);
+
+let sb = null, me = null, canEdit = false;
+let WHS = [], MINE = [];
+let D = null;                 // wh_map_bins 결과(지금 창고)
+let BY_ID = new Map(), BY_NAME = new Map();
+let ZONES = [];               // [{z, bins[], racks[], minWalk, stock bins…}]
+let curWh = null, curZone = null, sortBy = "walk", hitBin = null;
+let editing = false, work = null, selKey = null, dirty = false;
+let loadSeq = 0, detailSeq = 0;
+const SNAP = 12;
+const $ = (id) => document.getElementById(id);
+const esc = window.esc || ((s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])));
+const n0 = (v) => v === null || v === undefined ? "" : Number(v).toLocaleString("en-CA", { maximumFractionDigits: 3 });
+const WH_SHORT = { "Asung Trading Inc.": "Toronto", "Asung - Edmonton": "Edmonton" };
+const whLabel = (name) => WH_SHORT[name] || name;
+function setConn(s){ const d = $("dot"); d.className = "dot " + (s === "ok" ? "on" : s === "err" ? "err" : ""); }
+function showErr(m){ const e = $("err"); e.hidden = !m; e.textContent = m || ""; }
+
+/* ── 한 번 더(wms-stock ws v2a 와 같은 꼴 — 읽기 창구만) ── */
+const RPC_WAIT_MS = 20000;
+async function rpcOnce(name, args){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), RPC_WAIT_MS);
+  try{ return await sb.rpc(name, args).abortSignal(ctl.signal); }
+  catch(e){ return { data: null, error: { message: String((e && e.message) || e) } }; }
+  finally{ clearTimeout(t); }
+}
+async function rpcRetry(name, args){
+  let r = await rpcOnce(name, args);
+  if(!r.error) return r;
+  console.warn("wms-map:", name, "failed — trying once more:", r.error);
+  try{ await sb.auth.refreshSession(); }catch(e){}
+  await new Promise(ok => setTimeout(ok, 700));
+  return await rpcOnce(name, args);
+}
+function errText(err){
+  const m = String((err && err.message) || err || "");
+  if(/abort/i.test(m)) return "The server did not answer in time.";
+  if(/failed to fetch|network|load failed/i.test(m)) return "No connection to the server — check the Wi-Fi.";
+  if(/jwt|expired|token/i.test(m)) return "Your sign-in has expired — sign out and sign in again.";
+  return m;
+}
+
+/* ── 정렬 도우미 ── */
+const natCmp = (a, b) => String(a ?? "").localeCompare(String(b ?? ""), "en", { numeric: true, sensitivity: "base" });
+const walkKey = (b) => (b && b.walk_no != null) ? b.walk_no : 1e9;
+function binCmp(a, b){ return sortBy === "walk" ? (walkKey(a) - walkKey(b)) || natCmp(a.name, b.name) : natCmp(a.name, b.name); }
+
+/* ── 읽기 ── */
+async function load(whId, opts){
+  opts = opts || {};
+  const my = ++loadSeq;
+  curWh = whId;
+  showErr("");
+  if(!opts.keepView) $("view").innerHTML = `<div class="empty">Loading the map…</div>`;
+  const r = await rpcRetry("wh_map_bins", { p_warehouse_id: whId });
+  if(my !== loadSeq) return;
+  if(r.error){ setConn("err"); showErr(errText(r.error)); $("view").innerHTML = ""; return; }
+  setConn("ok");
+  D = r.data || { bins: [] };
+  index();
+  renderMeta();
+  if(curZone && !ZONES.find(z => z.z === curZone)) curZone = null;
+  render();
+}
+function index(){
+  BY_ID = new Map(); BY_NAME = new Map();
+  const zm = new Map();
+  const off = [];
+  for(const b of (D.bins || [])){
+    BY_ID.set(b.bin_id, b);
+    BY_NAME.set(String(b.name).toUpperCase(), b);
+    if(!b.is_active) continue;                       // 꺼진 칸은 지도에 그리지 않는다(walk_no null)
+    if(!b.zone){ off.push(b); continue; }            // UNASSIGNED · 이름을 못 가른 칸(판정 2194)
+    if(!zm.has(b.zone)) zm.set(b.zone, { z: b.zone, bins: [], rackMap: new Map() });
+    const Z = zm.get(b.zone);
+    Z.bins.push(b);
+    const rk = b.rack || "—";
+    if(!Z.rackMap.has(rk)) Z.rackMap.set(rk, { rack: rk, bins: [] });
+    Z.rackMap.get(rk).bins.push(b);
+  }
+  ZONES = [...zm.values()].map(Z => {
+    const racks = [...Z.rackMap.values()].map(R => ({
+      ...R,
+      minWalk: Math.min(...R.bins.map(walkKey)),
+      onRoute: R.bins.some(b => b.route_seq != null),
+      withStock: R.bins.filter(b => b.products > 0).length,
+      shelf: R.bins.reduce((s, b) => s + Number(b.shelf || 0), 0),
+      neg: R.bins.some(b => b.has_negative),
+    }));
+    return {
+      z: Z.z, bins: Z.bins, racks,
+      minWalk: Math.min(...Z.bins.map(walkKey)),
+      withStock: Z.bins.filter(b => b.products > 0).length,
+      shelf: Z.bins.reduce((s, b) => s + Number(b.shelf || 0), 0),
+      neg: Z.bins.some(b => b.has_negative),
+    };
+  });
+  // 랙의 동선 번호(창고 전체에서 몇 번째로 걷는 랙인가) — 동선 안 랙만 · 밖은 회색 꼬리표
+  const allRacks = ZONES.flatMap(Z => Z.racks.map(R => ({ Z, R }))).filter(x => x.R.onRoute).sort((a, b) => a.R.minWalk - b.R.minWalk);
+  allRacks.forEach((x, i) => { x.R.walkRank = i + 1; });
+  const zr = ZONES.filter(Z => Z.racks.some(R => R.onRoute)).sort((a, b) => a.minWalk - b.minWalk);
+  zr.forEach((Z, i) => { Z.walkRank = i + 1; });
+  ZONES.offMap = off.sort((a, b) => natCmp(a.name, b.name));
+}
+function renderMeta(){
+  const c = D.counts || {};
+  const at = D.as_of ? new Date(D.as_of) : null;
+  const t = at ? at.toLocaleTimeString("en-CA", { hour: "2-digit", minute: "2-digit", timeZone: "America/Toronto" }) : "";
+  $("meta").innerHTML =
+    `<span>Stock as of <b>${esc(t)}</b> · live from the IMS ledger</span>` +
+    `<span>Bins <b>${n0(c.active)}</b> · with stock <b>${n0(c.with_stock)}</b> · on the walking route <b>${n0(c.on_route)}</b></span>` +
+    (c.not_on_map ? `<span>Not on the map <b>${n0(c.not_on_map)}</b></span>` : "");
+}
+
+/* ── 그리기 ── */
+function render(){
+  if(curZone) renderZone(curZone); else renderFloor();
+}
+
+/* 바닥: 레이아웃의 존 · 구조물 */
+function layoutNow(){
+  if(editing && work) return work;
+  const L = (D && D.layout) || {};
+  return { v: L.v || 2, zpos: { ...(L.zpos || {}) }, structs: (L.structs || []).map(s => ({ ...s })) };
+}
+function floorShapes(L){
+  // 레이아웃에 없는 존(칸은 있는데 자리가 없음)은 오른쪽에 점선으로 세워 둔다 — 편집에서 옮겨 저장하면 자리가 생긴다
+  const zp = { ...L.zpos };
+  const missing = ZONES.map(Z => Z.z).filter(z => !zp[z]).sort();
+  let bb = bbox(zp, L.structs);
+  let x = (bb ? bb.x + bb.w : 0) + 60, y = bb ? bb.y : 0;
+  const unplaced = new Set();
+  for(const z of missing){ zp[z] = { x, y, w: 240, h: 160 }; unplaced.add(z); y += 200; }
+  return { zp, unplaced };
+}
+function bbox(zp, structs){
+  let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9, any = false;
+  for(const p of [...Object.values(zp || {}), ...(structs || [])]){
+    any = true; x1 = Math.min(x1, p.x); y1 = Math.min(y1, p.y); x2 = Math.max(x2, p.x + p.w); y2 = Math.max(y2, p.y + p.h);
+  }
+  return any ? { x: x1, y: y1, w: x2 - x1, h: y2 - y1 } : null;
+}
+function renderFloor(){
+  const L = layoutNow();
+  const { zp, unplaced } = floorShapes(L);
+  const bb = bbox(zp, L.structs) || { x: 0, y: 0, w: 800, h: 500 };
+  const pad = Math.max(30, Math.round(Math.max(bb.w, bb.h) * 0.03));
+  const vb = [bb.x - pad, bb.y - pad, bb.w + pad * 2, bb.h + pad * 2];
+  const fs = Math.max(14, Math.round(Math.max(bb.w, bb.h) / 55));        // 창고 크기에 맞춘 글자(에드먼턴 좌표는 토론토의 약 3 배)
+  const zmap = new Map(ZONES.map(Z => [Z.z, Z]));
+  let s = "";
+  for(const st of (L.structs || [])){
+    const sel = editing && selKey === "s:" + st.id;
+    s += `<g class="struct${sel ? " selx" : ""}" data-k="s:${esc(st.id)}"><rect x="${st.x}" y="${st.y}" width="${st.w}" height="${st.h}" rx="${fs * .4}"/>` +
+         `<text x="${st.x + st.w / 2}" y="${st.y + st.h / 2}" text-anchor="middle" dominant-baseline="middle" font-size="${fs * .8}">${esc(st.label || "")}</text>` +
+         (editing ? grip(st, "s:" + st.id, fs) : "") + `</g>`;
+  }
+  const zs = Object.keys(zp).sort();
+  for(const z of zs){
+    const p = zp[z], Z = zmap.get(z);
+    const cls = ["zone"];
+    if(!Z) cls.push("nobins");
+    else{
+      const share = Z.bins.length ? Z.withStock / Z.bins.length : 0;
+      if(share > .5) cls.push("hot"); else if(Z.withStock) cls.push("has");
+      if(Z.neg) cls.push("neg");
+    }
+    if(unplaced.has(z)) cls.push("unplaced");
+    if(editing && selKey === "z:" + z) cls.push("selx");
+    const big = Math.min(p.h * .45, p.w * .45, fs * 3.2);
+    const sub = Z ? `${Z.racks.length} racks · ${Z.withStock}/${Z.bins.length} bins` : "";
+    const subFs = fitFs(sub, p.w, fs * .7), wFs = fitFs("walk 00", p.w * .5, fs * .75), nFs = fitFs("not placed yet", p.w, fs * .6);
+    const roomy = p.h > big * 1.9;                                        // 낮은 존은 글자 · 꼬리표를 줄인다(겹치지 않게)
+    s += `<g class="${cls.join(" ")}" data-k="z:${esc(z)}"><rect class="body" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${fs * .5}"/>` +
+         `<text class="zl" x="${p.x + p.w / 2}" y="${p.y + p.h / 2 - (Z && roomy && subFs ? subFs * .7 : 0)}" text-anchor="middle" dominant-baseline="middle" font-size="${big}">${esc(z)}</text>` +
+         (Z && roomy && subFs ? `<text class="zs" x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + big * .5 + subFs * .2}" text-anchor="middle" dominant-baseline="middle" font-size="${subFs}">${esc(sub)}</text>` : "") +
+         (Z && Z.walkRank && wFs ? `<text class="zw" x="${p.x + wFs * .5}" y="${p.y + wFs * 1.1}" font-size="${wFs}">walk ${Z.walkRank}</text>` : "") +
+         (unplaced.has(z) && nFs ? `<text class="zs" x="${p.x + nFs * .4}" y="${p.y + p.h - nFs * .5}" font-size="${nFs}">not placed yet</text>` : "") +
+         (editing ? grip(p, "z:" + z, fs) : "") + `</g>`;
+  }
+  let html = "";
+  if(editing) html += editBar();
+  html += `<div class="floor${editing ? " edit" : ""}" id="floor"><svg id="svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">${s}</svg></div>`;
+  html += `<div class="legend"><span><i style="background:#f4f7fc"></i>no stock</span><span><i style="background:var(--stock)"></i>some bins with stock</span><span><i style="background:var(--stock-2)"></i>most bins with stock</span><span><i style="background:#fff;border-color:var(--danger)"></i>a bin below zero</span><span style="color:var(--accent);font-weight:700">walk n</span> = order on the walking route` +
+          (!editing && canEdit ? `<span class="sp"></span><button class="btn" id="editBtn" type="button">Edit layout</button>` : "") + `</div>`;
+  if(!editing) html += offMapHtml();
+  $("view").innerHTML = html;
+  if(editing) wireEdit(); else wireFloor();
+}
+function fitFs(text, width, base){                       // 글자가 상자 폭을 넘지 않게(고정폭 글꼴 · 한 글자 ≈ 0.62 em) · 너무 작아지면 0 = 그리지 않는다
+  const f = Math.min(base, (width * .9) / (Math.max(1, String(text).length) * .62));
+  return f < base * .45 ? 0 : f;
+}
+function grip(p, key, fs){
+  const g = Math.max(18, fs * 1.1);
+  return `<rect class="grip" data-grip="${esc(key)}" x="${p.x + p.w - g}" y="${p.y + p.h - g}" width="${g}" height="${g}" rx="${g * .2}"/>`;
+}
+function offMapHtml(){
+  const off = ZONES.offMap || [];
+  if(!off.length) return "";
+  return `<div class="offmap"><h4>Not on the map</h4><div class="chips">${off.map(chipHtml).join("")}</div></div>`;
+}
+function wireFloor(){
+  $("view").querySelectorAll("g.zone").forEach(g => {
+    const z = g.dataset.k.slice(2);
+    if(!ZONES.find(Z => Z.z === z)) return;
+    g.addEventListener("click", () => openZone(z));
+  });
+  wireBins($("view"));
+  const eb = $("editBtn"); if(eb) eb.onclick = startEdit;
+}
+
+/* 존: 랙 카드 — 베이(열) × 층(줄) 격자 · 팔렛 · 특수 칸은 칩 */
+function openZone(z, binId){
+  curZone = z; hitBin = binId || null;
+  renderZone(z);
+  const u = new URL(location.href); u.searchParams.set("zone", z); history.replaceState(null, "", u);
+  if(binId) setTimeout(() => { const el = document.querySelector(`[data-bin="${binId}"]`); if(el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 30);
+  else window.scrollTo({ top: 0 });
+}
+function backToFloor(){
+  curZone = null; hitBin = null;
+  const u = new URL(location.href); u.searchParams.delete("zone"); history.replaceState(null, "", u);
+  renderFloor();
+}
+function renderZone(z){
+  const Z = ZONES.find(x => x.z === z);
+  if(!Z){ backToFloor(); return; }
+  const racks = [...Z.racks].sort((a, b) => sortBy === "walk" ? (a.minWalk - b.minWalk) || natCmp(a.rack, b.rack) : natCmp(a.rack, b.rack));
+  let html = `<div class="crumb"><button class="btn" id="back" type="button">‹ Floor</button><span class="here">Zone ${esc(z)}</span>` +
+             `<span class="sub">${Z.racks.length} racks · ${Z.withStock} of ${Z.bins.length} bins with stock · shelf ${n0(Z.shelf)}</span>` +
+             (Z.walkRank ? `<span class="walk">walk ${Z.walkRank}</span>` : "") + `</div>`;
+  html += `<div class="racks">${racks.map(rackHtml).join("")}</div>`;
+  $("view").innerHTML = html;
+  $("back").onclick = backToFloor;
+  wireBins($("view"));
+}
+function rackHtml(R){
+  const shelfBins = R.bins.filter(b => b.kind === "shelf" && b.bay != null && b.level != null);
+  const others = R.bins.filter(b => !shelfBins.includes(b)).sort(binCmp);
+  const bays = [...new Set(shelfBins.map(b => b.bay))].sort(natCmp);
+  const levels = [...new Set(shelfBins.map(b => b.level))].sort(natCmp).reverse();     // 높은 층이 위
+  const cellOf = new Map(shelfBins.map(b => [b.bay + "|" + b.level, b]));
+  let g = "";
+  if(bays.length){
+    g += `<div class="grid" style="grid-template-columns:22px repeat(${bays.length},minmax(44px,1fr))"><span></span>` + bays.map(y => `<span class="gh">${esc(y)}</span>`).join("");
+    for(const lv of levels){
+      g += `<span class="gl">${esc(lv)}</span>`;
+      for(const y of bays){
+        const b = cellOf.get(y + "|" + lv);
+        g += b ? cellHtml(b) : `<span class="cell none"></span>`;
+      }
+    }
+    g += `</div>`;
+  }
+  const tag = R.walkRank ? `<span class="walk" title="Order of this rack on the walking route">walk ${R.walkRank}</span>`
+                         : `<span class="walk off" title="Not on the walking route — after the route, by name">off route</span>`;
+  return `<div class="rack"><div class="rh"><span class="rn">${esc(R.rack)}</span>${tag}<span class="sp"></span><span class="rs">${R.withStock}/${R.bins.length} bins · shelf ${n0(R.shelf)}</span></div>` +
+         g + (others.length ? `<div class="chips">${others.map(chipHtml).join("")}</div>` : "") + `</div>`;
+}
+function binCls(b){
+  return [b.products > 0 ? "has" : "", b.has_negative ? "neg" : "", b.is_bgrade ? "bg" : "", hitBin === b.bin_id ? "hit" : ""].filter(Boolean).join(" ");
+}
+function walkTitle(b){ return b.route_seq != null ? `walk #${b.walk_no}` : (b.walk_no != null ? `off the walking route (#${b.walk_no} by name)` : ""); }
+function cellHtml(b){
+  const q = b.products > 0 ? `<span class="q">${n0(b.shelf)}</span><span class="p">${b.products} item${b.products === 1 ? "" : "s"}</span>` : `<span class="dash">·</span>`;
+  return `<button type="button" class="cell ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(b.name)} · ${esc(walkTitle(b))}">` +
+         (b.route_seq != null ? `<span class="k">${b.walk_no}</span>` : "") + q + `</button>`;
+}
+function chipHtml(b){
+  const lab = b.kind === "pallet" ? `Pallet ${b.pallet_no ?? ""}` : "";
+  return `<button type="button" class="chip ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(walkTitle(b))}">` +
+         `<span class="n">${esc(b.name)}</span>${lab ? `<span class="k">${esc(lab)}</span>` : ""}` +
+         (b.products > 0 ? `<span class="q">${n0(b.shelf)}</span>` : `<span class="k">empty</span>`) +
+         (b.route_seq != null ? `<span class="k">#${b.walk_no}</span>` : "") + `</button>`;
+}
+function wireBins(root){
+  root.querySelectorAll("[data-bin]").forEach(el => el.addEventListener("click", () => openBin(el.dataset.bin)));
+}
+
+/* ── 칸 상세 ── */
+async function openBin(binId){
+  const b = BY_ID.get(binId);
+  const my = ++detailSeq;
+  $("shade").hidden = false; $("panel").hidden = false;
+  $("pHead").innerHTML = headHtml(b, null);
+  $("pBody").innerHTML = `<div class="empty">Loading…</div>`;
+  wirePanel(b);
+  const r = await rpcRetry("wh_map_bin_detail", { p_bin_id: binId });
+  if(my !== detailSeq) return;
+  if(r.error){ $("pBody").innerHTML = `<div class="err">${esc(errText(r.error))}</div>`; return; }
+  const d = r.data || {};
+  $("pHead").innerHTML = headHtml(d.bin || b, d.totals);
+  wirePanel(d.bin || b);
+  const items = (d.items || []).slice().sort((x, y) => (Number(y.shelf) - Number(x.shelf)) || natCmp(x.sku, y.sku));
+  $("pBody").innerHTML = items.length ? items.map(itemHtml).join("") : `<div class="empty">Nothing in this bin.</div>`;
+  if(window.imsThumbFill) window.imsThumbFill($("pBody"));
+}
+function headHtml(b, t){
+  if(!b) return "";
+  const where = [b.zone && `Zone ${b.zone}`, b.rack && `Rack ${b.rack}`, b.bay && `Bay ${b.bay}`, b.level && `Level ${b.level}`, b.kind === "pallet" && `Pallet ${b.pallet_no ?? ""}`].filter(Boolean).join(" · ");
+  const wk = b.route_seq != null ? `<span class="walk">walk #${esc(BY_ID.get(b.bin_id)?.walk_no ?? "")}</span>` : `<span class="walk off">off route</span>`;
+  const tags = [b.is_bgrade ? `<span class="tag bg">B-grade bin</span>` : "", b.is_active === false ? `<span class="tag off">Bin turned off</span>` : "",
+                b.why === "unassigned" ? `<span class="tag">Not a real place</span>` : ""].join("");
+  const tot = t ? `<div class="tot"><div class="n big"><b>${n0(t.shelf)}</b><span>On shelf</span></div><div class="n"><b>${n0(t.book)}</b><span>Book</span></div>` +
+                  `<div class="n"><b>${n0(t.picked)}</b><span>Picked, not shipped</span></div><div class="n"><b>${n0(t.products)}</b><span>Products</span></div></div>` : "";
+  return `<div class="pn">${esc(b.name)} ${wk}<span class="sp"></span><button class="btn" id="pClose" type="button" aria-label="Close">✕</button></div>` +
+         `<div class="pw">${esc(whLabel(b.warehouse || (D && D.warehouse) || ""))}${where ? " · " + esc(where) : ""}</div>` +
+         (tags ? `<div class="tags">${tags}</div>` : "") + tot +
+         `<div class="acts"><a class="btn" href="wms-stock.html?q=${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Stock Lookup ↗</a>` +
+         `<a class="btn" href="wms-mover.html" target="_blank" rel="noopener" title="Move stock out of or into this bin">Bin Moves ↗</a></div>`;
+}
+function itemHtml(it){
+  const neg = Number(it.shelf) < 0;
+  return `<div class="it">${window.imsThumb ? window.imsThumb(it.sku) : ""}<div class="g">` +
+         `<div class="s">${esc(it.sku || "")}${it.is_new ? `<span class="tag new">NEW</span>` : ""}${it.product_is_active === false ? `<span class="tag off">off</span>` : ""}</div>` +
+         `<div class="m">${esc(it.name || "")}</div>` +
+         `<div class="bp">book ${n0(it.book)}${Number(it.picked) ? ` · picked ${n0(it.picked)}` : ""}${it.barcode ? ` · ${esc(it.barcode)}` : ""} · <a href="wms-stock.html?q=${encodeURIComponent(it.sku || "")}" target="_blank" rel="noopener">Lookup ↗</a></div>` +
+         `</div><div class="q${neg ? " neg" : ""}">${n0(it.shelf)}</div></div>`;
+}
+function wirePanel(){
+  const c = $("pClose"); if(c) c.onclick = closeBin;
+}
+function closeBin(){ detailSeq++; $("shade").hidden = true; $("panel").hidden = true; }
+
+/* ── 찾기(칸 이름 · 스캔) ── */
+let hitSel = -1, hitList = [];
+function findHits(q){
+  q = String(q || "").trim().toUpperCase();
+  if(!q || !D) return [];
+  const all = (D.bins || []).filter(b => b.is_active);
+  const exact = all.filter(b => String(b.name).toUpperCase() === q);
+  const pre = all.filter(b => String(b.name).toUpperCase().startsWith(q) && !exact.includes(b));
+  const mid = all.filter(b => String(b.name).toUpperCase().includes(q) && !exact.includes(b) && !pre.includes(b));
+  return [...exact, ...pre.sort(binCmp), ...mid.sort(binCmp)].slice(0, 40);
+}
+function showHits(q){
+  hitList = findHits(q); hitSel = hitList.length ? 0 : -1;
+  const h = $("hits");
+  if(!q.trim()){ h.hidden = true; return; }
+  h.hidden = false;
+  h.innerHTML = hitList.length ? hitList.map((b, i) => `<button type="button" data-i="${i}" class="${i === hitSel ? "sel" : ""}"><span class="n">${esc(b.name)}</span>` +
+      `<span class="w">${b.zone ? "Zone " + esc(b.zone) : "not on the map"}${b.route_seq != null ? " · walk #" + b.walk_no : ""}</span><span class="q">${b.products > 0 ? n0(b.shelf) : ""}</span></button>`).join("")
+    : `<div class="empty">No bin like that in ${esc(whLabel(D.warehouse))}.</div>`;
+  h.querySelectorAll("button").forEach(btn => btn.onmousedown = (e) => { e.preventDefault(); goBin(hitList[+btn.dataset.i]); });
+}
+function goBin(b){
+  if(!b) return;
+  $("hits").hidden = true; $("find").blur();
+  if(b.zone && b.is_active) openZone(b.zone, b.bin_id); else { curZone = null; hitBin = b.bin_id; renderFloor(); }
+  openBin(b.bin_id);
+}
+
+/* ── 레이아웃 편집(master + 그 창고 · 판정 2178 · 2192) ── */
+function startEdit(){
+  const L = layoutNow();
+  const { zp } = floorShapes(L);                     // 자리 없던 존도 편집에서는 옮길 수 있게
+  work = { v: L.v || 2, zpos: JSON.parse(JSON.stringify(zp)), structs: JSON.parse(JSON.stringify(L.structs || [])) };
+  editing = true; selKey = null; dirty = false;
+  renderFloor();
+}
+function stopEdit(){ editing = false; work = null; selKey = null; dirty = false; renderFloor(); }
+function editBar(){
+  const sel = selKey && selKey.startsWith("s:") ? work.structs.find(s => "s:" + s.id === selKey) : null;
+  return `<div class="editbar"><b>Editing the ${esc(whLabel(D.warehouse))} floor</b><span>Drag a zone or a structure to move it · drag the blue corner to resize.</span><span class="sp"></span>` +
+    `<input class="inp" id="stLabel" placeholder="Structure name (e.g. LIFT)" value="${sel ? esc(sel.label) : ""}">` +
+    (sel ? `<button class="btn" id="stRename" type="button">Rename</button><button class="btn warn" id="stDel" type="button">Remove structure</button>`
+         : `<button class="btn" id="stAdd" type="button">+ Structure</button>`) +
+    `<button class="btn" id="edCancel" type="button">Cancel</button><button class="btn pri" id="edSave" type="button"${dirty ? "" : " disabled"}>Save layout</button></div>`;
+}
+function wireEdit(){
+  const svg = $("svg");
+  const pt = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  const objOf = (key) => key.startsWith("z:") ? work.zpos[key.slice(2)] : work.structs.find(s => "s:" + s.id === key);
+  let drag = null;
+  svg.addEventListener("pointerdown", (e) => {
+    const gEl = e.target.closest("[data-grip]");
+    const g = e.target.closest("g[data-k]");
+    if(!g && !gEl){ if(selKey){ selKey = null; renderFloor(); } return; }
+    const key = gEl ? gEl.dataset.grip : g.dataset.k;
+    const o = objOf(key); if(!o) return;
+    const p = pt(e);
+    drag = { key, o, mode: gEl ? "size" : "move", sx: p.x, sy: p.y, ox: o.x, oy: o.y, ow: o.w, oh: o.h, moved: false };
+    svg.setPointerCapture(e.pointerId);
+    if(selKey !== key){ selKey = key; }
+    e.preventDefault();
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if(!drag) return;
+    const p = pt(e), dx = p.x - drag.sx, dy = p.y - drag.sy;
+    const snap = (v) => Math.round(v / SNAP) * SNAP;
+    if(drag.mode === "move"){ drag.o.x = snap(drag.ox + dx); drag.o.y = snap(drag.oy + dy); }
+    else{ drag.o.w = Math.max(SNAP * 2, snap(drag.ow + dx)); drag.o.h = Math.max(SNAP * 2, snap(drag.oh + dy)); }
+    drag.moved = true;
+    moveShape(drag.key, drag.o);
+  });
+  const end = () => { if(!drag) return; const m = drag.moved; drag = null; if(m) dirty = true; renderFloor(); };
+  svg.addEventListener("pointerup", end);
+  svg.addEventListener("pointercancel", end);
+  $("edCancel").onclick = () => { if(!dirty || confirm("Throw away the changes to the layout?")) stopEdit(); };
+  $("edSave").onclick = saveLayout;
+  const add = $("stAdd");
+  if(add) add.onclick = () => {
+    const label = $("stLabel").value.trim();
+    if(!label){ $("stLabel").focus(); return; }
+    const bb = bbox(work.zpos, work.structs) || { x: 0, y: 0, w: 600, h: 400 };
+    const sz = Math.max(SNAP * 8, Math.round(Math.max(bb.w, bb.h) / 8 / SNAP) * SNAP);
+    const st = { id: "S" + Date.now().toString(36), label, x: Math.round(bb.x / SNAP) * SNAP, y: Math.round((bb.y + bb.h) / SNAP) * SNAP + SNAP * 4, w: sz, h: Math.round(sz * .6 / SNAP) * SNAP };   // 새 구조물은 지금 그림의 왼쪽 아래 빈자리에(존에 가리지 않게) — 끌어서 옮긴다
+    work.structs.push(st); selKey = "s:" + st.id; dirty = true; renderFloor();
+  };
+  const ren = $("stRename");
+  if(ren) ren.onclick = () => { const st = objOf(selKey); const label = $("stLabel").value.trim(); if(st && label){ st.label = label; dirty = true; renderFloor(); } };
+  const del = $("stDel");
+  if(del) del.onclick = () => { work.structs = work.structs.filter(s => "s:" + s.id !== selKey); selKey = null; dirty = true; renderFloor(); };
+}
+function moveShape(key, o){
+  // 끄는 동안은 다시 그리지 않고 그 모양만 옮긴다(손가락 아래 요소가 바뀌면 끌기가 끊긴다)
+  const g = document.querySelector(`g[data-k="${CSS.escape(key)}"]`); if(!g) return;
+  const r = g.querySelector("rect.body") || g.querySelector("rect:not(.grip)");
+  if(r){ r.setAttribute("x", o.x); r.setAttribute("y", o.y); r.setAttribute("width", o.w); r.setAttribute("height", o.h); }
+  const gr = g.querySelector(".grip");
+  if(gr){ const s = +gr.getAttribute("width"); gr.setAttribute("x", o.x + o.w - s); gr.setAttribute("y", o.y + o.h - s); }
+  g.querySelectorAll("text").forEach(t => t.setAttribute("visibility", "hidden"));
+}
+async function saveLayout(){
+  const btn = $("edSave"); btn.disabled = true; btn.textContent = "Saving…";
+  const clean = { v: work.v || 2, zpos: {}, structs: work.structs.map(s => ({ id: String(s.id), label: String(s.label || ""), x: +s.x, y: +s.y, w: +s.w, h: +s.h })) };
+  for(const [z, p] of Object.entries(work.zpos)) clean.zpos[z] = { x: +p.x, y: +p.y, w: +p.w, h: +p.h };
+  const r = await rpcOnce("wh_map_layout_set", { p_warehouse_id: curWh, p_layout: clean, p_version: D.layout_version || 0 });   // 쓰기 — 한 번만(다시 보내지 않는다)
+  if(r.error){ btn.disabled = false; btn.textContent = "Save layout"; alert(errText(r.error)); return; }
+  D.layout = clean; D.layout_version = (r.data && r.data.version) || ((D.layout_version || 0) + 1);
+  editing = false; work = null; selKey = null; dirty = false;
+  renderFloor();
+}
+window.addEventListener("beforeunload", (e) => { if(editing && dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ── 시작 ── */
+imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들어올 수 있는 직원 누구나(창구 문 = 활성 직원 + 창고 범위 · 판정 2192)
+  sb = client; me = meData; window.sb = window.sb || client;
+  imsHeader(me);
+  $("buildTag").textContent = WM_BUILD;
+  $("app").style.display = "block";
+  const w = await sb.from("ref_warehouse").select("id,name").eq("is_active", true).order("name");
+  if(w.error){ setConn("err"); showErr(errText(w.error)); return; }
+  const acc = (me && me.access) || imsAuth.access || {};
+  MINE = Array.isArray(acc.warehouses) && acc.warehouses.length ? acc.warehouses : [];
+  WHS = (w.data || []).filter(x => x.name !== "IN_TRANSIT" && (!MINE.length || MINE.includes(x.id)));
+  canEdit = !!(me && me.screens && me.screens.master === "write");   // 서버가 다시 본다(master + 창고 범위)
+  if(!WHS.length){ showErr("You do not have access to any warehouse."); return; }
+  WHS.sort((a, b) => (a.name === "Asung Trading Inc." ? -1 : b.name === "Asung Trading Inc." ? 1 : natCmp(a.name, b.name)));
+  $("wh").innerHTML = WHS.map(x => `<option value="${esc(x.id)}">${esc(whLabel(x.name))}</option>`).join("");
+  $("wh").disabled = WHS.length < 2;
+
+  const pWh = imsParam("wh"), pLoc = (imsParam("loc") || "").trim(), pZone = imsParam("zone");
+  let first = WHS.find(x => x.id === pWh) ? pWh : WHS[0].id;
+  if(!pWh && pLoc && /^E/i.test(pLoc)){                      // 에드먼턴 칸 이름은 E 로 시작 — 딥링크가 창고를 안 줄 때의 짐작(없으면 다른 창고도 찾는다)
+    const ed = WHS.find(x => x.name === "Asung - Edmonton"); if(ed) first = ed.id;
+  }
+  $("wh").value = first;
+  $("wh").onchange = () => {
+    if(editing && dirty && !confirm("Throw away the changes to the layout?")){ $("wh").value = curWh; return; }
+    editing = false; work = null; curZone = null; hitBin = null; closeBin();
+    const u = new URL(location.href); u.searchParams.set("wh", $("wh").value); u.searchParams.delete("zone"); u.searchParams.delete("loc"); history.replaceState(null, "", u);
+    load($("wh").value);
+  };
+  $("reload").onclick = () => { if(editing && dirty) return; load(curWh, { keepView: true }); };
+  $("sortSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+    sortBy = b.dataset.s;
+    $("sortSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    if(!editing) render();
+  });
+  const f = $("find");
+  imsQ(f, v => showHits(v), 150);
+  f.addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); showHits(f.value); if(hitList.length) goBin(hitList[Math.max(0, hitSel)]); f.select(); }
+    else if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if(!hitList.length) return; hitSel = (hitSel + (e.key === "ArrowDown" ? 1 : -1) + hitList.length) % hitList.length; $("hits").querySelectorAll("button").forEach((b, i) => b.classList.toggle("sel", i === hitSel)); }
+    else if(e.key === "Escape"){ $("hits").hidden = true; }
+  });
+  f.addEventListener("blur", () => setTimeout(() => { $("hits").hidden = true; }, 150));
+  $("shade").onclick = closeBin;
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("panel").hidden) closeBin(); });
+
+  if(pZone) curZone = pZone;
+  await load(first);
+  if(pLoc){
+    let b = BY_NAME.get(pLoc.toUpperCase());
+    if(!b && WHS.length > 1){                               // 그 창고에 없으면 다른 창고에서
+      for(const x of WHS){ if(x.id === curWh) continue; $("wh").value = x.id; await load(x.id); b = BY_NAME.get(pLoc.toUpperCase()); if(b) break; }
+      if(!b){ $("wh").value = first; await load(first); }
+    }
+    if(b) goBin(b); else showErr(`Bin ${pLoc} was not found.`);
+  }
+});
+</script>
+</body>
+</html>
