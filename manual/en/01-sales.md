@@ -779,11 +779,11 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-19 · so pw v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **What it is**
-An order shipped with the carrier **Pickup** waits for the customer. Its tag is **waiting for pickup** until they take it.
+An order shipped with the carrier **Pickup** waits for the customer. Its tag is **waiting for pickup** until they take it. Next to the tag, the days since it was shipped and invoiced — **today**, then **1d**, **2d** … (amber up to 3 days, red after).
 
 **Web orders — the customer chooses in the cart**
 On asung.ca the customer picks **Delivery** in the cart, before checkout: **Ship to my address**, **Pickup - Toronto** or **Pickup - Edmonton**. In IMS, **Ship to my address** is called **Shipping**. IMS follows that choice when it makes the sales order:
@@ -796,7 +796,7 @@ On asung.ca the customer picks **Delivery** in the cart, before checkout: **Ship
 The warnings and what to do are in [Web orders](#sales-web-orders).
 
 **How — the customer took it**
-1. Find the order. The list filter **Waiting for pickup** shows all of them.
+1. Find the order. The list filter **Waiting for pickup** shows all of them. With **Oldest first**, the one waiting longest is on top.
 2. Press **Picked up**.
 3. IMS asks "Mark SO-99001 as picked up by the customer? … This cannot be undone here." Press OK. The tag becomes **picked up**.
 - On a web order, Shopify is told too — no email to the customer.

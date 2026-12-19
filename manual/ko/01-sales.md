@@ -779,11 +779,11 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-19 · so pw v1 · dk2 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
-운송사를 **Pickup** 으로 보낸 오더는 고객을 기다립니다. 고객이 가져갈 때까지 **waiting for pickup**(픽업 대기) 표시가 붙습니다.
+운송사를 **Pickup** 으로 보낸 오더는 고객을 기다립니다. 고객이 가져갈 때까지 **waiting for pickup**(픽업 대기) 표시가 붙습니다. 표시 옆에는 출고(Ship & invoice)한 날부터 며칠째인지 나옵니다 — **today**, 그다음 **1d** · **2d** …(3 일까지 호박색 · 넘으면 빨강).
 
 **웹 오더 — 고객이 장바구니에서 고른다**
 asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니다: **Ship to my address**(내 주소로 배송) · **Pickup - Toronto** · **Pickup - Edmonton**. IMS 에서는 **Ship to my address** 를 **Shipping** 이라 부릅니다. IMS 는 판매 오더를 만들 때 그 선택을 따릅니다:
@@ -796,7 +796,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 경고와 할 일은 [웹 오더](#sales-web-orders)에 있습니다.
 
 **어떻게 — 고객이 가져갔을 때**
-1. 오더를 찾습니다. 목록 필터 **Waiting for pickup** 이 모두 보여 줍니다.
+1. 오더를 찾습니다. 목록 필터 **Waiting for pickup** 이 모두 보여 줍니다. **Oldest first** 를 고르면 가장 오래 기다린 오더가 위에 옵니다.
 2. **Picked up** 을 누릅니다.
 3. "Mark SO-99001 as picked up by the customer? … This cannot be undone here." 에 OK 를 누릅니다. 표시가 **picked up** 으로 바뀝니다.
 - 웹 오더면 Shopify 에도 알립니다 — 고객에게 메일은 가지 않습니다.
