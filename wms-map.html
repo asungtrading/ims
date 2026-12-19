@@ -162,6 +162,24 @@
   .fh.sel{border-color:var(--accent);background:#eef3ff}
   .okmsg{margin:8px 0;padding:9px 12px;border-radius:10px;background:#eaf7ee;color:#11643a;font-size:13px}
   .cell .rd{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+  /* wm2 v3a — 폰 카메라(wms-stock ws v2 와 같은 꼴) */
+  .camb{flex:0 0 auto;border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .camb:active{background:#eef3ff}
+  .cam{position:fixed;inset:0;z-index:5000;background:#000;display:flex;flex-direction:column}
+  .cam[hidden]{display:none}
+  .cam .cv{position:relative;flex:1;min-height:0;overflow:hidden}
+  .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cam .guide{position:absolute;left:8%;right:8%;top:50%;height:28%;transform:translateY(-50%);border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+  .cam .guide::after{content:"";position:absolute;left:6%;right:6%;top:50%;border-top:2px solid #e03131;opacity:.85}
+  .cam .cst{color:#fff;font-size:14px;text-align:center;padding:12px 16px 4px;min-height:22px}
+  .cam .cst.bad{color:#ffb4b4}
+  .cam .cbar{display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+  .cam .cbar button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-size:15px;font-weight:700;background:#fff;color:#12161c;cursor:pointer}
+  .cam .cbar button.tor{background:#2a2f38;color:#fff}
+  .cam .cbar button.tor.on{background:#ffd43b;color:#12161c}
+  .find{display:flex;gap:6px}
+  .find .inp{flex:1}
+  .camb.sm{padding:0 9px;font-size:13px;border-width:1px;border-radius:9px}
   /* wm2 v3 — 동선 보이기 */
   .rack{position:relative}
   .rline{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
@@ -213,6 +231,7 @@
     <select id="wh" title="Warehouse"></select>
     <div class="find">
       <input class="inp" id="find" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Find a bin — scan or type…">
+      <button class="camb" id="camBtn" type="button" title="Scan a bin label with the phone camera" hidden>📷</button>
       <div class="hits" id="hits" hidden></div>
     </div>
     <span class="sp"></span>
@@ -226,6 +245,11 @@
   <div id="view"><div class="empty">Loading the map…</div></div>
 </main>
 
+<div class="cam" id="cam" hidden>
+  <div class="cv"><video id="camVideo" playsinline muted autoplay></video><div class="guide"></div></div>
+  <div class="cst" id="camSt">Starting the camera…</div>
+  <div class="cbar"><button class="tor" id="camTorch" type="button" hidden>Light</button><button id="camClose" type="button">Close</button></div>
+</div>
 <div class="shade" id="shade" hidden></div>
 <aside class="panel" id="panel" hidden aria-label="Bin">
   <div class="ph" id="pHead"></div>
@@ -258,7 +282,7 @@
    ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting and wrong-place reports are recorded here and checked by a manager (wh-map-1b).
    ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
    ───────────────────────────────────────────────────────────── */
-const WM_BUILD = "2026-12-19 · wm2 v3";   // 대화 Claude — wm2 v3(Caleb 「동선은 어떻게 읽어야 할지 헷갈려」 · 판정 2179 A): 「Route」 단추(기본 켬) — 존 화면: 랙마다 동선 칸을 walk 순서로 잇는 파란 선 · 칸 사이 화살표 · 시작 초록 점 · 끝 흰 점 · 칸 동선 번호 크게 · 랙 머리 #시작 → #끝 · from 앞 랙 · → next 다음 랙(누르면 그 칸으로) · 나갔다 돌아오면 알림 · 바닥: 존 가운데를 walk 순서로 잇는 점선 + 화살표 · 시작 초록 점 ←   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+const WM_BUILD = "2026-12-19 · wm2 v3a";   // 대화 Claude — wm2 v3a(Caleb 「로케이션 빈을 스캔할 수 있는데, 모바일 폰 카메라로 할 수 있게」): 찾기 칸 옆 📷(손가락 화면만) — 칸 라벨을 읽으면 그 칸으로 · Wrong place 칸 · Found an item 에도 📷 · wms-stock ws v2 와 같은 zxing 0.21.3 · Code 39 · QR 도 읽음 ←   // 대화 Claude — wm2 v3(Caleb 「동선은 어떻게 읽어야 할지 헷갈려」 · 판정 2179 A): 「Route」 단추(기본 켬) — 존 화면: 랙마다 동선 칸을 walk 순서로 잇는 파란 선 · 칸 사이 화살표 · 시작 초록 점 · 끝 흰 점 · 칸 동선 번호 크게 · 랙 머리 #시작 → #끝 · from 앞 랙 · → next 다음 랙(누르면 그 칸으로) · 나갔다 돌아오면 알림 · 바닥: 존 가운데를 walk 순서로 잇는 점선 + 화살표 · 시작 초록 점 ←   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
 console.log("wms-map.html build:", WM_BUILD);
 
 let sb = null, me = null, canEdit = false;
@@ -674,7 +698,7 @@ function itemHtml(it){
   let form = "";
   if(f === "count") form = `<div class="rf"><input class="inp" id="fQty" type="number" inputmode="numeric" min="0" step="1" placeholder="Counted on the shelf (shelf shows ${esc(n0(it.shelf))})">` +
                            `<input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500"><button class="btn pri" type="button" data-save="count" data-pid="${esc(it.product_id)}">Save count</button><button class="btn" type="button" data-cancel="1">Cancel</button></div>`;
-  if(f === "wrong") form = `<div class="rf"><input class="inp" id="fBin" placeholder="Where it really is — scan or type a bin (empty = don't know)" autocapitalize="characters">` +
+  if(f === "wrong") form = `<div class="rf"><input class="inp" id="fBin" placeholder="Where it really is — scan or type a bin (empty = don't know)" autocapitalize="characters">${camBtnSm("fBin")}` +
                            `<input class="inp" id="fQty" type="number" inputmode="numeric" min="1" step="1" placeholder="How many there (optional)"><input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500">` +
                            `<button class="btn pri" type="button" data-save="wrong" data-pid="${esc(it.product_id)}">Report</button><button class="btn" type="button" data-cancel="1">Cancel</button></div>`;
   const last = it.last_counted_at ? `<span class="lc">counted ${esc(ago(it.last_counted_at))}${it.last_counted_by ? " · " + esc(it.last_counted_by) : ""}</span>` : "";
@@ -691,12 +715,13 @@ function itemHtml(it){
 function foundHtml(){
   const hits = (openForm.hits || []);
   return `<div class="found"><div class="t">An item that is not on the books here</div>` +
-    `<div class="rf"><input class="inp" id="fFind" placeholder="Scan the item or type its SKU" autocapitalize="characters" value="${esc(openForm.q || "")}"><button class="btn" type="button" data-cancel="1">Cancel</button></div>` +
+    `<div class="rf"><input class="inp" id="fFind" placeholder="Scan the item or type its SKU" autocapitalize="characters" value="${esc(openForm.q || "")}">${camBtnSm("fFind")}<button class="btn" type="button" data-cancel="1">Cancel</button></div>` +
     (openForm.err ? `<div class="err">${esc(openForm.err)}</div>` : "") +
     (hits.length ? hits.map(h => `<button type="button" class="fh${openForm.pid === h.product_id ? " sel" : ""}" data-fpid="${esc(h.product_id)}"><b>${esc(h.sku)}</b> ${esc(h.name || "")}${h.matched_set_sku ? ` <span class="tag">scanned set ${esc(h.matched_set_sku)} — count single units</span>` : ""}</button>`).join("") : "") +
     (openForm.pid ? `<div class="rf"><input class="inp" id="fQty" type="number" inputmode="numeric" min="1" step="1" placeholder="How many are here"><input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500">` +
                     `<button class="btn pri" type="button" data-save="count" data-pid="${esc(openForm.pid)}">Save count</button></div>` : "") + `</div>`;
 }
+function camBtnSm(target){ return (typeof camCan === "function" && camCan() && camTouch()) ? `<button class="camb sm" type="button" data-cam="${target}" title="Scan with the phone camera">📷</button>` : ""; }
 function panelMsg(text, ok){
   const m = $("pMsg"); if(!m) return;
   m.innerHTML = text ? `<div class="${ok ? "okmsg" : "err"}">${esc(text)}</div>` : "";
@@ -708,6 +733,11 @@ function wirePanel(){
   root.querySelectorAll("[data-cancel]").forEach(el => el.onclick = () => { openForm = null; drawDetail(); });
   root.querySelectorAll("[data-save]").forEach(el => el.onclick = () => panelSave(el.dataset.save, el.dataset.pid, el));
   root.querySelectorAll("[data-fpid]").forEach(el => el.onclick = () => { openForm.pid = el.dataset.fpid; drawDetail(); const q = $("fQty"); if(q) q.focus(); });
+  root.querySelectorAll("[data-cam]").forEach(el => el.onclick = () => {
+    const t = el.dataset.cam;
+    cam.what = t === "fBin" ? "Point at the bin label inside the box." : "Point at the item barcode inside the box.";
+    camOpen(code => { const inp = $(t); if(!inp) return; inp.value = code; if(t === "fFind") foundSearch(code); else { const q = $("fQty"); if(q) q.focus(); } });
+  });
   const ff = $("fFind");
   if(ff){
     ff.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); foundSearch(ff.value); } });
@@ -995,6 +1025,74 @@ async function saveLayout(){
 }
 window.addEventListener("beforeunload", (e) => { if(editing && dirty){ e.preventDefault(); e.returnValue = ""; } });
 
+/* ── wm2 v3a · 폰 카메라 스캔 — wms-stock.html ws v2 의 꼴을 그대로(읽으면 cam.onCode 로 넘긴다) ── */
+const camTouch = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+const ZX_URL = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+const cam = { reader: null, stream: null, busy: false, torch: false, loading: null };
+const camCan = () => !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+function camLib(){
+  if(window.ZXing) return Promise.resolve(window.ZXing);
+  if(cam.loading) return cam.loading;
+  cam.loading = new Promise((ok, bad) => {
+    const sc = document.createElement("script"); sc.src = ZX_URL; sc.async = true;
+    sc.onload = () => window.ZXing ? ok(window.ZXing) : bad(new Error("no ZXing"));
+    sc.onerror = () => { cam.loading = null; sc.remove(); bad(new Error("load failed")); };
+    document.head.appendChild(sc);
+  });
+  return cam.loading;
+}
+function camSt(m, bad){ const e = $("camSt"); e.textContent = m; e.classList.toggle("bad", !!bad); }
+function camStop(){
+  try{ if(cam.reader) cam.reader.reset(); }catch(e){}
+  if(cam.stream){ cam.stream.getTracks().forEach(t => { try{ t.stop(); }catch(e){} }); }
+  cam.reader = null; cam.stream = null; cam.busy = false; cam.torch = false;
+  const v = $("camVideo"); try{ v.pause(); }catch(e){} v.srcObject = null;
+  $("camTorch").hidden = true; $("camTorch").classList.remove("on");
+  $("cam").hidden = true;
+}
+async function camOpen(onCode){
+  if(cam.busy) return;
+  cam.onCode = onCode || null;
+  cam.busy = true;
+  $("cam").hidden = false; camSt("Starting the camera…");
+  let Z;
+  try{ Z = await camLib(); }
+  catch(e){ camSt("Could not load the scanner. Check the connection and try again.", true); cam.busy = false; return; }
+  if($("cam").hidden){ cam.busy = false; return; }   // 싣는 동안 닫았다
+  try{
+    cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+  }catch(e){
+    const n = e && e.name;
+    camSt(n === "NotAllowedError" ? "Camera permission was denied. Allow the camera for this site in the browser settings, then try again."
+        : n === "NotFoundError" || n === "OverconstrainedError" ? "No camera was found on this device."
+        : n === "NotReadableError" ? "The camera is in use by another app. Close it and try again."
+        : "The camera could not start.", true);
+    cam.busy = false; return;
+  }
+  if($("cam").hidden){ camStop(); return; }   // 허락을 묻는 동안 닫았다
+  const tr = cam.stream.getVideoTracks()[0];
+  try{ const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {}; $("camTorch").hidden = !caps.torch; }catch(e){}
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.QR_CODE]);   // wm2 v3a — 칸 라벨이 Code 39 · QR 이어도 읽게
+  cam.reader = new Z.BrowserMultiFormatReader(hints, 200);
+  camSt(cam.what || "Point at a barcode inside the box.");
+  let done = false;
+  cam.reader.decodeFromStream(cam.stream, $("camVideo"), (res) => {
+    if(!res || done) return;
+    done = true;
+    const code = String(res.getText() || "").trim();
+    try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
+    camStop();
+    if(!code) return;
+    const cb = cam.onCode; cam.onCode = null;
+    if(cb) cb(code);
+  }).catch(() => { if(!done && !$("cam").hidden) camSt("The camera stopped. Close and try again.", true); });
+}
+async function camTorch(){
+  const tr = cam.stream && cam.stream.getVideoTracks()[0]; if(!tr) return;
+  try{ await tr.applyConstraints({ advanced: [{ torch: !cam.torch }] }); cam.torch = !cam.torch; $("camTorch").classList.toggle("on", cam.torch); }catch(e){ $("camTorch").hidden = true; }
+}
+
 /* ── 시작 ── */
 imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들어올 수 있는 직원 누구나(창구 문 = 활성 직원 + 창고 범위 · 판정 2192)
   sb = client; me = meData; window.sb = window.sb || client;
@@ -1044,6 +1142,14 @@ imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들�
   });
   f.addEventListener("blur", () => setTimeout(() => { $("hits").hidden = true; }, 150));
   $("shade").onclick = closeBin;
+  if(camCan() && camTouch()){                                   // 손가락 화면 + 카메라를 쓸 수 있을 때만(데스크톱 스캐너 화면은 그대로)
+    $("camBtn").hidden = false;
+    $("camBtn").onclick = () => { cam.what = "Point at the bin label inside the box."; camOpen(code => { f.value = code; showHits(code); const h = findHits(code); if(h.length) goBin(h[0]); f.blur(); }); };
+    $("camClose").onclick = camStop;
+    $("camTorch").onclick = camTorch;
+    document.addEventListener("visibilitychange", () => { if(document.hidden && !$("cam").hidden) camStop(); });
+    window.addEventListener("pagehide", () => { if(!$("cam").hidden) camStop(); });
+  }
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("panel").hidden) closeBin(); });
 
   if(pZone) curZone = pZone;

@@ -24,7 +24,7 @@ WMS is the warehouse mode of IMS. Its screens are made for tablets and barcode s
 - A pick list (the paper) has its own barcode. Scanning it opens that batch on the screen.
 
 **Good to know**
-- **🗺 Map** opens the warehouse map in a new tab. The stock on the map is updated once a day.
+- **Warehouse Map** in the WMS menu opens the warehouse map — stock live from the IMS. See [Warehouse map](#wms-map).
 - WMS screens have no **Change Password** button. Change your password on an IMS screen.
 - **Sign Out** is at the top right. On a shared tablet, sign out when you finish.
 
@@ -488,18 +488,18 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-map"></a>
 ## Warehouse map
-<!-- screen: wms-map.html · BUILD 2026-12-19 · wm2 v2a -->
+<!-- screen: wms-map.html · BUILD 2026-12-19 · wm2 v3a -->
 <!-- who: warehouse -->
 
 **What it is**
-**Warehouse Map** draws the warehouse floor and shows the stock in every bin, live from the IMS. Open it from **Warehouse Map** in the WMS menu or the **🗺 Map** button on any WMS screen. You see only the warehouses you work in.
+**Warehouse Map** draws the warehouse floor and shows the stock in every bin, live from the IMS. Open it from **Warehouse Map** in the WMS menu (or the map button next to a bin when picking). You see only the warehouses you work in.
 
 **How**
 1. The floor shows the zones. A darker zone has more bins with stock. A red edge means a bin in that zone is below zero. **walk n** is the order of the zone on the walking route.
 2. Tap a zone. Its racks show in walking order (press **Name** for name order). Each rack is a grid: bays across, levels up and down, the highest level on top. Pallets and special places show as chips under the rack.
 3. Each bin shows the **shelf** quantity big, the number of items small, and its walking number in the corner. An orange dot means a count or a report is waiting for a manager.
 4. Tap a bin. You see **On shelf** (big), **Book** and **Picked, not shipped**, and every product with its photo, a **NEW** tag (registered in the last 90 days) and its shelf quantity.
-5. To find a bin, scan its label or type its name in **Find a bin**.
+5. To find a bin, scan its label or type its name in **Find a bin**. On a phone, press **📷** to scan the label with the camera.
 - **On shelf** = book − picked, not shipped. These are the same numbers as [Stock Adjustments](03-inventory.md#stock-adjustments).
 - Moving stock is done in [Bin Moves](#wms-bin-moves) — press **Bin Moves ↗** in the bin.
 
