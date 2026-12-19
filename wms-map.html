@@ -162,6 +162,16 @@
   .fh.sel{border-color:var(--accent);background:#eef3ff}
   .okmsg{margin:8px 0;padding:9px 12px;border-radius:10px;background:#eaf7ee;color:#11643a;font-size:13px}
   .cell .rd{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+  /* wm2 v3 — 동선 보이기 */
+  .rack{position:relative}
+  .rline{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+  .routeon .cell .k{font-size:11px;color:var(--accent);font-weight:800;top:3px;left:5px}
+  .routeon .chip .k:last-of-type{color:var(--accent);font-weight:800}
+  .rway{font-size:12px;margin:-2px 0 8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .rway b{font-family:var(--mono)}
+  .rnext{font-weight:700;color:var(--accent)}
+  .rdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #fff;box-shadow:0 0 0 1px #b7dcc4}
+  .rhint{font-size:12px;color:var(--mut);margin:-4px 2px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .chip .rdc{width:8px;height:8px;border-radius:50%;background:var(--warn);align-self:center}
   @media (min-width:641px){ .shade{display:none!important} }   /* wm2 v2a — 넓은 화면은 덮개 없이 옆 판 · 지도 · Records · 다른 칸을 그대로 누른다(Caleb 「어떻게 하라는건지」) */
   .rsec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;margin-top:12px}
@@ -207,6 +217,7 @@
     </div>
     <span class="sp"></span>
     <span class="seg" id="sortSeg" title="Order of racks and bins"><button type="button" data-s="walk" class="on">Walk order</button><button type="button" data-s="name">Name</button></span>
+    <button class="btn on" id="routeBtn" type="button" title="Show the walking route on the map">Route</button>
     <button class="btn" id="recBtn" type="button" title="Counts and wrong-place reports to check" hidden>Records</button>
     <button class="btn" id="reload" type="button" title="Read the stock again">↻ Refresh</button>
   </div>
@@ -247,7 +258,7 @@
    ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting and wrong-place reports are recorded here and checked by a manager (wh-map-1b).
    ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
    ───────────────────────────────────────────────────────────── */
-const WM_BUILD = "2026-12-19 · wm2 v2a";   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+const WM_BUILD = "2026-12-19 · wm2 v3";   // 대화 Claude — wm2 v3(Caleb 「동선은 어떻게 읽어야 할지 헷갈려」 · 판정 2179 A): 「Route」 단추(기본 켬) — 존 화면: 랙마다 동선 칸을 walk 순서로 잇는 파란 선 · 칸 사이 화살표 · 시작 초록 점 · 끝 흰 점 · 칸 동선 번호 크게 · 랙 머리 #시작 → #끝 · from 앞 랙 · → next 다음 랙(누르면 그 칸으로) · 나갔다 돌아오면 알림 · 바닥: 존 가운데를 walk 순서로 잇는 점선 + 화살표 · 시작 초록 점 ←   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
 console.log("wms-map.html build:", WM_BUILD);
 
 let sb = null, me = null, canEdit = false;
@@ -255,7 +266,7 @@ let WHS = [], MINE = [];
 let D = null;                 // wh_map_bins 결과(지금 창고)
 let BY_ID = new Map(), BY_NAME = new Map();
 let ZONES = [];               // [{z, bins[], racks[], minWalk, stock bins…}]
-let curWh = null, curZone = null, sortBy = "walk", hitBin = null;
+let curWh = null, curZone = null, sortBy = "walk", hitBin = null, showRoute = true;   // wm2 v3 — 동선 보이기(판정 2179 A) · 기본 켬
 let editing = false, work = null, selKey = null, dirty = false;
 let loadSeq = 0, detailSeq = 0;
 const SNAP = 12;
@@ -432,6 +443,18 @@ function renderFloor(){
          (unplaced.has(z) && nFs ? `<text class="zs" x="${p.x + nFs * .4}" y="${p.y + p.h - nFs * .5}" font-size="${nFs}">not placed yet</text>` : "") +
          (editing ? grip(p, "z:" + z, fs) : "") + `</g>`;
   }
+  if(showRoute && !editing){                                   // wm2 v3 — 바닥의 존 동선: walk 순서로 존 가운데를 잇는다
+    const zr = ZONES.filter(Z => Z.walkRank && zp[Z.z]).sort((a, b) => a.walkRank - b.walkRank);
+    if(zr.length > 1){
+      const c = zr.map(Z => [zp[Z.z].x + zp[Z.z].w / 2, zp[Z.z].y + zp[Z.z].h / 2]);
+      let r = `<defs><marker id="za" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f6df6"/></marker></defs>`;
+      r += `<polyline points="${c.map(p => p.join(",")).join(" ")}" fill="none" stroke="#2f6df6" stroke-width="${fs * .3}" stroke-opacity=".45" stroke-dasharray="${fs * .8} ${fs * .5}" pointer-events="none"/>`;
+      for(let i = 1; i < c.length; i++){ const [x1, y1] = c[i - 1], [x2, y2] = c[i]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        r += `<line x1="${mx - (x2 - x1) * .01}" y1="${my - (y2 - y1) * .01}" x2="${mx + (x2 - x1) * .01}" y2="${my + (y2 - y1) * .01}" stroke="#2f6df6" stroke-width="${fs * .3}" marker-end="url(#za)" pointer-events="none"/>`; }
+      r += `<circle cx="${c[0][0]}" cy="${c[0][1]}" r="${fs * .6}" fill="#16a34a" stroke="#fff" stroke-width="${fs * .15}" pointer-events="none"/>`;
+      s += r;
+    }
+  }
   let html = "";
   if(editing) html += editBar();
   html += `<div class="floor${editing ? " edit" : ""}" id="floor"><svg id="svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">${s}</svg></div>`;
@@ -484,11 +507,59 @@ function renderZone(z){
   let html = `<div class="crumb"><button class="btn" id="back" type="button">‹ Floor</button><span class="here">Zone ${esc(z)}</span>` +
              `<span class="sub">${Z.racks.length} racks · ${Z.withStock} of ${Z.bins.length} bins with stock · shelf ${n0(Z.shelf)}</span>` +
              (Z.walkRank ? `<span class="walk">walk ${Z.walkRank}</span>` : "") + `</div>`;
-  html += `<div class="racks">${racks.map(rackHtml).join("")}</div>`;
+  if(showRoute && Z.racks.some(R => R.onRoute))
+    html += `<div class="rhint"><span class="rdot"></span> start · the blue line walks from bay to bay · inside a bay, the blue numbers give the order of the levels · <b>→ next</b> on each rack says where to walk after it</div>`;
+  html += `<div class="racks${showRoute ? " routeon" : ""}">${racks.map(rackHtml).join("")}</div>`;
   $("view").innerHTML = html;
   $("back").onclick = backToFloor;
   wireBins($("view"));
+  if(showRoute) requestAnimationFrame(drawRackRoutes);
 }
+/* wm2 v3 — 랙 안 동선 선(판정 2179 A): 동선 안 칸을 walk_no 순서로 잇는다 · 시작 점(초록) · 화살표 · 랙 머리에 시작 → 끝 · 다음 랙 */
+function routeEnds(R){
+  const on = R.bins.filter(b => b.route_seq != null && b.walk_no != null).sort((a, b) => a.walk_no - b.walk_no);
+  if(!on.length) return null;
+  const first = on[0].walk_no, last = on[on.length - 1].walk_no;
+  const nb = D.bins.find(b => b.walk_no === last + 1 && b.route_seq != null);
+  const pb = D.bins.find(b => b.walk_no === first - 1 && b.route_seq != null);
+  return { first, last, next: nb, prev: pb, gaps: on.length !== last - first + 1 };
+}
+function rackLabel(b){ return b ? (b.zone && b.zone !== curZone ? `Zone ${b.zone} · ` : "") + (b.rack || b.name) : ""; }
+function drawRackRoutes(){
+  document.querySelectorAll(".rack .rline").forEach(x => x.remove());
+  document.querySelectorAll(".racks.routeon .rack[data-rack]").forEach(card => {
+    const els = [...card.querySelectorAll("[data-bin][data-w]")].map(el => ({ el, w: +el.dataset.w })).sort((a, b) => a.w - b.w);
+    if(els.length < 1) return;
+    const cr = card.getBoundingClientRect();
+    // 같은 베이를 잇달아 걷는 칸(층 01 → 04)은 점 하나로 — 선은 베이에서 베이로 · 층 순서는 칸의 번호가 말한다
+    const grp = [];
+    for(const o of els){
+      const r = o.el.getBoundingClientRect(), x = r.left - cr.left + r.width / 2, y = r.top - cr.top + r.height / 2;
+      const key = o.el.dataset.bay != null ? "b:" + o.el.dataset.bay : "x:" + o.w;
+      const last = grp[grp.length - 1];
+      if(last && last.key === key){ last.xs.push(x); last.ys.push(y); } else grp.push({ key, xs: [x], ys: [y] });
+    }
+    const pts = grp.map(g => [g.xs.reduce((a, b) => a + b, 0) / g.xs.length, g.ys.reduce((a, b) => a + b, 0) / g.ys.length]);
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "rline"); svg.setAttribute("width", cr.width); svg.setAttribute("height", cr.height);
+    let h = `<defs><marker id="ra" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f6df6"/></marker></defs>`;
+    if(pts.length > 1){
+      h += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#2f6df6" stroke-width="3" stroke-linejoin="round" stroke-opacity=".55"/>`;
+      for(let i = 1; i < pts.length; i++){                       // 칸 사이마다 가운데 화살표
+        const [x1, y1] = pts[i - 1], [x2, y2] = pts[i];
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        h += `<line x1="${mx - (x2 - x1) * .01}" y1="${my - (y2 - y1) * .01}" x2="${mx + (x2 - x1) * .01}" y2="${my + (y2 - y1) * .01}" stroke="#2f6df6" stroke-width="3" marker-end="url(#ra)"/>`;
+      }
+    }
+    const [sx, sy] = pts[0], [ex, ey] = pts[pts.length - 1];
+    h += `<circle cx="${sx}" cy="${sy}" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+    if(pts.length > 1) h += `<circle cx="${ex}" cy="${ey}" r="6" fill="#fff" stroke="#2f6df6" stroke-width="3"/>`;
+    svg.innerHTML = h;
+    card.appendChild(svg);
+  });
+}
+window.addEventListener("resize", () => { if(showRoute && curZone && view === "map" && !editing){ clearTimeout(window.__rr); window.__rr = setTimeout(drawRackRoutes, 120); } });
 function rackHtml(R){
   const shelfBins = R.bins.filter(b => b.kind === "shelf" && b.bay != null && b.level != null);
   const others = R.bins.filter(b => !shelfBins.includes(b)).sort(binCmp);
@@ -509,7 +580,12 @@ function rackHtml(R){
   }
   const tag = R.walkRank ? `<span class="walk" title="Order of this rack on the walking route">walk ${R.walkRank}</span>`
                          : `<span class="walk off" title="Not on the walking route — after the route, by name">off route</span>`;
-  return `<div class="rack"><div class="rh"><span class="rn">${esc(R.rack)}</span>${tag}<span class="sp"></span><span class="rs">${R.withStock}/${R.bins.length} bins · shelf ${n0(R.shelf)}</span></div>` +
+  const E = showRoute ? routeEnds(R) : null;
+  const way = E ? `<div class="rway"><span class="rdot"></span><b>#${E.first}</b> → <b>#${E.last}</b>` +
+                  (E.prev ? `<span class="dimt"> · from ${esc(rackLabel(E.prev))}</span>` : `<span class="dimt"> · start of the route</span>`) +
+                  (E.next ? ` <span class="rnext">→ next: <button type="button" class="lnk" data-gobin="${esc(E.next.bin_id)}">${esc(rackLabel(E.next))}</button></span>` : ` <span class="rnext">→ end of the route</span>`) +
+                  (E.gaps ? `<span class="dimt" title="The route leaves this rack and comes back"> · the route leaves and comes back</span>` : "") + `</div>` : "";
+  return `<div class="rack" data-rack="${esc(R.rack)}"><div class="rh"><span class="rn">${esc(R.rack)}</span>${tag}<span class="sp"></span><span class="rs">${R.withStock}/${R.bins.length} bins · shelf ${n0(R.shelf)}</span></div>` + way +
          g + (others.length ? `<div class="chips">${others.map(chipHtml).join("")}</div>` : "") + `</div>`;
 }
 function binCls(b){
@@ -518,18 +594,20 @@ function binCls(b){
 function walkTitle(b){ return b.route_seq != null ? `walk #${b.walk_no}` : (b.walk_no != null ? `off the walking route (#${b.walk_no} by name)` : ""); }
 function cellHtml(b){
   const q = b.products > 0 ? `<span class="q">${n0(b.shelf)}</span><span class="p">${b.products} item${b.products === 1 ? "" : "s"}</span>` : `<span class="dash">·</span>`;
-  return `<button type="button" class="cell ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(b.name)} · ${esc(walkTitle(b))}">` +
+  return `<button type="button" class="cell ${binCls(b)}" data-bin="${esc(b.bin_id)}"${b.route_seq != null ? ` data-w="${b.walk_no}" data-bay="${esc(b.bay)}"` : ""} title="${esc(b.name)} · ${esc(walkTitle(b))}">` +
          (b.route_seq != null ? `<span class="k">${b.walk_no}</span>` : "") + (b.open_records ? `<span class="rd" title="${b.open_records} open record(s)"></span>` : "") + q + `</button>`;
 }
 function chipHtml(b){
   const lab = b.kind === "pallet" ? `Pallet ${b.pallet_no ?? ""}` : "";
-  return `<button type="button" class="chip ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(walkTitle(b))}">` +
+  return `<button type="button" class="chip ${binCls(b)}" data-bin="${esc(b.bin_id)}"${b.route_seq != null ? ` data-w="${b.walk_no}"` : ""} title="${esc(walkTitle(b))}">` +
          `<span class="n">${esc(b.name)}</span>${lab ? `<span class="k">${esc(lab)}</span>` : ""}` +
          (b.products > 0 ? `<span class="q">${n0(b.shelf)}</span>` : `<span class="k">empty</span>`) +
          (b.route_seq != null ? `<span class="k">#${b.walk_no}</span>` : "") + (b.open_records ? `<span class="rdc" title="${b.open_records} open record(s)"></span>` : "") + `</button>`;
 }
 function wireBins(root){
   root.querySelectorAll("[data-bin]").forEach(el => el.addEventListener("click", () => openBin(el.dataset.bin)));
+  root.querySelectorAll(".rway [data-gobin]").forEach(el => el.addEventListener("click", () => { const b = BY_ID.get(el.dataset.gobin); if(!b) return;
+    if(b.zone !== curZone) openZone(b.zone, b.bin_id); else { hitBin = b.bin_id; renderZone(curZone); const c = document.querySelector(`[data-bin="${b.bin_id}"]`); if(c) c.scrollIntoView({ block: "center", behavior: "smooth" }); } }));
 }
 
 /* ── 칸 상세 ── */
@@ -950,6 +1028,7 @@ imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들�
     const u = new URL(location.href); u.searchParams.set("wh", $("wh").value); u.searchParams.delete("zone"); u.searchParams.delete("loc"); history.replaceState(null, "", u);
     load($("wh").value);
   };
+  $("routeBtn").onclick = () => { showRoute = !showRoute; $("routeBtn").classList.toggle("on", showRoute); if(view === "map" && !editing) render(); };
   $("reload").onclick = () => { if(editing && dirty) return; if(view === "records") showRecords(); load(curWh, { keepView: true }); };
   $("sortSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
     sortBy = b.dataset.s;
