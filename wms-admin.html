@@ -69,6 +69,7 @@
   .r-stock_short{color:#2456d6;background:#eaf2ff}
   .r-pack_scan_mistake{color:var(--mut);background:#f1f3f6}
   .r-resolved_pack_recovery,.r-resolved{color:var(--ok);background:var(--ok-bg)}
+  .r-missed_at_pick{color:var(--danger);background:var(--danger-bg)}   /* wa v1.21 — 판정 2140: 팩에서 계획 칸에서 찾음 = 피커가 놓침(실수 쪽 색) */
   /* ⑤-5b 상태 색 = IMS so.status 어휘(판정 17 글자는 STATUS_LABEL) */
   .st-at_wms{color:var(--mut);background:var(--line-2)}
   .st-picking{color:var(--tor);background:#eef3ff}
@@ -306,7 +307,8 @@
 /* inv-basis-4 (2026-09-29 · wa v1.14) — 판정 88 ⑧ · 93 · 98 (inv_basis_2 20260929195458): Receiving 탭(배지 · 「waiting for a decision」 · 「Rejected — still on a shelf」) · Review 모달 · Stats 차이 카드가 off_invoice 를 off_po 옆에 본다(글자 「Off-invoice」 · 옛 off_po 행은 옛 이름) ·
    수량 = received − expected(줄 있는 off_invoice = 오피스 확정이 만든 인보이스 초과 · 줄 없는 행 = PO 밖 품목 · expected 0) · Health 151 off_invoice_undecided 는 RPC 반환(title · hint)을 그대로 그린다 — 화면 글자 없음 · 판매 · 트랜스퍼 · PO 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · Health 161 없음 ⇒ 「Rejected — still on a shelf」 · Review 의 rejected 글자 · Stats 의 rejected 카드는 옛 off_po 행에만 */
-const WK_BUILD="2026-12-16 · wa v1.20";   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
+const WK_BUILD="2026-12-19 · wa v1.21";   // 대화 Claude — wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
+//   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 let sb=null, me=null, whById={}, staffName={};
 let finPeriodKey="week", finCustom={from:null,to:null};
@@ -323,7 +325,7 @@ const RECV_FB_PREFIX="~";
 const RECV_FB_TIP="Rows predate the line-level worker column — attributed to who STARTED the receipt, not who received the lines.";
 // 배치 목록 펼침 상태 — "이름|pick|pack|recv" 단일 키(하나만 펼침)
 let prodExpanded=null;
-const REASON_LABEL={short_pick:"pick short", short_after_pack:"short after pack", over_pick:"Over-pick", stock_short:"Stock short (inventory)", pack_scan_mistake:"Packer double scan", resolved_pack_recovery:"pack recovery resolve", wrong_location:"Wrong location", barcode_mismatch:"Barcode changed", image_mismatch:"Image differs"};
+const REASON_LABEL={short_pick:"pick short", short_after_pack:"short after pack", over_pick:"Over-pick", stock_short:"Stock short (inventory)", pack_scan_mistake:"Packer double scan", resolved_pack_recovery:"pack recovery resolve", missed_at_pick:"Missed at pick", wrong_location:"Wrong location", barcode_mismatch:"Barcode changed", image_mismatch:"Image differs"};
 // 되돌리기 로그의 단계 값 → 화면 글자(값은 wms_rollback · wms_rollback_batch · wms_unwave 가 적는 것 · 20260926204246 · 모르는 값은 그대로)
 const STAGE_LABEL={finalized:"Finalized", fulfilled:"On pallets", pack_complete:"Pack complete", pick_complete:"Pick complete", pick_reset:"Pick reset", split:"Split", unsplit:STATUS_LABEL.at_wms, wave:"Wave"};
 function stageLabel(s){ return STAGE_LABEL[s]||s||""; }
@@ -657,7 +659,7 @@ async function traceByCustomer(){
 function trDiscLine(d){
   const lbl=REASON_LABEL[d.reason]||d.reason||"—";
   const qty=(d.ordered_base!=null||d.actual_base!=null)?` · expected ${nf(d.ordered_base)} → actual ${nf(d.actual_base)}`:"";
-  const who=d.declared_by?` · declared by ${esc(nameOf(d.declared_by))}`:(d.responsible?` · responsible: ${esc(nameOf(d.responsible))}`:"");   // 사람 칸 uuid → 이름
+  const who=d.declared_by?` · declared by ${esc(nameOf(d.declared_by))}`:(d.responsible?(d.reason==="missed_at_pick"&&d.resolved_by?` · missed by ${esc(nameOf(d.responsible))} · found at packing by ${esc(nameOf(d.resolved_by))}`:` · responsible: ${esc(nameOf(d.responsible))}`):"");   // 사람 칸 uuid → 이름 · wa v1.21 missed_at_pick
   const when=d.created_at?` · ${trAt(d.created_at,WH_TZ.toronto,true)}`:"";
   return `<div style="font-size:12px;color:#8a5a08;margin-top:2px;${d.voided_at?"text-decoration:line-through;opacity:.55":""}">⚠ <b>${esc(lbl)}</b> · <span style="font-family:var(--mono)">${esc(d.sku)}</span>${qty}${who}${when}${
     d.resolved_at?' · <span style="color:#1a7f4e">resolved</span>':""}${
@@ -1322,17 +1324,18 @@ async function rollbackNotes(linkCol, ids, reasons, oids, opts){
   }catch(e){ notes.push("⚠ mistake review checks failed — check the mistake rows yourself: "+(e.message||e)); }
   return notes;
 }
-function rollbackDone(headline, voided, reopened, notes){
+function rollbackDone(headline, voided, reopened, notes, reportsClosed){
   const parts=[];
   if(voided) parts.push(voided+" mistake row(s) voided (kept for audit)");
   if(reopened) parts.push(reopened+" pick shortage(s) reopened (pack recovery undone)");
-  if(notes.length||reopened) alert(headline+(parts.length?"\n\n• "+parts.join("\n• "):"")+(notes.length?"\n\n"+notes.join("\n"):""));
+  if(reportsClosed) parts.push(reportsClosed+" location report(s) from this pack closed (pack undone)");   // wa v1.21 — pack-found-1 reports_closed
+  if(notes.length||reopened||reportsClosed) alert(headline+(parts.length?"\n\n• "+parts.join("\n• "):"")+(notes.length?"\n\n"+notes.join("\n"):""));
   else toast(headline+(parts.length?" · "+parts.join(" · "):""));
 }
 
 async function doBatchRollback(kind, pickId, packId, oid, onum, label){
   const msg = kind==="pack"
-    ? `Undo packing for batch ${label}?\n\n• Deletes pack verification for THIS batch only (a copy is archived first)\n• Other batches of ${onum} are untouched\n• This batch's pack mistake rows (short after pack / over-pick / packer double scan) are voided — kept for audit\n• Refused if the batch is already on a pallet or the order is finalized`
+    ? `Undo packing for batch ${label}?\n\n• Deletes pack verification for THIS batch only (a copy is archived first)\n• Other batches of ${onum} are untouched\n• This batch's pack mistake rows (short after pack / over-pick / packer double scan) are voided — kept for audit\n• Picker misses found in this batch go back to pick short (voided if the picker had declared Not enough stock) · location reports from this pack are closed\n• Refused if the batch is already on a pallet or the order is finalized`
     : `Reset picking for batch ${label}?\n\n• This batch's picked quantities go back to 0 and its picked bins are cleared (a copy is archived first)\n• The batch returns to the waiting pool (unassigned)\n• This batch's short-pick mistake rows are voided — kept for audit\n• Refused if the batch already has packing or the order is finalized`;
   if(!confirm(msg)) return;
   try{
@@ -1342,7 +1345,7 @@ async function doBatchRollback(kind, pickId, packId, oid, onum, label){
     const {data,error}=await sb.rpc("wms_rollback_batch",{p_task_id:tid,p_kind:kind});
     if(error){ toast("Rollback blocked: "+(error.message||error),true); loadRollback(); return; }   // P0001 문장(「… — nothing was saved」) 그대로
     const d=data||{};
-    rollbackDone(`${label} rolled back (${kind}) · ${d.archived??0} row(s) archived.`, d.voided||0, 0, notes);
+    rollbackDone(`${label} rolled back (${kind}) · ${d.archived??0} row(s) archived.`, d.voided||0, d.reopened||0, notes, d.reports_closed||0);   // wa v1.21 — 배치도 reopened(missed_at_pick 은 pack_task_id 가 있어 배치 단위로 되돌아간다)
     loadRollback();
   }catch(e){ toast("Rollback failed: "+(e.message||e), true); }
 }
@@ -1392,7 +1395,7 @@ async function doRollback(oid, action, onum){
     const d=data||{};
     if(action==="finalize") notes.push(onum+" is back to "+statusLabel(d.status||"picking")+" — it appears on the Fulfillment board again (all batches still packed).");
     if(action==="split") notes.push(onum+" is back to "+statusLabel(d.status||"at_wms")+" — the office can recall it now.");
-    rollbackDone(onum+" rollback done ("+action+") · "+(d.archived??0)+" row(s) archived.", d.voided||0, d.reopened||0, notes);
+    rollbackDone(onum+" rollback done ("+action+") · "+(d.archived??0)+" row(s) archived.", d.voided||0, d.reopened||0, notes, d.reports_closed||0);   // wa v1.21
     loadRollback();
   }catch(e){ toast("Rollback failed: "+(e.message||e), true); }
 }
@@ -2050,6 +2053,7 @@ function howChip(r){
   if(r.resolved_how==="found_at_pack") return `<span style="${st}background:#e7f7ed;color:#136b33">Found at packing — ${esc(nameOf(r.resolved_by)||"packer")}${r.resolved_qty!=null?` found ${nf(r.resolved_qty)}`:""}${r.resolved_bin?` in ${esc(r.resolved_bin)}`:""}</span><br>`;
   if(r.resolved_how==="adjusted") return `<span style="${st}background:#eef3ff;color:#2456d6">Adjusted — ${esc(r.resolved_doc||"")}</span><br>`;
   if(r.resolved_how==="resolved") return `<span style="${st}background:#f2f4f8;color:var(--mut)">Resolved by hand</span><br>`;
+  if(r.resolved_how==="pack_undone") return `<span style="${st}background:#f2f4f8;color:var(--mut)">Pack undone</span><br>`;   // wa v1.21 — pack-found-1: 팩을 되돌려 닫힘
   return "";
 }
 function stockShortTally(){   // 「Not enough stock」 합계 갈라 보기 — 열린 것 전부 + 이 기간에 닫힌 것(Resolved 목록이 잘렸으면 그만큼)
@@ -2064,8 +2068,8 @@ function renderReports(){
     <td style="font-family:var(--mono);font-weight:700">${esc(r.order_number||r.po_number||"")}</td>
     <td style="font-family:var(--mono)">${esc(r.sku||"")}</td>
     <td><span class="tag">${esc(REPORT_KIND[r.kind]||r.kind)}</span></td>
-    <td style="font-size:12px;color:var(--mut)">${r.kind==="stock_short"?`expected ${nf(r.qty_expected)} → found ${nf(r.qty_found)}${r.note?" · ":""}`:""}${(r.kind==="wrong_location"&&r.found_bin)?`<span style="font-family:var(--mono);font-weight:700;color:var(--ink)">${esc(r.planned_bin||"—")} → ${esc(r.found_bin)}${r.bin_qty!=null?` · ${nf(r.bin_qty)}`:""}</span><br>`:""}${esc(r.note||"")}</td>
-    <td>${esc(nameOf(r.reported_by)||"—")}${r.source?` <span style="color:var(--mut-2);font-size:11px">(${esc(r.source)})</span>`:""}</td>
+    <td style="font-size:12px;color:var(--mut)">${r.kind==="stock_short"?`expected ${nf(r.qty_expected)} → found ${nf(r.qty_found)}${r.note?" · ":""}`:""}${(r.kind==="wrong_location"&&(r.found_bin||r.pack_task_id))?`<span style="font-family:var(--mono);font-weight:700;color:var(--ink)">${esc(r.planned_bin||"—")} → ${r.found_bin?esc(r.found_bin):'<span style="font-family:var(--sans);font-weight:600;color:var(--mut)">Found: not noted</span>'}${r.bin_qty!=null?` · ${nf(r.bin_qty)}`:""}</span><br>`:""}${esc(r.note||"")}</td>
+    <td>${esc(nameOf(r.reported_by)||"—")}${r.source?` <span style="color:var(--mut-2);font-size:11px">(${esc(r.source)})</span>`:""}${(r.kind==="wrong_location"&&r.pack_task_id)?' <span style="color:var(--mut-2);font-size:11px">· auto · found at packing</span>':""}</td>
     <td style="color:var(--mut);font-size:12px">${r.created_at?new Date(r.created_at).toLocaleDateString()+(actionable?ageBadge(r.created_at):""):""}</td>
     ${actionable
       ? `<td style="white-space:nowrap"><button class="btnsm ok" data-resolve="${r.id}">Mark resolved</button>${(canAdjust&&r.kind==="stock_short")?` <a class="btnsm" href="stock-adjustments.html?report=${encodeURIComponent(r.id)}" title="Open a stock adjustment for this SKU, filled from where it was picked">Adjust stock</a>`:""}</td>`
@@ -2587,7 +2591,9 @@ function discRow(d,actionable){
   let who;
   if(d.declared_by)
     who=`<span style="color:#2456d6">${esc(nameOf(d.declared_by))}</span> <span style="color:var(--mut-2);font-size:11px">declared${d.source?" · "+esc(d.source):""}</span>`;
-  else if(d.responsible) who=esc(nameOf(d.responsible));
+  else if(d.responsible) who=(d.reason==="missed_at_pick"&&d.resolved_by)   // wa v1.21 — 판정 2140: 피커가 놓침 + 찾은 팩커
+    ? `${esc(nameOf(d.responsible))} <span style="color:var(--mut-2);font-size:11px">missed · found at packing by ${esc(nameOf(d.resolved_by))}</span>`
+    : esc(nameOf(d.responsible));
   else if(d.pick_task_id){
     const pk=discPickerMap.get(d.pick_task_id), nm=pk&&(pk.completed_by||pk.assigned_to);
     who=pk ? (nm?`<span style="color:var(--mut)">picked by ${esc(nameOf(nm))}</span>`:"—")
@@ -2643,7 +2649,7 @@ async function loadStats(){
     sbAll(()=>sb.from("wms_pack_tasks").select("id,assigned_to,batch_label,started_at,completed_at,wms_pack_task_lines(verified_base)").eq("status","completed").gte("completed_at",r.fromISO).lte("completed_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
     sbAll(()=>sb.from("wms_worker_mistakes").select("responsible,reason,created_at").gte("created_at",r.fromISO).lte("created_at",r.toISO).is("voided_at",null).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5) · ⑤-5c2 표 이름만
     // 품질 리포트 활동 — source 무필터(receiver 포함, 사용자 확정 2026-08-11). 평가·포상 표현 없음(조건 1) — 데이터 표로만.
-    sbAll(()=>sb.from("wms_reports").select("reported_by,kind,created_at").gte("created_at",r.fromISO).lte("created_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
+    sbAll(()=>sb.from("wms_reports").select("reported_by,kind,created_at,pack_task_id").gte("created_at",r.fromISO).lte("created_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
   ]);
   if(statsRange!==r) return; // period changed while loading — the newer call renders
   // ── Hold 이력 조회 (2026-08-25 C 단계 · 2차 수정) — 하한 = 조회된 eligible 태스크의 min(started_at).
@@ -2734,7 +2740,7 @@ async function loadStats(){
   loadRecvStats(r); // receiving/putaway stats fill in independently — never blocks pick/pack render (rule 34)
   // quality reports by worker (2026-08-11) — 종류별 건수. 정렬은 표시 순서일 뿐, 순위·강조·색 차등 없음(조건 1).
   const qual={};
-  (reps.data||[]).forEach(x=>{ if(!x.reported_by)return;
+  (reps.data||[]).forEach(x=>{ if(!x.reported_by)return; if(x.kind==="wrong_location"&&x.pack_task_id)return;   // wa v1.21 — 팩 완료가 쓴 위치 신고는 사람의 신고가 아니다(pack-found-1 이견 9)
     const who=nameOf(x.reported_by)||x.reported_by;
     const q=qual[who]=qual[who]||{wrong_location:0,barcode_mismatch:0,image_mismatch:0,box_barcode:0,stock_short:0,total:0};
     if(q[x.kind]!=null)q[x.kind]++; q.total++; });
@@ -2746,7 +2752,7 @@ async function loadStats(){
   const mistakes={};
   (disc.data||[]).forEach(d=>{ if(!d.responsible)return; if(NOT_MISTAKE.has(d.reason))return;
     const who=nameOf(d.responsible)||d.responsible;
-    const m=mistakes[who]=mistakes[who]||{short_after_pack:0,over_pick:0,short_pick:0,total:0};
+    const m=mistakes[who]=mistakes[who]||{short_after_pack:0,over_pick:0,short_pick:0,missed_at_pick:0,total:0};   // wa v1.21 missed_at_pick
     if(m[d.reason]!=null)m[d.reason]++; m.total++; });
   renderMistakes(mistakes);
 }
@@ -2879,12 +2885,13 @@ function renderMistakes(m){
   const rows=Object.entries(m).sort((a,b)=>b[1].total-a[1].total);
   const el=document.getElementById("mistakeTable");
   if(!rows.length){ el.innerHTML=`<div class="empty">No mistakes recorded in this period. 👍</div>`; return; }
-  el.innerHTML=`<table><thead><tr><th>Worker</th><th class="num">Total mistakes</th><th class="num">short after pack</th><th class="num">Over-pick</th></tr></thead>
+  el.innerHTML=`<table><thead><tr><th>Worker</th><th class="num">Total mistakes</th><th class="num">short after pack</th><th class="num">Over-pick</th><th class="num" title="Found at packing in the picker's planned bin">Missed at pick</th></tr></thead>
     <tbody>${rows.map(([nm,v])=>`<tr>
       <td style="font-weight:600">${esc(nm)}</td>
       <td class="num" style="font-weight:800;color:var(--danger)">${v.total}</td>
       <td class="num">${v.short_after_pack}</td>
       <td class="num">${v.over_pick}</td>
+      <td class="num">${v.missed_at_pick||0}</td>
     </tr>`).join("")}</tbody></table>`;
 }
 

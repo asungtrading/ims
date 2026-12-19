@@ -317,7 +317,7 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 
 <a id="wms-put-back"></a>
 ## Put back — items the office took off
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -398,7 +398,7 @@ Finish receiving the same day you start — start only when you can count and co
 
 <a id="wms-putaway"></a>
 ## Put away
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -488,7 +488,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: manager -->
 
 **What it is**
@@ -509,6 +509,8 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 1. Open **Reports** and check each one on the shelf.
 2. For not enough stock, **Adjust stock** opens a stock adjustment for that product (for people with the stock adjustment key — see [Stock adjustments](03-inventory.md#stock-adjustments)).
 3. Press **Mark resolved** when it is dealt with.
+- A **Wrong location** report from packing shows **auto · found at packing**: the packer found the items somewhere other than the planned bin. If the packer did not note the bin, it shows **Found: not noted** — check the planned bin and move or count the stock.
+- These automatic reports are not counted under **Quality reports by worker** on **Stats**.
 
 **Receiving — receipts waiting for the office**
 - **Completed — awaiting office confirmation**: **Review**, **Reopen** ("Complete is undone and the receipt can be changed again in the receiving screen") or **Confirm into stock** (see [Put away](#wms-putaway)).
@@ -516,7 +518,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 **The other tabs**
 - **Status** — orders in progress and **Live now**: who holds which batch. **Release** returns a batch whose holder is away to the waiting pool, progress kept.
-- **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one.
+- **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one. **Missed at pick** means the packer found the items in the picker's planned bin — it shows who missed them and who found them at packing.
 - **Finalized** — reprint a finalized order's packing list: **🖨 Print**, **⬇ PDF**, **⬇ CSV**. The list shows orders still waiting for the office. To reprint the packing list of an order that was already shipped and invoiced, turn on **Include shipped & invoiced** — those orders show a **Fulfilled** or **Shipped** tag.
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
 - **Stats** — batches, times and mistakes for **Today**, **This week**, **This month** or **All**.
@@ -527,7 +529,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-statuses"></a>
 ## Warehouse statuses
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **Sales orders**

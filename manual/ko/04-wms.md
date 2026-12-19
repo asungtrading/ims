@@ -317,7 +317,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-put-back"></a>
 ## Put back — 오피스가 뺀 물건
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -398,7 +398,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-putaway"></a>
 ## 풋어웨이(제자리에 넣기)
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -488,7 +488,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-16 · wa v1.20 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -509,6 +509,8 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 1. **Reports** 를 열고 하나하나 선반에서 확인합니다.
 2. 재고 부족이면 **Adjust stock** 이 그 제품의 재고 조정을 엽니다(재고 조정 권한이 있는 사람 · [재고 조정](03-inventory.md#stock-adjustments)).
 3. 처리했으면 **Mark resolved** 를 누릅니다.
+- 팩에서 난 **Wrong location** 신고에는 **auto · found at packing** 이 붙습니다: 팩커가 계획 칸이 아닌 곳에서 물건을 찾았다는 뜻입니다. 팩커가 칸을 적지 않았으면 **Found: not noted** 가 보입니다 — 계획 칸을 확인하고 재고를 옮기거나 셉니다.
+- 이 자동 신고는 **Stats** 의 **Quality reports by worker** 에 세지 않습니다.
 
 **Receiving — 오피스 확정을 기다리는 입고**
 - **Completed — awaiting office confirmation**: **Review** · **Reopen**("Complete is undone and the receipt can be changed again in the receiving screen") · **Confirm into stock**([풋어웨이](#wms-putaway))
@@ -516,7 +518,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 **다른 탭**
 - **Status** — 진행 중인 오더와 **Live now**: 누가 어떤 묶음을 쥐고 있나. **Release** 는 자리를 비운 사람의 묶음을 한 것은 남긴 채 기다리는 목록으로 돌려놓습니다.
-- **Discrepancy** — 작업자별 실수(short pick · over-pick …). **✓ Resolved** 로 닫습니다.
+- **Discrepancy** — 작업자별 실수(short pick · over-pick …). **✓ Resolved** 로 닫습니다. **Missed at pick** 은 팩커가 픽커의 계획 칸에서 물건을 찾았다는 뜻입니다 — 놓친 사람과 팩에서 찾은 사람이 함께 보입니다.
 - **Finalized** — Finalize 된 오더의 패킹리스트를 다시 냅니다: **🖨 Print** · **⬇ PDF** · **⬇ CSV** · 목록은 오피스를 기다리는 오더만 보입니다. 이미 Ship & invoice 된 오더의 패킹리스트를 다시 내려면 **Include shipped & invoiced** 를 켭니다 — 그 오더에는 **Fulfilled** 또는 **Shipped** 꼬리표가 붙습니다.
 - **Health** — 늘 맞아야 하는 검사. "a red card means the rule broke and needs review" — IMS 관리자에게 알립니다. 같은 검사가 1 시간마다 돌아 **Health** 화면에 뜹니다 — 탭 맨 위 **Health screen →** 이 그 화면으로 갑니다([Health](06-action-centre.md#action-health)).
 - **Stats** — **Today** · **This week** · **This month** · **All** 의 묶음 · 시간 · 실수
@@ -527,7 +529,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-statuses"></a>
 ## 상태의 뜻(창고)
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-admin.html · BUILD 2026-12-16 · wa v1.20 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **판매 오더**
