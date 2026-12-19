@@ -208,7 +208,14 @@
   .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   @media (max-width:640px){
     .panel{top:auto;left:0;width:100%;height:82vh;border-radius:16px 16px 0 0}
-    .rack{flex-basis:100%;min-width:0}
+    .rack{flex-basis:100%;min-width:0;padding:10px 8px}
+    .gw{overflow:visible}
+    .grid{gap:3px}
+    .cell{min-height:40px;padding:11px 1px 2px;border-radius:6px;min-width:0}
+    .cell .q{font-size:12px}
+    .routeon .cell .k{font-size:9px;left:3px;top:2px}
+    .gl{font-size:9px;padding-right:1px}
+    .gh{font-size:9px}
     .find{max-width:none;flex-basis:100%}
   }
 </style>
@@ -282,7 +289,7 @@
    ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting and wrong-place reports are recorded here and checked by a manager (wh-map-1b).
    ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
    ───────────────────────────────────────────────────────────── */
-const WM_BUILD = "2026-12-19 · wm2 v3a";   // 대화 Claude — wm2 v3a(Caleb 「로케이션 빈을 스캔할 수 있는데, 모바일 폰 카메라로 할 수 있게」): 찾기 칸 옆 📷(손가락 화면만) — 칸 라벨을 읽으면 그 칸으로 · Wrong place 칸 · Found an item 에도 📷 · wms-stock ws v2 와 같은 zxing 0.21.3 · Code 39 · QR 도 읽음 ←   // 대화 Claude — wm2 v3(Caleb 「동선은 어떻게 읽어야 할지 헷갈려」 · 판정 2179 A): 「Route」 단추(기본 켬) — 존 화면: 랙마다 동선 칸을 walk 순서로 잇는 파란 선 · 칸 사이 화살표 · 시작 초록 점 · 끝 흰 점 · 칸 동선 번호 크게 · 랙 머리 #시작 → #끝 · from 앞 랙 · → next 다음 랙(누르면 그 칸으로) · 나갔다 돌아오면 알림 · 바닥: 존 가운데를 walk 순서로 잇는 점선 + 화살표 · 시작 초록 점 ←   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+const WM_BUILD = "2026-12-19 · wm2 v3b";   // 대화 Claude — wm2 v3b(Caleb 「모바일에서는 존 상세에 들어가면 화면 오른쪽이 짤려」): 폰 폭(≤ 640px)은 랙 격자를 화면 폭에 다 넣는다 — 칸 폭 나눠 갖기 · 수량 줄임(4.6k · 12k) · 품목 수 줄 숨김 · 정확한 수는 칸을 누르면 ←   // 대화 Claude — wm2 v3a(Caleb 「로케이션 빈을 스캔할 수 있는데, 모바일 폰 카메라로 할 수 있게」): 찾기 칸 옆 📷(손가락 화면만) — 칸 라벨을 읽으면 그 칸으로 · Wrong place 칸 · Found an item 에도 📷 · wms-stock ws v2 와 같은 zxing 0.21.3 · Code 39 · QR 도 읽음 ←   // 대화 Claude — wm2 v3(Caleb 「동선은 어떻게 읽어야 할지 헷갈려」 · 판정 2179 A): 「Route」 단추(기본 켬) — 존 화면: 랙마다 동선 칸을 walk 순서로 잇는 파란 선 · 칸 사이 화살표 · 시작 초록 점 · 끝 흰 점 · 칸 동선 번호 크게 · 랙 머리 #시작 → #끝 · from 앞 랙 · → next 다음 랙(누르면 그 칸으로) · 나갔다 돌아오면 알림 · 바닥: 존 가운데를 walk 순서로 잇는 점선 + 화살표 · 시작 초록 점 ←   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
 console.log("wms-map.html build:", WM_BUILD);
 
 let sb = null, me = null, canEdit = false;
@@ -583,6 +590,8 @@ function drawRackRoutes(){
     card.appendChild(svg);
   });
 }
+let wasNarrow = null;
+window.addEventListener("resize", () => { const n = narrow(); if(wasNarrow !== null && n !== wasNarrow && curZone && view === "map" && !editing){ wasNarrow = n; renderZone(curZone); return; } wasNarrow = n; });
 window.addEventListener("resize", () => { if(showRoute && curZone && view === "map" && !editing){ clearTimeout(window.__rr); window.__rr = setTimeout(drawRackRoutes, 120); } });
 function rackHtml(R){
   const shelfBins = R.bins.filter(b => b.kind === "shelf" && b.bay != null && b.level != null);
@@ -592,7 +601,7 @@ function rackHtml(R){
   const cellOf = new Map(shelfBins.map(b => [b.bay + "|" + b.level, b]));
   let g = "";
   if(bays.length){
-    g += `<div class="gw"><div class="grid" style="grid-template-columns:22px repeat(${bays.length},minmax(60px,1fr))"><span></span>` + bays.map(y => `<span class="gh">${esc(y)}</span>`).join("");
+    g += `<div class="gw"><div class="grid" style="grid-template-columns:${narrow() ? "16px" : "22px"} repeat(${bays.length},${narrow() ? "minmax(0,1fr)" : "minmax(60px,1fr)"})"><span></span>` + bays.map(y => `<span class="gh">${esc(y)}</span>`).join("");
     for(const lv of levels){
       g += `<span class="gl">${esc(lv)}</span>`;
       for(const y of bays){
@@ -616,8 +625,10 @@ function binCls(b){
   return [b.products > 0 ? "has" : "", b.has_negative ? "neg" : "", b.is_bgrade ? "bg" : "", hitBin === b.bin_id ? "hit" : ""].filter(Boolean).join(" ");
 }
 function walkTitle(b){ return b.route_seq != null ? `walk #${b.walk_no}` : (b.walk_no != null ? `off the walking route (#${b.walk_no} by name)` : ""); }
+const narrow = () => window.matchMedia("(max-width: 640px)").matches;   // wm2 v3b — 폰: 랙 격자를 화면 폭에 다 넣는다(옆으로 밀지 않음)
+const qShort = (v) => { const n = Number(v || 0), a = Math.abs(n); return a >= 10000 ? Math.round(n / 1000) + "k" : a >= 1000 ? (Math.round(n / 100) / 10) + "k" : String(n); };
 function cellHtml(b){
-  const q = b.products > 0 ? `<span class="q">${n0(b.shelf)}</span><span class="p">${b.products} item${b.products === 1 ? "" : "s"}</span>` : `<span class="dash">·</span>`;
+  const q = b.products > 0 ? (narrow() ? `<span class="q">${qShort(b.shelf)}</span>` : `<span class="q">${n0(b.shelf)}</span><span class="p">${b.products} item${b.products === 1 ? "" : "s"}</span>`) : `<span class="dash">·</span>`;
   return `<button type="button" class="cell ${binCls(b)}" data-bin="${esc(b.bin_id)}"${b.route_seq != null ? ` data-w="${b.walk_no}" data-bay="${esc(b.bay)}"` : ""} title="${esc(b.name)} · ${esc(walkTitle(b))}">` +
          (b.route_seq != null ? `<span class="k">${b.walk_no}</span>` : "") + (b.open_records ? `<span class="rd" title="${b.open_records} open record(s)"></span>` : "") + q + `</button>`;
 }
