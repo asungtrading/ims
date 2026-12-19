@@ -475,7 +475,7 @@ What a merge does:
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-19 · bo fact v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -509,6 +509,7 @@ Emails the customer by hand that backordered items can ship. "Orders from aonebe
 
 **Insights**
 How much we lose to backorders (**Lost sales**) and which SKUs keep missing. Click a SKU to see its orders.
+- The line on top says "Backorder figures as of 11:44 — refreshed every 5 minutes". A change to an order shows here within about 5 minutes; **Ordered** is live. If the line turns red ("not refreshed since then"), tell IT.
 - Managers and above: **mark…** takes a lost sale out of the count when it was not real demand (**Staff error**, **Duplicate entry**, **Test**, **Other**). **unmark** puts it back.
 - **↓ CSV** downloads the SKU list for the filters and sort you set — every SKU, not only the first 200 on the screen — with the period on the first line and the lost-sales totals on the last.
 

@@ -475,7 +475,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-12-18 · bo ins csv v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-19 · bo fact v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -509,6 +509,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **Insights(분석)**
 백오더로 잃는 금액(**Lost sales**)과 자꾸 모자라는 SKU 를 보여 줍니다. SKU 를 누르면 그 오더들이 보입니다.
+- 위 줄에 "Backorder figures as of 11:44 — refreshed every 5 minutes"(5 분마다 새로 센다)가 보입니다. 오더를 바꾸면 5 분쯤 안에 여기에 반영되고, **Ordered** 는 실시간입니다. 이 줄이 빨갛게 바뀌면("not refreshed since then") IT 에 알립니다.
 - 매니저 이상: **mark…** 는 진짜 수요가 아니었던 잃은 판매를 셈에서 뺍니다(**Staff error** · **Duplicate entry** · **Test** · **Other**). **unmark** 는 다시 넣습니다.
 - **↓ CSV** 는 지금 고른 거르기 · 정렬 그대로 SKU 목록을 내려받습니다 — 화면의 처음 200 개만이 아니라 전부. 첫 줄에 기간, 마지막 줄에 잃은 세일 합계가 들어갑니다.
 
