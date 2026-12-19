@@ -929,7 +929,7 @@ To check that a customer got a document, to find what was attached, or to deal w
 
 <a id="sales-invoices"></a>
 ## Sales invoices
-<!-- screen: so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
+<!-- screen: so-invoices.html · BUILD 2026-12-19 · inv cx close v1 · dk1 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -945,6 +945,8 @@ Cancel only when the whole document is wrong. For part of it, make a credit note
 1. Press **More ▾** › **Cancel invoice…** (under the line).
 2. IMS asks: "Cancel invoice 99001? Its orders go back to shipped and wait for a new invoice." Type the reason (required) and press OK.
 3. The orders show **Invoice cancelled**. The goods stay shipped.
+- **A service order** (one order on the invoice): IMS then asks "Also close service order …?". **OK** cancels the invoice and closes the order when there is nothing left to bill. **Cancel** cancels only the invoice, and the order waits for a new invoice. If the order cannot be closed (for example money is still held for it), nothing is saved and IMS says why — then answer **Cancel** to cancel only the invoice.
+- A service order whose invoice was already cancelled can also be closed on the order: **Cancel order…** (managers). If an invoice stays cancelled and its order stays open for 3 days, **Health** shows "Invoice cancelled but the order is still open" — reissue the invoice, or cancel a service order with nothing to bill.
 
 **When Cancel says no**
 - "Invoice 99001 has payments — settle it with a credit note instead": a payment was taken on this invoice. Make a credit note instead of cancelling.

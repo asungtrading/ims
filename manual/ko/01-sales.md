@@ -929,7 +929,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-invoices"></a>
 ## 판매 인보이스
-<!-- screen: so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
+<!-- screen: so-invoices.html · BUILD 2026-12-19 · inv cx close v1 · dk1 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -945,6 +945,8 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 1. **More ▾** › **Cancel invoice…**(구분선 아래)를 누릅니다.
 2. "Cancel invoice 99001? Its orders go back to shipped and wait for a new invoice." 에 까닭을 적고(필수) OK 를 누릅니다.
 3. 오더가 **Invoice cancelled** 로 보입니다. 물건은 나간 그대로입니다.
+- **서비스 오더**(인보이스에 오더 하나): 이어서 "Also close service order …?"(오더도 닫을까?)를 묻습니다. 청구할 것이 남지 않았으면 **OK** — 인보이스를 취소하고 오더도 닫습니다. **Cancel** 은 인보이스만 취소하고 오더는 새 인보이스를 기다립니다. 오더를 닫을 수 없으면(예: 그 오더에 받아 둔 돈이 남음) 아무것도 저장되지 않고 까닭이 나옵니다 — 그때는 **Cancel** 로 인보이스만 취소합니다.
+- 인보이스가 이미 취소된 서비스 오더는 오더에서도 닫을 수 있습니다: **Cancel order…**(매니저). 인보이스가 취소된 채 오더가 3 일 넘게 열려 있으면 **Health** 에 "Invoice cancelled but the order is still open" 이 뜹니다 — 인보이스를 다시 내거나, 청구할 것이 없는 서비스 오더면 Cancel 합니다.
 
 **취소가 거절될 때**
 - "Invoice 99001 has payments — settle it with a credit note instead"(이 인보이스에 받은 결제가 있다 — 취소 대신 크레딧 노트)
