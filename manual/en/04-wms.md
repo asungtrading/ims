@@ -119,6 +119,7 @@ Each one goes to [WMS Admin](#wms-admin). You keep picking.
 - **🖨 Print** reprints the pick list, with the order's **Shipping notes** and **Zones** in walking order.
 - Transfers between warehouses are picked the same way (see [Transfers between warehouses](03-inventory.md#stock-transfers)). The transfer number shows where the order number is, and the destination warehouse where the customer name is.
 - A line marked "Part of a combo" is picked like any item. The combo is put together later.
+- **📦 DISPLAY SET** — a purple box at the top means the combo comes as one display box. Its items are kept together in the list. Take the display box and scan the **box barcode** — every item fills at once. If the set has no box barcode, scan each item. No display box on the shelf? Pick the items loose, one by one.
 - A sealed combo box can be scanned once: its box barcode fills every item line of that combo at once ("✓ BOX … → N items filled"). If any of those lines has no room left, nothing is filled — "Box … doesn't fit — some items are already picked. Scan the items one by one". If the box barcode is also an item's own barcode, it counts as that item.
 
 **Watch out**

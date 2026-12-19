@@ -136,6 +136,7 @@ Which one to use: if the bundle is sold by scanning its own case or pack barcode
 2. **Edit components** changes the components or how many go into one combo. Press **Check & save**.
 3. **Release combo…** turns all component rows off, and the SKU sells as a plain product from then on. Type the SKU and press **Release**.
 4. **Open in Products** opens the same SKU on the product page — prices, barcodes, photos and the web shop are changed there.
+5. **📦 Mark as display set** (Master key): for a combo that comes as a display box whose items are also sold loose. Pickers then see one display box to take instead of loose items. **Not a display set** turns it off. A display set with no box barcode shows **no box barcode** — pickers then scan each item.
 
 **Watch out**
 - An existing product cannot become a combo. A combo is always a new SKU made with **New combo**.

@@ -168,6 +168,18 @@
   .binnow{display:block;font-size:12px;color:var(--mut);margin-top:2px;font-family:var(--mono)}
   .binsplit{font-family:var(--mono);font-size:12px;color:#a86400;margin-top:4px}
   /* pk v1.5 · asm-3c — 콤보 구성품 표시(묶음 6) */
+  /* pk v1.9 · 판정 2195 ~ 2197 — 디스플레이 콤보 */
+  .forcombo.disp{color:#fff;background:#7048e8;border-color:#7048e8;font-weight:800}
+  .dispset{background:#f3f0ff;border:2px solid #7048e8;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .dispset.done{border-color:var(--ok, #16a34a);background:#eefaf1}
+  .dispset .dt{font-family:var(--mono);font-weight:800;font-size:17px;color:#5b34d6}
+  .dispset .dd{font-size:14px;margin-top:4px}
+  .dispset .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .dispset .dl span{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid #d0bfff;border-radius:6px;padding:1px 6px}
+  .dispset .dl span.ok{border-color:#9fd8b0;color:#11643a}
+  .dispset .dn{font-size:12px;color:#6b7686;margin-top:6px}
+  .disphead{font-family:var(--mono);font-weight:800;font-size:13px;color:#fff;background:#7048e8;border-radius:10px 10px 0 0;padding:6px 10px;margin-top:6px}
+  .lrow.disp{border-left:4px solid #7048e8}
   .forcombo{display:inline-block;align-self:flex-start;width:fit-content;max-width:100%;font-size:11.5px;font-weight:600;color:#7048e8;background:#f3f0ff;border:1px solid #d0bfff;border-radius:6px;padding:0 6px;margin:2px 0}
   .lrow .li .fc{color:#7048e8;font-weight:600}
   .bdlist{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;margin:6px 0 12px}
@@ -312,7 +324,7 @@
    클레임 · 이어받기 · 세션 · 스캔 저장 · Back · 리포트는 표에 직접(운영 그대로 · auth_all) — 칸만 uuid(ims_staff.id) · ⭐ 소유권 비교는 전부 me.id(me.name 은 표시용만).
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · sku-bin 표 · 스냅샷 표 · 불일치 표 · Cin7 보류 안내 · Cin7 void 배너 — 대신 「오더가 Working 이 아니다」 배너(판정 21 · so.status) ·
    「Not enough stock」(판정 20) = wms_reports kind stock_short(qty_expected · qty_found) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1 · 화면이 product_image_primary 를 부른다) · 글자 표(판정 17) · 창고 id · 존은 창구가 준다 · 동선 순서 열쇠 warehouse_id|zone. */
-const WP_BUILD="2026-12-16 · pk v1.8b";   // 대화 Claude — pk v1.8b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pk v1.8a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute) ← pk v1.8 · 대화 Claude — pk v1.8(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 픽 줄 순서 = 동선 순번 — wms_pick_lines 줄의 route_seq(계획 칸 중 가장 앞) 오름차순 · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU → 토트) · 같은 칸 안은 그대로 SKU → 토트 · 스캔 지도(bcMap)는 이 순서로 토트를 채운다 · 칸 고르기 · 저장 · Different bin 목록 무변 ← 2026-11-23 · pk v1.7 · 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
+const WP_BUILD="2026-12-19 · pk v1.9";   // 대화 Claude — pk v1.9(combo-disp-1 · asung-wms 2ab2ce7 · 판정 2195 ~ 2197 · Caleb 「디스플레이 세트 … 피커들이 헷갈린다」): wms_pick_lines combo_display — 디스플레이 콤보의 구성품을 동선상 첫 구성품 자리에 한 덩이로 모은다(다른 줄 순서 · 계획 · 칸 무변) · 싱글 뷰 맨 위 보라 상자 「📦 DISPLAY SET · CB × n — take the display box · scan the box barcode」 + 구성품 · 칸 · 진행 + 「No display box? pick the items loose」 · 박스 바코드 없는 세트는 「scan each item」 · 리스트 뷰 덩이 머리 줄 + 보라 왼쪽 띠 · 꼬리표 「in display set」 ← 대화 Claude — pk v1.8b   // 대화 Claude — pk v1.8b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pk v1.8a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute) ← pk v1.8 · 대화 Claude — pk v1.8(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 픽 줄 순서 = 동선 순번 — wms_pick_lines 줄의 route_seq(계획 칸 중 가장 앞) 오름차순 · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU → 토트) · 같은 칸 안은 그대로 SKU → 토트 · 스캔 지도(bcMap)는 이 순서로 토트를 채운다 · 칸 고르기 · 저장 · Different bin 목록 무변 ← 2026-11-23 · pk v1.7 · 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17 — 저장 값은 그대로 · 글자만
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, zoneSeq={}, whById={}, staffName={};
@@ -875,7 +887,7 @@ function lineFromRpc(r, t){
     vmethod:r.verification_method||null, _sync:true,
     _taskId:r.pick_task_id, _tote:r.tote_no||0,
     _orderId:r.so_id, _orderNumber:r.so_number||"", _customer:r.customer_name||"",
-    _combo:r.combo_sku||null, _comboQty:(r.combo_qty==null)?null:Number(r.combo_qty), _comboLine:r.combo_line_id||null, _comboBc:(r.combo_barcodes||[]).map(x=>String(x||"").trim()).filter(Boolean),   // pk v1.6 판정 887 — 그 콤보의 바코드(구성품 줄만 · 보통 줄 [])
+    _combo:r.combo_sku||null, _comboQty:(r.combo_qty==null)?null:Number(r.combo_qty), _comboLine:r.combo_line_id||null, _comboBc:(r.combo_barcodes||[]).map(x=>String(x||"").trim()).filter(Boolean), _comboDisp:r.combo_display===true,   // pk v1.9 판정 2195 — 디스플레이 콤보 · pk v1.6 판정 887 — 그 콤보의 바코드(구성품 줄만 · 보통 줄 [])
       // asm-3c — 콤보 구성품이면 콤보 SKU · 콤보 하나에 드는 수(보통 줄 null)
     planned:pb.map(b=>({bin_id:b.bin_id, bin:b.bin||"", qty:Number(b.qty_base||0)})),   // pick-bin — 계획 칸(순서 = 계획 행 id)
     stockBins:(r.stock_bins||[]).map(b=>({bin_id:b.bin_id, bin:b.bin||"", zone:b.zone||"", qty:Number(b.qty||0), active:b.is_active!==false, planned:!!b.planned})),   // 판정 122 — 칸 목록(EA · 계획 먼저)
@@ -990,6 +1002,13 @@ async function enterPickView(){
     if((a.order_sku||"")!==(b.order_sku||"")) return (a.order_sku||"")<(b.order_sku||"")?-1:1;
     return (a._tote||0)-(b._tote||0);
   });
+  // pk v1.9 · 판정 2196 — 디스플레이 콤보의 구성품은 한 덩이로: 동선상 첫 구성품 자리에 나머지 구성품을 바로 붙인다(다른 줄 순서 · 픽 계획 · 칸은 그대로)
+  { const out=[], used=new Set();
+    lines.forEach((l,i)=>{
+      if(used.has(i)) return; out.push(l); used.add(i);
+      if(l._comboDisp && l._comboLine) lines.forEach((m,j)=>{ if(!used.has(j) && m._comboDisp && m._comboLine===l._comboLine && m._taskId===l._taskId){ out.push(m); used.add(j); } });
+    });
+    lines.splice(0, lines.length, ...out); }
   // barcode map: code -> [{idx,factor}] (in route order, so scans fill totes sequentially) — 낱개 1 · 세트 pack_factor
   bcMap={};
   lines.forEach((l,idx)=>{
@@ -1252,6 +1271,7 @@ function renderSingle(){
   document.getElementById("single").innerHTML=`
     <div class="body">
       ${viewOverride?`<button class="backlist" data-backlist>← Back to list</button>`:""}
+      ${dispBanner(l)}
       ${l._tote?`<div class="totebar"><span class="tn">TOTE ${l._tote}</span><span class="tc">${esc(l._customer||"")}${l._orderNumber?" · "+esc(l._orderNumber):""}</span></div>`:""}
       <div class="head">
         ${HAS_IMAGES?`<div class="img" data-psku="${esc(l.order_sku)}">${imgTag(l)}</div>`:""}
@@ -1302,15 +1322,30 @@ function renderSingle(){
   if(mc) mc.onclick=()=>window.open("wms-map.html?loc="+encodeURIComponent(mc.dataset.map),"_blank");
 }
 /* asm-3c(묶음 6) — 콤보 구성품 표시 · 픽은 보통 줄과 같다(창고 조립 없음 · 팩에서 묶는다) */
-function comboTag(l){ return l._combo ? `<span class="forcombo" title="Part of a combo — pick it like any item; the packer puts the combo together">for combo ${esc(l._combo)}${l._comboQty?` · ${esc(l._comboQty)} per combo`:""}</span>` : ""; }
+function comboTag(l){ return l._combo ? (l._comboDisp ? `<span class="forcombo disp" title="Part of a display set — take the display box">in display set ${esc(l._combo)}</span>` : `<span class="forcombo" title="Part of a combo — pick it like any item; the packer puts the combo together">for combo ${esc(l._combo)}${l._comboQty?` · ${esc(l._comboQty)} per combo`:""}</span>`) : ""; }
+/* pk v1.9 · 판정 2195 ~ 2197 — 디스플레이 콤보: 박스 하나를 집는다 · 박스 바코드 한 번이면 구성품이 다 찬다(comboScan) · 박스가 없으면 아래 구성품을 낱개로 */
+function dispParts(l){ return lines.filter(x=>x._comboDisp && x._comboLine===l._comboLine && x._taskId===l._taskId); }
+function dispSets(l){ const per=(Number(l._comboQty)||0)*(Number(l.pack_factor)||1); return per>0 ? Math.round(l.assigned/per) : null; }
+function dispBanner(l){
+  if(!l._comboDisp || !l._comboLine) return "";
+  const parts=dispParts(l), n=dispSets(l), done=parts.every(p=>p.picked>=p.assigned);
+  const hasBc=(l._comboBc||[]).length>0;
+  return `<div class="dispset${done?" done":""}"><div class="dt">📦 DISPLAY SET · ${esc(l._combo||"")}${n?` × ${n}`:""}${done?" · ✓ done":""}</div>
+    <div class="dd">${hasBc?`Take the display box${n>1?"es":""} and <b>scan the box barcode</b> — all ${parts.length} items fill at once.`:`Take the display box${n>1?"es":""}. This set has <b>no box barcode</b> — scan each item.`}</div>
+    <div class="dl">${parts.map(p=>`<span class="${p.picked>=p.assigned?"ok":""}">${esc(p.order_sku)} · ${esc(p.binSel?p.binSel.bin:(p.bins||p.bin||"—"))} · ${p.picked}/${p.assigned}</span>`).join("")}</div>
+    <div class="dn">No display box on the shelf? Pick the items loose — one by one below.</div></div>`;
+}
 function renderList(){
   document.getElementById("single").style.display="none";
   const el=document.getElementById("list"); el.style.display="flex";
   el.innerHTML=lines.map((l,idx)=>{
     const done=l.picked>=l.assigned; const partial=l.picked>0&&!done;
+    const prev=lines[idx-1];
+    const dh=(l._comboDisp && l._comboLine && !(prev && prev._comboDisp && prev._comboLine===l._comboLine && prev._taskId===l._taskId))   // pk v1.9 — 덩이 머리(첫 구성품 위에 한 번)
+      ? `<div class="disphead">📦 DISPLAY SET · ${esc(l._combo||"")}${dispSets(l)?` × ${dispSets(l)}`:""} — ${(l._comboBc||[]).length?"take the box · scan the box barcode":"take the box · no box barcode, scan each item"}</div>` : "";
     // 부분(주황 배경)은 cur(파란 테두리)와 병기 — 배경과 테두리는 직교 레이어. done 은 종전대로 단독(완료 행에 테두리 없음)
     const cls=done?"done":[partial?"partial":"",idx===curIdx?"cur":""].filter(Boolean).join(" ");
-    return `<div class="lrow ${cls}" data-idx="${idx}">
+    return dh+`<div class="lrow ${cls}${l._comboDisp?" disp":""}" data-idx="${idx}">
       <span class="zn">${esc(l.zone||"·")}</span>${l._tote?`<span class="tt">T${l._tote}</span>`:""}
       ${HAS_IMAGES?`<div class="thumb" data-psku="${esc(l.order_sku)}">${imgTag(l)}</div>`:""}
       <div class="li"><div class="s">${esc(l.order_sku)}</div><div class="n">${l._combo?`<span class="fc">for ${esc(l._combo)}</span> · `:""}${esc(l.product_name)}</div><div class="b">${esc(l.binSel?l.binSel.bin+" (planned "+(l.bins||l.bin||"—")+")":(l.bins||l.bin||"—"))}${availChip(l)}</div></div>

@@ -39,6 +39,7 @@
   .pbody ul{margin:0 0 8px 18px;padding:0;font-size:12.5px;line-height:1.55}
   .pbody ul.blk li{color:var(--dk-tx-c92a2a)}
   .pbody ul.wrn li{color:var(--dk-tx-8a5a00)}
+  .tag.disp,.chip.disp{background:#7048e8;color:#fff;border-color:#7048e8}   /* cb v3 */
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-ffffff:#ffffff;--dk-ln-f0f2f6:#f0f2f6;--dk-tx-3b5bdb:#3b5bdb;--dk-tx-8a5a00:#8a5a00;--dk-tx-c92a2a:#c92a2a}
@@ -113,7 +114,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
            ⚠️ 콤보가 아니던 SKU(켜진 줄 0)는 parent_not_combo 로 막힌다(817) — 풀린 콤보도 다시 켤 수 없다(819)
    ⭐ 막기 · 알리기 문장은 서버 것 그대로 · 화면은 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const CB_BUILD = "2026-10-31 · cb v2 · dk1";   // 대화 Claude — Caleb 「combo 화면 목록에 가용칸」: 지금 만들 수 있는 콤보 수 — 목록에 켜진 창고마다 칸(TO · ED) · 상세 머리 「Can make now」 + 구성품 표에 창고마다 가용 EA · 몇 콤보 몫(가장 작은 것 = 막는 구성품 빨강) · 식 = 구성품마다 floor(가용 EA ÷ 콤보 하나에 드는 EA) 의 최소(재고 키 = 세트면 부모 · 드는 EA = quantity × pack_factor · 같은 재고 키는 합침) · 가용 = so_available_many(창고 재고 − 판매 · 트랜스퍼 할당 · SO 화면 · Shopify 831 과 같은 수) · 그린 뒤 채운다 · 풀린 콤보 「—」 · DB 무변 ← cb v1a: 대화 Claude — cb v1a: 판정 885(combo-one-1 · 02ecada) 구성품 하나 + 수량 2 이상도 콤보 — 안내 글 두 곳만 · cb v1 첫 판(판정 810 · 817 ~ 828 · 823 Edit components · Release 는 여기만 · 824 메뉴 Families 아래)
+const CB_BUILD = "2026-12-19 · cb v3";   // 대화 Claude — cb v3(combo-disp-1 · asung-wms 2ab2ce7 · 판정 2195 · 2203 · 2204): 상세에 「📦 Mark as display set」 / 「Not a display set」(product_combo_display_set · master) · 칩 「📦 display set」 · 박스 바코드 없으면 「no box barcode」 · 목록 칸에도 꼬리표(product_combo_list combo_display · box_barcodes) ← cb v2 · dk1   // 대화 Claude — Caleb 「combo 화면 목록에 가용칸」: 지금 만들 수 있는 콤보 수 — 목록에 켜진 창고마다 칸(TO · ED) · 상세 머리 「Can make now」 + 구성품 표에 창고마다 가용 EA · 몇 콤보 몫(가장 작은 것 = 막는 구성품 빨강) · 식 = 구성품마다 floor(가용 EA ÷ 콤보 하나에 드는 EA) 의 최소(재고 키 = 세트면 부모 · 드는 EA = quantity × pack_factor · 같은 재고 키는 합침) · 가용 = so_available_many(창고 재고 − 판매 · 트랜스퍼 할당 · SO 화면 · Shopify 831 과 같은 수) · 그린 뒤 채운다 · 풀린 콤보 「—」 · DB 무변 ← cb v1a: 대화 Claude — cb v1a: 판정 885(combo-one-1 · 02ecada) 구성품 하나 + 수량 2 이상도 콤보 — 안내 글 두 곳만 · cb v1 첫 판(판정 810 · 817 ~ 828 · 823 Edit components · Release 는 여기만 · 824 메뉴 Families 아래)
 console.log("combos.html build:", CB_BUILD);
 
 let sb = null, canEdit = false, q = "", onlyActive = true, showRel = false, curId = null;
@@ -203,7 +204,8 @@ async function openCombo(id){
   history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(id));
   loadList(); await loadDetail(id);
 }
-const stateChip = r => r.released ? '<span class="tag off">released</span>' : (r.is_active ? "" : '<span class="tag off">inactive</span>');
+const stateChip = r => (r.released ? '<span class="tag off">released</span>' : (r.is_active ? "" : '<span class="tag off">inactive</span>'))
+  + (r.combo_display ? ' <span class="tag disp" title="Display set — the warehouse picks one display box">📦 display</span>' + (r.box_barcodes ? "" : ' <span class="tag off" title="No box barcode — pickers scan each item">no box barcode</span>') : "");   // cb v3 · 판정 2195 · 2204
 
 let wideSeq = 0;
 async function loadWide(){
@@ -239,13 +241,16 @@ let cur = null, detailSeq = 0;
 async function loadDetail(id){
   const seq = ++detailSeq, box = document.getElementById("detail");
   box.innerHTML = '<div class="card"><div class="msg">Loading…</div></div>';
-  const [p, bom] = await Promise.all([
+  const [p, bom, fl, bc] = await Promise.all([
     sb.from("product").select("id,sku,name,is_active,sellable,brand_name,category_name,uom_name").eq("id", id).maybeSingle(),
     sb.from("product_bom").select("component_product_id,quantity,is_active,source,updated_at").eq("parent_product_id", id),
+    sb.from("product_combo_flag").select("combo_display,updated_at").eq("product_id", id).maybeSingle(),   // cb v3 · 판정 2195 · 2203
+    sb.from("product_barcode").select("barcode").eq("product_id", id).eq("is_active", true),
   ]);
   if(seq !== detailSeq) return;
   if(p.error || !p.data){ box.innerHTML = `<div class="card"><div class="msg err">${esc(p.error ? p.error.message : "Combo not found.")}</div></div>`; return; }
   const r = p.data, all = bom.data || [];
+  const disp = !!(fl && fl.data && fl.data.combo_display), boxBc = (bc && bc.data) ? bc.data.length : 0;
   const on = all.filter(b => b.is_active);
   const released = !on.length && all.length > 0;
   const shown = released ? all : on;
@@ -270,6 +275,8 @@ async function loadDetail(id){
     r.brand_name ? `<span class="chip">${esc(r.brand_name)}</span>` : "",
     r.category_name ? `<span class="chip">${esc(r.category_name)}</span>` : "",
     released ? '<span class="chip off">released — sells as a plain SKU</span>' : "",
+    disp ? '<span class="chip disp" title="The warehouse picks one display box for this combo">📦 display set</span>' : "",
+    disp && !boxBc ? '<span class="chip off" title="Pickers cannot scan the box — they scan each item">no box barcode</span>' : "",
     r.is_active ? "" : '<span class="chip off">inactive</span>',
     r.sellable === false ? '<span class="chip off">not sellable</span>' : "",
   ].filter(Boolean);
@@ -294,9 +301,10 @@ async function loadDetail(id){
           <button class="pobtn" data-act="prod" title="Prices, barcodes, photos, Shopify and the rest live on the product page">Open in Products</button>
           ${canChange ? '<button class="pobtn go" data-act="edit">Edit components</button>' : ""}
           ${canChange ? '<button class="pobtn" data-act="release" title="Turn all component rows off — cannot be undone">Release combo…</button>' : ""}
+          ${canEdit && (disp || (!released && on.length)) ? `<button class="pobtn${disp ? "" : " go"}" data-act="disp" title="${disp ? "Pickers will pick the components like any combo" : "Pickers will see one display box to take (and scan)"}">${disp ? "Not a display set" : "📦 Mark as display set"}</button>` : ""}
         </div>
       </div>
-      <div class="note">A combo is sold as one line; when it ships, the warehouse picks the components below and packs them together. A combo holds no stock of its own.</div>
+      <div class="note">A combo is sold as one line; when it ships, the warehouse picks the components below and packs them together. A combo holds no stock of its own.${disp ? ` <b>Display set:</b> pickers see one display box to take${boxBc ? " and scan" : " — this combo has no box barcode, so they scan each item"}.` : ""}</div>
     </div>
     <div class="card"><h3 class="ims-sec">${released ? "Components when it was released" : "Components"} <span class="n">${comps.length}</span></h3>
       ${comps.length ? `<table><thead><tr><th>SKU</th><th>Name</th><th class="num">Qty per combo</th>${AV ? WHS.map(w => `<th class="num" title="Single units available at ${esc(w.name)} → how many combos they make">${esc(whCode(w.name))} avail → combos</th>`).join("") : ""}<th>Source</th></tr></thead><tbody>${rows}</tbody></table>`
@@ -308,6 +316,14 @@ async function loadDetail(id){
   box.querySelector('[data-act="prod"]').onclick = () => { location.href = "products.html?id=" + encodeURIComponent(r.id); };
   const eb = box.querySelector('[data-act="edit"]'); if(eb) eb.onclick = () => openComboDialog(null);
   const rb = box.querySelector('[data-act="release"]'); if(rb) rb.onclick = openRelease;
+  const db = box.querySelector('[data-act="disp"]');
+  if(db) db.onclick = async () => {                               // cb v3 · 판정 2195 · 2203 · 2204 — 창구 하나(master) · 같은 값이면 쓰지 않는다
+    db.disabled = true;
+    const { data, error } = await sb.rpc("product_combo_display_set", { p_product_id: r.id, p_on: !disp });
+    if(error){ db.disabled = false; showResult({ error: error.message }); return; }
+    await loadDetail(r.id);
+    if(document.getElementById("rows")) loadList();
+  };
 }
 
 /* ── 저장 흐름(products.html runWindow 와 같은 꼴) — 검사 → 막기면 보이고 끝 · 경고면 확인 → 저장(p_ack = 경고 key) ── */
