@@ -144,6 +144,38 @@
   .it .q.neg{color:var(--danger)}
   .it a{color:var(--accent);font-size:11.5px;text-decoration:none;font-weight:700}
   .it .ims-thumb{flex:0 0 40px}
+  /* wm2 v2 — 기록(판정 2180 · 2198 ~ 2202) */
+  .tag.rec{border-color:#f0c36d;color:#8a5300;background:#fff7e6}
+  .tag.warn{border-color:#f0c36d;color:#a86400}
+  .lc{color:var(--mut-2)}
+  .it.on{background:#f7faff}
+  .it .tags{margin-top:4px}
+  .ra{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .mb{border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:12px;font-weight:700;padding:5px 9px;cursor:pointer;color:var(--ink)}
+  .mb.ok{color:var(--ok);border-color:#bfe3c9}
+  .mb[disabled]{opacity:.45;cursor:default}
+  .rf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .rf .inp{flex:1 1 160px;font-family:var(--sans);font-size:14px}
+  .found{border:1px dashed #c9dafc;border-radius:10px;padding:10px;margin:8px 0;background:#f8fbff}
+  .found .t{font-weight:800;font-size:13px}
+  .fh{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;margin-top:6px;font:inherit;font-size:12.5px;cursor:pointer}
+  .fh.sel{border-color:var(--accent);background:#eef3ff}
+  .okmsg{margin:8px 0;padding:9px 12px;border-radius:10px;background:#eaf7ee;color:#11643a;font-size:13px}
+  .cell .rd{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+  .rsec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;margin-top:12px}
+  .rsec h4{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .tw{overflow-x:auto}
+  .rt{width:100%;border-collapse:collapse;font-size:13px}
+  .rt th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:left;padding:4px 6px}
+  .rt td{padding:6px;border-top:1px solid var(--line);vertical-align:top}
+  .rt .r{text-align:right}
+  .rt tr.dim td{color:var(--mut)}
+  .rt td.pos{color:var(--ok);font-weight:800} .rt td.neg{color:var(--danger);font-weight:800}
+  .nw{white-space:nowrap} .mono{font-family:var(--mono)} .dimt{color:var(--mut);font-size:12px}
+  .lnk{border:0;background:none;padding:0;font:inherit;font-family:var(--mono);font-weight:800;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .recbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .recbar .inp{flex:0 1 260px;font-family:var(--sans)}
+  .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   @media (max-width:640px){
     .panel{top:auto;left:0;width:100%;height:82vh;border-radius:16px 16px 0 0}
     .rack{flex-basis:100%;min-width:0}
@@ -173,6 +205,7 @@
     </div>
     <span class="sp"></span>
     <span class="seg" id="sortSeg" title="Order of racks and bins"><button type="button" data-s="walk" class="on">Walk order</button><button type="button" data-s="name">Name</button></span>
+    <button class="btn" id="recBtn" type="button" title="Counts and wrong-place reports to check" hidden>Records</button>
     <button class="btn" id="reload" type="button" title="Read the stock again">↻ Refresh</button>
   </div>
   <div class="meta" id="meta"></div>
@@ -204,13 +237,15 @@
      wh_map_bin_detail(p_bin_id) → {bin{…}, as_of, today, totals{products, shelf, book, picked}, items[]}
         each item: product_id · sku · name · product_is_active · shelf · book · picked · is_new · barcode — no cost, no customers (ruling 2184)
      wh_map_layout_set(p_warehouse_id, p_layout, p_version) → {warehouse_id, version} — master + that warehouse · the version read must be current
+     wh-map-1b(e49edd5): wh_map_count_record · wh_map_count_match · wh_map_location_report · wh_map_bin_confirm_empty(worker 도 · 창고 범위) ·
+       wh_map_count_list · wh_map_count_to_adjust · wh_map_count_close(manager 이상 · count = 조정 열쇠 · location = 조정 또는 Bin Moves 열쇠)
    ⭐ Numbers: shelf = book − picked (picked = picked but not shipped yet) — the same numbers as Stock Adjustments (ruling 2176). Shelf is drawn big.
    ⭐ Walk order (ruling 2179 A): racks and bins sorted by walk_no (the walking route · wms_bin_route) · the tag on a rack is its place in the walk ·
       bins off the route (and all of Edmonton for now — ruling 2182) come after, by name, with a grey tag.
-   ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting is wh-map-1b (not on this screen yet).
+   ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting and wrong-place reports are recorded here and checked by a manager (wh-map-1b).
    ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
    ───────────────────────────────────────────────────────────── */
-const WM_BUILD = "2026-12-19 · wm2 v1a";   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+const WM_BUILD = "2026-12-19 · wm2 v2";   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
 console.log("wms-map.html build:", WM_BUILD);
 
 let sb = null, me = null, canEdit = false;
@@ -275,6 +310,7 @@ async function load(whId, opts){
   index();
   renderMeta();
   if(curZone && !ZONES.find(z => z.z === curZone)) curZone = null;
+  if(view === "records"){ if(!opts.keepView) showRecords(); return; }
   render();
 }
 function index(){
@@ -329,6 +365,7 @@ function renderMeta(){
 
 /* ── 그리기 ── */
 function render(){
+  if(view === "records"){ drawRecords(); return; }
   if(curZone) renderZone(curZone); else renderFloor();
 }
 
@@ -480,7 +517,7 @@ function walkTitle(b){ return b.route_seq != null ? `walk #${b.walk_no}` : (b.wa
 function cellHtml(b){
   const q = b.products > 0 ? `<span class="q">${n0(b.shelf)}</span><span class="p">${b.products} item${b.products === 1 ? "" : "s"}</span>` : `<span class="dash">·</span>`;
   return `<button type="button" class="cell ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(b.name)} · ${esc(walkTitle(b))}">` +
-         (b.route_seq != null ? `<span class="k">${b.walk_no}</span>` : "") + q + `</button>`;
+         (b.route_seq != null ? `<span class="k">${b.walk_no}</span>` : "") + (b.open_records ? `<span class="rd" title="${b.open_records} open record(s)"></span>` : "") + q + `</button>`;
 }
 function chipHtml(b){
   const lab = b.kind === "pallet" ? `Pallet ${b.pallet_no ?? ""}` : "";
@@ -494,49 +531,277 @@ function wireBins(root){
 }
 
 /* ── 칸 상세 ── */
-async function openBin(binId){
+let curDetail = null, openForm = null;          // openForm = {kind:'count'|'wrong'|'found', pid}
+async function openBin(binId, keepForm){
   const b = BY_ID.get(binId);
   const my = ++detailSeq;
+  if(!keepForm) openForm = null;
   $("shade").hidden = false; $("panel").hidden = false;
-  $("pHead").innerHTML = headHtml(b, null);
-  $("pBody").innerHTML = `<div class="empty">Loading…</div>`;
-  wirePanel(b);
+  if(!curDetail || !curDetail.bin || curDetail.bin.bin_id !== binId){
+    curDetail = null;
+    $("pHead").innerHTML = headHtml(b, null);
+    $("pBody").innerHTML = `<div class="empty">Loading…</div>`;
+    wirePanel();
+  }
   const r = await rpcRetry("wh_map_bin_detail", { p_bin_id: binId });
   if(my !== detailSeq) return;
   if(r.error){ $("pBody").innerHTML = `<div class="err">${esc(errText(r.error))}</div>`; return; }
-  const d = r.data || {};
-  $("pHead").innerHTML = headHtml(d.bin || b, d.totals);
-  wirePanel(d.bin || b);
+  curDetail = r.data || {};
+  drawDetail();
+}
+function drawDetail(){
+  const d = curDetail || {}, b = d.bin || {};
+  $("pHead").innerHTML = headHtml(b, d.totals);
   const items = (d.items || []).slice().sort((x, y) => (Number(y.shelf) - Number(x.shelf)) || natCmp(x.sku, y.sku));
-  $("pBody").innerHTML = items.length ? items.map(itemHtml).join("") : `<div class="empty">Nothing in this bin.</div>`;
+  $("pBody").innerHTML = `<div id="pMsg"></div>` + (openForm && openForm.kind === "found" ? foundHtml() : "") +
+    (items.length ? items.map(itemHtml).join("") : `<div class="empty">Nothing in this bin on the books.</div>`);
+  wirePanel();
   if(window.imsThumbFill) window.imsThumbFill($("pBody"));
 }
+const ago = (t) => {
+  if(!t) return "";
+  const h = (Date.now() - new Date(t).getTime()) / 36e5;
+  if(h < 1) return "just now"; if(h < 24) return Math.floor(h) + " h ago";
+  const d = Math.floor(h / 24); return d === 1 ? "yesterday" : d + " days ago";
+};
 function headHtml(b, t){
   if(!b) return "";
   const where = [b.zone && `Zone ${b.zone}`, b.rack && `Rack ${b.rack}`, b.bay && `Bay ${b.bay}`, b.level && `Level ${b.level}`, b.kind === "pallet" && `Pallet ${b.pallet_no ?? ""}`].filter(Boolean).join(" · ");
   const wk = b.route_seq != null ? `<span class="walk">walk #${esc(BY_ID.get(b.bin_id)?.walk_no ?? "")}</span>` : `<span class="walk off">off route</span>`;
   const tags = [b.is_bgrade ? `<span class="tag bg">B-grade bin</span>` : "", b.is_active === false ? `<span class="tag off">Bin turned off</span>` : "",
-                b.why === "unassigned" ? `<span class="tag">Not a real place</span>` : ""].join("");
+                b.why === "unassigned" ? `<span class="tag">Not a real place</span>` : "",
+                b.open_records ? `<span class="tag rec">${b.open_records} open record${b.open_records === 1 ? "" : "s"}</span>` : ""].join("");
   const tot = t ? `<div class="tot"><div class="n big"><b>${n0(t.shelf)}</b><span>On shelf</span></div><div class="n"><b>${n0(t.book)}</b><span>Book</span></div>` +
                   `<div class="n"><b>${n0(t.picked)}</b><span>Picked, not shipped</span></div><div class="n"><b>${n0(t.products)}</b><span>Products</span></div></div>` : "";
+  const counted = b.last_counted_at ? `<div class="pw">Last counted ${esc(ago(b.last_counted_at))}</div>` : (t ? `<div class="pw">Never counted on the map</div>` : "");
   return `<div class="pn">${esc(b.name)} ${wk}<span class="sp"></span><button class="btn" id="pClose" type="button" aria-label="Close">✕</button></div>` +
          `<div class="pw">${esc(whLabel(b.warehouse || (D && D.warehouse) || ""))}${where ? " · " + esc(where) : ""}</div>` +
-         (tags ? `<div class="tags">${tags}</div>` : "") + tot +
-         `<div class="acts"><a class="btn" href="wms-stock.html?q=${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Stock Lookup ↗</a>` +
-         `<a class="btn" href="wms-mover.html" target="_blank" rel="noopener" title="Move stock out of or into this bin">Bin Moves ↗</a></div>`;
+         (tags ? `<div class="tags">${tags}</div>` : "") + tot + counted +
+         `<div class="acts"><a class="btn" href="wms-stock.html?q=${encodeURIComponent(b.name || "")}" target="_blank" rel="noopener">Stock Lookup ↗</a>` +
+         `<a class="btn" href="wms-mover.html" target="_blank" rel="noopener" title="Move stock out of or into this bin">Bin Moves ↗</a>` +
+         (t ? `<button class="btn" type="button" data-act="found" title="An item is here that the books do not show">+ Found an item</button>` +
+              `<button class="btn warn" type="button" data-act="empty" title="Nothing is in this bin">Bin is empty</button>` : "") + `</div>`;
+}
+function recChips(it){
+  return (it.open_records || []).map(r => {
+    const what = r.kind === "count" ? `Counted ${n0(r.counted_qty)}` : r.kind === "location" ? `Wrong place${r.other_bin ? " → " + r.other_bin : ""}${r.other_qty ? " (" + n0(r.other_qty) + ")" : ""}` : r.kind;
+    return `<span class="tag rec" title="${esc(r.note || "")}">${esc(what)} · ${esc(r.by || "")} · ${esc(ago(r.at))}</span>`;
+  }).join("");
 }
 function itemHtml(it){
   const neg = Number(it.shelf) < 0;
-  return `<div class="it">${window.imsThumb ? window.imsThumb(it.sku) : ""}<div class="g">` +
+  const f = openForm && openForm.pid === it.product_id ? openForm.kind : "";
+  let form = "";
+  if(f === "count") form = `<div class="rf"><input class="inp" id="fQty" type="number" inputmode="numeric" min="0" step="1" placeholder="Counted on the shelf (shelf shows ${esc(n0(it.shelf))})">` +
+                           `<input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500"><button class="btn pri" type="button" data-save="count" data-pid="${esc(it.product_id)}">Save count</button><button class="btn" type="button" data-cancel="1">Cancel</button></div>`;
+  if(f === "wrong") form = `<div class="rf"><input class="inp" id="fBin" placeholder="Where it really is — scan or type a bin (empty = don't know)" autocapitalize="characters">` +
+                           `<input class="inp" id="fQty" type="number" inputmode="numeric" min="1" step="1" placeholder="How many there (optional)"><input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500">` +
+                           `<button class="btn pri" type="button" data-save="wrong" data-pid="${esc(it.product_id)}">Report</button><button class="btn" type="button" data-cancel="1">Cancel</button></div>`;
+  const last = it.last_counted_at ? `<span class="lc">counted ${esc(ago(it.last_counted_at))}${it.last_counted_by ? " · " + esc(it.last_counted_by) : ""}</span>` : "";
+  return `<div class="it${f ? " on" : ""}">${window.imsThumb ? window.imsThumb(it.sku) : ""}<div class="g">` +
          `<div class="s">${esc(it.sku || "")}${it.is_new ? `<span class="tag new">NEW</span>` : ""}${it.product_is_active === false ? `<span class="tag off">off</span>` : ""}</div>` +
          `<div class="m">${esc(it.name || "")}</div>` +
-         `<div class="bp">book ${n0(it.book)}${Number(it.picked) ? ` · picked ${n0(it.picked)}` : ""}${it.barcode ? ` · ${esc(it.barcode)}` : ""} · <a href="wms-stock.html?q=${encodeURIComponent(it.sku || "")}" target="_blank" rel="noopener">Lookup ↗</a></div>` +
+         `<div class="bp">book ${n0(it.book)}${Number(it.picked) ? ` · picked ${n0(it.picked)}` : ""}${it.barcode ? ` · ${esc(it.barcode)}` : ""} · <a href="wms-stock.html?q=${encodeURIComponent(it.sku || "")}" target="_blank" rel="noopener">Lookup ↗</a> ${last}</div>` +
+         (it.open_records && it.open_records.length ? `<div class="tags">${recChips(it)}</div>` : "") +
+         `<div class="ra"><button class="mb" type="button" data-act="count" data-pid="${esc(it.product_id)}">Count</button>` +
+         `<button class="mb ok" type="button" data-act="match" data-pid="${esc(it.product_id)}"${neg ? " disabled title=\"The shelf figure is below zero — record what you counted instead\"" : ""}>✓ Matches</button>` +
+         `<button class="mb" type="button" data-act="wrong" data-pid="${esc(it.product_id)}">Wrong place</button></div>` + form +
          `</div><div class="q${neg ? " neg" : ""}">${n0(it.shelf)}</div></div>`;
+}
+function foundHtml(){
+  const hits = (openForm.hits || []);
+  return `<div class="found"><div class="t">An item that is not on the books here</div>` +
+    `<div class="rf"><input class="inp" id="fFind" placeholder="Scan the item or type its SKU" autocapitalize="characters" value="${esc(openForm.q || "")}"><button class="btn" type="button" data-cancel="1">Cancel</button></div>` +
+    (openForm.err ? `<div class="err">${esc(openForm.err)}</div>` : "") +
+    (hits.length ? hits.map(h => `<button type="button" class="fh${openForm.pid === h.product_id ? " sel" : ""}" data-fpid="${esc(h.product_id)}"><b>${esc(h.sku)}</b> ${esc(h.name || "")}${h.matched_set_sku ? ` <span class="tag">scanned set ${esc(h.matched_set_sku)} — count single units</span>` : ""}</button>`).join("") : "") +
+    (openForm.pid ? `<div class="rf"><input class="inp" id="fQty" type="number" inputmode="numeric" min="1" step="1" placeholder="How many are here"><input class="inp" id="fNote" placeholder="Note (optional)" maxlength="500">` +
+                    `<button class="btn pri" type="button" data-save="count" data-pid="${esc(openForm.pid)}">Save count</button></div>` : "") + `</div>`;
+}
+function panelMsg(text, ok){
+  const m = $("pMsg"); if(!m) return;
+  m.innerHTML = text ? `<div class="${ok ? "okmsg" : "err"}">${esc(text)}</div>` : "";
 }
 function wirePanel(){
   const c = $("pClose"); if(c) c.onclick = closeBin;
+  const root = $("panel");
+  root.querySelectorAll("[data-act]").forEach(el => el.onclick = () => panelAct(el.dataset.act, el.dataset.pid));
+  root.querySelectorAll("[data-cancel]").forEach(el => el.onclick = () => { openForm = null; drawDetail(); });
+  root.querySelectorAll("[data-save]").forEach(el => el.onclick = () => panelSave(el.dataset.save, el.dataset.pid, el));
+  root.querySelectorAll("[data-fpid]").forEach(el => el.onclick = () => { openForm.pid = el.dataset.fpid; drawDetail(); const q = $("fQty"); if(q) q.focus(); });
+  const ff = $("fFind");
+  if(ff){
+    ff.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); foundSearch(ff.value); } });
+    if(!openForm.pid) setTimeout(() => ff.focus(), 30);
+  }
+  const fi = root.querySelector(".rf .inp"); if(fi && !ff && openForm) setTimeout(() => fi.focus(), 30);
+  root.querySelectorAll(".rf .inp").forEach(inp => inp.addEventListener("keydown", e => {
+    if(e.key === "Enter" && inp.id !== "fFind"){ e.preventDefault(); const s = root.querySelector("[data-save]"); if(s) s.click(); }
+  }));
 }
-function closeBin(){ detailSeq++; $("shade").hidden = true; $("panel").hidden = true; }
+async function foundSearch(q){
+  q = String(q || "").trim();
+  openForm.q = q; openForm.pid = null; openForm.err = ""; openForm.hits = [];
+  if(q.length < 2){ drawDetail(); return; }
+  const r = await rpcRetry("stk_availability", { p_warehouse_id: curWh, p_q: q, p_brand_id: null, p_category_id: null, p_include_zero: true, p_limit: 8, p_offset: 0 });
+  if(r.error){ openForm.err = errText(r.error); drawDetail(); return; }
+  openForm.hits = (r.data || []).map(x => ({ product_id: x.product_id, sku: x.sku, name: x.name, matched_set_sku: x.matched_set_sku }));
+  if(!openForm.hits.length) openForm.err = "No product found for " + q + ".";
+  if(openForm.hits.length === 1) openForm.pid = openForm.hits[0].product_id;
+  drawDetail();
+  const qi = $("fQty"); if(qi) qi.focus();
+}
+async function panelAct(act, pid){
+  const b = curDetail && curDetail.bin; if(!b) return;
+  if(act === "count" || act === "wrong"){ openForm = openForm && openForm.kind === act && openForm.pid === pid ? null : { kind: act, pid }; drawDetail(); return; }
+  if(act === "found"){ openForm = openForm && openForm.kind === "found" ? null : { kind: "found", pid: null, q: "", hits: [] }; drawDetail(); return; }
+  if(act === "match"){
+    const r = await rpcOnce("wh_map_count_match", { p_bin_id: b.bin_id, p_product_id: pid });   // 쓰기 — 한 번만
+    if(r.error){ panelMsg(errText(r.error)); return; }
+    afterRecord("Recorded: the shelf matches.");
+    return;
+  }
+  if(act === "empty"){
+    const n = Number((curDetail.totals || {}).products || 0);
+    const msg = n ? `${b.name} shows ${n} product${n === 1 ? "" : "s"} on the books.\n\nMarking it empty records a count of 0 for each of them. A manager then checks and adjusts the stock.\n\nIs the bin really empty?`
+                  : `Record that ${b.name} was checked and is empty?`;
+    if(!confirm(msg)) return;
+    const r = await rpcOnce("wh_map_bin_confirm_empty", { p_bin_id: b.bin_id, p_note: null });
+    if(r.error){ panelMsg(errText(r.error)); return; }
+    const c = (r.data && r.data.counts) ? r.data.counts.length : 0;
+    afterRecord(c ? `Recorded: bin empty — ${c} count${c === 1 ? "" : "s"} of 0 sent for a manager to check.` : "Recorded: bin checked and empty.");
+  }
+}
+async function panelSave(kind, pid, btn){
+  const b = curDetail && curDetail.bin; if(!b) return;
+  const note = ($("fNote") && $("fNote").value.trim()) || null;
+  const qv = $("fQty") ? $("fQty").value.trim() : "";
+  let r;
+  if(kind === "count"){
+    if(qv === "" || !/^\d+$/.test(qv)){ panelMsg("Type the number you counted (a whole number, 0 or more)."); return; }
+    btn.disabled = true;
+    r = await rpcOnce("wh_map_count_record", { p_bin_id: b.bin_id, p_product_id: pid, p_counted_qty: Number(qv), p_note: note });
+  }else{
+    if(qv !== "" && !/^\d+$/.test(qv)){ panelMsg("The quantity seen must be a whole number (or left empty)."); return; }
+    btn.disabled = true;
+    const ob = ($("fBin") && $("fBin").value.trim()) || null;
+    r = await rpcOnce("wh_map_location_report", { p_bin_id: b.bin_id, p_product_id: pid, p_other_bin_name: ob, p_qty: qv === "" ? null : Number(qv), p_note: note });
+  }
+  if(r.error){ btn.disabled = false; panelMsg(errText(r.error)); return; }
+  const d = r.data || {};
+  const txt = d.kind === "match" ? "Recorded: the count matches the shelf." :
+              d.kind === "count" ? `Recorded: counted ${n0(d.counted_qty)} (shelf ${n0(d.shelf)} · ${Number(d.diff) > 0 ? "+" : ""}${n0(d.diff)}) — a manager will check it.` :
+              `Reported: ${d.sku || ""} is in ${d.other_bin || "another place"} — a manager will move it.`;
+  afterRecord(txt);
+}
+function afterRecord(text){
+  openForm = null;
+  const id = curDetail && curDetail.bin && curDetail.bin.bin_id;
+  if(id) openBin(id).then(() => panelMsg(text, true));
+  load(curWh, { keepView: true });                 // 지도의 칸 표시(마지막 센 날 · 열린 기록)를 새로
+}
+function closeBin(){ detailSeq++; openForm = null; curDetail = null; $("shade").hidden = true; $("panel").hidden = true; }
+
+/* ── 매니저 확인 목록(판정 2180 · 2201) — wh_map_count_list · to_adjust · close ── */
+let view = "map", recState = "open", REC = null, recSel = new Set(), recSeq = 0;
+async function showRecords(){
+  view = "records"; setViewBtns();
+  const my = ++recSeq;
+  $("view").innerHTML = `<div class="empty">Loading the records…</div>`;
+  const r = await rpcRetry("wh_map_count_list", { p_warehouse_id: curWh, p_state: recState });
+  if(my !== recSeq || view !== "records") return;
+  if(r.error){ $("view").innerHTML = `<div class="err">${esc(errText(r.error))}</div>`; return; }
+  REC = r.data || { rows: [] };
+  recSel = new Set([...recSel].filter(id => (REC.rows || []).some(x => x.id === id && x.state === "open" && x.kind === "count")));
+  drawRecords();
+}
+function stateLabel(s){ return ({ open: "Open", adjusted: "In a draft", moved: "Moved", dismissed: "Dismissed", superseded: "Replaced", done: "Done" })[s] || s; }
+function drawRecords(){
+  const R = REC || {}, rows = R.rows || [], o = R.open || {};
+  const cnt = rows.filter(x => x.kind === "count"), loc = rows.filter(x => x.kind === "location"), oth = rows.filter(x => x.kind !== "count" && x.kind !== "location");
+  const canC = !!R.can_act_count, canL = !!R.can_act_location;
+  const seg = ["open", "adjusted", "all"].map(s => `<button type="button" data-rs="${s}" class="${recState === s ? "on" : ""}">${s === "open" ? "Open" : s === "adjusted" ? "In a draft" : "All"}</button>`).join("");
+  let h = `<div class="crumb"><button class="btn" id="recBack" type="button">‹ Map</button><span class="here">Map records</span><span class="seg" id="recSeg">${seg}</span>` +
+          `<span class="sub">Open: ${n0(o.count)} count${o.count === 1 ? "" : "s"} · ${n0(o.location)} wrong place${o.location === 1 ? "" : "s"} · ${n0(o.in_draft)} in a draft${o.oldest_at ? " · oldest " + esc(ago(o.oldest_at)) : ""}</span></div>`;
+  if(R.rows_scope === "location") h += `<div class="note">You see the wrong-place reports only — counts need the Stock Adjustments key.</div>`;
+  if(R.truncated) h += `<div class="note">Showing the first 1,000 records.</div>`;
+  if(R.rows_scope !== "location"){
+    h += `<div class="rsec"><h4>Counts${cnt.length ? " · " + cnt.length : ""}</h4>`;
+    if(!cnt.length) h += `<div class="empty">No counts here.</div>`;
+    else{
+      const sel = recState !== "adjusted" && canC;
+      h += `<div class="tw"><table class="rt"><thead><tr>${sel ? `<th><input type="checkbox" id="recAll" title="Pick all open counts"></th>` : ""}<th>Bin</th><th>Item</th><th class="r">Counted</th><th class="r">Shelf now</th><th class="r">Diff</th><th>By</th><th>When</th><th>State</th></tr></thead><tbody>` +
+        cnt.map(x => {
+          const d = Number(x.diff || 0);
+          const pick = sel && x.state === "open";
+          return `<tr class="${x.state !== "open" ? "dim" : ""}">${sel ? `<td>${pick ? `<input type="checkbox" data-rid="${x.id}"${recSel.has(x.id) ? " checked" : ""}>` : ""}</td>` : ""}` +
+            `<td><button class="lnk" type="button" data-gobin="${esc(x.bin_id)}">${esc(x.bin)}</button>${x.bin_is_active === false ? ` <span class="tag off">bin off</span>` : ""}</td>` +
+            `<td><b class="mono">${esc(x.sku || "")}</b> <span class="dimt">${esc(x.name || "")}</span>${x.product_is_active === false ? ` <span class="tag off">off</span>` : ""}${x.note ? `<div class="dimt">“${esc(x.note)}”</div>` : ""}</td>` +
+            `<td class="r mono">${n0(x.counted_qty)}</td><td class="r mono">${n0(x.now_shelf)}${x.book_changed ? ` <span class="tag warn" title="Stock moved in this bin after the count (book ${n0(x.seen_book)} → ${n0(x.now_book)}, picked ${n0(x.seen_picked)} → ${n0(x.now_picked)}) — check before adjusting">changed</span>` : ""}</td>` +
+            `<td class="r mono ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${x.state === "open" ? (d > 0 ? "+" : "") + n0(d) : ""}</td>` +
+            `<td>${esc(x.counted_by || "")}</td><td class="nw">${esc(ago(x.counted_at))}</td>` +
+            `<td>${x.inv_adjust_id ? `<a href="stock-adjustments.html?id=${encodeURIComponent(x.inv_adjust_id)}" target="_blank" rel="noopener">${esc(x.adjust_number || "draft")}</a> <span class="dimt">${esc(x.adjust_status || "")}</span>` : esc(stateLabel(x.state))}${x.resolve_note ? `<div class="dimt">${esc(x.resolve_note)}</div>` : ""}</td></tr>`;
+        }).join("") + `</tbody></table></div>`;
+      if(sel) h += `<div class="recbar"><span id="recN">${recSel.size} picked</span><span class="sp"></span>` +
+                   `<input class="inp" id="recNote" placeholder="Note / reason" maxlength="500">` +
+                   `<button class="btn warn" id="recDismiss" type="button"${recSel.size ? "" : " disabled"}>Dismiss</button>` +
+                   `<button class="btn pri" id="recAdjust" type="button"${recSel.size ? "" : " disabled"}>Make adjustment draft</button></div>`;
+    }
+    h += `</div>`;
+  }
+  h += `<div class="rsec"><h4>Wrong places${loc.length ? " · " + loc.length : ""}</h4>`;
+  if(!loc.length) h += `<div class="empty">No wrong-place reports here.</div>`;
+  else h += `<div class="tw"><table class="rt"><thead><tr><th>Bin</th><th>Item</th><th>Really at</th><th class="r">Qty</th><th>By</th><th>When</th><th></th></tr></thead><tbody>` +
+    loc.map(x => `<tr class="${x.state !== "open" ? "dim" : ""}"><td><button class="lnk" type="button" data-gobin="${esc(x.bin_id)}">${esc(x.bin)}</button></td>` +
+      `<td><b class="mono">${esc(x.sku || "")}</b> <span class="dimt">${esc(x.name || "")}</span>${x.note ? `<div class="dimt">“${esc(x.note)}”</div>` : ""}</td>` +
+      `<td>${x.other_bin ? `<button class="lnk" type="button" data-gobin="${esc(x.other_bin_id)}">${esc(x.other_bin)}</button>` : `<span class="dimt">not known</span>`}</td>` +
+      `<td class="r mono">${x.other_qty ? n0(x.other_qty) : ""}</td><td>${esc(x.counted_by || "")}</td><td class="nw">${esc(ago(x.counted_at))}</td>` +
+      `<td class="nw">${x.state === "open" && canL ? `<a class="btn" href="wms-mover.html" target="_blank" rel="noopener">Bin Moves ↗</a> <button class="btn" type="button" data-lmoved="${x.id}">Moved</button> <button class="btn warn" type="button" data-ldis="${x.id}">Dismiss</button>` : esc(stateLabel(x.state))}${x.resolve_note ? `<div class="dimt">${esc(x.resolve_note)}</div>` : ""}</td></tr>`).join("") + `</tbody></table></div>`;
+  h += `</div>`;
+  if(oth.length) h += `<div class="rsec"><h4>Checks</h4><div class="chips">${oth.map(x => `<span class="tag">${esc(x.bin)} · ${x.kind === "bin_empty" ? "checked empty" : x.kind === "match" ? esc(x.sku || "") + " matched" : esc(x.kind)} · ${esc(x.counted_by || "")} · ${esc(ago(x.counted_at))}</span>`).join("")}</div></div>`;
+  $("view").innerHTML = h;
+  $("recBack").onclick = showMap;
+  $("recSeg").querySelectorAll("button").forEach(b => b.onclick = () => { recState = b.dataset.rs; recSel.clear(); showRecords(); });
+  $("view").querySelectorAll("[data-gobin]").forEach(el => el.onclick = () => { const b = BY_ID.get(el.dataset.gobin); if(b){ showMap(); goBin(b); } });
+  $("view").querySelectorAll("[data-rid]").forEach(el => el.onchange = () => { const id = +el.dataset.rid; el.checked ? recSel.add(id) : recSel.delete(id); recBarSync(); });
+  const all = $("recAll");
+  if(all) all.onchange = () => { $("view").querySelectorAll("[data-rid]").forEach(el => { el.checked = all.checked; const id = +el.dataset.rid; all.checked ? recSel.add(id) : recSel.delete(id); }); recBarSync(); };
+  const ad = $("recAdjust"); if(ad) ad.onclick = recToAdjust;
+  const di = $("recDismiss"); if(di) di.onclick = () => recClose([...recSel], "dismissed", ($("recNote").value || "").trim());
+  $("view").querySelectorAll("[data-lmoved]").forEach(el => el.onclick = () => recClose([+el.dataset.lmoved], "moved", null));
+  $("view").querySelectorAll("[data-ldis]").forEach(el => el.onclick = () => { const why = prompt("Why is this report wrong? (needed to dismiss)"); if(why && why.trim()) recClose([+el.dataset.ldis], "dismissed", why.trim()); });
+}
+function recBarSync(){
+  const n = recSel.size; if($("recN")) $("recN").textContent = n + " picked";
+  if($("recAdjust")) $("recAdjust").disabled = !n; if($("recDismiss")) $("recDismiss").disabled = !n;
+}
+async function recToAdjust(){
+  const ids = [...recSel]; if(!ids.length) return;
+  const changed = (REC.rows || []).filter(x => recSel.has(x.id) && x.book_changed).length;
+  if(changed && !confirm(`${changed} of the picked counts have stock movement in that bin after the count. Make the draft anyway? (You can still change the lines on the adjustment screen before confirming.)`)) return;
+  const btn = $("recAdjust"); btn.disabled = true; btn.textContent = "Making…";
+  const r = await rpcOnce("wh_map_count_to_adjust", { p_ids: ids, p_note: ($("recNote").value || "").trim() || null });   // 쓰기 — 한 번만
+  if(r.error){ btn.disabled = false; btn.textContent = "Make adjustment draft"; showErr(errText(r.error)); return; }
+  showErr("");
+  const d = r.data || {};
+  recSel.clear();
+  window.open("stock-adjustments.html?id=" + encodeURIComponent(d.adjust_id), "_blank", "noopener");
+  await showRecords();
+  const n = document.createElement("div"); n.className = "okmsg";
+  n.innerHTML = `Draft <a href="stock-adjustments.html?id=${encodeURIComponent(d.adjust_id)}" target="_blank" rel="noopener">${esc(d.adjust_number || "")}</a> made with ${n0(d.lines)} line${d.lines === 1 ? "" : "s"} — check and confirm it on the Stock Adjustments screen.`;
+  $("view").prepend(n);
+}
+async function recClose(ids, state, note){
+  if(!ids.length) return;
+  if(state === "dismissed" && !note){ showErr("Write the reason in the note box to dismiss."); return; }
+  const r = await rpcOnce("wh_map_count_close", { p_ids: ids, p_state: state, p_note: note || null });
+  if(r.error){ showErr(errText(r.error)); return; }
+  showErr(""); recSel.clear();
+  await showRecords();
+  load(curWh, { keepView: true });
+}
+function showMap(){ view = "map"; setViewBtns(); render(); }
+function setViewBtns(){ const b = $("recBtn"); if(b) b.classList.toggle("on", view === "records"); }
+
 
 /* ── 찾기(칸 이름 · 스캔) ── */
 let hitSel = -1, hitList = [];
@@ -561,6 +826,7 @@ function showHits(q){
 }
 function goBin(b){
   if(!b) return;
+  if(view === "records"){ view = "map"; setViewBtns(); }
   $("hits").hidden = true; $("find").blur();
   if(b.zone && b.is_active) openZone(b.zone, b.bin_id); else { curZone = null; hitBin = b.bin_id; renderFloor(); }
   openBin(b.bin_id);
@@ -661,6 +927,10 @@ imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들�
   MINE = Array.isArray(acc.warehouses) && acc.warehouses.length ? acc.warehouses : [];
   WHS = (w.data || []).filter(x => x.name !== "IN_TRANSIT" && (!MINE.length || MINE.includes(x.id)));
   canEdit = !!(me && me.screens && me.screens.master === "write");   // 서버가 다시 본다(master + 창고 범위)
+  if(me && ["manager", "supervisor", "admin"].includes(me.role)){       // 판정 2180 · 2201 — 목록 문은 서버(조정 보기 열쇠 또는 위치 신고를 닫는 열쇠) · 열쇠가 없으면 목록이 까닭을 말한다
+    $("recBtn").hidden = false;
+    $("recBtn").onclick = () => { if(view === "records") showMap(); else{ closeBin(); showRecords(); } };
+  }
   if(!WHS.length){ showErr("You do not have access to any warehouse."); return; }
   WHS.sort((a, b) => (a.name === "Asung Trading Inc." ? -1 : b.name === "Asung Trading Inc." ? 1 : natCmp(a.name, b.name)));
   $("wh").innerHTML = WHS.map(x => `<option value="${esc(x.id)}">${esc(whLabel(x.name))}</option>`).join("");
@@ -674,15 +944,15 @@ imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들�
   $("wh").value = first;
   $("wh").onchange = () => {
     if(editing && dirty && !confirm("Throw away the changes to the layout?")){ $("wh").value = curWh; return; }
-    editing = false; work = null; curZone = null; hitBin = null; closeBin();
+    editing = false; work = null; curZone = null; hitBin = null; closeBin(); recSel.clear();
     const u = new URL(location.href); u.searchParams.set("wh", $("wh").value); u.searchParams.delete("zone"); u.searchParams.delete("loc"); history.replaceState(null, "", u);
     load($("wh").value);
   };
-  $("reload").onclick = () => { if(editing && dirty) return; load(curWh, { keepView: true }); };
+  $("reload").onclick = () => { if(editing && dirty) return; if(view === "records") showRecords(); load(curWh, { keepView: true }); };
   $("sortSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
     sortBy = b.dataset.s;
     $("sortSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    if(!editing) render();
+    if(!editing && view === "map") render();
   });
   const f = $("find");
   imsQ(f, v => showHits(v), 150);
