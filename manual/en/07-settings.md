@@ -639,6 +639,7 @@ The web shops are already live. Do not press **Stop live…** or **Go live…** 
 
 **Good to know**
 - **Sales are made in IMS** — "Sales are made in IMS (Settings › Discount Rules) — IMS sends the sale price to the store." Every sale for the web shops is made on **Discount Rules** (see [Discount rules and deals](#set-deals)). **Price** and **Compare-at** are the price tiers sent to Shopify; "Compare-at can be the same tier as Price".
+- **Prices are changed only in IMS.** Do not change a price in the Shopify admin — the next web order with that product shows a price warning (see [Web orders](01-sales.md#sales-web-orders)).
 - Products are switched on for a store on the product's Shopify card (see [Descriptions, photos, tags and the web shop](03-inventory.md#stock-descriptions)).
 
 <!-- SCREENSHOT: set-shopify-1 · a store with Location pairs and Push linked products -->

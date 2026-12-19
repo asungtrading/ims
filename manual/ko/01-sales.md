@@ -1492,6 +1492,8 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 | Added to *고객* | **Add as a contact** 로 붙였습니다. 새 회사를 지우고 로그인을 그 고객에 잇습니다. "Could not link to *고객*" 이면 **Accounts to sort** 에서 손으로 잇습니다. |
 | Gone from Shopify | 누가 정하기 전에 Shopify 에서 회사를 지웠습니다. |
 
+승인하기 전에 신청한 사람이 보낸 사업자 서류를 봅니다: Shopify 관리자의 **Shopify Forms** › **Submissions**.
+
 1. 상태를 고르거나(탭을 열면 **Waiting (to decide)**) **Company · contact · email** 로 찾고, 신청을 누릅니다.
 2. **Decide** 아래: **Approve as a new customer…**(새 고객으로 승인) · **Connect to an existing customer…**(있는 고객에 잇기) · **Close — already has an account…**(이미 계정 있음 — 닫기) · **Add as a contact to** *고객***…**(보일 때 · 연락처로 붙이기) · **Reject…**(거절). **Customers in IMS that look alike** 아래 **Same customer — connect…** 는 그 고객에 잇습니다.
 3. **Approve as a new customer…** — 틀린 칸을 먼저 고치고("IMS is the master, so the corrected values go to Shopify" · IMS 가 기준이라 고친 값이 Shopify 로 간다) **Check** → **Approve** 를 누릅니다. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)**(승인 메일 · 로그인 방법 · 결제 · 조건 · Shopify 에서 계정이 열리면 나감)는 처음에 켜져 있습니다. 결과 창이 Shopify 에 간 것을 말합니다. "Shopify was not updated" 가 나오면 신청에서 **Sync again** 을 누릅니다.
@@ -1528,6 +1530,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 **주의**
 - 정리된 줄이나 신청은 저절로 목록에서 빠집니다.
 - 가격 등급과 꺼진 고객은 **Customers** 에서 매니저만 바꿉니다.
+- 회사 정보(이름 · 주소 · 결제 조건)는 IMS 에서만 고칩니다. Shopify 관리자에서 고치면 IMS 가 덮어씁니다.
 - 이미 계정이 있는 사람은 거절하지 않습니다 — **Close — already has an account** 로 닫아 거절이 아닌 로그인 안내가 가게 합니다.
 
 <a id="sales-cancel"></a>

@@ -639,6 +639,7 @@ admin 만 바꿉니다. 다른 사람에게는 "Only an admin can change this." 
 
 **알아 둘 것**
 - **세일은 IMS 에서 만듭니다** — "Sales are made in IMS (Settings › Discount Rules) — IMS sends the sale price to the store."(세일은 IMS 의 Discount Rules 에서 만들고, IMS 가 세일 가격을 가게에 보낸다) 웹 가게의 세일은 모두 **Discount Rules** 에서 만듭니다([할인 규칙과 딜](#set-deals)). **Price** · **Compare-at** 은 Shopify 로 보내는 가격 등급입니다 — "Compare-at can be the same tier as Price".
+- **가격은 IMS 에서만 고칩니다.** Shopify 관리자에서 가격을 고치지 않습니다 — 그 제품의 다음 웹 오더에 가격 경고가 뜹니다([웹 오더](01-sales.md#sales-web-orders)).
 - 제품을 가게에 켜는 것은 제품의 Shopify 카드에서 합니다([설명 · 사진 · 태그 · 웹 숍](03-inventory.md#stock-descriptions)).
 
 <!-- SCREENSHOT: set-shopify-1 · Location pairs 와 Push linked products 가 보이는 가게 -->

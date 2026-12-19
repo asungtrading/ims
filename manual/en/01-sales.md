@@ -1492,6 +1492,8 @@ Wholesale applications sent with the form on the website. The line on top says "
 | Added to *customer* | Added with **Add as a contact**. The new company is deleted and the login is linked to that customer. "Could not link to *customer*" means the login has to be linked by hand in **Accounts to sort**. |
 | Gone from Shopify | Someone deleted the company in Shopify before anyone decided. |
 
+Before you approve, look at the business papers the applicant sent: in the Shopify admin, **Shopify Forms** › **Submissions**.
+
 1. Choose a status (**Waiting (to decide)** when the tab opens), or search **Company · contact · email**. Press an application.
 2. Under **Decide**: **Approve as a new customer…**, **Connect to an existing customer…**, **Close — already has an account…**, **Add as a contact to** *customer***…** (when shown) or **Reject…**. Under **Customers in IMS that look alike**, **Same customer — connect…** connects it to that customer.
 3. **Approve as a new customer…** — correct anything wrong in the fields first ("IMS is the master, so the corrected values go to Shopify"), press **Check**, then **Approve**. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)** is ticked at the start. The result window says what Shopify got. If it says "Shopify was not updated", press **Sync again** on the application.
@@ -1528,6 +1530,7 @@ IMS emails the applicant when you approve or reject — from ims@asung.ca; repli
 **Watch out**
 - A row or an application that is sorted leaves the list by itself.
 - Price tiers and inactive customers are changed only in **Customers**, by managers.
+- Company details (name, address, payment terms) are changed only in IMS. A change made in the Shopify admin is written over by IMS.
 - Do not reject someone who already has an account — use **Close — already has an account** so they get a sign-in notice, not a decline.
 
 <a id="sales-cancel"></a>
