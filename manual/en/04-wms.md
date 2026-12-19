@@ -166,7 +166,7 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 
 <a id="wms-packing"></a>
 ## Check a picked order (Packing)
-<!-- screen: wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -181,11 +181,12 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 6. When every batch of the order is checked, IMS says the order "is ready to be finalized" — it moves on to **Fulfillment**.
 
 **Filling a short line — FOUND IT?**
-When you fill a line past what the picker pulled, IMS asks **FOUND IT?**: "If you found the rest, scan or type the bin you took it from". The box starts with the picker's planned bin.
-- Type or scan the bin you **really** took it from. If someone else fetched it, ask them which bin.
-- **The planned bin** — the items were there after all: it counts as the picker missed them.
-- **Another bin** — the stock was in the wrong place: IMS sends a location report to the manager (**Reports** on WMS Admin) and it is not counted as the picker's mistake.
-- Leave the planned bin only when the items really came from it.
+When you fill a line past what the picker pulled, IMS asks **FOUND IT?**. Press **OK** to add the items (**Cancel** adds nothing). Then **WHERE WAS IT?** asks where they were:
+- **In the planned bin (…)** — the items were there after all: it counts as the picker missed them.
+- **Somewhere else** — type or scan the bin if you know it, or leave it empty, then **Save — somewhere else**. IMS sends a location report to the manager (**Reports** on WMS Admin) and it is not counted as the picker's mistake.
+- **Don't know** — for example someone else fetched it. Nobody is counted for it and no report is sent.
+- Only "In the planned bin" counts as the picker's miss. If you type a bin under **Somewhere else** and it is the planned bin, IMS counts it as the planned bin — the bin you type decides.
+- The line shows **Found +n** and the answer. If a line has no answer yet, **Complete pack** asks again.
 
 **Too many scanned**
 If a line goes over, the screen shows "⚠ Over-scan — count the items". Count what is really there and choose for that line:

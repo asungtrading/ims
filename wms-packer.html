@@ -292,6 +292,22 @@
   </div>
 </div>
 
+<!-- pa v1.11 — pack-found-2 · 판정 2142: 팩에서 찾은 낱개가 어디 있었나(단추 셋) -->
+<div class="fz" id="foundModal" style="display:none">
+  <div class="fzbox">
+    <div class="t" style="color:var(--warn)">WHERE WAS IT?</div>
+    <p id="fdmMsg" style="white-space:pre-line"></p>
+    <button class="btn ghost" id="fdmPlanned" style="margin-bottom:8px"></button>
+    <button class="btn ghost" id="fdmOther" style="margin-bottom:8px">Somewhere else</button>
+    <div id="fdmOtherBox" style="display:none;margin:0 0 10px">
+      <input id="fdmBin" type="text" autocomplete="off" placeholder="Bin, if you know it (scan or type) — or leave empty" style="width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+      <button class="btn dark" id="fdmOtherSave">Save — somewhere else</button>
+    </div>
+    <button class="btn dark" id="fdmUnknown">Don't know</button>
+    <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Only "In the planned bin" counts as the picker's miss.</p>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -309,7 +325,8 @@
    팩 과제 시작(insert) · 클레임 · 이어받기 · 세션 · 스캔 저장 · Back · 리포트는 표에 직접(운영 그대로 · auth_all) — 칸만 uuid(ims_staff.id) · ⭐ 소유권 비교는 전부 me.id(me.name 은 표시용만).
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · sku-bin 표 · 스냅샷 표 · 불일치 표 · Cin7 보류 · void 안내 · 오더 상태를 「닫을 준비」로 쓰던 것(checkOrderReady 의 update) — 대신 「오더가 Working 이 아니다」 배너(판정 21) · ready 는 안내만 ·
    「Not enough stock」(판정 20) = wms_reports kind stock_short(qty_expected · qty_found · 픽커 선언은 reported_by 이름으로 보인다) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1) · 글자 표(판정 17) · 창고 id · 존은 창구가 준다. */
-const WK_BUILD="2026-12-16 · pa v1.9c";   // 대화 Claude — pa v1.9c(판정 2118 · health-wms-fix-1 D1): 픽커가 낸 「Not enough stock」 신고는 팩 화면에서 끄지 않는다 — 단추 「✓ Declared by picker」 · 누르면 안내 토스트만 · 팩커 자신의 신고만 DELETE(.eq source packer) · DB 트리거가 같은 것을 막는다 ← 대화 Claude — pa v1.9b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pa v1.9a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute · wms_pick_lines 줄 route_seq) · 팩 줄 순서 · 스캔 무변 ← 2026-11-26 · pa v1.9 · 대화 Claude — pa v1.9(Caleb 「팩킹 리스트 뷰에서 칸을 터치해도 싱글 뷰로 안 넘어가」 · 코드는 픽과 같은데 기기에서 탭이 「스크롤」 로 버려지는 것으로 봄): 행 탭 판정을 「350 ms 안에 touchmove 가 있었나」(손가락이 조금만 떨려도 탭을 버림) → 「누른 자리에서 12 px 넘게 움직였나」(pointerdown 좌표) · 스테퍼 · Clear over 제외는 closest() 로(단추 안 글자를 눌러도) · .lrow 에 cursor:pointer(터치 브라우저가 클릭 대상으로 본다) ← pa v1.8(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pa v1.7: pa v1.7: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리 · 픽 수량 안이 아니면 거부 · 기록 scanned_combo) ←   // pa v1.6b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표 폭 = 글자 폭(픽 화면과 같은 고침) ←   // asm-3c(판정 244 · 249 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○」 · 목록 맨 위에 콤보마다 「Combo ○○ — n of m complete」(구성품이 다 찬 콤보 수 = min(verified ÷ (combo_qty × pack_factor))) · 줄 순서 · 스캔 흐름은 그대로(판정 249 Caleb 「첫째안으로 가자」) ← pa v1.5 rep-close-2(판정 58 묶음 1) — 픽을 넘겨 채울 때 「Found it?」 창 하나(찾았나 + 어느 칸 · 기본 = 픽 계획 칸) · 채운 줄에 「Found · 칸」 표시 · 완료 창구가 신고를 found_at_pack · 몇 개 · 칸으로 닫는다(rep-close-1) ← pa v1.4 // wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2c(판정 87) — 팩 줄 id 되찾기를 문서 줄 id 로(트랜스퍼 결함 · 553) · 저장 못 하는 줄은 빨간 토스트 · tf-2a(판정 83) — 트랜스퍼 갈래 ·   // adj-rec-a(판정 57) — 팩 회복에 칸을 남긴다: 채울 때 칸을 묻고(기본 = 픽 계획 칸) 완료 때 p_recovered [{sku, bin, qty}] 로 보낸다
+const WK_BUILD="2026-12-19 · pa v1.11";   // 대화 Claude — pa v1.11(pack-found-2 · asung-wms e2723a5 · 판정 2142 · 2167 ~ 2170): FOUND IT? 를 둘로 — 스캔 때는 「찾았나?」 확인만(OK/Cancel · 칸을 묻지 않는다) → 곧바로 「WHERE WAS IT?」 창(단추 셋: In the planned bin · Somewhere else(칸 선택 · 비워도 됨) · Don't know) · 완료 때 아직 답이 없는 회복 줄은 그 창을 다시 연다 · p_recovered = [{sku, qty, how, bin?}](how planned · other · unknown · bin 은 other 에 적었을 때만) · 칩 「Found +n · planned bin / 칸 / somewhere else / place unknown」 · 완료 알림에 unknown 수 · 판정 2170 = 적은 칸이 이긴다(서버) · DB 무변
+//   // 대화 Claude — pa v1.9c(판정 2118 · health-wms-fix-1 D1): 픽커가 낸 「Not enough stock」 신고는 팩 화면에서 끄지 않는다 — 단추 「✓ Declared by picker」 · 누르면 안내 토스트만 · 팩커 자신의 신고만 DELETE(.eq source packer) · DB 트리거가 같은 것을 막는다 ← 대화 Claude — pa v1.9b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pa v1.9a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute · wms_pick_lines 줄 route_seq) · 팩 줄 순서 · 스캔 무변 ← 2026-11-26 · pa v1.9 · 대화 Claude — pa v1.9(Caleb 「팩킹 리스트 뷰에서 칸을 터치해도 싱글 뷰로 안 넘어가」 · 코드는 픽과 같은데 기기에서 탭이 「스크롤」 로 버려지는 것으로 봄): 행 탭 판정을 「350 ms 안에 touchmove 가 있었나」(손가락이 조금만 떨려도 탭을 버림) → 「누른 자리에서 12 px 넘게 움직였나」(pointerdown 좌표) · 스테퍼 · Clear over 제외는 closest() 로(단추 안 글자를 눌러도) · .lrow 에 cursor:pointer(터치 브라우저가 클릭 대상으로 본다) ← pa v1.8(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pa v1.7: pa v1.7: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리 · 픽 수량 안이 아니면 거부 · 기록 scanned_combo) ←   // pa v1.6b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표 폭 = 글자 폭(픽 화면과 같은 고침) ←   // asm-3c(판정 244 · 249 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○」 · 목록 맨 위에 콤보마다 「Combo ○○ — n of m complete」(구성품이 다 찬 콤보 수 = min(verified ÷ (combo_qty × pack_factor))) · 줄 순서 · 스캔 흐름은 그대로(판정 249 Caleb 「첫째안으로 가자」) ← pa v1.5 rep-close-2(판정 58 묶음 1) — 픽을 넘겨 채울 때 「Found it?」 창 하나(찾았나 + 어느 칸 · 기본 = 픽 계획 칸) · 채운 줄에 「Found · 칸」 표시 · 완료 창구가 신고를 found_at_pack · 몇 개 · 칸으로 닫는다(rep-close-1) ← pa v1.4 // wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2c(판정 87) — 팩 줄 id 되찾기를 문서 줄 id 로(트랜스퍼 결함 · 553) · 저장 못 하는 줄은 빨간 토스트 · tf-2a(판정 83) — 트랜스퍼 갈래 ·   // adj-rec-a(판정 57) — 팩 회복에 칸을 남긴다: 채울 때 칸을 묻고(기본 = 픽 계획 칸) 완료 때 p_recovered [{sku, bin, qty}] 로 보낸다
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, whById={}, staffName={};
@@ -1298,7 +1315,7 @@ function renderList(){
     const cls=done?"done":[partial?"partial":"",idx===curIdx?"cur":""].filter(Boolean).join(" ");
     let chip="";
     if(l.expected<l.required){
-      if(l.verified>=l.required) chip=`<span class="recchip">Found +${l.verified-l.expected}${l.recoverBin?` · ${esc(l.recoverBin)}`:""}</span>`;
+      if(l.verified>=l.required) chip=`<span class="recchip">Found +${l.verified-l.expected} · ${esc(FOUND_LBL(l))}</span>`;   // pa v1.11
       else chip=`<span class="shortchip">Short ${l.required-l.verified}</span>`;
     }
     if((l.overScans||0)>0) chip+=`<span class="overchip">Over-scan ${l.overScans}</span>`;
@@ -1424,17 +1441,45 @@ function confirmFillIfNeeded(l, newVerified){
 }
 /* 판정 57 · 58 — 픽을 넘겨 채운 낱개는 어느 칸에서 왔는지 남긴다(기본 = 그 줄의 픽 계획 칸 · 스캐너로 찍거나 타이핑해 바꾼다)
    서버(wms_complete_pack)가 이 창고의 활성 칸인지 다시 본다 · 완료 때 칸이 없는 회복 줄이 있으면 이 창을 다시 연다 */
+/* pa v1.11 — pack-found-2 · 판정 2142: 스캔 길은 동기라 여기서는 「찾았나?」 만 묻고, 「어디서?」 는 바로 뒤 단추 창(askWhere · 비동기)으로 묻는다
+   ⚠️ 칸을 강제하지 않는다(pa v1.10 을 되돌린 까닭 — 팩커는 칸이 아니라 제품을 스캔하고 남에게 가져오게도 한다 · 배운 것 438) */
 function askFoundIt(l){
   const need = l.required - l.expected;
   const sd = stockDeclOf(l);
-  const msg = `FOUND IT? — ${l.order_sku}\n\nPicker pulled ${l.expected}, ordered ${l.required} — ${need} missing.${sd ? `\n"Not enough stock" was declared by ${sd.by || "someone"}.` : ""}\n\nIf you found the rest, scan or type the bin you took it from\n(leave as is for the picker's planned bin) and press OK.\n\nOK = found it, add it.   Cancel = stop.`;
-  const b = prompt(msg, l.recoverBin || l.bin || "");
-  if(b === null) return false;
-  l.recoverBin = (b || "").trim() || l.bin || "";
-  if(!l.recoverBin){ alert("A bin is needed for found stock — the planned bin is unknown for this line, type the bin you took it from."); return askFoundIt(l); }
+  const msg = `FOUND IT? — ${l.order_sku}\n\nPicker pulled ${l.expected}, ordered ${l.required} — ${need} missing.${sd ? `\n"Not enough stock" was declared by ${sd.by || "someone"}.` : ""}\n\nOK = found it, add it (next you say where it was).   Cancel = stop.`;
+  if(!confirm(msg)) return false;
+  setTimeout(() => { askWhere(l).then(() => { renderPack(); focusScan(); }); }, 0);
   return true;
 }
-function askRecoverBin(l){ return askFoundIt(l); }   // 완료 때 칸이 빈 회복 줄(옛 이름 · 부르는 곳 그대로)
+/* 어디 있었나 — l.foundHow = planned | other | unknown · l.recoverBin = other 에 적은 칸(없으면 빈 값) · 닫기 없음(기본 = Don't know) */
+function askWhere(l){
+  return new Promise(res=>{
+    const m=document.getElementById("foundModal");
+    scanBusy=true;
+    const planned = l.bins || l.bin || "";
+    document.getElementById("fdmMsg").textContent =
+      `${l.order_sku} — ${l.required - l.expected} found while packing.\nWhere was it?`;
+    const bP=document.getElementById("fdmPlanned"), bO=document.getElementById("fdmOther"), bU=document.getElementById("fdmUnknown");
+    const box=document.getElementById("fdmOtherBox"), inp=document.getElementById("fdmBin"), bS=document.getElementById("fdmOtherSave");
+    bP.textContent = planned ? `In the planned bin (${planned})` : "In the planned bin";
+    bP.style.display = planned ? "" : "none";   // 계획 칸이 없는 줄 — 서버가 칸을 요구한다 → 다른 곳 · 칸 적기로
+    box.style.display="none"; inp.value = (l.foundHow==="other" && l.recoverBin) ? l.recoverBin : "";
+    const done=(how, bin)=>{
+      if(!planned && how!=="other"){ alert("This line has no planned bin — choose Somewhere else and type the bin you took it from."); return; }
+      if(!planned && how==="other" && !bin){ alert("This line has no planned bin — type the bin you took it from."); inp.focus(); return; }
+      l.foundHow=how; l.recoverBin = how==="other" ? (bin||"") : "";
+      m.style.display="none"; scanBusy=false; scanEl.value="";
+      bP.onclick=bO.onclick=bU.onclick=bS.onclick=inp.onkeydown=null; res(how);
+    };
+    bP.onclick=()=>done("planned");
+    bU.onclick=()=>done("unknown");
+    bO.onclick=()=>{ box.style.display="block"; inp.focus(); };
+    bS.onclick=()=>done("other", inp.value.trim().toUpperCase());
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); bS.onclick(); } };
+    m.style.display="grid";
+  });
+}
+function FOUND_LBL(l){ return l.foundHow==="planned" ? "planned bin" : l.foundHow==="other" ? (l.recoverBin || "somewhere else") : l.foundHow==="unknown" ? "place unknown" : "where?"; }
 function manualAdjust(idx,d){
   if(frozen) return;
   const l=lines[idx]; const nv=Math.max(0,Math.min(l.required,l.verified+d)); if(nv===l.verified)return;
@@ -1468,6 +1513,7 @@ document.getElementById("doneBtn").onclick=async ()=>{
   const miss=lines.filter(l=>l.verified<l.required);          // below ordered qty
   const plainMiss=miss.filter(l=>!stockFlagged(l));           // 규칙 41 — 선언 라인은 부족 계산에서 제외
   const recovered=lines.filter(l=>l.expected<l.required && l.verified>=l.required); // filled during packing
+  for(const l of recovered){ if(!l.foundHow) await askWhere(l); }   // pa v1.11 — 판정 2142: 회복 줄마다 「어디 있었나」 답(기본 Don't know) · 어느 갈래로 완료하든 먼저
   const overScanLines=lines.filter(l=>(l.overScans||0)>0);    // over-scan detected lines
   let realOvers=[], scanMistakes=[];                          // per-line verdicts (packer counts the physical items)
 
@@ -1502,8 +1548,7 @@ document.getElementById("doneBtn").onclick=async ()=>{
   } else if(miss.length){
     if(!confirm(`${packTask.batch_label} Complete pack?\n${miss.length} short line(s) — all declared "Not enough stock" (stock mismatch, not a mistake).\n\nContinue?`)) { focusScan(); return; }
   } else if(!overScanLines.length) {
-    for(const l of recovered){ if(!l.recoverBin && !askRecoverBin(l)){ focusScan(); return; } }   // 판정 57 — 회복 줄마다 칸이 있어야 완료
-    const msg=recovered.length?`${packTask.batch_label} Complete pack?\n(in packing, ${recovered.length} lines' shortfall recovered — ${recovered.map(l=>`${l.order_sku} +${l.verified-l.expected} from ${l.recoverBin}`).join(", ")})`:`${packTask.batch_label} Complete pack?`;
+    const msg=recovered.length?`${packTask.batch_label} Complete pack?\n(in packing, ${recovered.length} lines' shortfall recovered — ${recovered.map(l=>`${l.order_sku} +${l.verified-l.expected} · ${FOUND_LBL(l)}`).join(", ")})`:`${packTask.batch_label} Complete pack?`;
     if(!confirm(msg)) { focusScan(); return; }
   }
   // 규칙 28 — Pack fill·Over-scan 확인까지 끝난 뒤 쓰기 직전에 재확인.
@@ -1536,7 +1581,11 @@ document.getElementById("doneBtn").onclick=async ()=>{
       // 선언 정리 — 여전히 부족=수량 갱신 / 채워짐=해소 / 팩 회복=short_pick 해소
       p_short_refresh: miss.filter(stockFlagged).map(l=>({sku:l.order_sku, ordered_base:l.required, actual_base:l.verified})),
       p_short_resolve: lines.filter(l=>l.verified>=l.required && stockFlagged(l)).map(l=>l.order_sku),
-      p_recovered: recovered.map(l=>({sku:l.order_sku, bin:l.recoverBin, qty:l.verified-l.expected})),   // 판정 57 — 새 모양 [{sku, bin, qty}] · 옛 모양(['SKU'])은 서버가 거부한다
+      p_recovered: recovered.map(l=>{   // pa v1.11 — pack-found-2 화면 계약: [{sku, qty, how, bin?}] · bin 은 other 에 적었을 때만 · 비면 서버가 모자란 계획 칸에서 뺀다(판정 2167)
+        const o={sku:l.order_sku, qty:l.verified-l.expected, how:l.foundHow||"unknown"};
+        if(o.how==="other" && l.recoverBin) o.bin=l.recoverBin;
+        return o;
+      }),
     };
     const {data:res,error:re}=await sb.rpc("wms_complete_pack", payload);
     if(re) throw re;   // 예외 = 전체 롤백 — 아무것도 저장되지 않았다 (함수 메시지가 원인을 담는다)
@@ -1555,7 +1604,7 @@ document.getElementById("doneBtn").onclick=async ()=>{
     if(miss.length)extra.push(`Short ${miss.length}${declaredMiss?` (${declaredMiss} stock-short)`:""}`);
     if(realOvers.length)extra.push(`Over ${realOvers.length}`);
     if(scanMistakes.length)extra.push(`Double scan ${scanMistakes.length}`);
-    if(!miss.length&&recovered.length)extra.push(`Recovered ${recovered.length} (from ${recovered.map(l=>l.recoverBin).join(", ")})`);
+    if(!miss.length&&recovered.length)extra.push(`Recovered ${recovered.length} (${recovered.map(l=>FOUND_LBL(l)).join(", ")})`);   // pa v1.11
     toast(packTask.batch_label+" Complete pack"+(extra.length?` (${extra.join(", ")})`:""));
     leavePackView();
   }catch(e){

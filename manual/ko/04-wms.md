@@ -166,7 +166,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-packing"></a>
 ## 뽑은 오더 검수(Packing)
-<!-- screen: wms-packer.html · BUILD 2026-12-16 · pa v1.9c ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -181,11 +181,12 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 6. 오더의 묶음이 모두 검수되면 IMS 가 그 오더가 "is ready to be finalized" 라고 알립니다 — **Fulfillment** 로 넘어갑니다.
 
 **모자란 라인 채우기 — FOUND IT?**
-픽커가 가져온 것보다 더 채우면 IMS 가 **FOUND IT?** 을 묻습니다: "If you found the rest, scan or type the bin you took it from"(나머지를 찾았으면 가져온 칸을 스캔하거나 적는다). 칸에는 픽커의 계획 칸이 미리 들어 있습니다.
-- **실제로** 가져온 칸을 적거나 스캔합니다. 다른 사람이 가져왔으면 어느 칸인지 물어봅니다.
-- **계획 칸** — 물건이 거기 있었다: 픽커가 놓친 것으로 셉니다.
-- **다른 칸** — 재고가 엉뚱한 자리에 있었다: 매니저에게 위치 신고가 가고(WMS Admin 의 **Reports**) 픽커 실수로 세지 않습니다.
-- 계획 칸을 그대로 두는 것은 정말 거기서 가져왔을 때만입니다.
+픽커가 가져온 것보다 더 채우면 IMS 가 **FOUND IT?** 을 묻습니다. **OK** 를 누르면 더하고(**Cancel** 은 아무것도 더하지 않는다), 이어서 **WHERE WAS IT?**(어디 있었나)를 묻습니다:
+- **In the planned bin (…)**(계획 칸에 있었다) — 물건이 거기 있었다: 픽커가 놓친 것으로 셉니다.
+- **Somewhere else**(다른 곳) — 칸을 알면 스캔하거나 적고, 모르면 비운 채 **Save — somewhere else** 를 누릅니다. 매니저에게 위치 신고가 가고(WMS Admin 의 **Reports**) 픽커 실수로 세지 않습니다.
+- **Don't know**(모름) — 예를 들어 다른 사람이 가져왔다. 누구의 실수로도 세지 않고 신고도 가지 않습니다.
+- 픽커 실수로 세는 것은 「In the planned bin」 하나뿐입니다. **Somewhere else** 에 적은 칸이 계획 칸이면 계획 칸으로 셉니다 — 적은 칸이 정합니다.
+- 라인에 **Found +n** 과 답이 보입니다. 아직 답하지 않은 라인이 있으면 **Complete pack** 때 다시 묻습니다.
 
 **너무 많이 스캔됐을 때**
 라인이 넘치면 "⚠ Over-scan — count the items"(물건을 세어라)가 나옵니다. 실제로 있는 것을 세고 그 라인에서 고릅니다:
