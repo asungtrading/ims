@@ -61,6 +61,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
       <input type="search" id="wq" placeholder="Reference · document number · supplier · account">
       <button class="pobtn" id="wclear">Clear</button>
       <span class="sp"></span>
+      <button class="pobtn" id="wcsv" title="Download the supplier payments that match these filters as a spreadsheet (CSV) — all pages">↓ CSV</button>
       <button class="pobtn go" id="wnew">To pay</button>
     </div>
     <div id="wrows"><div class="msg">Loading…</div></div>
@@ -99,7 +100,8 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 
 /* ⚠️ Which build is running. The browser's line numbers have not matched the file
    more than once, so the screen says its own version out loud. */
-const PAY_BUILD = "2026-11-09 · pay rate v1 · dk1";   // 대화 Claude — pay rate v1(qbo-sync-4-5c · 판정 1123 · 4-5a a9cb5ce): 외화 결제의 환율 칸 — 상세 머리 Exchange rate(PostgREST saveHead · 비면 안내) · To pay 창 Exchange rate(USD 문서를 고르면 나타남 · p_exchange_rate · 비우면 저장 전 한 번 묻는다 — 저장은 받고 QuickBooks 보내기에서 막는다) · PAY_WARN exchange_rate_missing ← pay gone v1 — Caleb 「새로 고침을 하면 목록이 사라진다」(inv gone v1 과 같은 손질): 목록으로 돌아가면 주소의 ?… 를 지우고(replaceState · 새로 고침이 지운 문서를 다시 열지 않게) · 없는 문서면 안내 + 목록 단추 ← 2026-10-08 · pay disc v1b: 대화 Claude — Caleb 화면: To pay 검색 칸이 좁아 안내 글이 잘렸다 — 너비 100% ← pay disc v1a · 대화 Claude — Caleb 화면: 할인 0 으로 Check 하면 「Lowers stock cost by —」 — 원가 몫이 빈 값 · 되돌림인지 · 바뀌는 것인지 문장으로(costLine) ← pay disc v1 · 대화 Claude — ⑥ 결제 할인 화면(po-disc-4a1 · 4a2 · 4b): To pay(po_pay_candidates · 결제일 기준 할인 제안) → Pay selected(문서마다 금액 · 할인 · 비용 청구서 기준 · p_targets.discount) · Paid · Discount taken 은 읽기 전용(문지기) · 줄마다 Discount + Adjust discount(po_payment_alloc_discount_set 미리 보기 → 저장) · Still owed 를 할인으로 끝내기(미룬 144) · 경고 코드를 사람 말로(미룬 143 gap_not_zero 등) ← 「Toronto date」(2026-09-23)
+const PAY_BUILD = "2026-12-19 · lst csv v1 · dk1";   // 대화 Claude — lst csv v1(deferred 336 · Caleb 12-19 「지금은 목록칸만 있어도 될 것 같아」): 넓은 목록 ↓ CSV — 칸 = 목록 칸(Reference · Date · Supplier · Documents · Document count · Paid · Currency · Discount · Applied · Off by · Account · By) · po csv v2 와 같은 꼴(지금 거르기 · 모든 쪽 1,000 씩 · BOM · 글 칸 따옴표) · DB 무변
+//   // 대화 Claude — pay rate v1(qbo-sync-4-5c · 판정 1123 · 4-5a a9cb5ce): 외화 결제의 환율 칸 — 상세 머리 Exchange rate(PostgREST saveHead · 비면 안내) · To pay 창 Exchange rate(USD 문서를 고르면 나타남 · p_exchange_rate · 비우면 저장 전 한 번 묻는다 — 저장은 받고 QuickBooks 보내기에서 막는다) · PAY_WARN exchange_rate_missing ← pay gone v1 — Caleb 「새로 고침을 하면 목록이 사라진다」(inv gone v1 과 같은 손질): 목록으로 돌아가면 주소의 ?… 를 지우고(replaceState · 새로 고침이 지운 문서를 다시 열지 않게) · 없는 문서면 안내 + 목록 단추 ← 2026-10-08 · pay disc v1b: 대화 Claude — Caleb 화면: To pay 검색 칸이 좁아 안내 글이 잘렸다 — 너비 100% ← pay disc v1a · 대화 Claude — Caleb 화면: 할인 0 으로 Check 하면 「Lowers stock cost by —」 — 원가 몫이 빈 값 · 되돌림인지 · 바뀌는 것인지 문장으로(costLine) ← pay disc v1 · 대화 Claude — ⑥ 결제 할인 화면(po-disc-4a1 · 4a2 · 4b): To pay(po_pay_candidates · 결제일 기준 할인 제안) → Pay selected(문서마다 금액 · 할인 · 비용 청구서 기준 · p_targets.discount) · Paid · Discount taken 은 읽기 전용(문지기) · 줄마다 Discount + Adjust discount(po_payment_alloc_discount_set 미리 보기 → 저장) · Still owed 를 할인으로 끝내기(미룬 144) · 경고 코드를 사람 말로(미룬 143 gap_not_zero 등) ← 「Toronto date」(2026-09-23)
 console.log("payments.html build:", PAY_BUILD);
 
 /* 토론토 날짜 'YYYY-MM-DD' — ⚠️ toISOString().slice(0,10) 은 UTC 날짜다(토론토 저녁 8시 · 겨울 7시 뒤에는 내일 · 2026-09-23 실측 20:09 EDT 에 DB 는 09-24).
@@ -216,6 +218,53 @@ function baseQuery(){
   return qy.order("paid_on", { ascending:false }).order("reference", { ascending:false });
 }
 
+
+/* lst csv v1 — 목록 ↓ CSV(deferred 336 · po csv v2 와 같은 꼴): 지금 거르기 그대로 · 모든 쪽을 1,000 씩 · 5 만 줄에서 멈춤 */
+function lcCell(v){
+  if(v === null || v === undefined) return "";
+  const t = String(v);
+  return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+const lcNum = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v))) ? "" : Number(v);
+function lcSave(name, rows){
+  const txt = "\uFEFF" + rows.map(r => r.map(lcCell).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const lcDay = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Toronto" });
+async function lcAll(btn){
+  const all = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await baseQuery().range(from, from + 999);
+    if(error) throw new Error(error.message);
+    all.push(...(data || []));
+    btn.textContent = `Preparing… ${all.length}`;
+    if(!data || data.length < 1000 || all.length >= 50000) break;
+  }
+  return all;
+}
+async function lcRun(btn, what, file, head, rowOf){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing…";
+  try {
+    const all = await lcAll(btn);
+    if(!all.length){ alert(`No ${what} match — nothing to download.`); return; }
+    const extra = rowOf.prep ? await rowOf.prep(all) : null;
+    const rows = [head];
+    all.forEach(r => rows.push(rowOf(r, extra)));
+    lcSave(`${file}-${lcDay()}.csv`, rows);
+  } catch(e){ alert("Download failed: " + e.message); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+function exportPayList(btn){
+  const f = (r) => [r.reference || "", r.paid_on || "", r.supplier_names || "", r.doc_numbers || "", lcNum(r.alloc_count),
+    lcNum(r.amount), r.currency_code || "", lcNum(r.discount_taken || 0), lcNum(r.alloc_sum),
+    r.balanced ? 0 : lcNum(Math.round((Number(r.amount) + Number(r.discount_taken || 0) - Number(r.alloc_sum)) * 100) / 100),
+    r.account_name || "", r.paid_by_name || ""];
+  return lcRun(btn, "payments", "supplier-payments",
+    ["Reference","Date","Supplier","Documents","Document count","Paid","Currency","Discount","Applied","Off by","Account","By"], f);
+}
 async function loadWide(){
   const { data, error } = await pgW.run(baseQuery());
   const box = document.getElementById("wrows");
@@ -971,6 +1020,7 @@ imsAuth.start({ changePw:true }, async (client, meData) => {
   document.getElementById("wfrom").onchange = e => { dateFrom = e.target.value; refilter(); };
   document.getElementById("wto").onchange   = e => { dateTo   = e.target.value; refilter(); };
   imsQ("#wq", v => { q = v; refilter(); });
+  document.getElementById("wcsv").onclick = (e) => exportPayList(e.currentTarget);   // lst csv v1
   document.getElementById("wclear").onclick = () => {
     q = ""; curF = ""; accF = ""; balF = "all"; dateFrom = ""; dateTo = "";
     ["wq","wcur","wacc","wfrom","wto"].forEach(i => document.getElementById(i).value = "");

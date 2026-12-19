@@ -72,6 +72,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
       <input type="search" id="wq" placeholder="Receipt number · PO number · supplier">
       <button class="pobtn" id="wclear">Clear</button>
       <span class="sp"></span>
+      <button class="pobtn" id="wcsv" title="Download the receipts that match these filters as a spreadsheet (CSV) — all pages">↓ CSV</button>
       <button class="pobtn go" id="wnew">New receipt</button>
     </div>
     <div id="wrows"><div class="msg">Loading…</div></div>
@@ -123,7 +124,8 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 
 /* ⚠️ Which build is running. The browser's line numbers have not matched the file
    more than once, so the screen says its own version out loud. */
-const RCV_BUILD = "2026-11-26 · rcv subst v1 · dk1";   // 대화 Claude — rcv subst v1(판정 1674 · 1675 · asung-wms po-diff-1a 20261126173500): short 사유에 「Substituted」(공급처가 다른 것을 대신 보냄 · 크레딧 없음 · 메모 필수) · 메모 안내 글 · 거부 글은 서버 그대로 ← 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — 입고 목록 Supplier 거르기(거래 중단도 보인다) ← 2026-10-26 · rcv latest v2:   // 대화 Claude — cost-1 화면(판정 759 · 764 · asung-wms cost-1a 20261026173000 · po_receipt_latest_apply): 원가 열쇠가 없으면 서버가 old_cost · new_cost 를 빼고 준다 → 알림 줄은 「SKU latest price updated · last supplied …」 만 ← 2026-10-22 · rcv latest v1: 대화 Claude — lat-1(asung-wms 107fba0 · 판정 626 · 627): 확정 · Post now 결과에 「Latest price updated」(공급처 최근 단가 · 마지막 공급일 — 할인 전 인보이스 단가) 와 건너뛴 줄의 사유 · latest_* 경고 글 ← 2026-10-21 · rcv open v1: 대화 Claude — rcv-3(asung-wms 103865e · 판정 598 ~ 600): 확정 창의 「closes on confirm」 → po_receipt_keep_open 미리 보기로 「stays open — N can still be received」 / 「closes」 · 확정 결과에 열린 채 남음 · short 사유 글을 동작대로(split shipment = 이 PO 로 더 온다 · 나머지 = 안 온다) · 정리 · 되돌리기 뒤 PO 가 닫혔다 / 다시 열렸다 ← rcv item v1: 대화 Claude — Caleb 「받아진 제품의 item이 안보여 · 사진도 있으면 좋겠어」: 확정 뒤 Received 표의 Item 이 비었다(po_receipt_detail 의 받은 줄에는 po_line_id 만 있고 sku 가 없다) → data.lines 에서 po_line_id 로 SKU · 이름을 찾아 사진 · SKU · 이름 ← rcv post-now v1: 대화 Claude — 판정 550 ~ 553(rcv-1b asung-wms 76d1d10): 초안에 「Post now…」(header.post_now_ok · receiving 쓰기) — 칸이 붙고 아직 안 올린 작업 줄을 골라 po_receipt_post_now 미리 보기(쓰기 0 · 가용 전후) → 「Post to stock」 · 머리에 Posted to stock 칸 · 「POSTED EARLY」 묶음 목록(header.posts) · Put away 의 올린 줄은 「in stock · batch N」(칸 · 나누기 · ↩ 없음) · Confirm 창 · 결과에 먼저 올린 몫(posted_before) · 경고 글 posted_before · cost_deferred_post_now ← rcv thumb v1: 대화 Claude — 판정 214: Received · 차이 · Count · Put away 표의 SKU 왼쪽에 대표 사진(imsThumb · thumb-1) ← 「invoice basis」 ⑱-3(대화 Claude) — 판정 88 · 92 · 99 · 100 · 101: 기준 = 확정 인보이스 · Off-invoice 결정 둘(거절 없음) · 확정 반환 charges · 새 입고 = 확정 인보이스 있는 PO 만 ← ⑤-6c3 「warehouse state」(off-PO 결정 UI · 딥링크 ?receipt=&diff= · 판정 43 · 44 · 45)
+const RCV_BUILD = "2026-12-19 · lst csv v1 · dk1";   // 대화 Claude — lst csv v1(deferred 336 · Caleb 12-19 「지금은 목록칸만 있어도 될 것 같아」): 넓은 목록 ↓ CSV — 칸 = 목록 칸(Number · Received · PO · Supplier · Warehouse · Lines counted · PO lines · Ordered · Counted · To place · Status · To settle) · po csv v2 와 같은 꼴(지금 거르기 · 모든 쪽 1,000 씩 · BOM · 글 칸 따옴표) · DB 무변
+//   // 대화 Claude — rcv subst v1(판정 1674 · 1675 · asung-wms po-diff-1a 20261126173500): short 사유에 「Substituted」(공급처가 다른 것을 대신 보냄 · 크레딧 없음 · 메모 필수) · 메모 안내 글 · 거부 글은 서버 그대로 ← 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — 입고 목록 Supplier 거르기(거래 중단도 보인다) ← 2026-10-26 · rcv latest v2:   // 대화 Claude — cost-1 화면(판정 759 · 764 · asung-wms cost-1a 20261026173000 · po_receipt_latest_apply): 원가 열쇠가 없으면 서버가 old_cost · new_cost 를 빼고 준다 → 알림 줄은 「SKU latest price updated · last supplied …」 만 ← 2026-10-22 · rcv latest v1: 대화 Claude — lat-1(asung-wms 107fba0 · 판정 626 · 627): 확정 · Post now 결과에 「Latest price updated」(공급처 최근 단가 · 마지막 공급일 — 할인 전 인보이스 단가) 와 건너뛴 줄의 사유 · latest_* 경고 글 ← 2026-10-21 · rcv open v1: 대화 Claude — rcv-3(asung-wms 103865e · 판정 598 ~ 600): 확정 창의 「closes on confirm」 → po_receipt_keep_open 미리 보기로 「stays open — N can still be received」 / 「closes」 · 확정 결과에 열린 채 남음 · short 사유 글을 동작대로(split shipment = 이 PO 로 더 온다 · 나머지 = 안 온다) · 정리 · 되돌리기 뒤 PO 가 닫혔다 / 다시 열렸다 ← rcv item v1: 대화 Claude — Caleb 「받아진 제품의 item이 안보여 · 사진도 있으면 좋겠어」: 확정 뒤 Received 표의 Item 이 비었다(po_receipt_detail 의 받은 줄에는 po_line_id 만 있고 sku 가 없다) → data.lines 에서 po_line_id 로 SKU · 이름을 찾아 사진 · SKU · 이름 ← rcv post-now v1: 대화 Claude — 판정 550 ~ 553(rcv-1b asung-wms 76d1d10): 초안에 「Post now…」(header.post_now_ok · receiving 쓰기) — 칸이 붙고 아직 안 올린 작업 줄을 골라 po_receipt_post_now 미리 보기(쓰기 0 · 가용 전후) → 「Post to stock」 · 머리에 Posted to stock 칸 · 「POSTED EARLY」 묶음 목록(header.posts) · Put away 의 올린 줄은 「in stock · batch N」(칸 · 나누기 · ↩ 없음) · Confirm 창 · 결과에 먼저 올린 몫(posted_before) · 경고 글 posted_before · cost_deferred_post_now ← rcv thumb v1: 대화 Claude — 판정 214: Received · 차이 · Count · Put away 표의 SKU 왼쪽에 대표 사진(imsThumb · thumb-1) ← 「invoice basis」 ⑱-3(대화 Claude) — 판정 88 · 92 · 99 · 100 · 101: 기준 = 확정 인보이스 · Off-invoice 결정 둘(거절 없음) · 확정 반환 charges · 새 입고 = 확정 인보이스 있는 PO 만 ← ⑤-6c3 「warehouse state」(off-PO 결정 UI · 딥링크 ?receipt=&diff= · 판정 43 · 44 · 45)
 console.log("receiving.html build:", RCV_BUILD);
 /* 줄 사진(판정 214 · 화면만 — 인쇄 인보이스에는 넣지 않는다) — 공통 js 가 옛 판으로 캐시돼 있으면 칸 없이 그린다
    ⭐ 채우기는 그린 뒤 저절로 — 화면이 바뀌면(MutationObserver) 안 채운 칸만 모아 한 번에 읽는다 · 채울 칸이 없으면 아무것도 안 묻는다 */
@@ -279,6 +281,53 @@ function baseQuery(){
   return qy.order("received_on", { ascending:false }).order("receipt_number", { ascending:false });
 }
 
+
+/* lst csv v1 — 목록 ↓ CSV(deferred 336 · po csv v2 와 같은 꼴): 지금 거르기 그대로 · 모든 쪽을 1,000 씩 · 5 만 줄에서 멈춤 */
+function lcCell(v){
+  if(v === null || v === undefined) return "";
+  const t = String(v);
+  return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+const lcNum = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v))) ? "" : Number(v);
+function lcSave(name, rows){
+  const txt = "\uFEFF" + rows.map(r => r.map(lcCell).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const lcDay = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Toronto" });
+async function lcAll(btn){
+  const all = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await baseQuery().range(from, from + 999);
+    if(error) throw new Error(error.message);
+    all.push(...(data || []));
+    btn.textContent = `Preparing… ${all.length}`;
+    if(!data || data.length < 1000 || all.length >= 50000) break;
+  }
+  return all;
+}
+async function lcRun(btn, what, file, head, rowOf){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing…";
+  try {
+    const all = await lcAll(btn);
+    if(!all.length){ alert(`No ${what} match — nothing to download.`); return; }
+    const extra = rowOf.prep ? await rowOf.prep(all) : null;
+    const rows = [head];
+    all.forEach(r => rows.push(rowOf(r, extra)));
+    lcSave(`${file}-${lcDay()}.csv`, rows);
+  } catch(e){ alert("Download failed: " + e.message); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+function exportRcvList(btn){
+  const f = (r) => [r.receipt_number || "", r.received_on || "", r.po_number || "", r.supplier_name || "", r.warehouse_name || "",
+    lcNum(r.counted_lines), lcNum(r.po_lines), lcNum(r.ordered_qty), lcNum(r.counted_qty),
+    Number(r.unassigned_rows) > 0 ? lcNum(Number(r.counted_qty) - Number(r.placed_qty)) : 0,
+    r.status || "", Number(r.open_diffs) > 0 ? lcNum(r.open_diffs) : ""];
+  return lcRun(btn, "receipts", "purchase-receipts",
+    ["Number","Received","PO","Supplier","Warehouse","Lines counted","PO lines","Ordered","Counted","To place","Status","To settle"], f);
+}
 async function loadWide(){
   const { data, error } = await pgW.run(baseQuery());
   const box = document.getElementById("wrows");
@@ -1383,6 +1432,7 @@ imsAuth.start({ changePw:true, requireScreen:"receiving" }, async (client, meDat
   document.getElementById("wfrom").onchange = e => { dateFrom  = e.target.value; refilter(); };
   document.getElementById("wto").onchange   = e => { dateTo    = e.target.value; refilter(); };
   imsQ("#wq", v => { q = v; refilter(); });
+  document.getElementById("wcsv").onclick = (e) => exportRcvList(e.currentTarget);   // lst csv v1
   document.getElementById("wclear").onclick = () => {
     q = ""; supFilter = ""; whFilter = ""; dateFrom = ""; dateTo = ""; stFilter = "open";
     ["wq","wsup","wwh","wfrom","wto"].forEach(i => document.getElementById(i).value = "");
