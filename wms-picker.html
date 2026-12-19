@@ -214,7 +214,7 @@
   <span class="sp"></span>
   <span class="who" id="who"></span>
   <button title="Main menu">☰ Menu</button>
-  <button title="Warehouse map" onclick="window.open('https://tools.asung.ca/warehousemap.html','_blank')">🗺 Map</button>
+  <button title="Warehouse map" onclick="window.open('wms-map.html','_blank')">🗺 Map</button>
   <button id="logoutBtn">Sign Out</button>
 </header>
 
@@ -1300,7 +1300,7 @@ function renderSingle(){
     else reportIssue(b.dataset.rep, curIdx);
   });
   const mc=s.querySelector("[data-map]");
-  if(mc) mc.onclick=()=>window.open("https://tools.asung.ca/warehousemap.html?loc="+encodeURIComponent(mc.dataset.map),"_blank");
+  if(mc) mc.onclick=()=>window.open("wms-map.html?loc="+encodeURIComponent(mc.dataset.map),"_blank");
 }
 /* asm-3c(묶음 6) — 콤보 구성품 표시 · 픽은 보통 줄과 같다(창고 조립 없음 · 팩에서 묶는다) */
 function comboTag(l){ return l._combo ? `<span class="forcombo" title="Part of a combo — pick it like any item; the packer puts the combo together">for combo ${esc(l._combo)}${l._comboQty?` · ${esc(l._comboQty)} per combo`:""}</span>` : ""; }

@@ -486,6 +486,44 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 - "Opening stock from the starting count is not listed as a movement here."(처음 센 기초 재고는 움직임으로 나오지 않는다)
 - 오피스는 같은 숫자를 [재고 찾기](03-inventory.md#stock-availability)에서 봅니다.
 
+<a id="wms-map"></a>
+## 창고 지도
+<!-- screen: wms-map.html · BUILD 2026-12-19 · wm2 v2a -->
+<!-- who: warehouse -->
+
+**무엇인가**
+**Warehouse Map** 은 창고 바닥을 그리고 칸마다 재고를 IMS 에서 바로 보여 줍니다. WMS 메뉴의 **Warehouse Map** 이나 WMS 화면의 **🗺 Map** 단추로 엽니다. 내가 일하는 창고만 보입니다.
+
+**어떻게**
+1. 바닥에는 존이 보입니다. 색이 짙을수록 재고가 있는 칸이 많습니다. 테두리가 빨가면 그 존에 0 아래인 칸이 있습니다. **walk n** 은 그 존이 동선에서 몇 번째인지입니다.
+2. 존을 누르면 랙이 동선 순서로 나옵니다(**Name** 을 누르면 이름 순). 랙마다 격자 — 가로가 베이, 세로가 층(높은 층이 위)입니다. 팔렛 · 특수 자리는 랙 아래 칩으로 붙습니다.
+3. 칸마다 **선반 수량**이 크게, 품목 수가 작게, 모서리에 동선 번호가 보입니다. 주황 점은 매니저가 볼 실사 · 신고가 기다린다는 뜻입니다.
+4. 칸을 누르면 **On shelf**(선반 · 크게), **Book**(장부), **Picked, not shipped**(집었지만 아직 안 나감)과 제품마다 사진 · **NEW**(90 일 안에 등록) · 선반 수량이 보입니다.
+5. 칸을 찾으려면 **Find a bin** 에 칸 라벨을 스캔하거나 이름을 적습니다.
+- **On shelf** = 장부 − 집었지만 안 나간 것. [재고 조정](03-inventory.md#stock-adjustments) 화면과 같은 숫자입니다.
+- 재고 옮기기는 [bin 사이 재고 옮기기](#wms-bin-moves)에서 합니다 — 칸에서 **Bin Moves ↗** 를 누르세요.
+
+**칸 세기(실사)**
+1. 칸을 열고 선반의 제품을 하나씩 셉니다.
+2. 화면과 같으면 **✓ Matches**. 다르면 **Count** → 센 수를 적고 **Save count**.
+3. 장부에 없는 제품이 선반에 있으면 **+ Found an item** → 스캔 → 수를 적고 **Save count**.
+4. 칸이 완전히 비었으면 **Bin is empty**. 장부에 제품이 있으면 그 제품마다 센 수 0 으로 기록됩니다.
+5. 이 칸 제품이 다른 칸에 있으면(또는 그 반대) **Wrong place** → 실제 칸을 스캔하거나 적고(모르면 비움) **Report**.
+- 세기는 재고를 바꾸지 않습니다. 매니저가 기록마다 확인합니다.
+- 칸에는 **Last counted**(마지막으로 센 때), 제품마다 누가 언제 셌는지 보입니다.
+
+**Records — 매니저**
+1. 위쪽 **Records** 를 누릅니다(manager · supervisor · admin).
+2. **Counts**: 센 수 · 지금 선반 · 차이. **changed** 는 센 뒤 그 칸 재고가 움직였다는 뜻 — 먼저 확인하세요.
+3. 확인할 줄을 체크하고 **Make adjustment draft** → 재고 조정 화면이 초안으로 열립니다 — 거기서 확인하고 확정합니다. 초안을 지우면 기록은 다시 **Open** 으로 돌아옵니다.
+4. 틀린 기록은 노트 칸에 까닭을 적고 **Dismiss**.
+5. **Wrong places**: **Bin Moves ↗** 로 옮긴 뒤 **Moved**. 신고가 틀렸으면 **Dismiss**.
+- 실사 기록은 재고 조정 권한이 있어야 처리합니다. 위치 신고는 Bin moves 권한으로도 닫을 수 있습니다.
+- 3 일 넘게 열린 기록은 [Health](06-action-centre.md#action-health)에 뜹니다.
+
+**조심**
+- 바닥 배치는 Master 권한이 있는 사람만 고칩니다: **Edit layout** → 존 · 구조물을 끌어 옮기고, 파란 모서리를 끌어 크기를 바꾸고, **+ Structure** 로 더하고 → **Save layout**. 다른 사람이 먼저 저장했으면 지도를 다시 엽니다.
+
 <a id="wms-admin"></a>
 ## WMS Admin
 <!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->

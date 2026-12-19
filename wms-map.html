@@ -162,6 +162,8 @@
   .fh.sel{border-color:var(--accent);background:#eef3ff}
   .okmsg{margin:8px 0;padding:9px 12px;border-radius:10px;background:#eaf7ee;color:#11643a;font-size:13px}
   .cell .rd{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+  .chip .rdc{width:8px;height:8px;border-radius:50%;background:var(--warn);align-self:center}
+  @media (min-width:641px){ .shade{display:none!important} }   /* wm2 v2a — 넓은 화면은 덮개 없이 옆 판 · 지도 · Records · 다른 칸을 그대로 누른다(Caleb 「어떻게 하라는건지」) */
   .rsec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;margin-top:12px}
   .rsec h4{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
   .tw{overflow-x:auto}
@@ -245,7 +247,7 @@
    ⭐ NEW = registered within 90 days (ruling 2193) · moving stock happens in Bin Moves (ruling 2183) · counting and wrong-place reports are recorded here and checked by a manager (wh-map-1b).
    ⚠️ Screen state lives in memory only (no localStorage) — the layout is shared through the database.
    ───────────────────────────────────────────────────────────── */
-const WM_BUILD = "2026-12-19 · wm2 v2";   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
+const WM_BUILD = "2026-12-19 · wm2 v2a";   // 대화 Claude — wm2 v2a(wh-map-4 · Caleb 화면 시험): 넓은 화면은 칸 상세가 열려도 덮개 없음 — Records · 다른 칸 · 찾기를 바로 누른다(전에는 첫 클릭이 상세 닫기에만 쓰였다) · 팔렛 · 특수 칩에도 열린 기록 주황 점 ←   // 대화 Claude — wm2 v2(wh-map-1b · asung-wms e49edd5 · 판정 2180 · 2183 · 2198 ~ 2202): 칸 상세에 기록 — 제품마다 Count(센 선반 수) · ✓ Matches · Wrong place(실제 칸 · 수 · 메모) · 칸 머리 + Found an item(장부에 없는 제품 · stk_availability 로 찾기) · Bin is empty · 마지막 센 날 · 열린 기록 꼬리표 · 지도 칸의 주황 점 = 열린 기록 · manager 이상 「Records」: 열린 실사(센 수 · 지금 선반 · 차이 · 그 뒤 장부 바뀜) 골라 Make adjustment draft(→ stock-adjustments.html?id=) · Dismiss(까닭) · 위치 신고 Moved · Dismiss · 상태 Open · In a draft · All ←   // 대화 Claude — wm2 v1a(Caleb 화면 시험 · Zone F): 베이 7 ~ 10 인 랙의 격자가 카드 밖 옆 카드로 넘쳤다 → 랙 카드는 격자만큼 넓어진다(flex) · 칸 최소 60px · 동선 번호는 칸 왼쪽 위(4 자리 수량과 겹치던 것) · 폰은 격자만 옆으로 밀기 ←   // 대화 Claude — wm2 v1(wh-map-2): 바닥(레이아웃) → 존(랙 카드 · 베이 × 층 격자) → 칸 상세 · 동선 순 · 찾기 · ?loc= · ?wh= · master 레이아웃 편집(존 · 구조물 옮기기 · 크기 · 구조물 더하기 · 빼기)
 console.log("wms-map.html build:", WM_BUILD);
 
 let sb = null, me = null, canEdit = false;
@@ -524,7 +526,7 @@ function chipHtml(b){
   return `<button type="button" class="chip ${binCls(b)}" data-bin="${esc(b.bin_id)}" title="${esc(walkTitle(b))}">` +
          `<span class="n">${esc(b.name)}</span>${lab ? `<span class="k">${esc(lab)}</span>` : ""}` +
          (b.products > 0 ? `<span class="q">${n0(b.shelf)}</span>` : `<span class="k">empty</span>`) +
-         (b.route_seq != null ? `<span class="k">#${b.walk_no}</span>` : "") + `</button>`;
+         (b.route_seq != null ? `<span class="k">#${b.walk_no}</span>` : "") + (b.open_records ? `<span class="rdc" title="${b.open_records} open record(s)"></span>` : "") + `</button>`;
 }
 function wireBins(root){
   root.querySelectorAll("[data-bin]").forEach(el => el.addEventListener("click", () => openBin(el.dataset.bin)));

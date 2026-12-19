@@ -486,6 +486,44 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - "Opening stock from the starting count is not listed as a movement here."
 - The office sees the same numbers on [Stock Availability](03-inventory.md#stock-availability).
 
+<a id="wms-map"></a>
+## Warehouse map
+<!-- screen: wms-map.html · BUILD 2026-12-19 · wm2 v2a -->
+<!-- who: warehouse -->
+
+**What it is**
+**Warehouse Map** draws the warehouse floor and shows the stock in every bin, live from the IMS. Open it from **Warehouse Map** in the WMS menu or the **🗺 Map** button on any WMS screen. You see only the warehouses you work in.
+
+**How**
+1. The floor shows the zones. A darker zone has more bins with stock. A red edge means a bin in that zone is below zero. **walk n** is the order of the zone on the walking route.
+2. Tap a zone. Its racks show in walking order (press **Name** for name order). Each rack is a grid: bays across, levels up and down, the highest level on top. Pallets and special places show as chips under the rack.
+3. Each bin shows the **shelf** quantity big, the number of items small, and its walking number in the corner. An orange dot means a count or a report is waiting for a manager.
+4. Tap a bin. You see **On shelf** (big), **Book** and **Picked, not shipped**, and every product with its photo, a **NEW** tag (registered in the last 90 days) and its shelf quantity.
+5. To find a bin, scan its label or type its name in **Find a bin**.
+- **On shelf** = book − picked, not shipped. These are the same numbers as [Stock Adjustments](03-inventory.md#stock-adjustments).
+- Moving stock is done in [Bin Moves](#wms-bin-moves) — press **Bin Moves ↗** in the bin.
+
+**Count a bin**
+1. Open the bin and count each product on the shelf.
+2. Same as the screen: press **✓ Matches**. Different: press **Count**, type what you counted and press **Save count**.
+3. An item on the shelf that the bin does not show: press **+ Found an item**, scan it, type how many and press **Save count**.
+4. Nothing in the bin at all: press **Bin is empty**. If the books show products there, a count of 0 is recorded for each of them.
+5. An item that belongs here is somewhere else (or the other way round): press **Wrong place**, scan or type the bin where it really is (leave it empty if you do not know) and press **Report**.
+- Counting does not change the stock. A manager checks every count and report.
+- The bin shows **Last counted** and each product who counted it and when.
+
+**Records — for managers**
+1. Press **Records** at the top (managers, supervisors and admins).
+2. **Counts**: what was counted, the shelf now and the difference. **changed** means stock moved in that bin after the count — check it first.
+3. Tick the counts and press **Make adjustment draft**. The Stock Adjustments screen opens with a draft — check it and confirm it there. If you delete the draft, the counts go back to **Open**.
+4. **Dismiss** a count that is wrong (write the reason in the note box first).
+5. **Wrong places**: move the stock with **Bin Moves ↗**, then press **Moved**. Press **Dismiss** if the report is wrong.
+- Counts need the Stock adjustments key. Wrong-place reports can also be closed with the Bin moves key.
+- Counts and reports left open for more than 3 days show on [Health](06-action-centre.md#action-health).
+
+**Watch out**
+- Only someone with the Master key changes the floor: **Edit layout** → drag a zone or a structure, drag the blue corner to resize, **+ Structure** to add one → **Save layout**. If someone else saved first, reload the map.
+
 <a id="wms-admin"></a>
 ## WMS Admin
 <!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
