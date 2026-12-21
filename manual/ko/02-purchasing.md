@@ -94,7 +94,7 @@
 
 <a id="purch-new-po"></a>
 ## PO 시작하기
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
+<!-- screen: po.html · BUILD 2026-12-20 · po del v1 · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -120,7 +120,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 - purchasing 이 **read** 인 사람은 PO 를 볼 수만 있고 저장은 되지 않습니다.
 
 **조심할 것**
-- 초안은 지울 수 있습니다(**More ▾** › **Delete** · 선 아래). "The number … is not given to another order — it stays empty."(그 번호는 다른 오더에 주지 않고 빈 채로 둔다)
+- 초안은 지울 수 있습니다(**More ▾** › **Delete** · 선 아래). "The number … is not given to another order — it stays empty."(그 번호는 다른 오더에 주지 않고 빈 채로 둔다) 붙인 서류도 함께 갑니다: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."(붙은 서류도 함께 · 구글 드라이브에서는 이름 앞에 REMOVED_ 만 붙고 지워지는 것은 없다)
 
 구매 화면에는 **Print ▾** 가 없습니다 — 나머지는 **More ▾** 에 있습니다([목록과 상세](00-getting-started.md#start-list-detail)).
 
@@ -249,7 +249,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-charges"></a>
 ## 운임 · 관세 · 그 밖의 비용
-<!-- screen: charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
+<!-- screen: charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -270,7 +270,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 - 원가는 받는 창고가 도착을 끝낼 때 얹힙니다. 그 전에 확정해도 됩니다 — "it is added to the cost of the stock automatically the moment the receiving warehouse completes the arrival."(받는 창고가 도착을 끝내는 순간 저절로 얹힌다)
 - 비용 하나는 PO 에 붙거나 트랜스퍼에 붙습니다 — 둘 다는 안 됩니다. 트랜스퍼가 붙으면 **Add a purchase order** 가 사라지고, PO 가 붙으면 **Add a transfer** 가 사라집니다.
 - 표 이름은 **Transfers** 입니다. 번호를 누르면 Transfers 화면이 열립니다. **Order value** · **Other charges** 는 「—」 입니다. 메모는 여기서 읽기만 합니다.
-- **Cancel** · **Restore** 가 없습니다 — Transfers 화면과 같은 규칙입니다. "It has no Cancel — delete it while it is a draft, or reopen it."(Cancel 없음 · 초안이면 지우고, 아니면 되돌린다) 틀린 초안: **More ▾** › **Delete**. 틀린 확정 비용: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid."(아직 원가에 얹히지 않았고 결제가 없을 때만) 그 뒤에는 상쇄 비용을 넣습니다.
+- **Cancel** · **Restore** 가 없습니다 — Transfers 화면과 같은 규칙입니다. "It has no Cancel — delete it while it is a draft, or reopen it."(Cancel 없음 · 초안이면 지우고, 아니면 되돌린다) 틀린 초안: **More ▾** › **Delete** — 붙인 서류도 함께 갑니다(구글 드라이브에서는 이름 앞에 REMOVED_ 만 붙는다). 틀린 확정 비용: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid."(아직 원가에 얹히지 않았고 결제가 없을 때만) 그 뒤에는 상쇄 비용을 넣습니다.
 - transfer 권한이 없으면 볼 수만 있고 고칠 수 없습니다 — "Changing it needs the transfer permission."
 - **Pay** · **Apply deposit…** · **Mark settled outside IMS…** · **Change due date…** 는 다른 비용과 같습니다.
 - 목록의 **Orders** 칸에 트랜스퍼의 TRF 번호가 보입니다. TRF 번호로 목록을 찾는 것은 아직 안 됩니다 — 비용 번호나 공급처로 찾습니다.
@@ -481,13 +481,13 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-undo"></a>
 ## 취소 · 되살리기 · 지우기
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
+<!-- screen: po.html · BUILD 2026-12-20 · po del v1 · dk1 ; invoices.html · BUILD 2026-12-20 · inv del v1 · dk1 ; charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
 <!-- who: office -->
 
 **PO**
 - **More ▾** › **Cancel PO**(선 아래): "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."(취소 표시로 목록에 남고 라인도 남는다 · 나중에 되살릴 수 있다)
 - **Restore**(취소된 PO 의 앞 단추): "It goes back to the state it was in before it was cancelled."
-- **More ▾** › **Delete**(선 아래) — 한 번도 확정하지 않은 PO 만: "The order and its lines disappear for good."(아주 사라진다)
+- **More ▾** › **Delete**(선 아래) — 한 번도 확정하지 않은 PO 만: "The order and its lines disappear for good."(아주 사라진다) "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."(붙은 서류도 함께 · 구글 드라이브에서는 이름 앞에 REMOVED_ 만 붙고 지워지는 것은 없다) 지운 뒤 몇 장이었는지 알려 줍니다: "… attached document(s) went with it (renamed REMOVED_ in Google Drive)."
 
 **IMS 가 거절할 때**
 
@@ -499,12 +499,16 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 | is referenced by … invoice/credit document(s) | 그 라인을 빼거나 그 문서를 먼저 지운다 |
 | has … charge allocation(s) | 먼저 비용에서 PO 를 뺀다 |
 | has … split document(s) pointing at it | 나뉜 오더를 먼저 정리한다 |
+| A document on this order is still being sent to Google Drive. Try again in a minute — nothing was deleted. | 서류를 드라이브로 올리는 중이다 · 1 분 뒤 **Delete** 를 다시 누른다 |
 
 **인보이스 · 크레딧 · 비용**
 - **Cancel** — **More ▾** › **Cancel invoice…** 또는 **Cancel credit note…**(비용은 **Cancel**) · 선 아래: "It stays on the list with a cancelled tag and drops out of the money."(취소 표시로 남고 돈에서 빠진다) 앞 단추 **Restore** 로 되살립니다.
 - **Reopen**(**More ▾** · 선 아래)은 확정된 인보이스나 비용을 초안으로 돌립니다.
-- **Delete**(**More ▾** · 선 아래) — 한 번도 확정하지 않은 인보이스: "The number becomes free for this supplier again."(그 번호를 이 공급처에 다시 쓸 수 있다) 크레딧 노트는 지울 수 없습니다.
-- 서류(PDF)를 올린 초안 비용 · PO · 인보이스는 지금은 서류를 빼도 지울 수 없습니다 — 대신 **Cancel** 합니다. 취소한 비용의 번호는 같은 청구처에 다시 쓸 수 없습니다.
+- **Delete**(**More ▾** · 선 아래) — 한 번도 확정하지 않은 인보이스나 비용: "The number becomes free for this supplier again."(그 번호를 이 공급처에 다시 쓸 수 있다) 크레딧 노트는 지울 수 없습니다.
+  - 비용: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."(붙은 서류도 함께 · 드라이브에서는 이름 앞에 REMOVED_ 만 붙는다)
+  - 인보이스는 서류를 지우지 않습니다: "Documents attached to it stay on the purchase order."(붙은 서류는 PO 에 남는다)
+  - 서류를 아직 올리는 중이면 지우기가 멈춥니다: "A document on this charge is still being sent to Google Drive. Try again in a minute — nothing was deleted."(올리는 중 · 1 분 뒤 다시 · 아무것도 지우지 않았다) 1 분 뒤 **Delete** 를 다시 누릅니다.
+- 취소한 비용의 번호는 같은 청구처에 다시 쓸 수 없습니다 — 번호를 다시 쓸 수도 있으면 취소 대신 초안을 지웁니다.
 - 창고가 그 인보이스로 받기 시작한 뒤에는 다시 열거나 취소할 수 없습니다 — 크레딧 노트를 씁니다.
 - 취소한 크레딧 노트의 **Restore** 는 거부될 수 있습니다: **Not received** 라인이 입고에서 크레딧 없이 정리된 라인(**Substituted** · **We counted it wrong**)에 있을 때, 또는 확정으로 돌아가면 아직 모자란 것보다 많이 크레딧하게 될 때(예: 그사이 다른 크레딧이 채웠다). IMS 가 크레딧 · 라인 · 입고 번호를 알려 줍니다.
 

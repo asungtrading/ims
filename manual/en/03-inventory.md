@@ -365,7 +365,7 @@ The same people as stock adjustments — admins, and managers or supervisors wit
 
 <a id="stock-transfers"></a>
 ## Transfers between warehouses
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 -->
+<!-- screen: transfers.html · BUILD 2026-12-21 · tf del v1 · dk1 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -400,6 +400,7 @@ A combo goes on a transfer the same way as on a sales order: one combo line, wit
 **Good to know**
 - If the pickers could not find everything, only what was picked leaves. The rest is closed on this transfer — make a new transfer for it.
 - **More ▾** › **Add freight charge** (once the transfer is confirmed) puts freight onto the cost of what arrived.
+- A freight charge that is not confirmed has **Delete** at the bottom of its window: "The document and its allocation lines disappear for good." Documents added to it go too: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted." If a document is still being sent to Google Drive, IMS says "Try again in a minute — nothing was deleted."
 - **Shipping details** holds the **Carrier**, the **Tracking (PRO) number** and the **Expected arrival**. The other warehouse sees them when it receives. The warehouse can also fill them in when it finalizes the transfer. They can be changed until the transfer is received. The **Shipping** column on the list shows them. The button is at the front once the transfer is released to the warehouse, and in **More ▾** before that.
 - The buttons at the front are **Add line**, **Paste lines** and **Confirm** on a draft, and **Release to WMS** once confirmed. Under the line in **More ▾**: before release **Back to draft**, **Delete draft** and **Cancel transfer**; after release, until picking starts, **Recall from warehouse**.
 

@@ -365,7 +365,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-transfers"></a>
 ## 창고 간 트랜스퍼
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 -->
+<!-- screen: transfers.html · BUILD 2026-12-21 · tf del v1 · dk1 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -400,6 +400,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 **알아 둘 것**
 - 픽커가 다 찾지 못했으면 픽한 만큼만 떠납니다. 나머지는 이 트랜스퍼에서 닫힙니다 — 새 트랜스퍼를 만듭니다.
 - **More ▾** › **Add freight charge**(확정 뒤)는 운임을 도착한 물건의 원가에 얹습니다.
+- 확정하지 않은 운임은 창 아래 **Delete** 로 지웁니다: "The document and its allocation lines disappear for good."(문서와 나눔 줄이 아주 사라진다) 붙인 서류도 함께 갑니다: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."(구글 드라이브에서는 이름 앞에 REMOVED_ 만 붙는다) 서류를 아직 드라이브로 올리는 중이면 "Try again in a minute — nothing was deleted."(1 분 뒤 다시)
 - **Shipping details** 에 **Carrier**(운송사) · **Tracking (PRO) number**(운송장 번호) · **Expected arrival**(도착 예정일)을 적습니다. 받는 창고가 받을 때 봅니다. 창고가 트랜스퍼를 Finalize 할 때 넣을 수도 있습니다. 받기가 끝나기 전까지 고칠 수 있습니다. 목록의 **Shipping** 칸에 보입니다. 창고에 넘긴 뒤에는 앞 단추, 그 전에는 **More ▾** 에 있습니다.
 - 앞 단추는 초안에서 **Add line** · **Paste lines** · **Confirm**, 확정 뒤 **Release to WMS** 입니다. **More ▾** 선 아래: 보내기 전 **Back to draft** · **Delete draft** · **Cancel transfer** · 보낸 뒤 픽을 시작하기 전까지 **Recall from warehouse**
 

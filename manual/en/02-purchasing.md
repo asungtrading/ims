@@ -94,7 +94,7 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 
 <a id="purch-new-po"></a>
 ## Start a PO
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 -->
+<!-- screen: po.html · BUILD 2026-12-20 · po del v1 · dk1 -->
 <!-- who: office -->
 
 **What it is**
@@ -120,7 +120,7 @@ A purchase order (PO) is what we order from one supplier. It starts as a **Draft
 - A person with purchasing at **read** can look at POs but cannot save anything.
 
 **Watch out**
-- A draft can be deleted (**More ▾** › **Delete**, under the line). "The number … is not given to another order — it stays empty."
+- A draft can be deleted (**More ▾** › **Delete**, under the line). "The number … is not given to another order — it stays empty." Documents added to it go too: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."
 
 Purchasing screens have no **Print ▾** — the rest is in **More ▾** (see [Lists and details](00-getting-started.md#start-list-detail)).
 
@@ -249,7 +249,7 @@ At the bottom of a PO and of a charge there is a **Documents** section. Keep the
 
 <a id="purch-charges"></a>
 ## Freight, duty and other charges
-<!-- screen: charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
+<!-- screen: charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -270,7 +270,7 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 - The cost goes onto the stock when the receiving warehouse completes the arrival. You can confirm before that — "it is added to the cost of the stock automatically the moment the receiving warehouse completes the arrival."
 - One charge is on purchase orders or on transfers, never both. Once a transfer is on it, **Add a purchase order** is gone; once a PO is on it, **Add a transfer** is gone.
 - The table is called **Transfers**. Each number opens the Transfers screen. **Order value** and **Other charges** show "—". The note can be read but not changed here.
-- There is no **Cancel** or **Restore** — the same rule as on the Transfers screen. "It has no Cancel — delete it while it is a draft, or reopen it." A wrong draft: **More ▾** › **Delete**. A wrong confirmed charge: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid." After that, enter an offsetting charge.
+- There is no **Cancel** or **Restore** — the same rule as on the Transfers screen. "It has no Cancel — delete it while it is a draft, or reopen it." A wrong draft: **More ▾** › **Delete** — documents added to it go too (in Google Drive they are only renamed REMOVED_). A wrong confirmed charge: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid." After that, enter an offsetting charge.
 - Without the transfer key you can see the charge but not change it — "Changing it needs the transfer permission."
 - **Pay**, **Apply deposit…**, **Mark settled outside IMS…** and **Change due date…** work the same as on any charge.
 - On the list, the **Orders** column shows the transfer's TRF number. Searching the list by TRF number does not work yet — search by the charge number or the supplier.
@@ -481,13 +481,13 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 <a id="purch-undo"></a>
 ## Cancel, restore or delete
-<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 · dk2 ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
+<!-- screen: po.html · BUILD 2026-12-20 · po del v1 · dk1 ; invoices.html · BUILD 2026-12-20 · inv del v1 · dk1 ; charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
 <!-- who: office -->
 
 **Purchase orders**
 - **More ▾** › **Cancel PO** (under the line): "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."
 - **Restore** (at the front on a cancelled PO): "It goes back to the state it was in before it was cancelled."
-- **More ▾** › **Delete** (under the line) — only a PO that was never confirmed: "The order and its lines disappear for good."
+- **More ▾** › **Delete** (under the line) — only a PO that was never confirmed: "The order and its lines disappear for good." "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted." Afterwards IMS says how many: "… attached document(s) went with it (renamed REMOVED_ in Google Drive)."
 
 **When IMS says no**
 
@@ -499,14 +499,18 @@ A USD invoice carries two rates that are not the same, and that is normal.
 | is referenced by … invoice/credit document(s) | Remove those lines or delete those documents first. |
 | has … charge allocation(s) | Remove the PO from the charge first. |
 | has … split document(s) pointing at it | Deal with the split order first. |
+| A document on this order is still being sent to Google Drive. Try again in a minute — nothing was deleted. | Wait a minute and press **Delete** again. |
 
 **Invoices, credits and charges**
 - **Cancel** — **More ▾** › **Cancel invoice…** or **Cancel credit note…** (on a charge, **Cancel**), under the line: "It stays on the list with a cancelled tag and drops out of the money." **Restore** at the front brings it back.
 - **Reopen** (**More ▾**, under the line) takes a confirmed invoice or charge back to draft.
-- **Delete** (**More ▾**, under the line) — an invoice never confirmed: "The number becomes free for this supplier again." A credit note cannot be deleted.
+- **Delete** (**More ▾**, under the line) — an invoice or charge never confirmed: "The number becomes free for this supplier again." A credit note cannot be deleted.
+  - On a charge: "Attached documents go with it — in Google Drive they are only renamed REMOVED_, nothing there is deleted."
+  - On an invoice the documents are not deleted: "Documents attached to it stay on the purchase order."
+  - A document that is still being uploaded stops the delete: "A document on this charge is still being sent to Google Drive. Try again in a minute — nothing was deleted." Wait a minute and press **Delete** again.
 - After the warehouse has received against an invoice, it cannot be reopened or cancelled — use a credit note.
 - **Restore** of a cancelled credit note is refused when one of its **Not received** lines is on a line that was settled at receiving with no credit (**Substituted** or **We counted it wrong**), or when going back to confirmed would credit more than is still missing — for example because another credit covered it meanwhile. IMS names the credit, the line and the receipt.
-- A draft charge, PO or invoice that has a document (PDF) added cannot be deleted for now, even after you remove the document — **Cancel** it instead. A cancelled charge's number cannot be used again for the same biller.
+- A cancelled charge's number cannot be used again for the same biller — if you may need the number again, delete the draft instead of cancelling it.
 
 **Payments**
 - **Delete** only — see [Pay suppliers](#purch-payments).
