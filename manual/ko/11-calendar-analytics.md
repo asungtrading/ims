@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v14e -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -462,7 +462,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 |---|---|
 | **Overview** | **Visitors**(방문자) · **Signed-in visitors**(로그인 방문자) · **Accounts that ordered**(주문한 계정) · **Page views** · **Product views** · **Searches** · **Added to cart** · 결제 · 주문 · **Visitors by day** |
 | **Visitors** | 로그인한 계정 — 본 수 · 장바구니 · 마지막 주문 · 그 기간 주문 여부. **Approved** / **Not approved**, **Never ordered** / **Ordered inside this period** 로 거릅니다. 계정을 누르면 **Visit history (last 180 days)** |
-| **Pages & products** | **Page groups** · **Top pages** · **Brands viewed** · **Products viewed** · **Collections viewed** — **Bought within 14 days of viewing**(본 뒤 14 일 안에 삼). **Who viewed this product** 는 본 계정 목록 |
+| **Pages & products** | **Page groups** · **Top pages** · **Brands viewed** · **Products viewed** · **Collections viewed** — **Bought within 14 days of viewing**(본 뒤 14 일 안에 삼). **Who viewed this product** 는 본 계정 목록. 페이지 표가 먼저 나오고, 기간이 길면 제품은 몇 초 뒤에 이어서 나옵니다("Counting products…") |
 | **Searches** | **What people searched for**(찾은 말) · **Searches worth a look** — "Found nothing, or no product was opened after it"(아무것도 못 찾았거나 찾은 뒤 제품을 열지 않음) |
 | **Where** | **In Canada** · 브랜치 지역 · **By province** · **Top cities** 별 계정 |
 | **Not ordering** | **Visited but did not order**(왔지만 주문 안 함) · **Possible price watchers**(가격 보러 오는 듯한 계정) · **Customers who stopped visiting**(오지 않게 된 손님) · **Customers who never visited**(한 번도 안 온 손님) |

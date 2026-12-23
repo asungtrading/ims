@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v14e -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -460,7 +460,7 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 |---|---|
 | **Overview** | **Visitors**, **Signed-in visitors**, **Accounts that ordered**, **Page views**, **Product views**, **Searches**, **Added to cart**, checkouts and orders, and **Visitors by day** |
 | **Visitors** | Signed-in accounts: their views, cart adds, last order and whether they ordered in the period. Filter **Approved** / **Not approved** and **Never ordered** / **Ordered inside this period**. Click an account for its **Visit history (last 180 days)** |
-| **Pages & products** | **Page groups**, **Top pages**, **Brands viewed**, **Products viewed** and **Collections viewed** — with **Bought within 14 days of viewing**. **Who viewed this product** lists the accounts |
+| **Pages & products** | **Page groups**, **Top pages**, **Brands viewed**, **Products viewed** and **Collections viewed** — with **Bought within 14 days of viewing**. **Who viewed this product** lists the accounts. The page tables come first; over a long period the products follow a few seconds later ("Counting products…") |
 | **Searches** | **What people searched for**, and **Searches worth a look** — searches that "Found nothing, or no product was opened after it" |
 | **Where** | Accounts **In Canada**, by branch area, **By province** and **Top cities** |
 | **Not ordering** | **Visited but did not order**, **Possible price watchers**, **Customers who stopped visiting** and **Customers who never visited** |
