@@ -5,7 +5,7 @@
 
 <a id="pos-start"></a>
 ## POS 시작하기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -31,7 +31,7 @@
 
 <a id="pos-sale"></a>
 ## 판매 찍기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -41,7 +41,7 @@
 1. **+ New sale**(또는 **Customer…**)을 누릅니다. **Customer for this sale** 에서 이름 일부를 — 또는 상호 · 전화번호 · 이메일 · 거리 · 도시 · 우편번호를 — 적고 고객을 누릅니다.
   줄마다 상호 · 가격 등급과 결제 조건 · 주소 · 연락처가 보여 이름이 비슷한 고객을 가려낼 수 있습니다. 이름 밖에서 맞았으면 무엇으로 맞았는지 작은 줄이 알려 줍니다. 고른 뒤에는 손님 막대 둘째 줄에 상호 · 주소 · 연락처가 나옵니다.
   그 고객에게 기한이 지난 인보이스가 있으면 **Overdue invoices**(연체 인보이스) 창이 열립니다. 읽고 결제를 물어본 뒤 **OK** 를 누릅니다 — 판매를 막지 않습니다([새 판매 오더 시작](01-sales.md#sales-new-order)).
-2. 바코드를 스캔하거나 SKU 를 적고 Enter 를 누릅니다. 가장 나중 물건이 맨 위에 오고, 그 사진이 오른쪽 위에 크게 나옵니다.
+2. 바코드를 스캔하거나 SKU 를 적고 Enter 를 누릅니다. 가장 나중 물건이 맨 위에 오고, 그 사진이 오른쪽 위에 크게 나옵니다. 기다리지 않고 계속 스캔해도 됩니다: 칸 옆의 "Adding… 2 waiting"(담는 중 · 2 개 남음)이 아직 저장 중인 것을 보여 줍니다. **Confirm** 을 비롯한 다른 단추는 다 저장될 때까지 기다립니다. 담지 못한 것이 있으면 메시지에 나옵니다("NOT added to the sale" · 판매에 담기지 않음) — 그것만 다시 스캔합니다.
 3. 코드가 맞지 않으면 **Find…** 를 눌러 SKU 나 이름으로 찾습니다. "Nothing matched that code exactly — pick from the list."(정확히 맞는 코드가 없다 — 목록에서 고른다)
 4. 수량은 **−** · **+** 로 바꾸거나 숫자를 적습니다. **✕** 는 그 물건을 뺍니다.
 5. 다 스캔했으면 **Confirm — show the amount** 를 누릅니다([결제 받기](#pos-pay)).
@@ -66,7 +66,7 @@ IMS 는 고객 계정 없이 팔지 않습니다. 계정을 먼저 만듭니다:
 
 <a id="pos-prices"></a>
 ## 가격 · 할인 · 쿠폰
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -97,7 +97,7 @@ DEMO-001 의 정가가 10.00 입니다. **Price each** 에 8.50 을 적으면 8.
 
 <a id="pos-bgrade"></a>
 ## B급 팔기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -121,7 +121,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-final-sale"></a>
 ## 떨이(final sale) 팔기 — 바코드 없는 물건
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -144,7 +144,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-pay"></a>
 ## 결제 받기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -183,7 +183,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-finish"></a>
 ## 끝내고 인보이스 인쇄하기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-doc.js -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; ims-doc.js -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -209,7 +209,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-park"></a>
 ## 판매를 잠시 두고 다시 잡기
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -245,7 +245,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 
 <a id="pos-statuses"></a>
 ## 상태의 뜻
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: all -->
 
 위의 판매 번호 옆에 상태가 나옵니다. 예: "SO-99001 · draft"

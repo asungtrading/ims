@@ -5,7 +5,7 @@
 
 <a id="pos-start"></a>
 ## Start the POS
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: sales -->
 
 **What it is**
@@ -31,7 +31,7 @@ Everyone who works on sales orders. There is no extra key for the POS. Only one 
 
 <a id="pos-sale"></a>
 ## Ring up a sale
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -41,7 +41,7 @@ A sale starts with the customer, then you scan the items. "Pick the customer fir
 1. Press **+ New sale** (or **Customer…**). In **Customer for this sale**, type part of the name — or the store name, a phone number, an email, a street, a city or a postal code — and click the customer.
    Each row shows the store name, the price tier and payment term, an address and a contact, so customers with similar names are easy to tell apart. When the match was not in the name, a small line says what matched. After you pick, the customer bar shows the store name, address and contact on its second line.
    If the customer has invoices past their due date, the window **Overdue invoices** opens. Read it, ask about payment, and press **OK** — it does not stop the sale (see [Start a new sales order](01-sales.md#sales-new-order)).
-2. Scan a barcode or type a SKU, then press Enter. The newest item goes on top, and its photo shows large at the top right.
+2. Scan a barcode or type a SKU, then press Enter. The newest item goes on top, and its photo shows large at the top right. You can keep scanning without waiting: "Adding… 2 waiting" beside the box shows what is still being saved. The other buttons, **Confirm** included, wait until everything is saved. If something could not be added, a message lists it ("NOT added to the sale") — scan those again.
 3. If the code does not match, press **Find…** and search by SKU or name. "Nothing matched that code exactly — pick from the list."
 4. Change the quantity with **−** and **+**, or type the number. **✕** takes the item off.
 5. When everything is scanned, press **Confirm — show the amount** (see [Take the payment](#pos-pay)).
@@ -66,7 +66,7 @@ IMS does not sell without a customer account. Make the account first: press **IM
 
 <a id="pos-prices"></a>
 ## Prices, discounts and coupons
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -97,7 +97,7 @@ The **COUPON** box shows only when the customer has a coupon they can use, or a 
 
 <a id="pos-bgrade"></a>
 ## Sell B-grade
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -121,7 +121,7 @@ The item now shows "B-grade · bin … · Final sale — no return, no refund".
 
 <a id="pos-final-sale"></a>
 ## Sell final-sale items (no barcode)
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: sales -->
 
 **What it is**
@@ -144,7 +144,7 @@ On a counter order in **Sales**, use **Final sale item** in the same way.
 
 <a id="pos-pay"></a>
 ## Take the payment
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -183,7 +183,7 @@ Use it when a payment was recorded wrong — the wrong amount, the wrong method,
 
 <a id="pos-finish"></a>
 ## Finish and print the invoice
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 ; ims-doc.js -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 ; ims-doc.js -->
 <!-- who: sales -->
 
 **What it is**
@@ -209,7 +209,7 @@ Use it when a payment was recorded wrong — the wrong amount, the wrong method,
 
 <a id="pos-park"></a>
 ## Park a sale and pick it up again
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -245,7 +245,7 @@ A confirmed sale, or a sale that was confirmed once and reopened, is cancelled �
 
 <a id="pos-statuses"></a>
 ## What each status means
-<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 · dk1 -->
+<!-- screen: pos.html · BUILD 2026-12-23 · pos q v1 · dk1 -->
 <!-- who: all -->
 
 The sale number at the top shows its status, for example "SO-99001 · draft".

@@ -54,6 +54,9 @@
   /* pos v1.5 · asm-3e — 콤보 구성품 줄 */
   tr.comp td{background:var(--dk-bg-fafbfd);padding-top:3px;padding-bottom:3px}
   tr.comp .cin{padding-left:22px;font-size:12px;color:var(--muted)}
+  /* pos q v1 — 스캔 저장 중 · 잠긴 칸은 조금 흐리게(짧으면 안 보이게 늦춘다) */
+  #scanBusy{font-size:12.5px;white-space:nowrap;align-self:center;min-width:96px}
+  .pos [inert]{opacity:.6;transition:opacity .15s .3s}
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-f6f7f9:#f6f7f9;--dk-bg-fafbfd:#fafbfd;--dk-ln-f1f3f7:#f1f3f7;--dk-tx-b42318:#b42318;--dk-tx-b45309:#b45309}
@@ -89,6 +92,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <input id="scanIn" placeholder="Scan a barcode or type a SKU, then Enter" autocomplete="off" disabled>
         <button class="pobtn" id="findBtn" disabled title="Search by name">Find…</button>
         <button class="pobtn" id="fsBtn" disabled title="Old stock without a barcode — type what it is and the price (no return or exchange)">Final sale…</button>
+        <span id="scanBusy" class="dim" role="status"></span>
       </div>
       <div id="warnBox"></div>
       <div id="lines"><div class="msg">No sale open.</div></div>
@@ -126,7 +130,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 금액 · 세금 · 받은 돈 · 미수는 DB 가 준다(so_detail · so_pos_finish 미리 보기) — 화면이 다시 계산하지 마라
    ⚠️ 계산대 매장은 기기에 기억한다(localStorage — 이 기기의 편의일 뿐 · 오더의 창고는 so 에 굳는다)
    ───────────────────────────────────────────────────────────── */
-const POS_BUILD = "2026-11-27 · pos cust v1 · dk1";   // 대화 Claude — pos cust v1(Caleb 11-27 「법인 이름이 비슷한 손님이 너무 많아 실수가 난다 — 주소와 기타 정보가 다 나오게」): 손님 고르기 창의 줄마다 상호(display_name) · 등급 · 결제조건 · 주소 한 줄(기본 Business → 기본 Shipping → 아무것 · +n more) · 연락처 한 줄(기본 연락처 · 전화 · 휴대폰 · 이메일) · 찾기는 이름 · 상호 · 연락처 · 전화 · 이메일 · 거리 · 도시 · 우편번호까지(customers.html 찾기와 같은 꼴 · 이름에 없는 말로 맞았으면 「matched …」) · 늦게 온 결과 버림(cpSeq) · 고른 뒤 손님 막대 둘째 줄에 상호 · 주소 · 연락처 · 읽기만 · DB 무변 ← pos prev v1(inv-prev-1 · 판정 1642 · asung-wms 20261125163640): 미리 보기 숫자는 이제 실제 발행과 같은 계획 함수(so_pos_complete) — 화면 셈 무변 · estimate.credits_held(Shopify 환불 대상 크레딧 · 자동으로 안 쓰임)를 Finish 창과 판매 합계 아래 한 줄로 ← pos svc v1(docsvc-1 · 판정 1222 · 1228): 금액 칸의 「Charges」 를 서비스(떨이 포함 · 제목은 내용에 따라)와 운임으로 나눈다 — 서비스 몫 = so_detail.charges[] 의 서비스 줄 amount 합 · 운임 = charges_total − 서비스 몫 ← pos cxpay v1:   // 대화 Claude — pos cxpay v1(manual-fix-2 Q5 · Caleb 「A」 · 교훈 141 「Cancel」 단추를 나가기로 알고 누른 일의 결): 결제 줄의 「Cancel」 단추 글자 → 「Cancel payment…」(창 닫기 「Cancel」 과 헷갈리지 않게 · 확인 창 · 창구 · 조건 무변) ← 2026-11-10 · pos fs v1;   // 대화 Claude — pos fs v1(fsale-1 · 판정 1161 · 1162): 스캔 줄 옆 「Final sale」 단추 → 무엇 · 수량 · 단가(매번 손으로) → 떨이 줄(서비스 FINAL-SALE · 비용 줄) · 장바구니 아래 떨이 표(✎ · ✕) · 떨이 줄만 있어도 Confirm ← pos v1.17:   // 대화 Claude — pos v1.17: 판정 886(가 POS 만 · 나 Use combo 는 이미 담은 구성품 줄을 콤보에 든 수만큼 줄인다) — 담은 낱개가 켜진 · 파는 콤보의 구성품이면 안내 칩 + Use combo ←   // pos v1.16d: 판정 866(Caleb 「pos에도 두자」): 머리에 Cancel sale… — manager 이상 · 확정된 판매 또는 한 번 확정됐다가 Reopen 한 초안 · 사유 필수 · Check(so_cancel 미리 보기) → Cancel the sale(기록이 남는다 · 잡은 재고 풀림 · 받은 돈은 손님 잔액) · 끝나면 목록에서 빠진다 ← pos v1.16c: 대화 Claude — Caleb 「한번이라도 컨펌된 오더는 pos에서는 어떻게 확인해 · 모두 draft로 보이는 것 같아」: 한 번 확정됐다가 Reopen 한 초안(so.first_confirmed_at)을 목록에서 「draft — reopened (was confirmed)」 로 · 그 줄에는 ✕(지우기) 없음 · 머리 번호 옆 「draft · reopened」 ← pos v1.16b: 대화 Claude — 판정 865(asung-wms so-del-1): 한 번이라도 확정됐던 판매(so.first_confirmed_at)는 머리의 Delete draft 를 감춘다 — DB 도 거부(매니저가 Cancel) · 목록의 ✕ 는 그대로(누르면 DB 의 읽을 수 있는 글) ← pos v1.16a: 대화 Claude — Caleb 화면 시험(SO-25237 ORS11009 두 줄): 수량 2 이상 줄의 B 가 먼저 줄을 나누고(정상 줄 수량 줄임 + 새 줄) B급 지정이 거부되면(B급 칸 없음 등) 나눈 채로 남았다 → 거부되면 새 줄을 지우고 원래 수량으로 되돌린다(되돌리기도 실패하면 알린다) ← pos v1.16: 대화 Claude — 동료 요청 둘(Caleb 2026-10-28 「받은 돈을 cancel 하고 다시 할 수 있으면 · 화면에 페이먼트한 내역이 다 보였으면」 · 판정 863 · asung-wms pos-pay-1): ① 오른쪽 합계 아래 「Payments」 목록(so_pos_payment_list · 시각 · 방법 · 금액 · 참조 · 누가 · 취소된 줄은 회색 줄긋기 + 누가 · 사유) ② 줄마다 Cancel(so_pos_payment_cancel · Finish 전 · 대상 판매 하나일 때만 · 사유는 비워도 됨 · 거부 글 그대로) ③ Cash 창을 칸 하나로 — 「Cash received」 에 받은 돈 → 기록 = 남은 금액까지(그보다 적으면 부분 결제) · 거스름돈 · 남는 금액을 창에 보인다(옛 판은 Amount 칸이 남은 금액 전부로 미리 차 있어 Cash given 만 고치면 전액이 기록됐다 · 짐작 — DB 는 부분 결제를 맞게 셈한다 · pos-pay-1 S1c) · 다른 방법은 Amount 칸 그대로 + 「부분이면 고친다」 안내 ← pos v1.15: 대화 Claude — 동료 요청(Caleb 2026-10-28 「스캔하는 아이템은 항상 맨위에 · 이미 이전에 찍었던 같은 아이템이라도」): 줄 순서 = 마지막으로 스캔 · 담은 순(같은 SKU 가 이미 있어 수량이 늘어도 그 줄이 맨 위로) · 기억은 이 브라우저(localStorage ims_pos_touch_<SO id> · 업무 값 아님 · 다른 계산대에서 열면 옛 순서 = 줄 번호 역순) · 수량 칸 · ± 로 바꿀 때는 움직이지 않는다(입력 중에 줄이 튀지 않게) ← 2026-10-26 · pos v1.14: 대화 Claude — 판정 773(Caleb 「parked draft를 지울 수 있는 방법은 없나?」 → 「B」): 초안을 POS 에서 지운다 — 열린 판매가 초안이면 머리에 Delete draft · 목록의 초안 줄마다 ✕(열지 않고) · 확인 한 번 · 창구 so_delete(Sales Orders 의 Delete draft 와 같은 창구 · 권한은 DB) · 확정된 줄에는 없다 ← 2026-10-26 · pos v1.13: 대화 Claude — ovd-2(판정 768 ~ 771 · asung-wms ovd-1 57156b2): 판매를 시작하며 손님을 고르면 청구처에 기한 지난 인보이스가 있을 때 창(공용 ims-overdue.js · so_customer_overdue · OK 로만 닫힘 · 막지 않음 · 받아 둔 돈 한 줄) — 손님 막대의 Overdue 칩은 그대로 ← 2026-10-23 · pos v1.12: 대화 Claude — bgr-1c(c60eb9e) · 1d(3d0d7fe) · 판정 633 · 634 ② · 635 · 644 · 646 · 647 · 648: 초안 줄의 「B」 단추 = 그 줄을 B급으로(so_line_bgrade_set · 칸이 여럿이면 고르는 창 · 값 없는 칸은 고를 수 없음 · 수량이 2 이상이면 몇 개가 B급인지 물어 나머지는 정상 줄로 남긴다 — so_line_update + so_line_add p_force_new) · B급 줄은 「B-grade · 칸 · Final sale」 표시 · ✎ 없음(값은 B급 칸이 정한다) · 「✕B」 = 정상으로 되돌리기(so_line_bgrade_clear) · 장부보다 많으면 확인(over_bgrade_stock · so_lines_available 의 B급 가용) · surcharge 는 DB 가 비운다 ← pos v1.11:   // 대화 Claude — 판정 535 → 546(판정 225 「표시만」 을 뒤집는다 · ln-1 asung-wms 0c5886e): 초안 줄의 단가 옆 ✎ — 가격 또는 할인 % 를 POS 직원이 넣는다(so_line_update unit_price | discount_pct · 둘 중 하나) · 손으로 정한 줄은 「Back to the usual price」(discount_pct 빈 값 = 다시 견적) · 줄의 「price set by hand」 · 「Discount by hand」 옆에 누가 · 언제(so_detail price_set_by_name · price_set_at) · 가격 0 은 받지 않는다(무상은 사유가 필요 — SO 화면) ← pos v1.10: 대화 Claude — fb-0 11번 · 10번(판정 547 · 536): ① 수량 칸에 숫자를 직접 — 1 이상 정수만 · 늘릴 때 이 가게 창고의 가용(so_lines_available)보다 많으면 확인 한 번(+ 단추도 같다) ② 손님 막대에 쓸 수 있는 크레딧(so_detail.customer_balance.available — 받아 둔 돈 + 크레딧 − 예약) · 열린 인보이스 · 연체(so_invoice_ar_summary · 청구처 · 그 통화 · 있으면 빨간 칩) — 보이기만(Finish 를 막지 않는다 · 판정 5) ← pos v1.9: 대화 Claude — doc 인쇄(ims-doc v2): 끝낸 판매에 Print invoice(final_invoice · 번호로 찾음) ← pos v1.8: 대화 Claude — Caleb 「쿠폰이 발행된 사람에게만 쿠폰 칸」 · 「B」(코드까지 보이고 Use 로 한 번에): 초안을 열 때 그 손님의 쓸 수 있는 쿠폰(so_coupon 읽기 — 안 쓰임 · 무효 아님 · 기한 ≥ 판매일 · 딜이 켜진 쿠폰 딜)을 읽어 있을 때만 쿠폰 칸 · 코드 · 딜 · 기한 · Use · 붙은 쿠폰이 있으면 늘 보임 · 경고 칩에서 no_lines 를 뺐다(「Scan the first item.」 과 겹치고 코드 그대로 보였다) ← pos v1.7 2026-10-07 · 대화 Claude — 할인 표시(미룬 120 · 판정 283 · 298 · 329): 초안 오른쪽에 쿠폰 칸(so_coupon_apply · so_coupon_remove — so.html v5a 와 같은 창구 · 붙은 쿠폰의 applied / not used + 까닭 · ✕) · 확정 뒤 Order discount 줄에 「coupon 코드」 · 줄 할인 출처에 「Set discount」 · 경고 글 둘 · 확정 때 쿠폰이 떼어졌으면 알림 ← pos v1.6 2026-10-06 · 대화 Claude — dsc-1(판정 281 · 293): 안 파는 세트 바코드를 찍으면 창구가 낱개 × pack_factor 로 넣는다 → 「SET is not sold as a set — added BASE × n instead」 한 줄 · 오른쪽 위 사진은 그 낱개 · 거부(판매 안 함)는 창구 글 그대로 alert ← pos v1.5 대화 Claude — asm-3e(판정 244 · asm 묶음 2 · 3): 콤보 줄 아래 구성품 줄을 작게 묶어 그린다(구성품은 −/+ · 지우기 없음 — 콤보 줄만 바꾼다 · 스캔한 콤보는 so_line_add 가 구성품까지 넣는다) ← pos v1.4 // 대화 Claude — surcharge-3(묶음 8): 줄 아래 작은 글씨로 surcharge · 오른쪽 금액에 Surcharge 줄(표시만 · 값은 so_detail) ← v1.3 대화 Claude — 줄 · 찾기 목록의 작은 사진이 안 그려지던 것(칸은 채워짐 · Caleb 콘솔 확인) → 사진 크기를 픽셀로 · 줄 사진은 바로 읽기 ← v1.2 판정 225: 할인 표시(딜 = SALE · 원래 가격 줄 긋기 · 손님 할인 · 손으로 · 무상) · 오른쪽 금액에 Order discount · Charges 줄 ← v1.1 오른쪽 위 큰 사진(Caleb 2026-09-25 「오른쪽 위에 사진이 크게 들어가게 하면 좋을 것 같아」) · 줄 · 찾기 목록 사진(판정 208 · 213 모양) ← pos v1
+const POS_BUILD = "2026-12-23 · pos q v1 · dk1";   // 대화 Claude — pos q v1(deferred 517 · Caleb 12-23 「517은 바로 수정하자」): 스캔을 한 줄로 세워 하나씩 저장(빠르게 두 번 찍으면 하나가 사라질 수 있던 것) · 저장이 남은 동안 Confirm · 수량 · 다른 판매 단추 잠금 · 스캔 칸은 계속 열림 · 「Adding… n waiting」 · 안 담긴 스캔은 끝에 한꺼번에 알림 · 다시 읽기는 밀린 스캔 뒤 한 번 · DB 무변(so_line_add 잠금은 따로 so-line-lock-1) ← pos cust v1(Caleb 11-27 「법인 이름이 비슷한 손님이 너무 많아 실수가 난다 — 주소와 기타 정보가 다 나오게」): 손님 고르기 창의 줄마다 상호(display_name) · 등급 · 결제조건 · 주소 한 줄(기본 Business → 기본 Shipping → 아무것 · +n more) · 연락처 한 줄(기본 연락처 · 전화 · 휴대폰 · 이메일) · 찾기는 이름 · 상호 · 연락처 · 전화 · 이메일 · 거리 · 도시 · 우편번호까지(customers.html 찾기와 같은 꼴 · 이름에 없는 말로 맞았으면 「matched …」) · 늦게 온 결과 버림(cpSeq) · 고른 뒤 손님 막대 둘째 줄에 상호 · 주소 · 연락처 · 읽기만 · DB 무변 ← pos prev v1(inv-prev-1 · 판정 1642 · asung-wms 20261125163640): 미리 보기 숫자는 이제 실제 발행과 같은 계획 함수(so_pos_complete) — 화면 셈 무변 · estimate.credits_held(Shopify 환불 대상 크레딧 · 자동으로 안 쓰임)를 Finish 창과 판매 합계 아래 한 줄로 ← pos svc v1(docsvc-1 · 판정 1222 · 1228): 금액 칸의 「Charges」 를 서비스(떨이 포함 · 제목은 내용에 따라)와 운임으로 나눈다 — 서비스 몫 = so_detail.charges[] 의 서비스 줄 amount 합 · 운임 = charges_total − 서비스 몫 ← pos cxpay v1:   // 대화 Claude — pos cxpay v1(manual-fix-2 Q5 · Caleb 「A」 · 교훈 141 「Cancel」 단추를 나가기로 알고 누른 일의 결): 결제 줄의 「Cancel」 단추 글자 → 「Cancel payment…」(창 닫기 「Cancel」 과 헷갈리지 않게 · 확인 창 · 창구 · 조건 무변) ← 2026-11-10 · pos fs v1;   // 대화 Claude — pos fs v1(fsale-1 · 판정 1161 · 1162): 스캔 줄 옆 「Final sale」 단추 → 무엇 · 수량 · 단가(매번 손으로) → 떨이 줄(서비스 FINAL-SALE · 비용 줄) · 장바구니 아래 떨이 표(✎ · ✕) · 떨이 줄만 있어도 Confirm ← pos v1.17:   // 대화 Claude — pos v1.17: 판정 886(가 POS 만 · 나 Use combo 는 이미 담은 구성품 줄을 콤보에 든 수만큼 줄인다) — 담은 낱개가 켜진 · 파는 콤보의 구성품이면 안내 칩 + Use combo ←   // pos v1.16d: 판정 866(Caleb 「pos에도 두자」): 머리에 Cancel sale… — manager 이상 · 확정된 판매 또는 한 번 확정됐다가 Reopen 한 초안 · 사유 필수 · Check(so_cancel 미리 보기) → Cancel the sale(기록이 남는다 · 잡은 재고 풀림 · 받은 돈은 손님 잔액) · 끝나면 목록에서 빠진다 ← pos v1.16c: 대화 Claude — Caleb 「한번이라도 컨펌된 오더는 pos에서는 어떻게 확인해 · 모두 draft로 보이는 것 같아」: 한 번 확정됐다가 Reopen 한 초안(so.first_confirmed_at)을 목록에서 「draft — reopened (was confirmed)」 로 · 그 줄에는 ✕(지우기) 없음 · 머리 번호 옆 「draft · reopened」 ← pos v1.16b: 대화 Claude — 판정 865(asung-wms so-del-1): 한 번이라도 확정됐던 판매(so.first_confirmed_at)는 머리의 Delete draft 를 감춘다 — DB 도 거부(매니저가 Cancel) · 목록의 ✕ 는 그대로(누르면 DB 의 읽을 수 있는 글) ← pos v1.16a: 대화 Claude — Caleb 화면 시험(SO-25237 ORS11009 두 줄): 수량 2 이상 줄의 B 가 먼저 줄을 나누고(정상 줄 수량 줄임 + 새 줄) B급 지정이 거부되면(B급 칸 없음 등) 나눈 채로 남았다 → 거부되면 새 줄을 지우고 원래 수량으로 되돌린다(되돌리기도 실패하면 알린다) ← pos v1.16: 대화 Claude — 동료 요청 둘(Caleb 2026-10-28 「받은 돈을 cancel 하고 다시 할 수 있으면 · 화면에 페이먼트한 내역이 다 보였으면」 · 판정 863 · asung-wms pos-pay-1): ① 오른쪽 합계 아래 「Payments」 목록(so_pos_payment_list · 시각 · 방법 · 금액 · 참조 · 누가 · 취소된 줄은 회색 줄긋기 + 누가 · 사유) ② 줄마다 Cancel(so_pos_payment_cancel · Finish 전 · 대상 판매 하나일 때만 · 사유는 비워도 됨 · 거부 글 그대로) ③ Cash 창을 칸 하나로 — 「Cash received」 에 받은 돈 → 기록 = 남은 금액까지(그보다 적으면 부분 결제) · 거스름돈 · 남는 금액을 창에 보인다(옛 판은 Amount 칸이 남은 금액 전부로 미리 차 있어 Cash given 만 고치면 전액이 기록됐다 · 짐작 — DB 는 부분 결제를 맞게 셈한다 · pos-pay-1 S1c) · 다른 방법은 Amount 칸 그대로 + 「부분이면 고친다」 안내 ← pos v1.15: 대화 Claude — 동료 요청(Caleb 2026-10-28 「스캔하는 아이템은 항상 맨위에 · 이미 이전에 찍었던 같은 아이템이라도」): 줄 순서 = 마지막으로 스캔 · 담은 순(같은 SKU 가 이미 있어 수량이 늘어도 그 줄이 맨 위로) · 기억은 이 브라우저(localStorage ims_pos_touch_<SO id> · 업무 값 아님 · 다른 계산대에서 열면 옛 순서 = 줄 번호 역순) · 수량 칸 · ± 로 바꿀 때는 움직이지 않는다(입력 중에 줄이 튀지 않게) ← 2026-10-26 · pos v1.14: 대화 Claude — 판정 773(Caleb 「parked draft를 지울 수 있는 방법은 없나?」 → 「B」): 초안을 POS 에서 지운다 — 열린 판매가 초안이면 머리에 Delete draft · 목록의 초안 줄마다 ✕(열지 않고) · 확인 한 번 · 창구 so_delete(Sales Orders 의 Delete draft 와 같은 창구 · 권한은 DB) · 확정된 줄에는 없다 ← 2026-10-26 · pos v1.13: 대화 Claude — ovd-2(판정 768 ~ 771 · asung-wms ovd-1 57156b2): 판매를 시작하며 손님을 고르면 청구처에 기한 지난 인보이스가 있을 때 창(공용 ims-overdue.js · so_customer_overdue · OK 로만 닫힘 · 막지 않음 · 받아 둔 돈 한 줄) — 손님 막대의 Overdue 칩은 그대로 ← 2026-10-23 · pos v1.12: 대화 Claude — bgr-1c(c60eb9e) · 1d(3d0d7fe) · 판정 633 · 634 ② · 635 · 644 · 646 · 647 · 648: 초안 줄의 「B」 단추 = 그 줄을 B급으로(so_line_bgrade_set · 칸이 여럿이면 고르는 창 · 값 없는 칸은 고를 수 없음 · 수량이 2 이상이면 몇 개가 B급인지 물어 나머지는 정상 줄로 남긴다 — so_line_update + so_line_add p_force_new) · B급 줄은 「B-grade · 칸 · Final sale」 표시 · ✎ 없음(값은 B급 칸이 정한다) · 「✕B」 = 정상으로 되돌리기(so_line_bgrade_clear) · 장부보다 많으면 확인(over_bgrade_stock · so_lines_available 의 B급 가용) · surcharge 는 DB 가 비운다 ← pos v1.11:   // 대화 Claude — 판정 535 → 546(판정 225 「표시만」 을 뒤집는다 · ln-1 asung-wms 0c5886e): 초안 줄의 단가 옆 ✎ — 가격 또는 할인 % 를 POS 직원이 넣는다(so_line_update unit_price | discount_pct · 둘 중 하나) · 손으로 정한 줄은 「Back to the usual price」(discount_pct 빈 값 = 다시 견적) · 줄의 「price set by hand」 · 「Discount by hand」 옆에 누가 · 언제(so_detail price_set_by_name · price_set_at) · 가격 0 은 받지 않는다(무상은 사유가 필요 — SO 화면) ← pos v1.10: 대화 Claude — fb-0 11번 · 10번(판정 547 · 536): ① 수량 칸에 숫자를 직접 — 1 이상 정수만 · 늘릴 때 이 가게 창고의 가용(so_lines_available)보다 많으면 확인 한 번(+ 단추도 같다) ② 손님 막대에 쓸 수 있는 크레딧(so_detail.customer_balance.available — 받아 둔 돈 + 크레딧 − 예약) · 열린 인보이스 · 연체(so_invoice_ar_summary · 청구처 · 그 통화 · 있으면 빨간 칩) — 보이기만(Finish 를 막지 않는다 · 판정 5) ← pos v1.9: 대화 Claude — doc 인쇄(ims-doc v2): 끝낸 판매에 Print invoice(final_invoice · 번호로 찾음) ← pos v1.8: 대화 Claude — Caleb 「쿠폰이 발행된 사람에게만 쿠폰 칸」 · 「B」(코드까지 보이고 Use 로 한 번에): 초안을 열 때 그 손님의 쓸 수 있는 쿠폰(so_coupon 읽기 — 안 쓰임 · 무효 아님 · 기한 ≥ 판매일 · 딜이 켜진 쿠폰 딜)을 읽어 있을 때만 쿠폰 칸 · 코드 · 딜 · 기한 · Use · 붙은 쿠폰이 있으면 늘 보임 · 경고 칩에서 no_lines 를 뺐다(「Scan the first item.」 과 겹치고 코드 그대로 보였다) ← pos v1.7 2026-10-07 · 대화 Claude — 할인 표시(미룬 120 · 판정 283 · 298 · 329): 초안 오른쪽에 쿠폰 칸(so_coupon_apply · so_coupon_remove — so.html v5a 와 같은 창구 · 붙은 쿠폰의 applied / not used + 까닭 · ✕) · 확정 뒤 Order discount 줄에 「coupon 코드」 · 줄 할인 출처에 「Set discount」 · 경고 글 둘 · 확정 때 쿠폰이 떼어졌으면 알림 ← pos v1.6 2026-10-06 · 대화 Claude — dsc-1(판정 281 · 293): 안 파는 세트 바코드를 찍으면 창구가 낱개 × pack_factor 로 넣는다 → 「SET is not sold as a set — added BASE × n instead」 한 줄 · 오른쪽 위 사진은 그 낱개 · 거부(판매 안 함)는 창구 글 그대로 alert ← pos v1.5 대화 Claude — asm-3e(판정 244 · asm 묶음 2 · 3): 콤보 줄 아래 구성품 줄을 작게 묶어 그린다(구성품은 −/+ · 지우기 없음 — 콤보 줄만 바꾼다 · 스캔한 콤보는 so_line_add 가 구성품까지 넣는다) ← pos v1.4 // 대화 Claude — surcharge-3(묶음 8): 줄 아래 작은 글씨로 surcharge · 오른쪽 금액에 Surcharge 줄(표시만 · 값은 so_detail) ← v1.3 대화 Claude — 줄 · 찾기 목록의 작은 사진이 안 그려지던 것(칸은 채워짐 · Caleb 콘솔 확인) → 사진 크기를 픽셀로 · 줄 사진은 바로 읽기 ← v1.2 판정 225: 할인 표시(딜 = SALE · 원래 가격 줄 긋기 · 손님 할인 · 손으로 · 무상) · 오른쪽 금액에 Order discount · Charges 줄 ← v1.1 오른쪽 위 큰 사진(Caleb 2026-09-25 「오른쪽 위에 사진이 크게 들어가게 하면 좋을 것 같아」) · 줄 · 찾기 목록 사진(판정 208 · 213 모양) ← pos v1
 console.log("pos.html build:", POS_BUILD);
 /* 사진(판정 194 · 208 · 213) — 공통 imsThumb(thumb-1) · 공통 js 가 옛 판으로 캐시돼 있으면 칸 없이 그린다
    ⭐ 오른쪽 위 큰 사진 = 마지막으로 담은 상품(줄의 상품 칸을 누르면 그 상품) · 누르면 크게 보기 */
@@ -306,34 +310,78 @@ async function startSale(customerId){
 }
 
 /* ── 스캔 — 바코드 정확히 → SKU 정확히 → 없으면 이름으로 찾기 ── */
-async function onScan(){
+/* pos q v1(deferred 517) — 스캔은 한 줄로 서서 하나씩 저장한다. 전에는 앞 스캔이 저장되기 전에 다음 스캔이 같은 옛 수량을 읽어 하나가 사라질 수 있었다.
+   ⭐ 스캔 칸은 늘 열려 있다(기다리지 않고 계속 찍는다) · 저장이 남은 동안 나머지 단추(Confirm · 수량 · 다른 판매 …)는 잠긴다(inert) — 덜 담긴 채 확정되지 않게
+   ⭐ 화면 다시 읽기는 밀린 스캔을 다 넣은 뒤 한 번 · 안 담긴 것은 끝에 한꺼번에 알린다(조용히 버리지 않는다)
+   ⚠️ 줄을 바꾸는 단추는 posJob 으로 부른다(함수끼리는 그냥 부른다 — 안에서 또 posJob 을 부르고 기다리면 서로 기다려 멈춘다) */
+let posChain = Promise.resolve(), posPend = 0;
+const scanQ = []; let scanOn = false;
+function posBusy(){
+  const on = posPend > 0;
+  ["store", "delDraft", "cxSale", "newSale", "custBar", "findBtn", "fsBtn", "warnBox", "lines", "parked", "side"].forEach(id => { const el = document.getElementById(id); if(el) el.inert = on; });
+  const b = document.getElementById("scanBusy"); if(b) b.textContent = !on ? "" : scanQ.length ? `Adding… ${scanQ.length} waiting` : scanOn ? "Adding…" : "Saving…";
+}
+function posJob(fn){
+  posPend++; posBusy();
+  posChain = posChain.then(fn).catch(e => { console.error(e); alert("Something went wrong — check the items on this sale. (" + ((e && e.message) || e) + ")"); })
+    .then(() => { posPend--; posBusy(); });
+  return posChain;
+}
+window.addEventListener("beforeunload", e => { if(posPend > 0){ e.preventDefault(); e.returnValue = ""; } });   // 저장이 남았는데 화면을 떠나면 묻는다
+function pushScan(it){
+  scanQ.push(it);
+  if(scanOn){ posBusy(); return; }
+  scanOn = true; posJob(drainScans);
+}
+function onScan(){
   const inp = document.getElementById("scanIn");
   const code = inp.value.trim();
   if(!code || !curId) return;
   inp.value = "";
-  let pid = null;
-  const bc = await sb.from("product_barcode").select("product:product_id!inner(id,is_active)").eq("is_active", true).eq("barcode", code).limit(2);
-  const hits = (bc.data || []).map(x => x.product).filter(p => p && p.is_active);
-  if(hits.length === 1) pid = hits[0].id;
-  if(!pid){
-    const sk = await sb.from("product").select("id").eq("is_active", true).ilike("sku", code).limit(2);
-    if((sk.data || []).length === 1) pid = sk.data[0].id;
-  }
-  if(!pid){ openFind(code); return; }
-  await addOne(pid);
+  pushScan({ sid: curId, code });
 }
-async function addOne(pid){
-  lastPid = pid;   // 오른쪽 위 사진 — 방금 담은 상품
-  const { data, error } = await sb.rpc("so_line_add", { p_so_id: curId, p_product_id: pid, p_qty: 1 });
-  if(error){ alert(error.message); focusScan(); return; }
-  if(data && data.action === "ask"){ alert("This SKU is already on the sale at another price — change that line's quantity instead."); }
-  if(data && data.line && data.line.id) touchLine(curId, data.line.id);   // pos v1.15 — 방금 스캔 · 담은 줄이 맨 위(합쳐진 줄도)
-  const cv = data && data.converted;   // dsc-1 판정 281 · 293 — 안 파는 세트는 낱개 × pack_factor 로 들어온다
-  if(cv){ lastPid = null; heroSku = cv.base_sku; }   // 사진은 들어간 낱개 줄
-  await openSale(curId);
-  if(cv){ const wb = document.getElementById("warnBox");
-    if(wb) wb.insertAdjacentHTML("afterbegin", `<div class="sowarn"><span class="chip">${esc(convText(cv))}</span></div>`); }
-  await comboHint((data && data.line && data.line.product_id) || pid);   // pos v1.17 판정 886 — 세트를 스캔했으면 들어간 낱개로 찾는다
+function addOne(pid){ if(pid && curId) pushScan({ sid: curId, pid, code: "The picked item" }); }
+async function findCode(code){
+  const bc = await sb.from("product_barcode").select("product:product_id!inner(id,is_active)").eq("is_active", true).eq("barcode", code).limit(2);
+  if(bc.error) return { err: bc.error.message };
+  const hits = (bc.data || []).map(x => x.product).filter(p => p && p.is_active);
+  if(hits.length === 1) return { pid: hits[0].id };
+  const sk = await sb.from("product").select("id").eq("is_active", true).ilike("sku", code).limit(2);
+  if(sk.error) return { err: sk.error.message };
+  return { pid: (sk.data || []).length === 1 ? sk.data[0].id : null };
+}
+async function drainScans(){
+  const bad = [], miss = [], conv = []; let hint = null;
+  try{
+    while(scanQ.length){
+      while(scanQ.length){
+        const it = scanQ.shift(); posBusy();
+        if(curId !== it.sid){ bad.push(`${it.code}: that sale is no longer open`); continue; }
+        let pid = it.pid;
+        if(!pid){
+          const f = await findCode(it.code);
+          if(f.err){ bad.push(`${it.code}: ${f.err}`); continue; }
+          if(!f.pid){ miss.push(it.code); continue; }
+          pid = f.pid;
+        }
+        const { data, error } = await sb.rpc("so_line_add", { p_so_id: it.sid, p_product_id: pid, p_qty: 1 });
+        if(error){ bad.push(`${it.code}: ${error.message}`); continue; }
+        if(data && data.action === "ask"){ bad.push(`${it.code}: already on the sale at another price — change that line's quantity instead`); continue; }
+        lastPid = pid;   // 오른쪽 위 사진 — 방금 담은 상품
+        if(data && data.line && data.line.id) touchLine(it.sid, data.line.id);   // pos v1.15 — 방금 스캔 · 담은 줄이 맨 위(합쳐진 줄도)
+        const cv = data && data.converted;   // dsc-1 판정 281 · 293 — 안 파는 세트는 낱개 × pack_factor 로 들어온다
+        if(cv){ lastPid = null; heroSku = cv.base_sku; conv.push(cv); }   // 사진은 들어간 낱개 줄
+        hint = (data && data.line && data.line.product_id) || pid;
+      }
+      if(curId) await openSale(curId);   // 밀린 스캔을 다 넣고 한 번 · 그리는 사이 또 찍히면 바깥 고리가 다시 돈다
+    }
+  } finally { scanOn = false; }
+  if(conv.length){ const wb = document.getElementById("warnBox");
+    if(wb) wb.insertAdjacentHTML("afterbegin", `<div class="sowarn">${conv.map(cv => `<span class="chip">${esc(convText(cv))}</span>`).join("")}</div>`); }
+  if(hint) comboHint(hint);   // pos v1.17 판정 886 — 세트를 스캔했으면 들어간 낱개로 찾는다(기다리지 않는다)
+  if(miss.length > 1) miss.forEach(c => bad.push(`${c}: no product with this code`));
+  if(bad.length) alert("NOT added to the sale:\n" + bad.join("\n"));
+  if(miss.length === 1) openFind(miss[0]);
 }
 /* pos v1.17 · 판정 886 — 담은 낱개가 켜진 · 파는 콤보의 구성품이면 안내(제안만 · 저절로 안 바꾼다)
    Use combo = 콤보 1 개를 더하고(so_line_add) · 이미 담긴 그 구성품 보통 줄을 콤보에 든 수만큼 줄인다(나중에 담은 줄부터 · 콤보 구성품 줄 · 무상 · B급 줄은 안 건드린다)
@@ -357,7 +405,7 @@ async function comboHint(basePid){
   if(!rows.length) return;
   const wb = document.getElementById("warnBox"); if(!wb) return;
   wb.insertAdjacentHTML("afterbegin", `<div class="sowarn" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${rows.join("")}</div>`);
-  wb.querySelectorAll("[data-usecombo]").forEach(b => { b.onclick = () => useCombo(b.dataset.usecombo); });
+  wb.querySelectorAll("[data-usecombo]").forEach(b => { b.onclick = () => posJob(() => useCombo(b.dataset.usecombo)); });
 }
 async function useCombo(comboId){
   const sid = curId, parts = comboDefs[comboId]; if(!sid || !parts) return;
@@ -404,7 +452,7 @@ function openFind(prefill){
       .or(`sku.ilike.%${tt}%,name.ilike.%${tt}%`).order("sku").limit(40);
     if(error){ box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
     box.innerHTML = data.length ? data.map(p => `<div class="prow" data-pid="${p.id}"><div class="lnth">${thumbOf(p.sku)}<div><span class="mono">${esc(p.sku)}</span><div class="dim" style="font-size:11.5px">${esc(p.name || "")}</div></div></div></div>`).join("") : '<div class="msg">No active product matches.</div>';
-    box.querySelectorAll("[data-pid]").forEach(el => { el.onclick = async () => { modalClose(); await addOne(el.dataset.pid); }; });
+    box.querySelectorAll("[data-pid]").forEach(el => { el.onclick = async () => { modalClose(); addOne(el.dataset.pid); }; });
     thumbFill(box);   // 판정 213 모양 — 사진 클릭은 크게 보기만(담기로 안 번진다)
     eagerThumbs("fdList");
   };
@@ -551,8 +599,8 @@ function openBgChoose(d, undo){
     </div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" id="bgCancel">Cancel</button></div>`);
   wireModalClose();
-  document.getElementById("bgCancel").onclick = async () => { modalClose(); if(undo) await undoBgSplit(undo); await openSale(curId); };   // pos v1.16a — 고르지 않으면 나눈 줄을 합친다
-  document.querySelectorAll("[data-bgbin]").forEach(el => { el.onclick = () => setBgrade(d.line_id, el.dataset.bgbin, undo); });
+  document.getElementById("bgCancel").onclick = () => { modalClose(); posJob(async () => { if(undo) await undoBgSplit(undo); await openSale(curId); }); };   // pos v1.16a — 고르지 않으면 나눈 줄을 합친다
+  document.querySelectorAll("[data-bgbin]").forEach(el => { el.onclick = () => posJob(() => setBgrade(d.line_id, el.dataset.bgbin, undo)); });
 }
 async function clearBgrade(lineId){
   const { error } = await sb.rpc("so_line_bgrade_clear", { p_line_id: lineId });
@@ -873,7 +921,7 @@ async function openSale(id){
   const needTax = w.some(x => /tax_region_unknown|tax_rule_missing/.test(x));
   document.getElementById("warnBox").innerHTML = (w.length ? `<div class="sowarn">${w.map(x => `<span class="chip warn">⚠ ${esc(warnText(x))}</span>`).join("")}</div>` : "")
     + (needTax && draft ? `<div class="posbar"><span>Tax rule</span><select id="taxSel"><option value="">— pick —</option>${TAXES.map(x => `<option value="${esc(x.name)}">${esc(x.name)} · ${esc(Number(x.rate_pct))}%</option>`).join("")}</select></div>` : "");
-  const ts = document.getElementById("taxSel"); if(ts) ts.onchange = () => setTax(ts.value);
+  const ts = document.getElementById("taxSel"); if(ts) ts.onchange = () => posJob(() => setTax(ts.value));
 
   const ls = data.lines || [];
   document.getElementById("lines").innerHTML = ls.length ? `<table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Total</th>${draft ? "<th></th>" : ""}</tr></thead>
@@ -889,9 +937,9 @@ async function openSale(id){
     </tr>`).join("")}</tbody></table>` : (fsLines(data).length ? "" : `<div class="msg">${draft ? "Scan the first item." : "No items."}</div>`);
   document.getElementById("lines").insertAdjacentHTML("beforeend", fsTableHtml(data, draft));   // pos fs v1
   document.querySelectorAll("[data-fsed]").forEach(b => { b.onclick = () => openFinalSale(fsLines(cur).find(c => c.id === b.dataset.fsed)); });
-  document.querySelectorAll("[data-fsrm]").forEach(b => { b.onclick = () => removeFinalSale(b.dataset.fsrm); });
-  document.querySelectorAll("[data-inc]").forEach(b => { b.onclick = () => setQty(b.dataset.inc, Number(b.dataset.q) + 1, Number(b.dataset.q)); });
-  document.querySelectorAll("[data-dec]").forEach(b => { b.onclick = () => setQty(b.dataset.dec, Number(b.dataset.q) - 1, Number(b.dataset.q)); });
+  document.querySelectorAll("[data-fsrm]").forEach(b => { b.onclick = () => posJob(() => removeFinalSale(b.dataset.fsrm)); });
+  document.querySelectorAll("[data-inc]").forEach(b => { b.onclick = () => posJob(() => setQty(b.dataset.inc, Number(b.dataset.q) + 1, Number(b.dataset.q))); });
+  document.querySelectorAll("[data-dec]").forEach(b => { b.onclick = () => posJob(() => setQty(b.dataset.dec, Number(b.dataset.q) - 1, Number(b.dataset.q))); });
   /* pos v1.10 — 판정 547: 숫자 칸 · Enter 또는 칸을 떠나면 저장 · 1 이상 정수만(DB 는 소수도 받는다 — 화면이 막는다) · 0 으로 빼지 않는다(✕ 가 뺀다) */
   document.querySelectorAll("[data-qin]").forEach(i => {
     i.onkeydown = (e) => { if(e.key === "Enter"){ e.preventDefault(); i.blur(); } };
@@ -899,13 +947,13 @@ async function openSale(id){
       const v = i.value.trim(), old = Number(i.dataset.q);
       if(!/^\d+$/.test(v) || Number(v) < 1){ alert("Type a whole number, 1 or more. To take the item off, press ✕."); i.value = i.dataset.q; return; }
       if(Number(v) === old) return;
-      setQty(i.dataset.qin, Number(v), old);
+      posJob(() => setQty(i.dataset.qin, Number(v), old));
     };
   });
-  document.querySelectorAll("[data-rm]").forEach(b => { b.onclick = () => removeLine(b.dataset.rm); });
+  document.querySelectorAll("[data-rm]").forEach(b => { b.onclick = () => posJob(() => removeLine(b.dataset.rm)); });
   document.querySelectorAll("[data-px]").forEach(b => { b.onclick = () => openLinePrice((cur.lines || []).find(l => l.id === b.dataset.px)); });   // pos v1.11
-  document.querySelectorAll("[data-bg]").forEach(b => { b.onclick = () => askBgrade((cur.lines || []).find(l => l.id === b.dataset.bg)); });   // pos v1.12
-  document.querySelectorAll("[data-bgx]").forEach(b => { b.onclick = () => clearBgrade(b.dataset.bgx); });   // pos v1.12
+  document.querySelectorAll("[data-bg]").forEach(b => { b.onclick = () => posJob(() => askBgrade((cur.lines || []).find(l => l.id === b.dataset.bg))); });   // pos v1.12
+  document.querySelectorAll("[data-bgx]").forEach(b => { b.onclick = () => posJob(() => clearBgrade(b.dataset.bgx)); });   // pos v1.12
   /* 사진 — 줄 칸 채우기 · 오른쪽 위 = 방금 담은 상품 → 없으면 지금 보이던 것 → 없으면 맨 위(가장 나중) 줄 */
   thumbFill(document.getElementById("lines"));
   eagerThumbs("lines");
@@ -959,16 +1007,16 @@ async function openSale(id){
       </div>`;
   }
   document.getElementById("sideActs").innerHTML = acts;
-  const bc = document.getElementById("aConfirm"); if(bc) bc.onclick = confirmSale;
-  { const ca = document.getElementById("cpApply"); if(ca) ca.onclick = applyCoupon;                                  // pos v1.7
-    const cr = document.getElementById("cpRemove"); if(cr) cr.onclick = removeCoupon;
-    const cc = document.getElementById("cpCode"); if(cc) cc.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); applyCoupon(); } };
-    document.querySelectorAll("[data-cpuse]").forEach(b => { b.onclick = () => applyCoupon(b.dataset.cpuse); }); }   // pos v1.8
+  const bc = document.getElementById("aConfirm"); if(bc) bc.onclick = () => posJob(confirmSale);
+  { const ca = document.getElementById("cpApply"); if(ca) ca.onclick = () => posJob(() => applyCoupon());                                  // pos v1.7
+    const cr = document.getElementById("cpRemove"); if(cr) cr.onclick = () => posJob(removeCoupon);
+    const cc = document.getElementById("cpCode"); if(cc) cc.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); posJob(() => applyCoupon()); } };
+    document.querySelectorAll("[data-cpuse]").forEach(b => { b.onclick = () => posJob(() => applyCoupon(b.dataset.cpuse)); }); }   // pos v1.8
   document.querySelectorAll("[data-pay]").forEach(b => { b.onclick = () => openPay(b.dataset.pay); });
   document.querySelectorAll("[data-paycx]").forEach(b => { b.onclick = () => cancelPay(b.dataset.paycx, b.dataset.paylbl); });   // pos v1.16
   const bf = document.getElementById("aFinish"); if(bf) bf.onclick = finishSale;
   const bp = document.getElementById("aPark"); if(bp) bp.onclick = parkSale;
-  const br = document.getElementById("aReopen"); if(br) br.onclick = reopenSale;
+  const br = document.getElementById("aReopen"); if(br) br.onclick = () => posJob(reopenSale);
   focusScan();
 }
 
