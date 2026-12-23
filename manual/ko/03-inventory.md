@@ -307,7 +307,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 
 <a id="stock-adjustments"></a>
 ## 재고 조정
-<!-- screen: stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
+<!-- screen: stock-adjustments.html · BUILD 2026-12-23 · adj v1b · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -426,7 +426,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-statuses"></a>
 ## 상태의 뜻
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-12-23 · adj v1b · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
 <!-- who: all -->
 
 **트랜스퍼**(오피스 화면)

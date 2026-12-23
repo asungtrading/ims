@@ -307,7 +307,7 @@ Each store has a row on the product's Shopify card.
 
 <a id="stock-adjustments"></a>
 ## Stock adjustments
-<!-- screen: stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
+<!-- screen: stock-adjustments.html · BUILD 2026-12-23 · adj v1b · dk1 ; 2026-11-11 · adj nb v1a (cost cell, unit cost hint, UNASSIGNED) -->
 <!-- who: manager -->
 
 **What it is**
@@ -426,7 +426,7 @@ A combo goes on a transfer the same way as on a sales order: one combo line, wit
 
 <a id="stock-statuses"></a>
 ## What each status means
-<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
+<!-- screen: transfers.html · BUILD 2026-12-16 · tf am v1a · dk1 ; stock-adjustments.html · BUILD 2026-12-23 · adj v1b · dk1 ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
 <!-- who: all -->
 
 **Transfers** (office screen)
