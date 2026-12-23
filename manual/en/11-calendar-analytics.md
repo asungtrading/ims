@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v14e -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v14f -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -466,6 +466,7 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 | **Not ordering** | **Visited but did not order**, **Possible price watchers**, **Customers who stopped visiting** and **Customers who never visited** |
 
 **Good to know**
+- **Overview** over a long period (**This fiscal year**, **Last 12 months**, **This year**, **All history**) opens with figures counted early this morning, through yesterday: "Through … · counted …". Press **Show** to count through today.
 - "An order on any channel counts (order date, invoiced or not)." for **Not ordering**.
 - **Possible price watchers** are wholesale-approved accounts that view many products on many different days without ordering. Rows marked "Browsing pattern looks automated" or "Browsing pattern may be automated" may be a program, not a person.
 - An email shows only for accounts that signed in. Aone web sales themselves are on the **Channels** tab.

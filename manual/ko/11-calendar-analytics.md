@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v14e -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v14f -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -468,6 +468,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | **Not ordering** | **Visited but did not order**(왔지만 주문 안 함) · **Possible price watchers**(가격 보러 오는 듯한 계정) · **Customers who stopped visiting**(오지 않게 된 손님) · **Customers who never visited**(한 번도 안 온 손님) |
 
 **알아 둘 것**
+- **Overview** 의 긴 기간(**This fiscal year** · **Last 12 months** · **This year** · **All history**)은 오늘 새벽에 세어 둔 숫자(어제까지)로 먼저 열립니다: "Through … · counted …". **Show** 를 누르면 오늘까지 다시 셉니다.
 - **Not ordering** 에서는 "An order on any channel counts (order date, invoiced or not)."(어느 채널이든 주문 날짜로 · 인보이스 여부 무관).
 - **Possible price watchers** 는 도매 승인 계정 가운데 주문 없이 여러 날에 걸쳐 제품을 많이 본 계정입니다. "Browsing pattern looks automated" · "Browsing pattern may be automated" 표시는 사람이 아니라 프로그램일 수 있다는 뜻입니다.
 - 이메일은 로그인한 계정만 보입니다. Aone web 매출 자체는 **Channels** 탭에 있습니다.
