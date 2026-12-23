@@ -308,7 +308,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 쿠폰은 **Discount Rules** 화면에서 만듭니다 — [쿠폰](07-settings.md#set-coupons)을 보세요.
 <a id="sales-confirm"></a>
 ## 오더 확정
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-23 · so sup v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -345,7 +345,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - SO-99001 은 18 을 가지고 창고로 갈 수 있습니다. SO-99001a 는 12 를 가지고 **Backorders** 화면에서 기다립니다.
 
 **알아 둘 것**
-- **이어받기.** 새 오더를 확정하면, 같은 고객 · 같은 제품의 예전 열린 백오더를 오래된 것부터 닫습니다. 창의 "Backorders taken over from earlier orders" 아래에 보입니다. 그 수요는 이제 새 오더가 가집니다.
+- **이어받기.** 새 오더를 확정하면, 같은 고객 · 같은 제품의 예전 열린 백오더를 오래된 것부터 닫습니다. 창의 "Backorders taken over from earlier orders" 아래에 보입니다. 그 수요는 이제 새 오더가 가집니다. 예전 오더에는 그 라인이 흐리게 남고 "Taken over by" 와 새 오더 번호가 보입니다. 그 라인은 거기서 다시 나가지 않습니다. 고객이 더 원하면 새 라인을 추가하세요.
 - 가격이 **없는** 라인이 있으면 확정이 막힙니다. 먼저 가격을 넣습니다.
 - 매니저가 아닌 직원에게는 **Confirm…** 이 보이지 않습니다. 매니저에게 확정을 부탁합니다.
 - **Counter 오더** — 매니저 이상: counter 초안에서 **Confirm** 을 누릅니다. "Every line is reserved as it is — counter orders never split or backorder."(모든 라인을 그대로 확보 · counter 오더는 나뉘지도 백오더가 되지도 않는다)
@@ -384,7 +384,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-undo"></a>
 ## 오더 되돌리기
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-23 · so sup v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -406,7 +406,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 다른 창고 오더면: "Order SO-99001 is in (its location) — you can unconfirm only orders of your locations (ask a supervisor) — nothing was saved"
 1. IMS 안에 있는 확정 오더에서 **More ▾** › **Unconfirm** 을 누릅니다.
 2. "Unconfirm SO-99001? Reserved stock is released and split-off backorder/preorder orders come back into this one (manager — orders of your locations)." 에 OK 를 누릅니다.
-3. 오더가 다시 초안이 됩니다. 그 확정 때 나뉜 백오더 · 프리오더 오더(예: SO-99001a)가 이 오더 안으로 돌아옵니다. 이 오더가 예전 오더에서 이어받았던 백오더 라인은 다시 열리고, IMS 가 몇 라인인지 알려 줍니다.
+3. 오더가 다시 초안이 됩니다. 그 확정 때 나뉜 백오더 · 프리오더 오더(예: SO-99001a)가 이 오더 안으로 돌아옵니다. 이 오더가 예전 오더에서 이어받았던 백오더 라인은 다시 열리고, IMS 가 몇 라인인지 알려 줍니다. 다른 오더가 이어받은 라인은 초안에서도 잠겨 있어 고치거나 지울 수 없습니다.
 - 이 오더가 쓴 쿠폰은 다시 쓸 수 있습니다.
 - 확정된 서비스 오더도 같은 방법으로 초안으로 돌아갑니다.
 
@@ -475,7 +475,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-12-19 · bo fact v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-23 · bo sup v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -534,6 +534,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 만료는 나뉜 날이 아니라 **원래** 주문일부터 셉니다.
 - 무상 라인(예: replacement)의 백오더는 만료되지도, 이어받히지도 않습니다. 진행하거나 취소해야만 끝납니다.
 - 프리오더도 만료되지 않고 이어받히지 않습니다. 진행하거나 취소할 때까지 기다립니다.
+- "Taken over by" 로 표시된 라인은 다시 확보되지 않습니다. 그 오더의 나머지를 진행하면 그 라인은 따로 떨어진 오더(예: SO-99001a)로 옮겨지고 나가지 않습니다. Proceed 창이 단추를 누르기 전에 알려 줍니다.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals 탭: Ready to ship now 와 한 입고 아래 기다리는 고객들 -->
 

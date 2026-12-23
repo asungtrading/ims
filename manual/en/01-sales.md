@@ -308,7 +308,7 @@ A coupon is a code that gives an order discount. Each coupon belongs to one cust
 - Coupons are made on the **Discount Rules** screen — see [Coupons](07-settings.md#set-coupons).
 <a id="sales-confirm"></a>
 ## Confirm an order
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-23 · so sup v1 · dk2 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -345,7 +345,7 @@ SO-99001 for Customer A asks for 30 of product X. The warehouse has 18 free.
 - SO-99001 keeps the 18 and can go to the warehouse. SO-99001a holds the 12 and waits on the **Backorders** screen.
 
 **Good to know**
-- **Taken over backorders.** When you confirm a new order, IMS closes older open backorders of the same customer for the same product, oldest first. The window lists them under "Backorders taken over from earlier orders". The new order now carries that demand.
+- **Taken over backorders.** When you confirm a new order, IMS closes older open backorders of the same customer for the same product, oldest first. The window lists them under "Backorders taken over from earlier orders". The new order now carries that demand. On the older order the line stays, grey, marked "Taken over by" with the new order's number. It will not ship from there. If the customer wants more, add a new line.
 - A line with **no price** blocks confirming. Give it a price first.
 - Staff without the manager role do not see **Confirm…**. Ask your manager to confirm.
 - **Counter orders** — Managers and above: press **Confirm** on a counter draft. "Every line is reserved as it is — counter orders never split or backorder."
@@ -384,7 +384,7 @@ A hold releases the order's reserved stock for other orders and keeps the order 
 
 <a id="sales-undo"></a>
 ## Take an order back
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-23 · so sup v1 · dk2 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -406,7 +406,7 @@ The buttons on this page are in **More ▾**, under the line (see [Lists and det
 - Another location's order: "Order SO-99001 is in (its location) — you can unconfirm only orders of your locations (ask a supervisor) — nothing was saved".
 1. On a confirmed order still in IMS, press **More ▾** › **Unconfirm**.
 2. IMS asks: "Unconfirm SO-99001? Reserved stock is released and split-off backorder/preorder orders come back into this one (manager — orders of your locations)." Press OK.
-3. The order is a draft again. Its backorder and pre-order orders from that confirmation (for example SO-99001a) are back inside it. Backorder lines it had taken over from older orders are reopened, and IMS says how many.
+3. The order is a draft again. Its backorder and pre-order orders from that confirmation (for example SO-99001a) are back inside it. Backorder lines it had taken over from older orders are reopened, and IMS says how many. A line that another order took over stays locked in the draft: you cannot change or remove it.
 - A coupon used by the order can be used again.
 - A confirmed service order goes back to draft the same way.
 
@@ -475,7 +475,7 @@ What a merge does:
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-12-19 · bo fact v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-23 · bo sup v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -534,6 +534,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 - Expiry counts from the **original** order date, not from the day it split.
 - A backorder of a free line (for example a replacement) never expires and is never taken over. It ends only when it is proceeded or cancelled.
 - A pre-order never expires and is never taken over either. It waits until it is proceeded or cancelled.
+- A line marked "Taken over by" is never reserved again. When you proceed the rest of that order, the line moves to a separate order (for example SO-99001a) and does not ship. The Proceed window says so before you press the button.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals tab: Ready to ship now and the waiting customers under one arrival -->
 
