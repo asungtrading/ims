@@ -461,7 +461,7 @@ PO 는 "A marker only — it does not move money."(표시일 뿐 · 돈을 옮�
 
 <a id="purch-exchange-rate"></a>
 ## 공급처 인보이스의 환율
-<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
+<!-- screen: invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -475,7 +475,10 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 **알아 둘 것**
 - 나중에 문서 날짜를 고쳐도(**Edit invoice details…**) 환율 · 원가는 바뀌지 않습니다.
-- Confirm 은 인보이스에 이미 적힌 환율을 바꾸지 않고, 원가는 인보이스 환율을 따릅니다 — 인보이스를 만든 뒤 PO 환율을 바꿔도 그 인보이스는 바뀌지 않습니다.
+- 인보이스를 만든 뒤 PO 환율을 바꿔도 그 인보이스는 저절로 바뀌지 않습니다. 둘이 다르면 **Confirm** 을 누를 때 "Exchange rates differ"(환율이 다름) 창이 두 환율과 각각의 CAD 합계를 보여 줍니다. **Use the PO rate**(PO 환율 쓰기) · **Keep**(인보이스 환율 그대로) · **Cancel** 중에 고릅니다. 원가는 고른 환율을 따릅니다.
+- 초안에서는 환율을 직접 적을 수도 있습니다. **Currency** 옆 칸에 1 USD 당 CAD 로 적습니다. 비워 두면 Confirm 이 PO 환율을 가져옵니다. 확정하면 칸이 닫힙니다 — 먼저 **Reopen** 해야 하고, 창고가 받은 뒤에는 Reopen 이 거부됩니다.
+- 인보이스 하나가 환율이 서로 다른 PO 여럿을 청구하면 **Use the PO rate** 단추가 없습니다. 인보이스 환율을 그대로 두거나, 취소하고 맞는 환율을 적습니다.
+- 크레딧 노트에는 묻지 않습니다 — 가리키는 인보이스를 따릅니다. 초안 크레딧 노트에도 같은 칸에 환율을 적을 수 있습니다.
 - QuickBooks 로 이미 간 Bill 의 환율은 IMS 가 다시 보내지 않습니다.
 - 기준 환율을 무엇으로 할지, 선급한 오더의 원가 환율은 회계사에게 확인할 거리입니다.
 

@@ -461,7 +461,7 @@ The PO is "A marker only — it does not move money." Leave it empty when the PO
 
 <a id="purch-exchange-rate"></a>
 ## Exchange rates on supplier invoices
-<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
+<!-- screen: invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; payments.html · BUILD 2026-11-09 · pay rate v1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -475,7 +475,10 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 **Good to know**
 - Changing the document date later (**Edit invoice details…**) does not change the rate or the cost.
-- Confirm never changes a rate that is already on the invoice, and the cost follows the invoice rate — so changing the PO's rate after the invoice was created does not change that invoice.
+- Changing the PO's rate after the invoice was created does not change that invoice by itself. If the two differ, **Confirm** opens "Exchange rates differ" with both rates and what each makes the total in CAD. Choose **Use the PO rate**, **Keep** the invoice's rate, or **Cancel**. The cost follows the rate you choose.
+- On a draft you can also type the rate yourself: the box next to **Currency**, CAD per 1 USD. Empty means Confirm takes the PO's rate. After the invoice is confirmed the box is closed — **Reopen** first, which is refused once the warehouse has received.
+- When one invoice bills several POs with different rates, there is no **Use the PO rate** button. Keep the invoice's rate, or cancel and type the right one.
+- A credit note is not asked — it follows the invoice it answers. On a draft credit note you can type the rate the same way.
 - Once a bill has gone to QuickBooks, IMS does not send its rate again.
 - Which rate to use as the standard rate, and the cost rate for an order paid in advance, are questions for the accountant.
 
