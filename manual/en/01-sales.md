@@ -308,7 +308,7 @@ A coupon is a code that gives an order discount. Each coupon belongs to one cust
 - Coupons are made on the **Discount Rules** screen — see [Coupons](07-settings.md#set-coupons).
 <a id="sales-confirm"></a>
 ## Confirm an order
-<!-- screen: so.html · BUILD 2026-12-24 · so sup v2 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-24 · so sup v3 · dk2 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -345,7 +345,7 @@ SO-99001 for Customer A asks for 30 of product X. The warehouse has 18 free.
 - SO-99001 keeps the 18 and can go to the warehouse. SO-99001a holds the 12 and waits on the **Backorders** screen.
 
 **Good to know**
-- **Taken over backorders.** When you confirm a new order, IMS closes older open backorders of the same customer for the same product, oldest first. The window lists them under "Backorders taken over from earlier orders". The new order now carries that demand. On the older order the line stays, grey, marked "Taken over by" with the new order's number. It will not ship from there. IMS leaves it out of the older order's totals and off the printed or emailed order. If every line of the older order was taken over, IMS does not print or email that order. The message names the order that took the lines over — open that one. If the customer wants more, add a new line.
+- **Taken over backorders.** When you confirm a new order, IMS closes older open backorders of the same customer for the same product, oldest first. The window lists them under "Backorders taken over from earlier orders". The new order now carries that demand. On the older order the line stays, grey, marked "Taken over by" with the new order's number. It will not ship from there. IMS leaves it out of the older order's totals and off the printed or emailed order. The figures at the top of the older order show the amount that left, before tax, as "Taken over by" with the new order's number. If every line of the older order was taken over, IMS does not print or email that order. The message names the order that took the lines over — open that one. If the customer wants more, add a new line.
 - A line with **no price** blocks confirming. Give it a price first.
 - Staff without the manager role do not see **Confirm…**. Ask your manager to confirm.
 - **Counter orders** — Managers and above: press **Confirm** on a counter draft. "Every line is reserved as it is — counter orders never split or backorder."

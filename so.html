@@ -224,7 +224,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 쓰기는 전부 창구(RPC)다 — SO 표는 select 만 열려 있다. 오류 문장은 DB 가 「… nothing was saved」로 준다 — 그대로 보인다.
    ⚠️ 화면 글자는 영어 · 날짜 기본값은 torontoToday() · 시각은 imsTs(토론토)
    ───────────────────────────────────────────────────────────── */
-const SO_BUILD = "2026-12-24 · so sup v2 · dk2";   // 대화 Claude — so sup v2(so-taken-amt-1 · 판정 2224 · 2225): DB 가 닫힌 줄을 합계에서 뺀다 — 줄 표 아래 글(이미 빠졌다) · GP 에서도 닫힌 줄을 뺀다(매출 · 원가 둘 다) · CSV 둘의 Price from 에 taken over by · Shopify 칸 differs 설명 ← 2026-12-23 · so pw wait v1 · dk2 · 대화 Claude — so pw wait v1(deferred 1032): 웹 오더 카드 Paid in Shopify 에 기다리는 까닭 넷(wait) · DB 무변 ← 2026-12-23 · so sup v1 · dk2 · 대화 Claude — so sup v1(so-sup-1 · asung-wms 41aacb2 · 판정 2210 · 2212 · 2214): 다른 오더가 이어받아 닫힌 줄 — so_detail taken_over · taken_by 로 흐리게 잠가 「Taken over by SO-…」 · 줄 표 아래 「얼마는 나가지 않는다」 · 계획 창(확정 · Proceed · 창고 바꾸기 · 보류 풀기)에 taken_over 줄 · siblings[].taken_lines · Clear lines lines_kept_taken · 병합 경고 taken_lines_not_merged ← 2026-12-19 · so svc cx v1 · dk2 · 대화 Claude — so svc cx v1(svc-close-1 · asung-wms 20261219162500 · deferred 983 · 판정 2174 · 2175): 인보이스가 취소된(shipped · 「Invoice cancelled」) 서비스 오더에 manager 「Cancel order…」 — so_cancel 이 받는다(살아 있는 인보이스 · 받아 둔 돈 · 크레딧 · 상품 줄이 있으면 서버 글로 거부) · DB 는 svc-close-1
+const SO_BUILD = "2026-12-24 · so sup v3 · dk2";   // 대화 Claude — so sup v3(Caleb 12-24 「위에 다른 오더로 빠진 금액이 나오면」): 위 합계 줄에 Taken over 칸(세전 · 어느 오더로) · Lines 머리는 나갈 줄 · 수량만 + N taken over · 모두 이어받은 오더의 Release to WMS 는 꺼 둔다(DB 도 거부한다) ← 2026-12-24 · so sup v2 · dk2 · 대화 Claude — so sup v2(so-taken-amt-1 · 판정 2224 · 2225): DB 가 닫힌 줄을 합계에서 뺀다 — 줄 표 아래 글(이미 빠졌다) · GP 에서도 닫힌 줄을 뺀다(매출 · 원가 둘 다) · CSV 둘의 Price from 에 taken over by · Shopify 칸 differs 설명 ← 2026-12-23 · so pw wait v1 · dk2 · 대화 Claude — so pw wait v1(deferred 1032): 웹 오더 카드 Paid in Shopify 에 기다리는 까닭 넷(wait) · DB 무변 ← 2026-12-23 · so sup v1 · dk2 · 대화 Claude — so sup v1(so-sup-1 · asung-wms 41aacb2 · 판정 2210 · 2212 · 2214): 다른 오더가 이어받아 닫힌 줄 — so_detail taken_over · taken_by 로 흐리게 잠가 「Taken over by SO-…」 · 줄 표 아래 「얼마는 나가지 않는다」 · 계획 창(확정 · Proceed · 창고 바꾸기 · 보류 풀기)에 taken_over 줄 · siblings[].taken_lines · Clear lines lines_kept_taken · 병합 경고 taken_lines_not_merged ← 2026-12-19 · so svc cx v1 · dk2 · 대화 Claude — so svc cx v1(svc-close-1 · asung-wms 20261219162500 · deferred 983 · 판정 2174 · 2175): 인보이스가 취소된(shipped · 「Invoice cancelled」) 서비스 오더에 manager 「Cancel order…」 — so_cancel 이 받는다(살아 있는 인보이스 · 받아 둔 돈 · 크레딧 · 상품 줄이 있으면 서버 글로 거부) · DB 는 svc-close-1
 //   // 대화 Claude — so pw v1(Caleb 12-19 「1」 · 인계 1218 다음 할 일 2): waiting for pickup 꼬리표 옆에 며칠째(출고 shipped_at → 오늘 · 토론토 · 색 leadTag 와 같음 · 같은 날 「today」) — 좁은 · 넓은 목록 · 상세 Picked up 줄 · Waiting for pickup 거르기에서 Oldest first = 출고 시각 오름(오래 기다린 것 위) · DB 무변 ← so pk fix v1
 //   // 대화 Claude — so pk fix v1(Caleb 12-18): Waiting for pickup 거르기 오류 「column pgrst_call.kind does not exist」(so list v1 이 목록을 so_list RPC 로 바꾼 뒤 · 끼워 넣은 carrier.kind 거르기 · !inner 가 RPC 위에서 안 됨) → CARRIERS 의 pickup id 로 carrier_id in · DB 무변 ← so age v1
 //   // 대화 Claude — so age v1(Caleb 12-18): 넓은 목록 Fulfilled 칸 — 끝나지 않은 오더에 「open Nd」 · 정렬 Newest first / Oldest first(만든 시각 오름 · 좁은 목록도 같은 순서)(만든 날 → 오늘 · 토론토 · 색 leadTag 와 같음 · 같은 날 초록 · 1 ~ 3 일 호박 · 넘으면 빨강) · DB 무변 ← 2026-12-17 · so list v1 · dk2
@@ -4588,6 +4588,7 @@ async function loadDetail(id){
       if(canSales()){
         if(onHold)     acts.push('<button class="pobtn" disabled title="Release the hold first — an order on hold cannot go to the warehouse">Release to WMS</button>');
         else if(hasBo) acts.push('<button class="pobtn" disabled title="Proceed or clear the backorder / preorder lines first">Release to WMS</button>');
+        else if((data.lines || []).length && (data.lines || []).every(l => l.taken_over || isBroken(l))) acts.push('<button class="pobtn" disabled title="Every line was taken over by another order — nothing is left here to ship">Release to WMS</button>');   // so sup v3
         else           acts.push('<button class="pobtn go" data-act="release" title="Send this order to the warehouse — it appears on the WMS Split screen">Release to WMS</button>');
       }
       if(isMgr()){
@@ -4733,6 +4734,12 @@ async function loadDetail(id){
   const svcAmt = Math.round(svcCh.reduce((a, c) => a + (Number(c.amount) || 0), 0) * 100) / 100, frAmt = Math.round((Number(t.charges_total || 0) - svcAmt) * 100) / 100;
   const showFr = frCh.length > 0 || !svcCh.length;
   const basisNote = t.basis === "shipped" ? "shipped quantities (the invoice is the record)" : "ordered quantities";
+  /* so sup v3 — 이어받아 닫힌 줄(판정 2210 · 2224): 위 합계 줄 · Lines 머리 · 줄 표 아래 글이 같은 셈을 쓴다 */
+  const takenL = t.basis === "shipped" ? [] : (data.lines || []).filter(l => l.taken_over && !l.combo_line_id);
+  const takenSum = takenL.reduce((a, l) => a + (Number(l.total) || 0), 0);
+  const takenTo = [...new Map(takenL.filter(l => l.taken_by).map(l => [l.taken_by, l.taken_by_so_id || ""])).entries()];
+  const takenToTxt = takenTo.slice(0, 2).map(([no, id]) => id ? `<a class="lnk mono" data-goto="${esc(no)}" data-gid="${esc(id)}">${esc(no)}</a>` : `<span class="mono">${esc(no)}</span>`).join(", ") + (takenTo.length > 2 ? ` +${takenTo.length - 2}` : "");
+  const takenStat = takenL.length ? `<div class="stat" title="${escQ(`${takenL.length} line${takenL.length === 1 ? "" : "s"} taken over by another order${takenTo.length ? " (" + takenTo.map(x => x[0]).join(", ") + ")" : ""} — before tax · not in Lines, Tax or Total`)}">Taken over${takenToTxt ? " by " + takenToTxt : ""}<b style="color:var(--muted)">${money(takenSum)}</b><span class="dim" style="font-size:11px">before tax · not in the total</span></div>` : "";
   const stats = `
     <div class="stats">
       <div class="stat">Lines<b>${money(t.lines_total)}</b></div>
@@ -4743,18 +4750,19 @@ async function loadDetail(id){
       ${Number(t.surcharge_amount) ? `<div class="stat">Surcharge<b>${money(t.surcharge_amount)}</b></div>` : ""}
       <div class="stat ${t.tax === null || t.tax === undefined ? "warn" : ""}">Tax${t.tax_rule ? ` <span class="dim">${esc(t.tax_rule)}</span>` : ""}<b>${t.tax === null || t.tax === undefined ? "no rule" : money(t.tax)}</b></div>
       <div class="stat">Total<b>${money(t.order_total_with_tax)}</b></div>
+      ${takenStat}
       ${GP && (GP.rev || GP.cost) ? `<div class="stat" title="${escQ("Gross margin on the lines (internal — not on customer documents) · cost = current average cost " + money(GP.cost) + (GP.missing ? " · " + GP.missing + " line(s) without a cost are left out" : "") + " · charges and surcharge not included")}">GP${GP.pct === null ? "" : ` <span class="dim">${esc(GP.pct.toFixed(1))}%</span>`}<b class="${GP.gp < 0 ? "off" : ""}">${money(GP.gp)}</b></div>` : ""}
     </div>`;
 
   const shownQty = s.status !== "draft";
   /* so qty v1 — Lines 머리의 수량 합: 콤보 구성품 줄은 빼고(콤보 줄이 세트 수를 센다) · 화면 Qty 칸 그대로 더함 · 세트(×N) 줄이 있으면 EA 합을 덧붙임 */
   const qtyHead = (() => {
-    const top = (data.lines || []).filter(l => !l.combo_line_id && !isBroken(l));   // so cb v1 — 풀린 콤보 줄은 세지 않는다(낱개 줄이 센다)
+    const top = (data.lines || []).filter(l => !l.combo_line_id && !isBroken(l) && !takenL.includes(l));   // so cb v1 — 풀린 콤보 줄은 세지 않는다(낱개 줄이 센다)
     const r4 = (v) => Math.round(v * 10000) / 10000;
     const sO = r4(top.reduce((a, l) => a + (Number(l.qty_ordered) || 0), 0));
     const sEA = r4(top.reduce((a, l) => a + (Number(l.qty_ordered) || 0) * (Number(l.pack_factor) || 1), 0));
     const sOut = r4(top.reduce((a, l) => a + (Number(l.qty_shipped) || 0), 0));
-    return `${top.length} · Qty ${qty(sO)}${sEA !== sO ? ` <span class="dim" title="Set lines (×N) counted in single units">(${qty(sEA)} EA)</span>` : ""}${shownQty ? ` · Out ${qty(sOut)}` : ""}` +
+    return `${top.length} · Qty ${qty(sO)}${sEA !== sO ? ` <span class="dim" title="Set lines (×N) counted in single units">(${qty(sEA)} EA)</span>` : ""}${shownQty ? ` · Out ${qty(sOut)}` : ""}${takenL.length ? ` · <span class="dim" title="Lines taken over by another order — not counted here">${takenL.length} taken over</span>` : ""}` +
       ` <select id="lineSort" title="Order of the lines on this screen only — line numbers and documents do not change" style="margin-left:10px;font-size:12px;padding:2px 4px">` +
       [["no","Sort: #"],["name","Sort: Product name"],["sku","Sort: SKU"]].map(o => `<option value="${o[0]}"${LINE_SORT === o[0] ? " selected" : ""}>${o[1]}</option>`).join("") + `</select>`;   // so ls v1 · 판정 2123
   })();
@@ -4839,8 +4847,6 @@ async function loadDetail(id){
       <td class="pfrom"><span style="font-size:11.5px">will not ship</span></td>
       ${ed ? "<td></td>" : ""}
     </tr>`;
-  const takenL = t.basis === "shipped" ? [] : allL.filter(l => l.taken_over && !l.combo_line_id);
-  const takenSum = takenL.reduce((a, l) => a + (Number(l.total) || 0), 0);
   /* so cb v1 — 콤보 줄 아래 모자란 구성품 · 일부만 모자라면 Break into items…(manager · sales 쓰기 — 진짜 문은 DB) */
   const canBreakCb = isMgr() && canSales();
   const cshTxt = (l) => {
