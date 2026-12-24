@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v15 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -543,7 +543,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -571,16 +571,20 @@ Six groups, one under the other:
 | Stock and shipping | **PO receipts** · **Transfers** · **Stock adjustments** · **Freightcom shipments** |
 
 - An item's row shows its first column. Press **▸** to open the rest of its columns (for example **Orders in** by store, or **Open at end of day** by stage). Every item starts closed. **Expand all** and **Collapse all** open or close every item.
+- **Orders in**, **Confirmed** and **Shipped** show the value under the count, in green. **Orders**, **Amount** and **Both** above the table choose what you see; it starts on **Both**. Rows without a value stay as they are.
+- The value is before tax and after line discounts, in CAD. Freight, charges and order discounts are not in it. USD orders are counted but not in the value — open the row to see **USD orders (not in value)**.
+- **Orders in** and **Confirmed** show what those orders are worth now, backorder parts included. **Shipped** shows the value of what went out that day, not of the whole order.
 - Rest the pointer on **ⓘ** next to an item to read exactly what it counts.
 - Notes under the table say what to keep in mind for the period you chose.
 
 **The chart beside the table**
-Click a row name to chart it: a bar per day and the period total. If the row is opened with **▸**, its breakdown shows as lines. Click another row name to chart that one. "Click a row name to chart it · a day's number to see its list."
+Click a row name to chart it: a bar per day and the period total. If the row is opened with **▸**, its breakdown shows as lines. A row with a value has two charts, the count and the value; **Orders** or **Amount** leaves one. Click another row name to chart that one. "Click a row name to chart it · a day's number to see its list."
 
 **The list behind a number**
 1. Press a number in a day column (it turns blue when you point at it). A window lists the orders, customers, lines or documents behind it — "Click a blue number to see that day's list."
 2. Each row links to its screen (the sales order, invoice, credit note, payment, receipt, transfer, adjustment or customer). The link opens in a new tab, so Analytics stays as it was.
 3. The total at the top is the number you pressed. **CSV** downloads the list.
+- Press a value to list that day's orders with each order's value. The list behind a count shows the value in its last column too.
 - The **Period** column has no list. Zero, empty and "—" cannot be pressed.
 - A list shows up to 1,000 rows: "Showing the first 1,000 of …". The total still counts them all.
 - The list behind **Open at end of day** has an **Open for (days)** column — how long each order had been open by that day, from the day it was made: **same day** (green), 1 to 3 days (amber), more (red), as on **Sales Orders**. The oldest orders come first.
@@ -594,6 +598,8 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 - **Wholesale approved** counts asung.ca accounts on the day the wholesale tag was first put on them — by staff or by the sign-up app. Staff accounts and aonebeauty.com accounts are not counted.
 - With a branch chosen, an order counts for the branch it is in now. If an order is moved to another branch, the earlier days' branch numbers change; the all-branches total stays the same. **Web sign-ups and B2B applications** have no branch.
 - Some days can still change later: **Backorder share of orders in** is counted on the day the order came in, and **Shipped as first confirmed** can move when something happens to an order after it shipped.
+- When a newer order takes over a backorder line, its units and value count in the newer order only — also in **Backorder share of orders in**. The number of orders does not change.
+- Values are read from the orders as they are now, so a past day's value changes when its orders are edited or a newer order takes over their backorder lines.
 - A changed quantity on a line is not recorded yet, so it does not show under **Changes after confirm**.
 - **CSV** at the top downloads the whole table, one row per item column.
 

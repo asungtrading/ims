@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v15 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -545,7 +545,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -573,16 +573,20 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | Stock and shipping(재고 · 배송) | **PO receipts**(PO 입고) · **Transfers**(트랜스퍼) · **Stock adjustments**(재고 조정) · **Freightcom shipments**(Freightcom 예약) |
 
 - 항목 줄에는 그 항목의 첫 칸이 보입니다. **▸** 를 누르면 나머지 칸이 열립니다(예: **Orders in** 의 스토어별 · **Open at end of day** 의 단계별). 모든 항목은 닫힌 채로 시작합니다. **Expand all** · **Collapse all** 은 모든 항목을 열거나 닫습니다.
+- **Orders in**(들어온 오더) · **Confirmed**(확정) · **Shipped**(출고)는 건수 아래에 금액이 초록색으로 보입니다. 표 위의 **Orders** · **Amount** · **Both** 로 무엇을 볼지 고릅니다. 처음에는 **Both** 입니다. 금액이 없는 줄은 그대로입니다.
+- 금액은 세금 전 · 줄 할인 뒤 · CAD 입니다. 운임 · 차지 · 오더 전체 할인은 들어 있지 않습니다. USD 오더는 건수에는 있고 금액에는 없습니다 — 줄을 펼치면 **USD orders (not in value)** 에 그 수가 보입니다.
+- **Orders in** · **Confirmed** 의 금액은 그 오더들의 지금 값입니다(백오더로 갈린 몫 포함). **Shipped** 의 금액은 그날 나간 수량의 값입니다 — 오더 전체의 값이 아닙니다.
 - 항목 옆 **ⓘ** 에 마우스를 올리면 그 항목이 무엇을 세는지 나옵니다.
 - 표 아래 알림 글은 고른 기간에 알아 둘 것을 말합니다.
 
 **표 옆 차트**
-줄 이름을 누르면 차트가 그려집니다: 날마다 막대 하나와 기간 합계. 그 줄을 **▸** 로 열어 두었으면 나눔 칸이 선으로 보입니다. 다른 줄 이름을 누르면 그 줄로 바뀝니다. "Click a row name to chart it · a day's number to see its list."(줄 이름 = 차트 · 날짜 숫자 = 목록)
+줄 이름을 누르면 차트가 그려집니다: 날마다 막대 하나와 기간 합계. 그 줄을 **▸** 로 열어 두었으면 나눔 칸이 선으로 보입니다. 금액이 있는 줄은 건수와 금액 차트가 둘 나옵니다. **Orders** 나 **Amount** 를 고르면 하나만 나옵니다. 다른 줄 이름을 누르면 그 줄로 바뀝니다. "Click a row name to chart it · a day's number to see its list."(줄 이름 = 차트 · 날짜 숫자 = 목록)
 
 **숫자 뒤 목록**
 1. 날짜 칸의 숫자를 누릅니다(마우스를 올리면 파랗게 바뀝니다). 그 숫자를 만든 오더 · 손님 · 라인 · 문서 목록 창이 열립니다 — "Click a blue number to see that day's list."(파란 숫자를 누르면 그날 목록)
 2. 줄마다 그 화면으로 가는 링크가 있습니다(판매 오더 · 인보이스 · 크레딧 노트 · 결제 · 입고 · 트랜스퍼 · 재고 조정 · 손님). 링크는 새 탭에서 열려 Analytics 는 그대로 남습니다.
 3. 위의 합계가 누른 숫자입니다. **CSV** 는 목록을 내려받습니다.
+- 금액을 누르면 그날의 오더와 오더마다의 금액이 나옵니다. 건수를 눌러 나오는 목록에도 마지막 칸에 금액이 있습니다.
 - **Period** 칸은 목록이 없습니다. 0 · 빈칸 · "—" 는 누를 수 없습니다.
 - 목록은 1,000 줄까지 보입니다: "Showing the first 1,000 of …". 합계는 전부를 셉니다.
 - **Open at end of day** 의 목록에는 **Open for (days)** 칸이 있습니다 — 그날까지 오더가 만든 날부터 며칠째 열려 있었는지: **same day**(초록) · 1 ~ 3 일(호박) · 넘으면(빨강), **Sales Orders** 와 같은 색. 오래된 오더가 위에 옵니다.
@@ -596,6 +600,8 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 - **Wholesale approved** 는 asung.ca 계정에 wholesale 태그가 처음 붙은 날에 셉니다 — 직원이 붙였든 가입 앱이 붙였든 같습니다. 직원 계정과 aonebeauty.com 계정은 세지 않습니다.
 - 브랜치를 고르면 오더는 **지금** 있는 브랜치로 셉니다. 오더를 다른 브랜치로 옮기면 지난 날의 브랜치 숫자가 바뀝니다 — 전체 합은 그대로입니다. **Web sign-ups and B2B applications** 는 브랜치가 없습니다.
 - 어떤 날은 뒤에 바뀔 수 있습니다: **Backorder share of orders in** 은 오더가 들어온 날에 세고, **Shipped as first confirmed** 는 출고 뒤에 오더에 생긴 일로 옮겨질 수 있습니다.
+- 새 오더가 백오더 줄을 이어받으면 그 수량과 금액은 새 오더에서만 셉니다 — **Backorder share of orders in** 도 같습니다. 오더 건수는 바뀌지 않습니다.
+- 금액은 오더의 지금 줄에서 읽습니다. 오더를 고치거나 새 오더가 백오더 줄을 이어받으면 지난 날의 금액도 바뀝니다.
 - 라인 수량을 고친 것은 아직 기록되지 않아 **Changes after confirm** 에 나오지 않습니다.
 - 위의 **CSV** 는 표 전체를 내려받습니다(항목의 칸마다 한 줄).
 
