@@ -239,11 +239,30 @@ Void 하고 새로 발행합니다([쿠폰](07-settings.md#set-coupons)).
 <!-- screen: none -->
 <!-- who: all -->
 
+### Claude 에게 무엇을 물을 수 있나요?
+Claude 가 IMS 를 대신 읽어 줍니다. 아무것도 바꾸지는 못합니다. 숫자는 화면과 같습니다.
+- 오더 하나 · PO 하나 · 고객 하나 · 재고 · 백오더 · 오더가 왜 못 나가는지.
+- 매출 표 — 브랜드 · 고객 · 달 · SKU · 공급처별.
+- [Analytics](11-calendar-analytics.md#an-start): 이번 달과 지난달 · 지난해 비교, 새 고객 · 떠난 고객 · 끊길 위험이 있는 고객, 판매가 끊긴 제품, 채널.
+- [Operations](11-calendar-analytics.md#an-operations): 날마다 한 일의 양.
+- [Website](11-calendar-analytics.md#an-website): 방문 · 검색 · 보기만 하고 주문하지 않는 고객.
+- [Health](06-action-centre.md#action-health): 지금 IMS 에서 손봐야 할 것.
+- QuickBooks: 보낸 것과 못 보낸 것, 그리고 [일일 대사](12-reconciliation.md#recon-start).
+
+### Claude 가 권한이 없다고 해요.
+Claude 는 내 권한으로 볼 수 있는 것만 봅니다. Analytics · Operations · Website 는 `analytics`, 매출 이익(GP)은 `cost`, QuickBooks 는 `qbo`, 일일 대사는 `recon` 권한이 있어야 합니다([역할과 권한](00-getting-started.md#start-roles-keys)). 이메일 · 전화번호 · 주소는 누구에게도 보여 주지 않습니다.
+
+### 들은 도구가 내 Claude 에는 없어요.
+Claude 에서 **Settings** → **Connectors** 를 열고, **Asung IMS** 를 끊었다가 다시 연결합니다. 그다음 **새 대화**를 엽니다.
+
 ### Claude 가 IMS is busy 라고 해요. 어떻게 하나요?
 판매 집계는 직원 전체를 합쳐 한 번에 3 개까지만 돕니다. 3 자리가 다 차면 IMS 가 Claude 에게 이렇게 알립니다:
 "IMS is busy with other sales reports right now (at most 3 sales summaries run at once across all staff). Wait about 10 seconds and call sales_summary again — one call at a time, waiting for each result — and page with offset instead of splitting by brand or supplier."
 (지금 다른 판매 리포트로 바쁘다 · 10 초쯤 기다렸다가 하나씩 다시 부르고, 브랜드 · 공급처로 쪼개지 말고 offset 으로 쪽을 넘겨라)
 보통은 Claude 가 스스로 기다렸다 다시 합니다. 큰 리포트는 브랜드마다 따로 묻지 말고 한 번에 묻습니다 — 예: 「10 월 브랜드별 매출」. 그래도 Claude 가 다음 쪽을 못 넘기면 **새 대화**를 엽니다: 옛 대화는 대화를 시작할 때의 도구 모양을 그대로 씁니다.
+
+Analytics · QuickBooks · Website 질문도 같은 식으로 따로 2 자리를 나눠 씁니다.
+바쁘다거나 너무 오래 걸렸다("took too long")는 말은 아무것도 읽지 못했다는 뜻이지 0 이 아닙니다. 잠시 뒤 다시 묻거나 기간을 줄여 묻습니다.
 
 ### Claude 는 판매를 언제부터 볼 수 있나요?
 2022 년 2 월부터입니다. 질문 하나는 최대 3 년까지 — 더 짧게 묻거나 기간을 나눠 하나씩 묻습니다.

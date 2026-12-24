@@ -239,10 +239,29 @@ Void it and issue a new one (see [Coupons](07-settings.md#set-coupons)).
 <!-- screen: none -->
 <!-- who: all -->
 
+### What can I ask Claude?
+Claude reads the IMS for you. It cannot change anything. The numbers are the same as on the screens.
+- One order, one PO, one customer, stock, backorders, and why an order cannot ship.
+- Sales as a table — by brand, customer, month, SKU or supplier.
+- [Analytics](11-calendar-analytics.md#an-start): this month against last month or last year, new, lost and at-risk customers, products that stopped selling, channels.
+- [Operations](11-calendar-analytics.md#an-operations): how much work was done each day.
+- [Website](11-calendar-analytics.md#an-website): visits, searches, and who looks but does not order.
+- [Health](06-action-centre.md#action-health): what needs attention in the IMS right now.
+- QuickBooks: what has or has not been sent, and the [Daily Reconciliation](12-reconciliation.md#recon-start).
+
+### Why does Claude say I have no permission?
+Claude sees only what your own keys open. Analytics, Operations and Website need `analytics`. Gross profit needs `cost`. QuickBooks needs `qbo`, and the daily reconciliation needs `recon` (see [Roles and keys](00-getting-started.md#start-roles-keys)). Emails, phone numbers and addresses are not shown to anyone.
+
+### Claude does not have a tool I was told about.
+In Claude, open **Settings** → **Connectors**, disconnect **Asung IMS** and connect it again. Then start a **new chat**.
+
 ### Claude says IMS is busy. What do I do?
 At most 3 sales summaries run at once across all staff. When all 3 are in use, IMS tells Claude:
 "IMS is busy with other sales reports right now (at most 3 sales summaries run at once across all staff). Wait about 10 seconds and call sales_summary again — one call at a time, waiting for each result — and page with offset instead of splitting by brand or supplier."
 Claude usually waits and tries again by itself. To get a big report in one go, ask for it all at once — for example "sales by brand for October" — not one brand at a time. If Claude still cannot page through the results, start a **new chat**: an old chat keeps the tools as they were when it began.
+
+Analytics, QuickBooks and Website questions wait for their own 2 places in the same way.
+Busy or "took too long" means nothing was read — it does not mean zero. Ask again in a moment, or ask for a shorter period.
 
 ### How far back can Claude see sales?
 To February 2022. One question can cover at most 3 years — ask for a shorter range or split it into periods, one after another.
