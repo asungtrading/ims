@@ -4,7 +4,7 @@
 
 <a id="purch-suppliers"></a>
 ## Find or add a supplier
-<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a -->
+<!-- screen: suppliers.html · BUILD 2026-12-23 · sup hist v1 -->
 <!-- who: office -->
 
 **What it is**
@@ -39,7 +39,7 @@
 - The wide list shows **A/P** (what we still owe on confirmed bills), **Overdue** (the part past its due date) and **Credit** (credit notes and overpaid bills — what the supplier owes us). **Sort** puts **A/P — largest first** or **Overdue — latest first** on top.
 - The **Payables** card on a supplier shows the same per currency, and the bills past their due date. Click a bill to open it.
 - The **Supplier deposits** card shows money paid to the supplier before the bill came — kept apart from **A/P** (see [Supplier deposits](#purch-deposits)).
-- **A/P**, **Overdue**, **Credit** and the lines, amounts and quantities of orders in **Purchase history** need the purchasing key. Without it they show **—**, and the **Payables** card and the **Sort** box are not there.
+- **A/P**, **Overdue**, **Credit** and the lines, amounts and quantities of orders in **Purchase history** need the purchasing key. Without it they show **—**, and the **Payables** card and the **Sort** box are not there. For orders from before IMS you still see what was ordered and how many, without prices.
 - "Only bills entered in IMS. Payables from before the switch-over are in QuickBooks." — a supplier with 0 may still be owed money from before IMS. Check QuickBooks.
 - People without the purchasing or master key see only active suppliers we buy from.
 
@@ -402,7 +402,7 @@ Some of a supplier invoice or charge may already be settled in QuickBooks by han
 
 <a id="purch-deposits"></a>
 ## Supplier deposits
-<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a ; invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
+<!-- screen: suppliers.html · BUILD 2026-12-23 · sup hist v1 ; invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**
