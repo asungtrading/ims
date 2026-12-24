@@ -211,7 +211,7 @@ If a line goes over, the screen shows "⚠ Over-scan — count the items". Count
 
 <a id="wms-fulfillment"></a>
 ## Pack into boxes and pallets (Fulfillment)
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-packing.js -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; wms-packing.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -240,6 +240,7 @@ An order appears here only when all its batches are checked on **Packing** — "
 - On a transfer, **✓ Finalize order(s)** opens a window with **Carrier**, **Tracking (PRO) number** and **Expected arrival**. They are optional. What you type goes on every transfer on the workbench. An empty box keeps what is there now — the office may have filled it in on **Transfers**.
 
 **Good to know**
+- A big order takes a few seconds to open. The top line counts it — "Loading packed lines 5 / 28" — and **✓ Finalize order(s)** stays off until it is done.
 - **Delete** on a unit returns its products to unassigned.
 - "A box can only go on a pallet."
 - When the office takes items off a packed order, the orange **📦 Put back (n)** band shows at the top — take them out of the box and back to their bins (see [Put back](#wms-put-back)).
@@ -249,7 +250,7 @@ An order appears here only when all its batches are checked on **Packing** — "
 
 <a id="wms-freightcom"></a>
 ## Freightcom — quote, book and label
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: warehouse, office -->
 
 **What it is**
@@ -318,7 +319,7 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 
 <a id="wms-put-back"></a>
 ## Put back — items the office took off
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse -->
 
 **What it is**

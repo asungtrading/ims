@@ -211,7 +211,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-fulfillment"></a>
 ## 상자 · 팔레트에 담기(Fulfillment)
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-packing.js -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; wms-packing.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -240,6 +240,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 - 트랜스퍼에서 **✓ Finalize order(s)** 를 누르면 **Carrier**(운송사) · **Tracking (PRO) number**(운송장 번호) · **Expected arrival**(도착 예정일) 창이 뜹니다. 넣지 않아도 됩니다. 넣은 값은 작업대의 모든 트랜스퍼에 들어갑니다. 빈 칸은 지금 값을 그대로 둡니다 — 오피스가 **Transfers** 에서 먼저 넣었을 수 있습니다.
 
 **알아 둘 것**
+- 큰 오더는 여는 데 몇 초 걸립니다. 맨 윗줄에 "Loading packed lines 5 / 28"(묶음 28 개 중 5 개째)처럼 나오고, 끝날 때까지 **✓ Finalize order(s)** 는 눌리지 않습니다.
 - 짐의 **Delete** 는 그 제품을 안 담은 쪽으로 돌려놓습니다.
 - "A box can only go on a pallet."(상자는 팔레트 위에만)
 - 사무실이 팩 끝난 오더에서 물건을 빼면 맨 위에 주황색 **📦 Put back (n)** 띠가 나옵니다 — 박스에서 꺼내 제자리 칸에 돌려놓습니다([되돌려 놓기](#wms-put-back)).
@@ -249,7 +250,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-freightcom"></a>
 ## Freightcom — 견적 · 예약 · 라벨
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: warehouse, office -->
 
 **무엇인가**
@@ -318,7 +319,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-put-back"></a>
 ## Put back — 오피스가 뺀 물건
-<!-- screen: wms-fulfillment.html · BUILD 2026-12-16 · fu v1.13a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-24 · fu v1.14 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse -->
 
 **무엇인가**
