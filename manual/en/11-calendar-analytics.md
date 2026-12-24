@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v14f -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v15 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -466,6 +466,7 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 | **Not ordering** | **Visited but did not order**, **Possible price watchers**, **Customers who stopped visiting** and **Customers who never visited** |
 
 **Good to know**
+- **One-look visits** are left out of the big numbers, the chart and the page and product lists. A one-look visit is a visitor who is not signed in, came from no other site, opens one or two product or collection pages and does nothing else that day. Most of these look automated. The grey "+n one-look" beside a number is how many were left out. On **Pages & products**, set **One-look visits** to **Counted in** to see the lists with them.
 - **Overview** over a long period (**This fiscal year**, **Last 12 months**, **This year**, **All history**) opens with figures counted early this morning, through yesterday: "Through … · counted …". Press **Show** to count through today.
 - "An order on any channel counts (order date, invoiced or not)." for **Not ordering**.
 - **Possible price watchers** are wholesale-approved accounts that view many products on many different days without ordering. Rows marked "Browsing pattern looks automated" or "Browsing pattern may be automated" may be a program, not a person.

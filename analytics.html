@@ -120,6 +120,7 @@
   .wst td,.wst th{font-size:12.5px;vertical-align:top}
   .wst td.r,.wst th.r{text-align:right;font-variant-numeric:tabular-nums}
   .wst td.nw{white-space:nowrap}
+  .wsone{font-size:12.5px;margin:8px 0 14px} .pbar.wsone{margin:8px 0 10px;padding:0} .kpi .v .sm{white-space:nowrap}
   .wssub2{font-size:11.5px;color:var(--muted);margin-top:1px}
   .wschip{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
   .wschips{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px}
@@ -257,7 +258,7 @@
    창구(an v11): an_web_overview(+ 새벽 저장본 an_web_overview_saved · an-web-pre-1 · 20261223230000) · an_web_visitors · an_web_visit_log · an_web_pages · an_web_products · an_web_viewers · an_web_searches · an_web_where · an_web_not_ordering · an_web_away — va-4c · 20261123230000 · 인자 · 응답은 계약서 an-web-0(asung-wms 밖 · Claude Code 가 운영 DB 표본으로 만든 것)
    ⚠️ year_by_month 의 null = 「자료 없음」(0 으로 그리지 마라) · Not recorded 줄의 GP % 는 감춘다(대부분 크레딧 · an-1c 이견 8)
    ───────────────────────────────────────────────────────────── */
-const AN_BUILD = "2026-12-23 · an v14f";   // an v14f(2026-12-23 · 판정 2211 · an-web-pre-1): Website → Overview 의 긴 기간 여섯은 새벽에 세어 둔 답(an_web_overview_saved · 어제까지)을 먼저 보인다 · 없으면 · 오류면 지금처럼 바로 센다 · Show = 오늘까지 다시 센다 ← an v14e(2026-12-23 · an-web-sum-0): Website → Pages & products 가 두 창구를 함께 불러 긴 기간에 8 초 제한을 넘었다 → an_web_pages 를 먼저 읽어 그리고 an_web_products 는 그 뒤에 · 제품 쪽만 실패하면 페이지 표는 남는다 · 창구 · 숫자 무변 ← an v14d(2026-12-21 · Caleb 폰 캡처 「analytics operation이 모바일에서 짤리는 현상」): 폰 폭(≤ 760px) CSS 한 덩이 — Operations 이름 칸 250 → 128 ~ 150px · 보조 이름 숨김 · Period 84 → 56px · 탭 줄 옆으로 밀기 · 그래프 카드 아래로 · 화면만 ← 2026-12-18 · an v14c · an v14c(2026-12-18 · Caleb 「operation에 open at end of day에도 표시」): Open at end of day 목록에 Open for (days) 칸 · 오래된 것이 위 · 화면만 ← an v14b
+const AN_BUILD = "2026-12-23 · an v15";   // an v15(2026-12-23 · 판정 2218 · va-one-1): Website → Overview · Pages & products 의 큰 숫자 · 그래프 · 순위에서 한두 페이지만 보고 끝난 익명 방문(one-look)을 뺀다 · 빼낸 수는 옆에 회색 · 「One-look visits: left out / counted in」 로 되돌려 볼 수 있다(Pages) · 아직 안 센 기간이면 옛 숫자 + 안내 ← an v14f(2026-12-23 · 판정 2211 · an-web-pre-1): Website → Overview 의 긴 기간 여섯은 새벽에 세어 둔 답(an_web_overview_saved · 어제까지)을 먼저 보인다 · 없으면 · 오류면 지금처럼 바로 센다 · Show = 오늘까지 다시 센다 ← an v14e(2026-12-23 · an-web-sum-0): Website → Pages & products 가 두 창구를 함께 불러 긴 기간에 8 초 제한을 넘었다 → an_web_pages 를 먼저 읽어 그리고 an_web_products 는 그 뒤에 · 제품 쪽만 실패하면 페이지 표는 남는다 · 창구 · 숫자 무변 ← an v14d(2026-12-21 · Caleb 폰 캡처 「analytics operation이 모바일에서 짤리는 현상」): 폰 폭(≤ 760px) CSS 한 덩이 — Operations 이름 칸 250 → 128 ~ 150px · 보조 이름 숨김 · Period 84 → 56px · 탭 줄 옆으로 밀기 · 그래프 카드 아래로 · 화면만 ← 2026-12-18 · an v14c · an v14c(2026-12-18 · Caleb 「operation에 open at end of day에도 표시」): Open at end of day 목록에 Open for (days) 칸 · 오래된 것이 위 · 화면만 ← an v14b
 //   // an v14b(2026-12-07 · Caleb 「오른쪽 빈 곳에 그래프」 = 고른 줄 그래프 · 판정 1913 「그림 없음」 을 바꿈 · DB 무변): 표 오른쪽 카드에 고른 항목 하나 — 막대 = 첫 칸 날마다 · 펼친 항목이면 나머지 칸(같은 단위 · 여섯까지)을 선으로 · 큰 숫자 = Period 합 · 말풍선 · 줄 이름을 누르면 바뀜(처음엔 첫 항목) · 좁으면 표 아래로 · 줄 이름이 길면 말줄임(… · 마우스를 올리면 전부 — 「Shipped as first confirmed %」 가 숫자를 덮던 것) ← an v14a · an v14a(2026-12-07 · Caleb 「보여 줬던 B 안 모양으로」 · DB 무변): Operations 표를 화면 폭으로 늘이지 않는다(카드 = 표 폭) · 날짜 머리 보통 글자 · 묶음 줄 작게 · 누르는 숫자는 보통 글자색(마우스를 올리면 파랑 · 밑줄) · 처음엔 모두 접힘 ←  an v14(2026-12-07 · 판정 1887 ~ 1913 · asung-wms an-ops-1a-1 20261207143000 · 1a-2 20261207160000 · 1b-1 20261207180000 · 1b-2 20261207190000 · 계약서 an-ops-1a · 1a2 · 1b): Operations 탭(#operations) — 창구 an_ops 한 번 · 항목이 줄 · 날짜가 칸(1912 = B · 묶음 여섯이 한 페이지 위아래 · 왼쪽 이름 · 오른쪽 Period 붙박이 · 최신 날짜가 오른쪽) · 항목 줄 = 첫 칸 값 · ▸ 로 나머지 칸 펼침(I1 · W3 은 펼친 채로) · 기간은 2026-11-01 부터 · 93 일까지(넘으면 끝 날에서 93 일로 · 처음 열 때 기본 지난 7 일 — 기간을 고른 적 없을 때만) · 날짜 칸 숫자(0 · 빈칸 · pending 제외)를 누르면 an_ops_day 창(건 목록 · 링크 = 그 화면 새 탭 · 합계 줄 · CSV) · 근사 날(W3 · 11-20 앞)은 기울임 · notes · 표 CSV · 브랜드 칸 감춤 · 1913 그림 없음 · DB 무변 ← an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
 console.log("analytics.html build:", AN_BUILD);
 
@@ -1438,7 +1439,7 @@ function renderChannelAone(d){
 const WS_SUBS = [["overview", "Overview"], ["visitors", "Visitors"], ["pages", "Pages & products"], ["searches", "Searches"], ["where", "Where"], ["notordering", "Not ordering"]];
 const WS_STORES = [["asung", "asung.ca"], ["aone", "aonebeauty.com"]];
 const WS_SITE = { asung: "https://asung.ca", aone: "https://aonebeauty.com" };
-const WS = { approved: "all", minViews: 1, buyers: "all", noApproved: "approved", noMinViews: 1, spyDays: 10, gapDays: 30, minSales: 0, whereMode: "visited", brand: "" };
+const WS = { approved: "all", minViews: 1, buyers: "all", noApproved: "approved", noMinViews: 1, spyDays: 10, gapDays: 30, minSales: 0, whereMode: "visited", brand: "", oneLook: "without" };
 const WS_GROUP = { home: "Home", collection: "Collections", product: "Product pages", search: "Search", account: "Account & sign-up", cart: "Cart & checkout", info: "Info pages", other: "Other" };
 let wsd = null, wsCsv = {};
 const wsSub = () => WS_SUBS.some(s => s[0] === routeArgs[0]) ? routeArgs[0] : "overview";
@@ -1472,6 +1473,11 @@ async function wsSaved(P, liveArgs){
   const d = r && !r.error ? r.data : null;
   return d && d.found && d.data ? { data: d.data, at: d.saved_at, to, done } : null;
 }
+/* an v15 — 한두 페이지만 보고 끝난 익명 방문(one-look · 판정 2218). 식은 DB 한 곳(va_visit_day_calc) — 화면은 온 값을 고르기만 한다
+   human 이 없으면(옛 저장본 · 아직 안 센 날) 옛 숫자 그대로 — 「0 빠짐」 으로 보이지 않게 회색 글도 없다 */
+const wsOne = () => WS.oneLook === "without" ? { p_one_look: "without" } : {};
+const wsPlus = n => n === null || n === undefined || !Number(n) ? "" : `<span class="sm" title="One-look visits — left out of the big number">+${num(n)} one-look</span>`;
+const WS_ONE = "<b>One-look</b> = a visitor who is not signed in, came from no other site, opens one or two product or collection pages and does nothing else that day. Most of these look automated.";
 const wsSavedNote = x => `<div class="dim" style="margin:0 0 10px;font-size:13px">${x.done ? "" : `Through <b>${esc(dayT(x.to))}</b> · `}counted ${esc(toT(x.at))}${x.done ? "" : " — press <b>Show</b> to count through today"}</div>`;
 
 async function loadWebsite(){
@@ -1489,7 +1495,7 @@ async function loadWebsite(){
     calls = saved ? [Promise.resolve({ data: saved.data, error: null })] : [crpc("an_web_overview", args)];
   }
   else if(sub === "visitors") calls = [crpc("an_web_visitors", { ...P, p_approved: WS.approved, p_min_views: WS.minViews, p_buyers: WS.buyers, p_limit: 500 })];
-  else if(sub === "pages") calls = [crpc("an_web_pages", { ...P, p_limit: 300 })];   // an v14e: 제품 창구는 아래에서 이어서(함께 부르지 않는다)
+  else if(sub === "pages") calls = [crpc("an_web_pages", { ...P, p_limit: 300, ...wsOne() })];   // an v14e: 제품 창구는 아래에서 이어서(함께 부르지 않는다)
   else if(sub === "searches") calls = [crpc("an_web_searches", { ...P, p_limit: 300 })];
   else if(sub === "where") calls = [crpc("an_web_where", P)];
   else calls = [crpc("an_web_not_ordering", { ...P, p_approved: WS.noApproved, p_min_views: WS.noMinViews, p_spy_min_days: WS.spyDays, p_limit: 500 }),
@@ -1510,7 +1516,7 @@ async function loadWebsite(){
   if(sub === "overview") wsDayTip(wsd[0]);
   if(sub === "pages"){                                   // an v14e — 둘째 읽기: 페이지 표를 보이는 동안 제품을 센다
     $("load").textContent = "Counting products…";
-    const r2 = await crpc("an_web_products", { ...P, p_brand: WS.brand || null, p_limit: 300 });
+    const r2 = await crpc("an_web_products", { ...P, p_brand: WS.brand || null, p_limit: 300, ...wsOne() });
     if(my !== seq) return;
     $("load").textContent = "";
     wsd[1] = r2.error ? { failed: r2.error.message || "unknown error" } : (r2.data || {});
@@ -1571,15 +1577,19 @@ const WS_CARD_HEAD = ["shopify_customer_id", "label", "ims_customer", "ims_custo
 /* ── ① Overview ── */
 function wsOverview(w, store, cmp){
   const d = w[0], h = d.head || {}, c = h.cmp || null, cl = cmp ? cmp.l : "";
+  const H = h.human || null, L = h.one_look || {};          // an v15 — 뺀 값(H)이 있으면 그것을 크게 · 비교도 뺀 값끼리만(한쪽만 뺐으면 견주지 않는다)
+  const V = k => H ? H[k] : h[k], C = k => !c ? null : H ? (c.human ? c.human[k] : null) : c[k];
+  const big = k => v => num(v) + (H ? wsPlus(L[k]) : "");
+  const perDay = H ? (Number(h.active_days) ? H.page_views / h.active_days : null) : h.page_views_per_active_day;
   let o = `<div class="kpis">` +
-    wsKpi("Visitors", h.visitors, num, c ? wsVs(h.visitors, c.visitors, num, cl) : "browsers that came to the site") +
+    wsKpi("Visitors", V("visitors"), big("visitors"), C("visitors") !== null ? wsVs(V("visitors"), C("visitors"), num, cl) : "browsers that came to the site") +
     wsKpi("Signed-in visitors", h.login_visitors, num, `${num(h.login_customers)} accounts · ${num(h.known_customers)} linked to IMS customers`) +
     wsKpi("Accounts that ordered", h.ordered_customers, num, `${rate(h.order_rate)} of signed-in accounts${c ? " · " + wsVs(h.order_rate, c.order_rate, rate, cl, true) : ""}`) +
-    wsKpi("Page views", h.page_views, num, `${num(h.page_views_per_active_day)} a day${c ? " · " + wsVs(h.page_views, c.page_views, num, cl) : ""}`) +
-    wsKpi("Product views", h.product_views, num, c ? wsVs(h.product_views, c.product_views, num, cl) : "") +
+    wsKpi("Page views", V("page_views"), big("page_views"), `${num(perDay)} a day${C("page_views") !== null ? " · " + wsVs(V("page_views"), C("page_views"), num, cl) : ""}`) +
+    wsKpi("Product views", V("product_views"), big("product_views"), C("product_views") !== null ? wsVs(V("product_views"), C("product_views"), num, cl) : "") +
     wsKpi("Searches", h.searches, num, `${rate(h.zero_rate)} found nothing · ${num(h.search_visitors)} visitors`) +
     (store === "aone" ? wsKpi("Added to cart", h.cart_visitors, num, `visitors · ${num(h.cart_adds)} adds${c ? " · " + wsVs(h.cart_visitors, c.cart_visitors, num, cl) : ""}`) : "") +
-    `</div>`;
+    `</div>` + (H && Number(L.visitors) ? `<div class="dim wsone">${WS_ONE} The big numbers leave them out; the grey number beside is what was left out — ${rate(L.visitors_share)} of all visitors.</div>` : "");
   const cv = h.conversion;
   if(store === "aone" && cv){
     o += `<div class="card ancard">${ahead("Checkout to order", `counted from ${esc(dayT(cv.counted_from))}${cv.clipped ? " — the part of this period before that is not counted" : ""} · <a class="lnk" href="#channels/aone">Aone web sales are in Channels ›</a>`, null)}<div class="body">` +
@@ -1588,19 +1598,28 @@ function wsOverview(w, store, cmp){
         : `<div class="kpis">` +
           wsKpi("Checkouts", cv.checkouts, num, `${num(cv.checkout_visitors)} visitors checked out`) +
           wsKpi("Orders received", cv.orders, num, `${rate(cv.link_rate)} of checkouts${cv.unlinked ? ` · ${num(cv.unlinked)} not found as orders` : ""}`) +
-          wsKpi("Orders per visitor", cv.visitor_rate, rate, `${num(cv.visitors)} visitors`) +
+          (cv.visitors_human === null || cv.visitors_human === undefined ? wsKpi("Orders per visitor", cv.visitor_rate, rate, `${num(cv.visitors)} visitors`)
+            : wsKpi("Orders per visitor", cv.visitor_rate_human, rate, `${num(cv.visitors_human)} visitors, one-look visits left out`)) +
           wsKpi("Orders per visitor with a cart", cv.cart_rate, rate, `${num(cv.cart_visitors)} visitors added to cart`) +
           wsKpi("Orders in IMS", cv.so_orders, num, "linked through to a sales order") + `</div>`) +
       `</div></div>`;
   }
-  const days = wsArr(d.daily), cd = d.cmp_daily ? wsArr(d.cmp_daily) : null;
+  const days = wsArr(d.daily), cq = wsDayPick(d), cd = cq.cmp;
   if(days.length){
-    o += `<div class="card ancard">${ahead("Visitors by day", wsScope(d, store) + (cd ? " · dashed line = " + esc(cl) : ""), "wsdaily")}<div class="body chart" id="wschart">${wsDayChart(days, cd)}` +
+    o += `<div class="card ancard">${ahead("Visitors by day", wsScope(d, store) + (cq.human ? " · one-look visits left out" : "") + (cd ? " · dashed line = " + esc(cl) : ""), "wsdaily")}<div class="body chart" id="wschart">${wsDayChart(cq.days, cd)}` +
       `<div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 70%,var(--ims-surface))"></i>Visitors</span><span><i style="background:var(--good)"></i>Signed in</span>${cd ? `<span><i style="background:var(--warn)"></i>Visitors, ${esc(cl)}</span>` : ""}</div></div></div>`;
-    wsCsv.wsdaily = () => csvDownload(`web-${store}-daily`, ["date", "visitors", "signed_in_visitors", "events", "page_views", "product_views", "account_views", "search_events", "cart_adds", "checkouts"],
-      days.map(x => [x.d, x.visitors, x.login_visitors, x.events, x.page_view, x.product_view, x.account_view, x.search, x.cart_add, x.checkout]));
+    wsCsv.wsdaily = () => csvDownload(`web-${store}-daily`, ["date", "visitors", "signed_in_visitors", "events", "page_views", "product_views", "account_views", "search_events", "cart_adds", "checkouts", "visitors_without_one_look", "page_views_without_one_look", "product_views_without_one_look"],
+      days.map(x => [x.d, x.visitors, x.login_visitors, x.events, x.page_view, x.product_view, x.account_view, x.search, x.cart_add, x.checkout, x.visitors_human, x.page_view_human, x.product_view_human]));
   } else o += `<div class="card anmsg"><b>No visits in this period</b>Visits are recorded from ${esc(dayT(d.tracking_from))}.</div>`;
   return o + wsNotes(d.notes);
+}
+/* an v15 — 그래프에 그릴 날들: 모든 날에 뺀 값이 있을 때만 뺀 값으로(섞어 그리지 않는다) · 비교 줄도 같은 뜻일 때만 */
+function wsDayPick(d){
+  const has = a => a.length > 0 && a.every(x => x.visitors_human !== null && x.visitors_human !== undefined);
+  const days = wsArr(d.daily), cmp = d.cmp_daily ? wsArr(d.cmp_daily) : null, human = has(days);
+  const to = a => a.map(x => ({ ...x, visitors: x.visitors_human, page_view: x.page_view_human, product_view: x.product_view_human, left: Number(x.visitors) - Number(x.visitors_human) }));
+  if(!human) return { human, days, cmp };
+  return { human, days: to(days), cmp: cmp && (!cmp.length || has(cmp)) ? to(cmp) : null };
 }
 function wsDayChart(days, cmp){
   const W = 1200, H = 260, L = 56, R = 14, T = 14, B = 34, n = days.length; if(!n) return "";
@@ -1623,13 +1642,13 @@ function wsDayChart(days, cmp){
 }
 function wsDayTip(d){
   const svg = $("wschart") ? $("wschart").querySelector("svg") : null; if(!svg) return;
-  const days = wsArr(d.daily), cd = d.cmp_daily ? wsArr(d.cmp_daily) : null;
+  const cq = wsDayPick(d), days = cq.days, cd = cq.cmp;
   svg.onmousemove = e => {
     const r = e.target.closest("rect[data-di]"); if(!r){ $("tip").hidden = true; return; }
     const i = +r.dataset.di, x = days[i]; if(!x) return;
     const c = cd && cd[i] ? cd[i] : null;
     $("tip").innerHTML = `<b>${esc(dayT(x.d))}</b><br>${num(x.visitors)} visitors · ${num(x.login_visitors)} signed in<br>${num(x.page_view)} page views · ${num(x.product_view)} product views` +
-      (Number(x.cart_add) ? `<br>${num(x.cart_add)} cart adds · ${num(x.checkout)} checkouts` : "") + (c ? `<br>${esc(dayT(c.d))}: ${num(c.visitors)} visitors` : "");
+      (Number(x.cart_add) ? `<br>${num(x.cart_add)} cart adds · ${num(x.checkout)} checkouts` : "") + (x.left ? `<br>${num(x.left)} one-look visits left out` : "") + (c ? `<br>${esc(dayT(c.d))}: ${num(c.visitors)} visitors` : "");
     tipAt(e);
   };
   svg.onmouseleave = () => { $("tip").hidden = true; };
@@ -1668,42 +1687,44 @@ function wsPages(w, store){
   const isAone = store === "aone";
   const wait = !w[1], pend = wait || !!pr.failed;          // an v14e: 제품 창구가 아직이거나 실패 — 0 으로 보이지 않게 「…」 · 「—」
   const pk = (label, v, fmt, sub) => pend ? wsKpi(label, 0, () => wait ? "…" : "—", wait ? "counting…" : "could not load") : wsKpi(label, v, fmt, sub);
-  let o = `<div class="kpis">` +
-    wsKpi("Page views", ph.page_views, num, `${num(ph.pages)} different pages · ${num(ph.visitors)} visitors`) +
+  const po = pg.one_look && pg.one_look.counted ? pg.one_look : null, xo = !pend && pr.one_look && pr.one_look.counted ? pr.one_look : null;   // an v15 — 빼낸 수(안 셌으면 창구가 안 뺀다)
+  const oh = q => q ? `<th class="r" title="Views by one-look visits — not in Views">One-look</th>` : "", oc = (q, x) => q ? `<td class="r dim">${Number(x.one_look_views) ? "+" + num(x.one_look_views) : "—"}</td>` : "";
+  let o = `<div class="pbar wsone">One-look visits ${wsSel("oneLook", WS.oneLook, [["without", "Left out"], ["all", "Counted in"]])} <span>${WS_ONE}</span></div><div class="kpis">` +
+    wsKpi("Page views", ph.page_views, v => num(v) + (po ? wsPlus(po.page_views) : ""), `${num(ph.pages)} different pages · ${num(ph.visitors)} visitors`) +
     wsKpi("Viewed while signed in", ph.page_views ? ph.login_views / ph.page_views : null, rate, `${num(ph.login_views)} page views`) +
-    pk("Product views", xh.product_views, num, `${num(xh.skus)} products · ${num(xh.brands)} brands`) +
+    pk("Product views", xh.product_views, v => num(v) + (xo ? wsPlus(xo.product_views) : ""), `${num(xh.skus)} products · ${num(xh.brands)} brands`) +
     (isAone ? pk("Cart adds", xh.cart_adds, num, "") : "") +
     pk("Bought within 14 days of viewing", vb.rate, rate, `${num(vb.bought)} of ${num(vb.pairs)} customer–product views · ${num(vb.customers)} customers${vb.open_from ? " · still open from " + esc(dayT(vb.open_from)) : ""}`) + `</div>`;
   // 페이지 묶음
   const gmax = Math.max(1, ...groups.map(g => Number(g.views) || 0));
-  o += `<div class="card ancard">${ahead("Page groups", wsScope(pg, store) + " · counted over every page", "wsgroups")}<div class="body"><table class="wst"><thead><tr><th>Group</th><th class="r">Views</th><th></th><th class="r">Pages</th><th class="r">Signed in</th><th class="r">Anonymous</th></tr></thead><tbody>` +
-    groups.map(g => `<tr${!Number(g.views) ? ' class="dim"' : ""}><td>${esc(g.label || WS_GROUP[g.code] || g.code)}</td><td class="r">${num(g.views)}</td><td style="width:34%"><span class="share" style="width:${Math.max(2, Math.round((Number(g.views) || 0) / gmax * 100))}%"></span>${rate(g.share)}</td><td class="r">${num(g.pages)}</td><td class="r">${num(g.login_views)}</td><td class="r">${ip(g.anon_pct)}</td></tr>`).join("") +
+  o += `<div class="card ancard">${ahead("Page groups", wsScope(pg, store) + " · counted over every page", "wsgroups")}<div class="body"><table class="wst"><thead><tr><th>Group</th><th class="r">Views</th>${oh(po)}<th></th><th class="r">Pages</th><th class="r">Signed in</th><th class="r">Anonymous</th></tr></thead><tbody>` +
+    groups.map(g => `<tr${!Number(g.views) ? ' class="dim"' : ""}><td>${esc(g.label || WS_GROUP[g.code] || g.code)}</td><td class="r">${num(g.views)}</td>${oc(po, g)}<td style="width:34%"><span class="share" style="width:${Math.max(2, Math.round((Number(g.views) || 0) / gmax * 100))}%"></span>${rate(g.share)}</td><td class="r">${num(g.pages)}</td><td class="r">${num(g.login_views)}</td><td class="r">${ip(g.anon_pct)}</td></tr>`).join("") +
     `</tbody></table></div></div>`;
-  wsCsv.wsgroups = () => csvDownload(`web-${store}-page-groups`, ["group", "views", "share", "pages", "signed_in_views", "anonymous_views", "anonymous_pct"], groups.map(g => [g.label || g.code, g.views, g.share, g.pages, g.login_views, g.anon_views, g.anon_pct]));
+  wsCsv.wsgroups = () => csvDownload(`web-${store}-page-groups`, ["group", "views", "share", "pages", "signed_in_views", "anonymous_views", "anonymous_pct", "one_look_views_left_out"], groups.map(g => [g.label || g.code, g.views, g.share, g.pages, g.login_views, g.anon_views, g.anon_pct, g.one_look_views]));
   // 페이지
   o += `<div class="card ancard">${ahead("Top pages", `most viewed first · ${num(pg.total)} pages`, "wspages")}<div class="body">` +
-    (pages.length ? `<table class="wst"><thead><tr><th>Page</th><th>Group</th><th class="r">Views</th><th class="r">Visitors</th><th class="r">Signed in</th><th class="r">Anonymous</th></tr></thead><tbody>` +
-      pages.map(p => `<tr><td><a class="lnk" href="${esc(site + (p.path || "/"))}" target="_blank" rel="noopener" title="Open on the site">${esc(p.path || "/")}</a>${p.title ? `<div class="wssub2">${esc(p.title)}</div>` : ""}</td><td class="nw">${esc(WS_GROUP[p.group] || p.group || "")}</td><td class="r">${num(p.views)}</td><td class="r">${num(p.visitors)}</td><td class="r">${num(p.login_views)}</td><td class="r">${ip(p.anon_pct)}</td></tr>`).join("") +
+    (pages.length ? `<table class="wst"><thead><tr><th>Page</th><th>Group</th><th class="r">Views</th>${oh(po)}<th class="r">Visitors</th><th class="r">Signed in</th><th class="r">Anonymous</th></tr></thead><tbody>` +
+      pages.map(p => `<tr><td><a class="lnk" href="${esc(site + (p.path || "/"))}" target="_blank" rel="noopener" title="Open on the site">${esc(p.path || "/")}</a>${p.title ? `<div class="wssub2">${esc(p.title)}</div>` : ""}</td><td class="nw">${esc(WS_GROUP[p.group] || p.group || "")}</td><td class="r">${num(p.views)}</td>${oc(po, p)}<td class="r">${num(p.visitors)}</td><td class="r">${num(p.login_views)}</td><td class="r">${ip(p.anon_pct)}</td></tr>`).join("") +
       `</tbody></table>` + wsTrunc(pg, "pages") : `<div class="dim">No page views in this period.</div>`) + `</div></div>`;
-  wsCsv.wspages = () => csvDownload(`web-${store}-pages`, ["path", "title", "group", "views", "visitors", "signed_in_views", "anonymous_views", "anonymous_pct"], pages.map(p => [p.path, p.title, p.group, p.views, p.visitors, p.login_views, p.anon_views, p.anon_pct]));
+  wsCsv.wspages = () => csvDownload(`web-${store}-pages`, ["path", "title", "group", "views", "visitors", "signed_in_views", "anonymous_views", "anonymous_pct", "one_look_views_left_out"], pages.map(p => [p.path, p.title, p.group, p.views, p.visitors, p.login_views, p.anon_views, p.anon_pct, p.one_look_views]));
   if(pend) return o + (wait ? `<div class="card anmsg"><b>Counting products…</b>Brands, products and collections appear here in a few seconds.</div>`
     : `<div class="card anmsg"><b>Could not load the products</b>${esc(pr.failed)} — try a shorter period, or press Show to try again.</div>`) + wsNotes(pg.notes);
   // 브랜드
   const bf = `<div class="pbar">Products of one brand <input type="search" autocomplete="off" data-wsk="brand" list="wsBrands" placeholder="All brands" value="${esc(WS.brand)}" style="width:190px">` +
     `<datalist id="wsBrands">${brands.map(b => `<option value="${esc(b.brand)}">`).join("")}</datalist>${WS.brand ? ` <a class="lnk" href="#" data-act="brandclear">Show all brands</a>` : ""} <span class="dim">— press Enter</span></div>`;
   o += `<div class="card ancard">${ahead("Brands viewed", `top ${num(brands.length)} of ${num(pr.brand_total)} · 👥 = who viewed`, "wsbrands")}<div class="body">` +
-    (brands.length ? `<table class="wst"><thead><tr><th>Brand</th><th class="r">Views</th><th class="r">Visitors</th><th class="r">Products</th><th class="r">Anonymous</th>${isAone ? `<th class="r">Cart adds</th><th class="r">Cart rate</th>` : ""}<th class="r">IMS customers</th><th class="r">Bought ≤ 14 days</th><th></th></tr></thead><tbody>` +
-      brands.map(b => `<tr><td><a class="lnk" href="#" data-act="brandpick" data-brand="${esc(b.brand)}" title="Show this brand's products">${esc(b.brand)}</a></td><td class="r">${num(b.views)}</td><td class="r">${num(b.visitors)}</td><td class="r">${num(b.skus)}</td><td class="r">${ip(b.anon_pct)}</td>` +
+    (brands.length ? `<table class="wst"><thead><tr><th>Brand</th><th class="r">Views</th>${oh(xo)}<th class="r">Visitors</th><th class="r">Products</th><th class="r">Anonymous</th>${isAone ? `<th class="r">Cart adds</th><th class="r">Cart rate</th>` : ""}<th class="r">IMS customers</th><th class="r">Bought ≤ 14 days</th><th></th></tr></thead><tbody>` +
+      brands.map(b => `<tr><td><a class="lnk" href="#" data-act="brandpick" data-brand="${esc(b.brand)}" title="Show this brand's products">${esc(b.brand)}</a></td><td class="r">${num(b.views)}</td>${oc(xo, b)}<td class="r">${num(b.visitors)}</td><td class="r">${num(b.skus)}</td><td class="r">${ip(b.anon_pct)}</td>` +
         (isAone ? `<td class="r">${num(b.carts)}</td><td class="r">${ip(b.cart_pct)}</td>` : "") + `<td class="r">${num(b.viewers)}</td><td class="r">${num(b.bought_14d)}</td><td><button class="csvb" data-act="viewers" data-brand="${esc(b.brand)}" title="Who viewed this brand">👥</button></td></tr>`).join("") + `</tbody></table>`
       : `<div class="dim">No product views in this period.</div>`) + `</div></div>`;
-  wsCsv.wsbrands = () => csvDownload(`web-${store}-brands`, ["brand", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors", "products", "cart_adds", "cart_pct", "ims_customers", "bought_14d"], brands.map(b => [b.brand, b.views, b.login_views, b.anon_views, b.anon_pct, b.visitors, b.skus, b.carts, b.cart_pct, b.viewers, b.bought_14d]));
+  wsCsv.wsbrands = () => csvDownload(`web-${store}-brands`, ["brand", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors", "products", "cart_adds", "cart_pct", "ims_customers", "bought_14d", "one_look_views_left_out"], brands.map(b => [b.brand, b.views, b.login_views, b.anon_views, b.anon_pct, b.visitors, b.skus, b.carts, b.cart_pct, b.viewers, b.bought_14d, b.one_look_views]));
   // 제품
   o += `<div class="card ancard">${ahead("Products viewed" + (pr.brand ? " · " + esc(pr.brand) : ""), `most viewed first · ${num(pr.total)} products`, "wsskus")}${bf}<div class="body">` +
-    (skus.length ? `<table class="wst"><thead><tr><th>Product</th><th>Brand</th><th class="r">Views</th><th class="r">Visitors</th><th class="r">Anonymous</th>${isAone ? `<th class="r">Cart adds</th>` : ""}<th class="r">IMS customers</th><th class="r">Bought ≤ 14 days</th><th></th></tr></thead><tbody>` +
-      skus.map(s => `<tr><td>${s.product_id ? `<a class="lnk" href="#products/${encodeURIComponent(s.product_id)}">${esc(s.sku)}</a>` : esc(s.sku)}${s.title ? `<div class="wssub2">${esc(s.title)}</div>` : ""}</td><td>${esc(s.brand || "")}</td><td class="r">${num(s.views)}</td><td class="r">${num(s.visitors)}</td><td class="r">${ip(s.anon_pct)}</td>` +
+    (skus.length ? `<table class="wst"><thead><tr><th>Product</th><th>Brand</th><th class="r">Views</th>${oh(xo)}<th class="r">Visitors</th><th class="r">Anonymous</th>${isAone ? `<th class="r">Cart adds</th>` : ""}<th class="r">IMS customers</th><th class="r">Bought ≤ 14 days</th><th></th></tr></thead><tbody>` +
+      skus.map(s => `<tr><td>${s.product_id ? `<a class="lnk" href="#products/${encodeURIComponent(s.product_id)}">${esc(s.sku)}</a>` : esc(s.sku)}${s.title ? `<div class="wssub2">${esc(s.title)}</div>` : ""}</td><td>${esc(s.brand || "")}</td><td class="r">${num(s.views)}</td>${oc(xo, s)}<td class="r">${num(s.visitors)}</td><td class="r">${ip(s.anon_pct)}</td>` +
         (isAone ? `<td class="r">${num(s.carts)}</td>` : "") + `<td class="r">${num(s.viewers)}</td><td class="r">${num(s.bought_14d)}</td><td><button class="csvb" data-act="viewers" data-sku="${esc(s.sku)}" title="Who viewed this product">👥</button></td></tr>`).join("") +
       `</tbody></table>` + wsTrunc(pr, "products") : `<div class="dim">No products viewed${pr.brand ? " for this brand" : ""} in this period.</div>`) + `</div></div>`;
-  wsCsv.wsskus = () => csvDownload(`web-${store}-products`, ["sku", "title", "brand", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors", "cart_adds", "cart_qty", "ims_customers", "bought_14d"], skus.map(s => [s.sku, s.title, s.brand, s.views, s.login_views, s.anon_views, s.anon_pct, s.visitors, s.carts, s.cart_qty, s.viewers, s.bought_14d]));
+  wsCsv.wsskus = () => csvDownload(`web-${store}-products`, ["sku", "title", "brand", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors", "cart_adds", "cart_qty", "ims_customers", "bought_14d", "one_look_views_left_out"], skus.map(s => [s.sku, s.title, s.brand, s.views, s.login_views, s.anon_views, s.anon_pct, s.visitors, s.carts, s.cart_qty, s.viewers, s.bought_14d, s.one_look_views]));
   // 장바구니(aone)
   if(isAone){
     o += `<div class="card ancard">${ahead("Added to cart", `most adds first · ${num(pr.carted_total)} products`, "wscart")}<div class="body">` +
@@ -1714,10 +1735,10 @@ function wsPages(w, store){
   }
   // 컬렉션
   o += `<div class="card ancard">${ahead("Collections viewed", `top ${num(cats.length)} of ${num(pr.category_total)}`, "wscats")}<div class="body">` +
-    (cats.length ? `<table class="wst"><thead><tr><th>Collection</th><th class="r">Views</th><th class="r">Visitors</th><th class="r">Anonymous</th></tr></thead><tbody>` +
-      cats.map(c => `<tr><td><a class="lnk" href="${esc(site + "/collections/" + (c.handle || ""))}" target="_blank" rel="noopener">${esc(c.label || c.handle)}</a></td><td class="r">${num(c.views)}</td><td class="r">${num(c.visitors)}</td><td class="r">${ip(c.anon_pct)}</td></tr>`).join("") + `</tbody></table>`
+    (cats.length ? `<table class="wst"><thead><tr><th>Collection</th><th class="r">Views</th>${oh(xo)}<th class="r">Visitors</th><th class="r">Anonymous</th></tr></thead><tbody>` +
+      cats.map(c => `<tr><td><a class="lnk" href="${esc(site + "/collections/" + (c.handle || ""))}" target="_blank" rel="noopener">${esc(c.label || c.handle)}</a></td><td class="r">${num(c.views)}</td>${oc(xo, c)}<td class="r">${num(c.visitors)}</td><td class="r">${ip(c.anon_pct)}</td></tr>`).join("") + `</tbody></table>`
       : `<div class="dim">No collection pages viewed in this period.</div>`) + `</div></div>`;
-  wsCsv.wscats = () => csvDownload(`web-${store}-collections`, ["handle", "label", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors"], cats.map(c => [c.handle, c.label, c.views, c.login_views, c.anon_views, c.anon_pct, c.visitors]));
+  wsCsv.wscats = () => csvDownload(`web-${store}-collections`, ["handle", "label", "views", "signed_in_views", "anonymous_views", "anonymous_pct", "visitors", "one_look_views_left_out"], cats.map(c => [c.handle, c.label, c.views, c.login_views, c.anon_views, c.anon_pct, c.visitors, c.one_look_views]));
   const seen = new Set(), notes = wsArr(pg.notes).concat(wsArr(pr.notes)).filter(n => { const k = n.code + "|" + n.part + "|" + n.from; if(seen.has(k)) return false; seen.add(k); return true; });
   return o + wsNotes(notes);
 }
@@ -1893,7 +1914,7 @@ async function wsOpenViewers(o){
   if(!$("wsModal") || $("wsModal").hidden) return;
   if(error){ wsModal("Who viewed " + esc(what), `<div class="pwarn">${esc(error.message)}</div>`); return; }
   const h0 = d.head || {}, rows = wsArr(d.rows);
-  let h = `<div class="wschips"><span><b>${num(h0.views)}</b> views</span><span><b>${num(h0.login_viewers)}</b> signed-in accounts (${num(h0.login_views)} views)</span><span><b>${num(h0.anon_views)}</b> anonymous views from ${num(h0.anon_visitors)} browsers</span></div>`;
+  let h = `<div class="wschips"><span><b>${num(h0.views)}</b> views</span><span><b>${num(h0.login_viewers)}</b> signed-in accounts (${num(h0.login_views)} views)</span><span><b>${num(h0.anon_views)}</b> anonymous views from ${num(h0.anon_visitors)} browsers, one-look visits included</span></div>`;
   h += rows.length ? `<table class="wst"><thead><tr><th>Account</th><th>Contact</th><th class="r">Views</th><th>Last view</th><th>Has ordered</th></tr></thead><tbody>` +
     rows.map(r => `<tr><td>${wsWho(r)}</td><td>${wsContact(r)}</td><td class="r">${num(r.views)}</td><td class="nw">${esc(toT(r.last_view))}</td><td class="nw">${r.ever_bought ? "yes" + (r.last_order ? " · " + esc(dayT(r.last_order)) : "") : `<span class="dim">never</span>`}</td></tr>`).join("") +
     `</tbody></table>` + wsTrunc(d, "accounts") : `<div class="dim">Only anonymous visitors viewed this in the period.</div>`;
