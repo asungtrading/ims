@@ -475,7 +475,7 @@ What a merge does:
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-12-23 · bo sup v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-24 · bo ord v1 · dk2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -495,7 +495,8 @@ Shortages found in the warehouse become backorders too — see [When an item is 
 - After that the order can be sent with **Release to WMS**.
 
 **All backorders**
-Every backorder and pre-order line. Filter by **Open**, **Ended (backorders)** or **All**, by customer, supplier, brand, SKU, **Arrived since** and dates. **↓ CSV** downloads what the filters show.
+Every backorder and pre-order line. Filter by **Open**, **Ended (backorders)** or **All**, by customer, supplier, brand, **Order no.**, SKU, **Arrived since** and dates. **↓ CSV** downloads what the filters show.
+- **Order no.** takes a sales order or web order number. The digits are enough: `99001` finds SO-99001, SO-99001a and SO-99001b. If the order has only ended lines, IMS says so — press **Show ended**.
 - **Combos** lists combo lines only.
 - A whole combo waits when one of its items is short. A combo row marked **partly short — can break into items** has some of its items here; the short items show as have / need (for example "short SKU-99001 0/2"). Open the order and press **Break into items…** on the combo line to ship the items that are here now (managers) — see [Break a combo into items](#sales-break-combo).
 - **partly short** alone means some items are here but the combo cannot be broken. The reason is under it: "cannot break: …".

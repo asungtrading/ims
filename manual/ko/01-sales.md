@@ -475,7 +475,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-12-23 · bo sup v1 · dk2 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-24 · bo ord v1 · dk2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -495,7 +495,8 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 그 뒤 오더를 **Release to WMS** 로 보낼 수 있습니다.
 
 **All backorders(모든 백오더)**
-모든 백오더 · 프리오더 라인입니다. **Open** · **Ended (backorders)** · **All**, 고객 · 공급처 · 브랜드 · SKU · **Arrived since** · 날짜로 필터합니다. **↓ CSV** 는 필터에 맞는 것을 내려받습니다.
+모든 백오더 · 프리오더 라인입니다. **Open** · **Ended (backorders)** · **All**, 고객 · 공급처 · 브랜드 · **Order no.** · SKU · **Arrived since** · 날짜로 필터합니다. **↓ CSV** 는 필터에 맞는 것을 내려받습니다.
+- **Order no.** 에는 오더 번호나 웹 오더 번호를 적습니다. 숫자만 적어도 됩니다: `99001` 은 SO-99001, SO-99001a, SO-99001b 를 모두 찾습니다. 열린 라인이 없고 끝난 라인만 있으면 알려 줍니다 — **Show ended** 를 누릅니다.
 - **Combos** 는 콤보 라인만 보여 줍니다.
 - 콤보는 낱개 하나만 모자라도 통째로 기다립니다. **partly short — can break into items**(일부만 모자람 — 낱개로 풀 수 있다)가 붙은 콤보 줄은 낱개 일부가 여기 있습니다. 모자란 낱개는 있음/필요로 보입니다(예: "short SKU-99001 0/2"). 오더를 열어 콤보 라인의 **Break into items…** 를 누르면 있는 낱개를 지금 보낼 수 있습니다(매니저) — [콤보를 낱개로 풀기](#sales-break-combo)
 - **partly short** 만 붙었으면 낱개 일부는 있지만 풀 수 없는 콤보입니다. 그 아래 까닭이 보입니다: "cannot break: …"(풀 수 없음)
