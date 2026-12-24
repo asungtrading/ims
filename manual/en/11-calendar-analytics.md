@@ -544,7 +544,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
+<!-- screen: analytics.html · BUILD 2026-12-24 · an v19 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -572,11 +572,24 @@ Six groups, one under the other:
 | Stock and shipping | **PO receipts** · **Transfers** · **Stock adjustments** · **Freightcom shipments** |
 
 - An item's row shows its first column. Press **▸** to open the rest of its columns (for example **Orders in** by store, or **Open at end of day** by stage). Every item starts closed. **Expand all** and **Collapse all** open or close every item.
-- **Orders in**, **Confirmed** and **Shipped** show the value under the count, in green. **Orders**, **Amount** and **Both** above the table choose what you see; it starts on **Both**. Rows without a value stay as they are.
+- **Orders in**, **Confirmed**, **Shipped** and **Open at end of day** show the value under the count, in green. **Orders**, **Amount** and **Both** above the table choose what you see; it starts on **Both**. Rows without a value stay as they are.
 - The value is before tax and after line discounts, in CAD. Freight, charges and order discounts are not in it. USD orders are counted but not in the value — open the row to see **USD orders (not in value)**.
 - **Orders in** and **Confirmed** show what those orders are worth now, backorder parts included. **Shipped** shows the value of what went out that day, not of the whole order.
 - Rest the pointer on **ⓘ** next to an item to read exactly what it counts.
 - Notes under the table say what to keep in mind for the period you chose.
+
+**Open at end of day** counts the warehouse orders still open when the day ended (today: right now), under the same status names **Sales Orders** uses. Press **▸** to see the stages:
+
+| Row | What it means |
+|---|---|
+| **Confirmed — waiting for stock** | A backorder, pre-order or hold is still open on the order |
+| **Confirmed — ready to release** | Nothing is waiting and stock is reserved — the order can be released |
+| **Confirmed — no stock reserved** | Nothing is reserved for the order. These are mostly old backorder orders whose lines a newer order has taken over |
+| **Released to WMS** | Sent to the warehouse, not started |
+| **Working** | The warehouse is picking or packing it |
+| **Finalized** | Finalized, waiting for **Ship & invoice** |
+
+The six stages add up to **Open orders**. With **Amount** or **Both**, each stage also shows its value: what is on the orders before tax and after line discounts, in CAD, read from each order as it is now. A backorder line that a newer order took over counts in the newer order only. USD orders are counted but left out of the value.
 
 **The chart beside the table**
 Click a row name to chart it: a bar per day and the period total. If the row is opened with **▸**, its breakdown shows as lines. A row with a value has two charts, the count and the value; **Orders** or **Amount** leaves one. Click another row name to chart that one. "Click a row name to chart it · a day's number to see its list."

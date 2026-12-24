@@ -546,7 +546,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
+<!-- screen: analytics.html · BUILD 2026-12-24 · an v19 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -574,11 +574,24 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 | Stock and shipping(재고 · 배송) | **PO receipts**(PO 입고) · **Transfers**(트랜스퍼) · **Stock adjustments**(재고 조정) · **Freightcom shipments**(Freightcom 예약) |
 
 - 항목 줄에는 그 항목의 첫 칸이 보입니다. **▸** 를 누르면 나머지 칸이 열립니다(예: **Orders in** 의 스토어별 · **Open at end of day** 의 단계별). 모든 항목은 닫힌 채로 시작합니다. **Expand all** · **Collapse all** 은 모든 항목을 열거나 닫습니다.
-- **Orders in**(들어온 오더) · **Confirmed**(확정) · **Shipped**(출고)는 건수 아래에 금액이 초록색으로 보입니다. 표 위의 **Orders** · **Amount** · **Both** 로 무엇을 볼지 고릅니다. 처음에는 **Both** 입니다. 금액이 없는 줄은 그대로입니다.
+- **Orders in**(들어온 오더) · **Confirmed**(확정) · **Shipped**(출고) · **Open at end of day**(그날 끝 진행 중)는 건수 아래에 금액이 초록색으로 보입니다. 표 위의 **Orders** · **Amount** · **Both** 로 무엇을 볼지 고릅니다. 처음에는 **Both** 입니다. 금액이 없는 줄은 그대로입니다.
 - 금액은 세금 전 · 줄 할인 뒤 · CAD 입니다. 운임 · 차지 · 오더 전체 할인은 들어 있지 않습니다. USD 오더는 건수에는 있고 금액에는 없습니다 — 줄을 펼치면 **USD orders (not in value)** 에 그 수가 보입니다.
 - **Orders in** · **Confirmed** 의 금액은 그 오더들의 지금 값입니다(백오더로 갈린 몫 포함). **Shipped** 의 금액은 그날 나간 수량의 값입니다 — 오더 전체의 값이 아닙니다.
 - 항목 옆 **ⓘ** 에 마우스를 올리면 그 항목이 무엇을 세는지 나옵니다.
 - 표 아래 알림 글은 고른 기간에 알아 둘 것을 말합니다.
+
+**Open at end of day** 는 그날이 끝났을 때(오늘은 지금) 아직 열려 있는 창고 오더를 **Sales Orders** 와 같은 상태 이름으로 셉니다. **▸** 를 누르면 단계가 열립니다.
+
+| 줄 | 뜻 |
+|---|---|
+| **Confirmed — waiting for stock** | 백오더 · 프리오더 · 홀드가 아직 열려 있는 오더 |
+| **Confirmed — ready to release** | 기다리는 것이 없고 재고가 잡혀 있는 오더 — 창고로 보낼 수 있습니다 |
+| **Confirmed — no stock reserved** | 잡힌 재고가 없는 오더. 대부분 줄을 새 오더가 이어받은 옛 백오더 오더입니다 |
+| **Released to WMS** | 창고로 보냈고 아직 시작하지 않은 오더 |
+| **Working** | 창고에서 픽 · 팩 하는 오더 |
+| **Finalized** | Finalize 가 끝나고 **Ship & invoice** 를 기다리는 오더 |
+
+여섯 단계를 더하면 **Open orders** 입니다. **Amount** 나 **Both** 를 고르면 단계마다 금액도 보입니다 — 오더에 담긴 값(세금 전 · 줄 할인 뒤 · CAD)을 지금의 오더에서 읽습니다. 새 오더가 이어받은 백오더 줄은 새 오더에서만 셉니다. USD 오더는 건수에는 들고 금액에서는 빠집니다.
 
 **표 옆 차트**
 줄 이름을 누르면 차트가 그려집니다: 날마다 막대 하나와 기간 합계. 그 줄을 **▸** 로 열어 두었으면 나눔 칸이 선으로 보입니다. 금액이 있는 줄은 건수와 금액 차트가 둘 나옵니다. **Orders** 나 **Amount** 를 고르면 하나만 나옵니다. 다른 줄 이름을 누르면 그 줄로 바뀝니다. "Click a row name to chart it · a day's number to see its list."(줄 이름 = 차트 · 날짜 숫자 = 목록)
