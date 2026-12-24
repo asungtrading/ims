@@ -308,7 +308,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 쿠폰은 **Discount Rules** 화면에서 만듭니다 — [쿠폰](07-settings.md#set-coupons)을 보세요.
 <a id="sales-confirm"></a>
 ## 오더 확정
-<!-- screen: so.html · BUILD 2026-12-23 · so sup v1 · dk2 -->
+<!-- screen: so.html · BUILD 2026-12-24 · so sup v2 · dk2 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -345,7 +345,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - SO-99001 은 18 을 가지고 창고로 갈 수 있습니다. SO-99001a 는 12 를 가지고 **Backorders** 화면에서 기다립니다.
 
 **알아 둘 것**
-- **이어받기.** 새 오더를 확정하면, 같은 고객 · 같은 제품의 예전 열린 백오더를 오래된 것부터 닫습니다. 창의 "Backorders taken over from earlier orders" 아래에 보입니다. 그 수요는 이제 새 오더가 가집니다. 예전 오더에는 그 라인이 흐리게 남고 "Taken over by" 와 새 오더 번호가 보입니다. 그 라인은 거기서 다시 나가지 않습니다. 고객이 더 원하면 새 라인을 추가하세요.
+- **이어받기.** 새 오더를 확정하면, 같은 고객 · 같은 제품의 예전 열린 백오더를 오래된 것부터 닫습니다. 창의 "Backorders taken over from earlier orders" 아래에 보입니다. 그 수요는 이제 새 오더가 가집니다. 예전 오더에는 그 라인이 흐리게 남고 "Taken over by" 와 새 오더 번호가 보입니다. 그 라인은 거기서 다시 나가지 않습니다. 그 라인의 금액은 예전 오더의 합계에 들지 않고, 인쇄하거나 메일로 보내는 오더에도 나오지 않습니다. 예전 오더의 라인이 모두 넘어갔으면 그 오더는 인쇄 · 메일이 되지 않습니다. 메시지에 나오는, 이어받은 오더를 엽니다. 고객이 더 원하면 새 라인을 추가하세요.
 - 가격이 **없는** 라인이 있으면 확정이 막힙니다. 먼저 가격을 넣습니다.
 - 매니저가 아닌 직원에게는 **Confirm…** 이 보이지 않습니다. 매니저에게 확정을 부탁합니다.
 - **Counter 오더** — 매니저 이상: counter 초안에서 **Confirm** 을 누릅니다. "Every line is reserved as it is — counter orders never split or backorder."(모든 라인을 그대로 확보 · counter 오더는 나뉘지도 백오더가 되지도 않는다)
