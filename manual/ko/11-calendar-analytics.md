@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -545,7 +545,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**

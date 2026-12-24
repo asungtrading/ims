@@ -1270,7 +1270,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-23 · so pw wait v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1353,7 +1353,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm"(회사가 아닌 계정의 오더 — 회사 카탈로그 가격이 아니다 · 가격을 보고 Confirm) — 가격을 보고 **Confirm** 을 누를 때까지 판매 오더는 초안으로 남습니다.
 
 **판매 오더에서**
-웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다.
+웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다. **Not yet** 이면 까닭이 옆에 적힙니다 — 예: 아직 열린 오더가 있음 · 인보이스에 받을 돈이 남음 · 나가지 않을 수량이 Shopify 오더에 아직 남아 있음.
 
 **조심할 것**
 - 웹 오더 자체는 여기서 고치지 않습니다. 판매 오더에서 고칩니다.

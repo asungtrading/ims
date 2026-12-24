@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -543,7 +543,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17a -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**

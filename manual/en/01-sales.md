@@ -1270,7 +1270,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-23 · so pw wait v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1353,7 +1353,7 @@ Business (B2B) orders — orders placed by a company account with its own catalo
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm" — the sales order stays a draft until you check the prices and press **Confirm**.
 
 **On the sales order**
-A web order's sales order has the tag **Shopify** and a card with the Shopify details, including **Paid in Shopify**.
+A web order's sales order has the tag **Shopify** and a card with the Shopify details, including **Paid in Shopify**. When it says **Not yet**, the reason is written next to it — for example an order still open, an invoice still owing, or a quantity that will not ship but is still on the Shopify order.
 
 **Watch out**
 - The web order itself is not edited here. Make changes on the sales order.
