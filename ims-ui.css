@@ -73,6 +73,10 @@ header{
   display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ims-surface);
   border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
 }
+/* flick-1(2026-12-24 · nav v38) — 화면 파일에 적힌 옛 머리 글자(ASUNG IMS · ☰ Menu · Sign Out)가 새 머리로 바뀌며 번쩍이던 것:
+   ims-auth.js 가 머리를 그릴 때(.ims-hdr)까지 글자만 감춘다 — 자리(높이)는 그대로 · 4 초가 지나도 안 서면(스크립트를 못 읽은 때) 저절로 보인다 */
+html[data-ims-mode] body>header:not(.ims-hdr)>*{visibility:hidden;animation:ims-hdr-late 0s 4s forwards}
+@keyframes ims-hdr-late{to{visibility:visible}}
 header .brand{font-family:var(--mono);font-weight:800;font-size:14px}
 header .sp{flex:1}
 header .who{font-size:13px;color:var(--muted)}
