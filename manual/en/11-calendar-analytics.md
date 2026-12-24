@@ -26,7 +26,7 @@ This chapter is for everyone who uses IMS mode. The **Calendar** is the first IM
 
 <a id="cal-start"></a>
 ## The Calendar
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **What it is**
@@ -53,7 +53,7 @@ Everyone who can sign in to IMS mode. You see the money parts your keys open. Wi
 
 <a id="cal-views"></a>
 ## Month, Week and Day
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **What it is**
@@ -75,7 +75,7 @@ The calendar has three views. Choose one in the box next to **Calendar**.
 
 <a id="cal-colors"></a>
 ## What the colours and chips mean
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **Colours**
@@ -109,7 +109,7 @@ One chip per bill or charge, with its amount — and "left …" when part is pai
 
 <a id="cal-day"></a>
 ## The Day view
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **What it is**
@@ -137,7 +137,7 @@ Press a row to open the invoice, bill or charge on its own screen.
 
 <a id="cal-tasks"></a>
 ## Tasks and notices
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **What it is**

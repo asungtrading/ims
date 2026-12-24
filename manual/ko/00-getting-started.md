@@ -86,7 +86,7 @@ IMS 는 Asung 이 직접 만든 시스템입니다. 판매 · 구매 · 재고 �
 
 <a id="start-modes"></a>
 ## 모드: IMS · WMS · POS
-<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **무엇인가**

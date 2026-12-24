@@ -5,7 +5,7 @@
 
 <a id="set-start"></a>
 ## What is in Settings
-<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -128,7 +128,7 @@ Each row: **Login ID**, **Name** (and the note), **Stores** (and the default sto
 
 <a id="set-master"></a>
 ## Lists: brands, units, payment terms, bins, carriers, services
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -211,7 +211,7 @@ Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched
 
 <a id="set-bin-route"></a>
 ## Bin route
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager -->
 
 **What it is**
@@ -240,7 +240,7 @@ Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched
 
 <a id="set-shipping-quotes"></a>
 ## Shipping quotes
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -269,7 +269,7 @@ The account, phone and contact are set under **Warehouse** (see [Lists](#set-mas
 
 <a id="set-carrier-pickups"></a>
 ## Carrier pickups
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -475,7 +475,7 @@ On the product, press **Edit** and choose the **Surcharge group** (see [Find and
 
 <a id="set-documents"></a>
 ## Documents
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **What it is**
@@ -543,7 +543,7 @@ Seven kinds under **Document** are emails only — no layout, no preview, no swi
 
 <a id="set-mail"></a>
 ## Backorder emails
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin -->
 
 **What it is**
@@ -567,7 +567,7 @@ Each setting shows who can change it: "Only an admin can change this." or "Only 
 
 <a id="set-drive"></a>
 ## Google Drive
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin -->
 
 **What it is**
@@ -646,7 +646,7 @@ The web shops are already live. Do not press **Stop live…** or **Go live…** 
 
 <a id="set-qbo-connect"></a>
 ## QuickBooks — the connection
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin, accounting -->
 
 **Admins and bookkeeping.** Most staff never need this page.
@@ -678,7 +678,7 @@ If it says something else — for example "The connect link expired or was alrea
 
 <a id="set-qbo-matching"></a>
 ## QuickBooks matching
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: accounting, admin -->
 
 **Admins and bookkeeping.**
@@ -728,7 +728,7 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — Supplier invoice lines
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: accounting, admin -->
 
 **What it is**

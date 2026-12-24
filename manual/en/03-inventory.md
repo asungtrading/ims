@@ -70,7 +70,7 @@
 
 <a id="stock-labels"></a>
 ## Print barcode labels
-<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
+<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
 <!-- who: office, warehouse -->
 
 **What it is**

@@ -174,7 +174,7 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 
 <a id="action-my-tasks"></a>
 ## My tasks(내 할 일)
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: manager, sales -->
 
 **여기 나오는 것**

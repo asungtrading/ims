@@ -28,7 +28,7 @@
 
 <a id="cal-start"></a>
 ## 달력
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -55,7 +55,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-views"></a>
 ## Month · Week · Day
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -77,7 +77,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-colors"></a>
 ## 색과 칩의 뜻
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **색**
@@ -111,7 +111,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-day"></a>
 ## Day 보기
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **무엇인가**
@@ -139,7 +139,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-tasks"></a>
 ## Task(할 일) · 공지(Notice)
-<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
 <!-- who: all -->
 
 **무엇인가**

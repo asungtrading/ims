@@ -5,7 +5,7 @@
 
 <a id="set-start"></a>
 ## Settings 에 있는 것
-<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-16 · set v24a · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; system-check.html · BUILD 2026-12-17 · hl v1b -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -128,7 +128,7 @@
 
 <a id="set-master"></a>
 ## 목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -211,7 +211,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-bin-route"></a>
 ## Bin route(bin 동선)
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -240,7 +240,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-shipping-quotes"></a>
 ## 운임 견적(Shipping quotes)
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -269,7 +269,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-carrier-pickups"></a>
 ## 운송사 픽업(Carrier pickups)
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -475,7 +475,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-documents"></a>
 ## 문서
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 ; ims-doc.js -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 ; ims-doc.js -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -543,7 +543,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-mail"></a>
 ## 백오더 메일(Backorder emails)
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -567,7 +567,7 @@ Surcharge 그룹은 어떤 제품에 낱개마다 붙는 추가 요금입니다 
 
 <a id="set-drive"></a>
 ## Google Drive
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -646,7 +646,7 @@ admin 만 바꿉니다. 다른 사람에게는 "Only an admin can change this." 
 
 <a id="set-qbo-connect"></a>
 ## QuickBooks — 연결
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: admin, accounting -->
 
 **관리자 · 회계 담당용.** 대부분의 직원은 이 페이지를 쓸 일이 없습니다.
@@ -678,7 +678,7 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-qbo-matching"></a>
 ## QuickBooks matching(짝짓기)
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: accounting, admin -->
 
 **관리자 · 회계 담당용.**
@@ -728,7 +728,7 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — 공급처 인보이스 줄
-<!-- screen: settings.html · BUILD 2026-12-16 · set v24a · dk1 -->
+<!-- screen: settings.html · BUILD 2026-12-23 · set v25 · dk1 -->
 <!-- who: accounting, admin -->
 
 **무엇인가**
