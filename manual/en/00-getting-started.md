@@ -84,7 +84,7 @@ The first time you open IMS on a computer or tablet. After that IMS remembers yo
 
 <a id="start-modes"></a>
 ## Modes: IMS, WMS and POS
-<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: ims-auth.js · BUILD nav v36 ; dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **What it is**

@@ -174,7 +174,7 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-my-tasks"></a>
 ## My tasks
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: manager, sales -->
 
 **What shows here**

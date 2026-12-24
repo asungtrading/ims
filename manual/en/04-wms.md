@@ -348,7 +348,7 @@ As soon as the band shows up. The office cannot **Ship & invoice** that order un
 
 <a id="wms-receiving"></a>
 ## Receive a PO or a transfer
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-23 · rc v2.4b -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -399,7 +399,7 @@ Finish receiving the same day you start — start only when you can count and co
 
 <a id="wms-putaway"></a>
 ## Put away
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-23 · rc v2.4b ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse, manager -->
 
 **What it is**

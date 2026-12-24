@@ -28,7 +28,7 @@
 
 <a id="cal-start"></a>
 ## 달력
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **무엇인가**
@@ -55,7 +55,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-views"></a>
 ## Month · Week · Day
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **무엇인가**
@@ -77,7 +77,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-colors"></a>
 ## 색과 칩의 뜻
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **색**
@@ -111,7 +111,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-day"></a>
 ## Day 보기
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **무엇인가**
@@ -139,7 +139,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="cal-tasks"></a>
 ## Task(할 일) · 공지(Notice)
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **무엇인가**
@@ -450,7 +450,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-website"></a>
 ## Website 탭(웹 방문)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
@@ -469,7 +469,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 **알아 둘 것**
 - **One-look visits**(한두 페이지만 보고 끝난 방문)는 큰 숫자 · 그래프 · 페이지와 제품 목록에서 뺍니다. 로그인하지 않고, 다른 사이트를 거치지 않고 와서, 제품 · 컬렉션 페이지 한두 개만 열고 그날 다른 일은 하지 않은 방문입니다. 대부분 자동 방문으로 보입니다. 숫자 옆 회색 "+n one-look" 이 빼낸 수입니다. **Pages & products** 에서 **One-look visits** 를 **Counted in** 으로 바꾸면 넣어서 셉니다.
-- **Overview** 의 긴 기간(**This fiscal year** · **Last 12 months** · **This year** · **All history**)은 오늘 새벽에 세어 둔 숫자(어제까지)로 먼저 열립니다: "Through … · counted …". **Show** 를 누르면 오늘까지 다시 셉니다.
+- **Overview** 와 **Pages & products** 의 긴 기간(**This fiscal year** · **Last 12 months** · **This year** · **All history**)은 오늘 새벽에 세어 둔 숫자(어제까지)로 먼저 열립니다: "Through … · counted …". **Show** 를 누르면 오늘까지 다시 셉니다. **Pages & products** 에서 브랜드 하나를 고르면 그 브랜드를 같은 날까지 바로 세며, 몇 초 걸립니다.
 - **Not ordering** 에서는 "An order on any channel counts (order date, invoiced or not)."(어느 채널이든 주문 날짜로 · 인보이스 여부 무관).
 - **Possible price watchers** 는 도매 승인 계정 가운데 주문 없이 여러 날에 걸쳐 제품을 많이 본 계정입니다. "Browsing pattern looks automated" · "Browsing pattern may be automated" 표시는 사람이 아니라 프로그램일 수 있다는 뜻입니다.
 - 이메일은 로그인한 계정만 보입니다. Aone web 매출 자체는 **Channels** 탭에 있습니다.
@@ -545,7 +545,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-operations"></a>
 ## Operations 탭(운영)
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**

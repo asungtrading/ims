@@ -348,7 +348,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-receiving"></a>
 ## PO · 트랜스퍼 받기
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-23 · rc v2.4b -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -399,7 +399,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-putaway"></a>
 ## 풋어웨이(제자리에 넣기)
-<!-- screen: wms-receiver.html · BUILD 2026-12-17 · rc v2.4a ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-23 · rc v2.4b ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**

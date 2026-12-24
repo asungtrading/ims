@@ -26,7 +26,7 @@ This chapter is for everyone who uses IMS mode. The **Calendar** is the first IM
 
 <a id="cal-start"></a>
 ## The Calendar
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **What it is**
@@ -53,7 +53,7 @@ Everyone who can sign in to IMS mode. You see the money parts your keys open. Wi
 
 <a id="cal-views"></a>
 ## Month, Week and Day
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **What it is**
@@ -75,7 +75,7 @@ The calendar has three views. Choose one in the box next to **Calendar**.
 
 <a id="cal-colors"></a>
 ## What the colours and chips mean
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **Colours**
@@ -109,7 +109,7 @@ One chip per bill or charge, with its amount — and "left …" when part is pai
 
 <a id="cal-day"></a>
 ## The Day view
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **What it is**
@@ -137,7 +137,7 @@ Press a row to open the invoice, bill or charge on its own screen.
 
 <a id="cal-tasks"></a>
 ## Tasks and notices
-<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11 -->
+<!-- screen: dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: all -->
 
 **What it is**
@@ -448,7 +448,7 @@ Press **Open Aone detail ›**. It takes a couple of seconds.
 
 <a id="an-website"></a>
 ## The Website tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -467,7 +467,7 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 
 **Good to know**
 - **One-look visits** are left out of the big numbers, the chart and the page and product lists. A one-look visit is a visitor who is not signed in, came from no other site, opens one or two product or collection pages and does nothing else that day. Most of these look automated. The grey "+n one-look" beside a number is how many were left out. On **Pages & products**, set **One-look visits** to **Counted in** to see the lists with them.
-- **Overview** over a long period (**This fiscal year**, **Last 12 months**, **This year**, **All history**) opens with figures counted early this morning, through yesterday: "Through … · counted …". Press **Show** to count through today.
+- **Overview** and **Pages & products** over a long period (**This fiscal year**, **Last 12 months**, **This year**, **All history**) open with figures counted early this morning, through yesterday: "Through … · counted …". Press **Show** to count through today. On **Pages & products**, picking one brand counts that brand through the same day, and it takes a few seconds.
 - "An order on any channel counts (order date, invoiced or not)." for **Not ordering**.
 - **Possible price watchers** are wholesale-approved accounts that view many products on many different days without ordering. Rows marked "Browsing pattern looks automated" or "Browsing pattern may be automated" may be a program, not a person.
 - An email shows only for accounts that signed in. Aone web sales themselves are on the **Channels** tab.
@@ -543,7 +543,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-23 · an v16 -->
+<!-- screen: analytics.html · BUILD 2026-12-23 · an v17 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
