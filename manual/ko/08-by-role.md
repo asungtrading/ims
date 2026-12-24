@@ -180,6 +180,8 @@
 
 **권한**: `sales` · `purchasing` 권한, QuickBooks 권한(`qbo`), 일일 대사 권한(`recon`)([역할과 권한](00-getting-started.md#start-roles-keys))
 
+돈 자료는 그 일을 하는 권한으로 열립니다: 고객 인보이스 · 결제 · 크레딧 노트는 `sales`, 발주 단가 · 공급처 인보이스 · 비용 · 결제 · 선급금은 `purchasing`. 그 권한이 없으면 금액이 보이지 않거나 **—** 로 보입니다. 입고 화면은 수량을 보여 주고, 청구로 받아들인 덤만 단가가 보입니다.
+
 <a id="role-warehouse"></a>
 ## 창고
 <!-- screen: none -->
@@ -208,6 +210,8 @@
 - Freightcom 쉽먼트 따라가기 → [Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)
 
 **권한**: 창고 권한 — `picking` · `packing` · `fulfillment` · `wms_receiving` · `stock_move`, Freightcom 예약에는 `freight_booking`([역할과 권한](00-getting-started.md#start-roles-keys))
+
+인보이스 · 세일즈 오더처럼 금액이 있는 문서는 `sales` 나 `master` 권한이 있어야 열립니다. 저장된 패킹 리스트는 그 권한 없이도 열립니다.
 
 <a id="role-manager"></a>
 ## 매니저

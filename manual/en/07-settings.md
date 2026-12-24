@@ -77,7 +77,8 @@ The new person signs in and sets their own password with **Change Password** (se
 5. Press **Save**. **Revert** drops the changes.
 
 **Good to know**
-- "There is no delete — inactive people keep their row." To stop someone signing in, untick **Active**.
+- "There is no delete — inactive people keep their row." To stop someone signing in, untick **Active** and press **Save**. From then on the person cannot sign in, and a screen they still have open stops working soon after. Their warehouse lists go empty at once. Tick **Active** again to let them back in — the password is the same.
+- "This staff change was not saved: the sign-in for … could not be blocked" — nothing was changed. Try again, and tell an admin if it comes back.
 - If you untick a mode under **Access**, its keys are set to none when you save. The form warns in yellow first.
 - The `cost` key also decides who sees supplier costs, price formulas and the cost columns in **↓ Export…**. It is off unless you switch it on. The person sees the change after reloading the screen.
 - A forgotten password needs nothing from you. The person presses **Forgot your password?** on the sign-in screen (see [Sign in](00-getting-started.md#start-sign-in)).

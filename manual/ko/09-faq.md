@@ -50,6 +50,9 @@ IMS 가 **not used** 와 까닭을 보입니다 — 예: 더 큰 할인이 이�
 ### 오더를 왜 못 합치나요?
 열린 백오더가 있는 오더는 합칠 수 없습니다. 백오더를 먼저 진행합니다([오더 나누기 · 합치기](01-sales.md#sales-divide-merge)).
 
+### 라인이 흐리고 "Taken over by" 라고 나오는데요?
+고객이 같은 제품을 다시 주문해서 새 오더가 그 수요를 이어받은 것입니다. 흐린 라인은 나가지 않습니다. 고객이 더 원하면 라인을 새로 넣습니다([백오더](01-sales.md#sales-backorders)).
+
 ### 고객에게 돈을 돌려주려면?
 charge 로는 안 됩니다 — "A charge cannot be negative — money back is a credit note."(돌려주는 돈은 크레딧 노트)([운임과 그 밖의 비용](01-sales.md#sales-charges) · [크레딧 노트](01-sales.md#sales-credits)).
 
@@ -102,6 +105,9 @@ admin 이 Drive 를 켠 뒤, 거기 정한 시작 날짜부터만 갑니다([공
 
 ### 받은 물건은 언제 재고가 되나요?
 [창고](#faq-warehouse) 를 봅니다.
+
+### Suppliers 에 금액 대신 — 가 보이는데요?
+갚을 돈과 발주 금액은 `purchasing` 권한이 있어야 보입니다. 일에 필요하면 매니저에게 말합니다([역할과 권한](00-getting-started.md#start-roles-keys)).
 
 <a id="faq-stock"></a>
 ## 재고 · 제품
@@ -205,7 +211,7 @@ Finish 뒤에는 POS 에서 판매를 바꿀 수 없습니다. 반품은 크레�
 나보다 낮은 역할의 사람만 고칠 수 있고, 나 자신은 못 고칩니다([직원(Staff)](07-settings.md#set-staff)).
 
 ### 직원을 지우려면?
-지우기는 없습니다. **Active** 를 끕니다([직원(Staff)](07-settings.md#set-staff)).
+지우기는 없습니다. **Active** 를 끕니다 — 로그인도 함께 막힙니다([직원(Staff)](07-settings.md#set-staff)).
 
 ### 창고 주소를 바꿀 수 있나요?
 아니요. **Warehouse** 의 **Edit** 는 주소를 보여 주기만 합니다. Freightcom 픽업이 이 주소를 씁니다 — 창고가 옮기면 관리자에게 말합니다([목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](07-settings.md#set-master)).

@@ -296,7 +296,7 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 
 <a id="purch-receipts"></a>
 ## Receipts in the office
-<!-- screen: receiving.html · BUILD 2026-11-26 · rcv subst v1 -->
+<!-- screen: receiving.html · BUILD 2026-12-23 · rcv pick v1 · dk1 -->
 <!-- who: office -->
 
 **What it is**
@@ -325,7 +325,8 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 
 **Good to know**
 - **Split** moves part of a row to a second bin. The total does not change.
-- **Reopen** opens a settled short line again. A difference whose goods went into stock (more than ordered, or an accepted extra) cannot be reopened — it shows "in stock — cannot be reopened".
+- When the last short line is settled and nothing more is coming, the PO closes. The receiving key is enough. **Split shipment** keeps it open.
+- **Reopen** opens a settled short line again, and a PO that closed this way opens again too. A difference whose goods went into stock (more than ordered, or an accepted extra) cannot be reopened — it shows "in stock — cannot be reopened".
 - **Delete** removes a draft receipt and what was counted on it. "The purchase order is untouched."
 
 <!-- SCREENSHOT: purch-receipts-1 · a receipt with a short line and the Settle choices -->
@@ -401,7 +402,7 @@ Some of a supplier invoice or charge may already be settled in QuickBooks by han
 
 <a id="purch-deposits"></a>
 ## Supplier deposits
-<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
+<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a ; invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **What it is**

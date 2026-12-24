@@ -417,8 +417,8 @@ The buttons on this page are in **More ▾**, under the line (see [Lists and det
 | only a confirmed order still in IMS can be unconfirmed (if it went to the warehouse, roll it back in WMS first) | Recall it, or ask the warehouse to roll it back first. |
 | was itself split off at confirmation — unconfirm the original order … instead | Unconfirm the original (SO-99001, not SO-99001a). |
 | has a hand-made split order … (cancel or merge it first) | Deal with the divided order first. |
-| was split again after confirmation | Unconfirm only undoes the split made at confirmation. |
-| Split order … was changed after the split | It is no longer possible — cancel or change the orders instead. |
+| was split again after confirmation | Unconfirm only undoes the split made at confirmation. Cancel the order that was split off later, then unconfirm again. An order that holds only "Taken over by" lines is no problem: it comes back in by itself, whenever it was split off. |
+| Split order … was changed after the split | It is no longer possible — cancel or change the orders instead. If that split order holds only "Taken over by" lines, cancel it, then unconfirm again. |
 
 **Counter orders — Managers and above**
 Press **More ▾** › **Reopen as draft**. "Reserved stock is released."
@@ -1155,6 +1155,8 @@ Tick the rows (or **Select all on this page**) and press **Send selected**. IMS 
 **Supplier bills, credits and payments**
 - The kinds **Supplier bills and credits** (rows **Supplier**, **Supplier bill**, **Supplier credit**, **Delete bill by hand**, **Bill due date**) and **Supplier payments** (rows **Supplier payment**, **Void supplier payment**) hold what IMS sends for suppliers. None of them go by themselves — press **Preview**, then **Send**.
 - **Bill due date**: made when the due date of a supplier invoice or charge that is already in QuickBooks is changed in IMS (see [Change the due date](02-purchasing.md#purch-invoice)). **Preview** says "Change the due date only." — "No amount, line or tax is sent." Press **Send**. "if QuickBooks then reports a different total, line count or tax, the job is marked to check that bill in QuickBooks."
+- **The bill is already in QuickBooks**: before IMS sends a supplier bill or credit, it looks for that number at the same supplier. A number that differs only by zeros in front or a **#** in front (for example 0042686 for 42686) counts as the same. If there is one such bill and the total is the same, IMS links to it and does not make a second one. The row shows both numbers.
+- If the totals differ, or there are two such bills, nothing is sent and the row stops as **Unknown**. Same document: correct the side that is wrong, then **Retry**. A different document: change the number of the bill in QuickBooks — not only by zeros or #, for example add -1 — then **Retry**.
 - **Preview** of a supplier payment shows the supplier, how it was paid, the account the money left, whether a cheque is printed, the A/P account, the amount, the exchange rate and the bills it pays. QuickBooks accounts, suppliers and A/P show as QuickBooks numbers (#).
 - A supplier payment in USD needs its exchange rate first (CAD per 1 USD — the MTFX rate of the day the money was bought). Type it on the payment in **Purchasing ▾** › **Supplier Payments** (see [Pay suppliers](02-purchasing.md#purch-payments)); the row is sent again after that. Do not copy the bill's rate: the bill keeps the invoice rate and QuickBooks books the difference as exchange gain or loss.
 - A payment with an early-payment discount goes in one **Send**: the discount is created in QuickBooks first as a supplier credit (row **Early-pay discount credit**) and applied in the same payment. The payment **Preview** shows it as a **discount credit** line ("created first, in the same send") and the totals **Bills**, **Early-pay discount** and **Paid**.

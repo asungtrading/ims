@@ -77,7 +77,8 @@
 5. **Save** 를 누릅니다. **Revert** 는 바꾼 것을 버립니다.
 
 **알아 둘 것**
-- "There is no delete — inactive people keep their row."(지우기는 없다 — 비활성인 사람도 줄이 남는다) 로그인을 막으려면 **Active** 를 끕니다.
+- "There is no delete — inactive people keep their row."(지우기는 없다 — 비활성인 사람도 줄이 남는다) 로그인을 막으려면 **Active** 를 끄고 **Save** 를 누릅니다. 그때부터 그 사람은 로그인할 수 없고, 열려 있던 화면도 곧 멈춥니다. 창고 목록은 바로 비어 보입니다. **Active** 를 다시 켜면 들어올 수 있습니다 — 비밀번호는 그대로입니다.
+- "This staff change was not saved: the sign-in for … could not be blocked"(로그인을 막지 못해 저장하지 않았다) — 바뀐 것이 없습니다. 다시 해 보고, 또 나오면 관리자에게 말합니다.
 - **Access** 에서 모드 체크를 빼면 저장할 때 그 모드의 권한이 none 이 됩니다. 저장 전에 노란 글로 먼저 알립니다.
 - `cost` 권한은 공급처 단가 · 가격 공식 · **↓ Export…** 의 원가 칸을 누가 보는지도 정합니다. 켜기 전에는 꺼져 있습니다. 그 사람은 화면을 새로 고친 뒤에 바뀐 것을 봅니다.
 - 비밀번호를 잊은 경우 관리자가 따로 할 일은 없습니다. 그 사람이 로그인 화면에서 **Forgot your password?** 를 누릅니다([로그인](00-getting-started.md#start-sign-in)).

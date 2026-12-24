@@ -296,7 +296,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-receipts"></a>
 ## 오피스 입고
-<!-- screen: receiving.html · BUILD 2026-11-26 · rcv subst v1 -->
+<!-- screen: receiving.html · BUILD 2026-12-23 · rcv pick v1 · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -325,7 +325,8 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 **알아 둘 것**
 - **Split** 은 행의 일부를 두 번째 bin 으로 옮깁니다. 합계는 그대로입니다.
-- **Reopen** 은 정리한 모자람 줄을 다시 엽니다. 물건이 재고로 들어간 차이(주문보다 많음 · 받아들인 덤)는 다시 열 수 없습니다 — "in stock — cannot be reopened" 가 보입니다.
+- 마지막 모자람 줄을 정리해 더 올 것이 없으면 PO 가 닫힙니다. receiving 권한이면 됩니다. **Split shipment** 는 PO 를 열어 둡니다.
+- **Reopen** 은 정리한 모자람 줄을 다시 엽니다. 이렇게 닫힌 PO 도 함께 다시 열립니다. 물건이 재고로 들어간 차이(주문보다 많음 · 받아들인 덤)는 다시 열 수 없습니다 — "in stock — cannot be reopened" 가 보입니다.
 - **Delete** 는 초안 입고와 거기서 센 것을 지웁니다. "The purchase order is untouched."(PO 는 그대로)
 
 <!-- SCREENSHOT: purch-receipts-1 · 모자란 라인이 있는 입고와 Settle 고르기 -->
@@ -401,7 +402,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-deposits"></a>
 ## 공급처 선급금
-<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a ; invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
+<!-- screen: suppliers.html · BUILD 2026-12-23 · sup ap v1a ; invoices.html · BUILD 2026-12-23 · inv fx v1 · dk1 ; charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 ; qbo-send.html · BUILD 2026-12-16 · qs fx v1a · dk1 -->
 <!-- who: accounting -->
 
 **무엇인가**

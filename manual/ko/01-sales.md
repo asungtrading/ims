@@ -417,8 +417,8 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 | only a confirmed order still in IMS can be unconfirmed (if it went to the warehouse, roll it back in WMS first) | Recall 하거나, 창고에 먼저 되돌려 달라고 합니다 |
 | was itself split off at confirmation — unconfirm the original order … instead | 원래 오더를 Unconfirm 합니다(SO-99001a 가 아니라 SO-99001) |
 | has a hand-made split order … (cancel or merge it first) | 손으로 나눈 오더를 먼저 정리합니다 |
-| was split again after confirmation | Unconfirm 은 확정 때 나뉜 것만 되돌립니다 |
-| Split order … was changed after the split | 더는 할 수 없습니다 — 오더를 취소하거나 고칩니다 |
+| was split again after confirmation | Unconfirm 은 확정 때 나뉜 것만 되돌립니다. 나중에 나뉜 오더를 취소한 뒤 다시 Unconfirm 합니다. "Taken over by" 라인만 든 오더는 예외입니다 — 언제 나뉘었든 함께 돌아옵니다 |
+| Split order … was changed after the split | 더는 할 수 없습니다 — 오더를 취소하거나 고칩니다. 그 나뉜 오더에 "Taken over by" 라인만 있으면 그것을 취소한 뒤 다시 Unconfirm 합니다 |
 
 **Counter 오더 — 매니저 이상**
 **More ▾** › **Reopen as draft** 를 누릅니다. "Reserved stock is released."(확보한 재고가 풀린다)
@@ -1155,6 +1155,8 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 **공급처 Bill · 크레딧 · 결제**
 - 종류 **Supplier bills and credits**(공급처 Bill · 크레딧 — 줄 **Supplier** · **Supplier bill** · **Supplier credit** · **Delete bill by hand** · **Bill due date**)와 **Supplier payments**(공급처 결제 — 줄 **Supplier payment** · **Void supplier payment**)에 IMS 가 공급처 쪽으로 보낼 것이 있습니다. 어느 것도 저절로 나가지 않습니다 — **Preview** 뒤 **Send** 를 누릅니다.
 - **Bill due date**: 이미 QuickBooks 에 간 공급처 인보이스나 비용의 기한을 IMS 에서 바꾸면 생깁니다([지급 기한 바꾸기](02-purchasing.md#purch-invoice)). **Preview** 는 "Change the due date only."(기한만 바꾼다) — "No amount, line or tax is sent."(금액 · 줄 · 세금은 보내지 않는다) **Send** 를 누릅니다. "if QuickBooks then reports a different total, line count or tax, the job is marked to check that bill in QuickBooks."(그 뒤 QuickBooks 가 다른 합계 · 줄 수 · 세금을 알리면 그 Bill 을 QuickBooks 에서 확인하라고 표시된다)
+- **그 Bill 이 이미 QuickBooks 에 있을 때**: IMS 는 공급처 Bill 이나 크레딧을 보내기 전에 같은 공급처에서 그 번호를 찾습니다. 앞자리 0 이나 맨 앞 **#** 만 다른 번호(예: 42686 과 0042686)는 같은 번호로 봅니다. 그런 Bill 이 한 장이고 합계도 같으면 새로 만들지 않고 그 Bill 에 잇습니다. 그 줄에 두 번호가 보입니다.
+- 합계가 다르거나 그런 Bill 이 두 장이면 보내지 않고 **Unknown** 으로 멈춥니다. 같은 문서면 틀린 쪽을 고친 뒤 **Retry** 를 누릅니다. 다른 문서면 QuickBooks 쪽 Bill 번호를 0 이나 # 말고 다르게(예: 끝에 -1) 바꾼 뒤 **Retry** 를 누릅니다.
 - 공급처 결제 **Preview** 는 공급처 · 결제 방식 · 돈이 나간 계좌 · 수표 인쇄 여부 · A/P 계정 · 금액 · 환율 · 갚는 Bill 을 보입니다. QuickBooks 계좌 · 공급처 · A/P 는 QuickBooks 번호(#)로 보입니다.
 - USD 공급처 결제는 환율이 먼저 있어야 합니다(CAD per 1 USD — 그 돈을 산 날의 MTFX 환율). **Purchasing ▾** › **Supplier Payments** 의 그 결제에 적으면([공급처 결제](02-purchasing.md#purch-payments)) 줄이 다시 나갈 수 있게 됩니다. Bill 의 환율을 베끼지 않습니다: Bill 은 인보이스 환율 그대로이고 차이는 QuickBooks 가 환차손익으로 적습니다.
 - 조기 결제 할인이 있는 결제는 **Send** 한 번으로 나갑니다: 할인이 먼저 QuickBooks 에 공급처 크레딧(줄 **Early-pay discount credit**)으로 만들어지고 같은 결제에 붙습니다. 결제 **Preview** 에는 **discount credit** 줄("created first, in the same send" · 같은 보내기에서 먼저 만들어짐)과 합계 **Bills** · **Early-pay discount** · **Paid** 가 보입니다.

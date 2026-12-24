@@ -180,6 +180,8 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 **Keys**: the `sales` and `purchasing` keys, the QuickBooks key (`qbo`), and the `recon` key for Daily Reconciliation (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
+Money records open with the key of the work: customer invoices, payments and credit notes with `sales`, supplier prices, invoices, charges, payments and deposits with `purchasing`. Without that key IMS shows no amounts, or **—**. The receiving screens show quantities; only an extra item accepted as billed shows its price.
+
 <a id="role-warehouse"></a>
 ## Warehouse
 <!-- screen: none -->
@@ -208,6 +210,8 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Follow Freightcom shipments → [Freightcom — shipment board](01-sales.md#sales-freightcom)
 
 **Keys**: the warehouse keys — `picking`, `packing`, `fulfillment`, `wms_receiving`, `stock_move`, and `freight_booking` to book Freightcom (see [Roles and keys](00-getting-started.md#start-roles-keys)).
+
+Invoices, sales orders and other papers with amounts need the `sales` or `master` key. A saved packing list opens without it.
 
 <a id="role-manager"></a>
 ## Managers

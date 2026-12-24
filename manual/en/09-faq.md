@@ -50,6 +50,9 @@ Recall it first, or ask the warehouse to send it back, then cancel. Only manager
 ### Why can't I merge these orders?
 An order with an open backorder cannot be merged. Proceed the backorder first (see [Divide or merge orders](01-sales.md#sales-divide-merge)).
 
+### Why is a line grey with "Taken over by"?
+The customer ordered the same product again, and the newer order now carries that demand. The grey line will not ship. If the customer wants more, add a new line (see [Backorders](01-sales.md#sales-backorders)).
+
 ### How do I give money back to a customer?
 Not with a charge — "A charge cannot be negative — money back is a credit note." (see [Shipping fees and other charges](01-sales.md#sales-charges) and [Credit notes](01-sales.md#sales-credits)).
 
@@ -102,6 +105,9 @@ They go only after an admin switches Drive on, and only from the start date set 
 
 ### When do received goods count in stock?
 See [Warehouse](#faq-warehouse).
+
+### Why does Suppliers show — instead of amounts?
+What we owe and what we ordered open only with the `purchasing` key. Ask your manager for it if your work needs it (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
 <a id="faq-stock"></a>
 ## Stock and products
@@ -205,7 +211,7 @@ Names cannot be changed. Switch the old one off and add a new one (see [Lists: b
 You can only edit people below your own role, and not yourself (see [Staff](07-settings.md#set-staff)).
 
 ### How do I remove a staff member?
-There is no delete. Untick **Active** (see [Staff](07-settings.md#set-staff)).
+There is no delete. Untick **Active** — that also blocks their sign-in (see [Staff](07-settings.md#set-staff)).
 
 ### Can I change a warehouse's address?
 No. **Edit** on **Warehouse** shows the address only. Freightcom pickups use it — if a warehouse moves, tell an admin (see [Lists: brands, units, payment terms, bins, carriers, services](07-settings.md#set-master)).
