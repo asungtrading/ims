@@ -287,7 +287,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-overview"></a>
 ## The sales overview
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-24 · an v18 -->
 <!-- who: manager, admin, accounting -->
 
 **What you see**
@@ -310,6 +310,7 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 **Good to know**
 - **Not recorded** in **By branch** is sales with no branch in the older history — mostly credits. It is not added to Toronto. Its GP % says little.
+- Opened on **This month** with all branches, the page first shows numbers counted a little earlier — "Counted at 12:44 · updating…" next to the filters — and replaces them with the current ones a moment later. **Show** always counts again.
 - With a brand chosen, **Orders** counts the orders that contain that brand.
 - For a week or a month, **By branch** and **Top brands** count the exact dates of the period.
 

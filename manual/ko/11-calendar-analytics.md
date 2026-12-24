@@ -289,7 +289,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-overview"></a>
 ## 매출 개요
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-24 · an v18 -->
 <!-- who: manager, admin, accounting -->
 
 **보이는 것**
@@ -312,6 +312,7 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 **알아 둘 것**
 - **By branch** 의 **Not recorded** 는 옛 이력에서 브랜치가 없는 판매 — 대부분 크레딧입니다. Toronto 에 더하지 않습니다. 그 줄의 GP % 는 뜻이 약합니다.
+- **This month** · 전체 브랜치로 열면 조금 전에 세어 둔 숫자가 먼저 나오고("Counted at 12:44 · updating…" — 12:44 에 센 숫자, 새로 세는 중), 잠시 뒤 지금 숫자로 바뀝니다. **Show** 를 누르면 늘 다시 셉니다.
 - 브랜드를 고르면 **Orders** 는 그 브랜드가 든 오더 수입니다.
 - 주 · 달 기간이면 **By branch** · **Top brands** 도 그 기간의 날짜 그대로 셉니다.
 
