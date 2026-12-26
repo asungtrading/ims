@@ -544,7 +544,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-operations"></a>
 ## The Operations tab
-<!-- screen: analytics.html · BUILD 2026-12-24 · an v19 -->
+<!-- screen: analytics.html · BUILD 2026-12-26 · an v20 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
@@ -584,12 +584,14 @@ Six groups, one under the other:
 |---|---|
 | **Confirmed — waiting for stock** | A backorder, pre-order or hold is still open on the order |
 | **Confirmed — ready to release** | Nothing is waiting and stock is reserved — the order can be released |
-| **Confirmed — no stock reserved** | Nothing is reserved for the order. These are mostly old backorder orders whose lines a newer order has taken over |
+| **Confirmed — no stock reserved** | Nothing is reserved for the order. Many are older backorder orders whose lines a newer order has taken over; IMS closes them overnight once the newer order has shipped |
 | **Released to WMS** | Sent to the warehouse, not started |
 | **Working** | The warehouse is picking or packing it |
 | **Finalized** | Finalized, waiting for **Ship & invoice** |
 
-The six stages add up to **Open orders**. With **Amount** or **Both**, each stage also shows its value: what is on the orders before tax and after line discounts, in CAD, read from each order as it is now. A backorder line that a newer order took over counts in the newer order only. USD orders are counted but left out of the value.
+The six stages add up to **Open orders**. With **Amount** or **Both**, each stage also shows its value: what is on the orders before tax and after line discounts, in CAD. A backorder line that a newer order took over counts in the newer order only. USD orders are counted but left out of the value.
+
+IMS saves this row every night, just after midnight: the orders that were open, their stage, their value and their branch. A saved day does not change afterwards, even when its orders are split, moved to a newer order or sent to another branch. Days before the first saved night, and any night that was missed, show their value in *italic*: it was read from the orders later and can be lower than it was that night. Their counts are not affected.
 
 **The chart beside the table**
 Click a row name to chart it: a bar per day and the period total. If the row is opened with **▸**, its breakdown shows as lines. A row with a value has two charts, the count and the value; **Orders** or **Amount** leaves one. Click another row name to chart that one. "Click a row name to chart it · a day's number to see its list."
@@ -606,7 +608,7 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 **Good to know**
 - Operations counts from **Nov 1, 2026**. An earlier start is cut: "Counted from Nov 1, 2026 — the IMS has no operations record before that." A period longer than 93 days is cut to the 93 days ending on its last day.
 - The numbers are counted when you open the tab. Today's column says **today** and keeps moving: "Today is still in progress — its numbers will keep moving".
-- *Italic* numbers in **Open at end of day** are approximate: "Approximate — worked out from timestamps (before Nov 20, 2026)".
+- *Italic* in **Open at end of day** means approximate. When only the value is italic, the day was not saved that night: "Value is approximate — read from the orders later, so it can be lower than it was that night". When the count is italic too, the day is before Nov 20: "Approximate — worked out from timestamps (before Nov 20, 2026)".
 - "—" means there is no number for that day. **Wholesale approved** is recorded from Dec 7, 2026: "Wholesale approvals are recorded from Dec 7, 2026 — earlier days show —".
 - Web sign-ups and wholesale approvals are read from Shopify once a day, early in the morning. Today's account numbers fill in after the next morning: "Sign-ups and wholesale approvals are read from Shopify once a day — account numbers fill in after the next morning's 05:10 read".
 - **Wholesale approved** counts asung.ca accounts on the day the wholesale tag was first put on them — by staff or by the sign-up app. Staff accounts and aonebeauty.com accounts are not counted.
@@ -617,4 +619,4 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 - A changed quantity on a line is not recorded yet, so it does not show under **Changes after confirm**.
 - **CSV** at the top downloads the whole table, one row per item column.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613, 2233, 2234 -->
