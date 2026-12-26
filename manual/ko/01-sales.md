@@ -536,6 +536,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 무상 라인(예: replacement)의 백오더는 만료되지도, 이어받히지도 않습니다. 진행하거나 취소해야만 끝납니다.
 - 프리오더도 만료되지 않고 이어받히지 않습니다. 진행하거나 취소할 때까지 기다립니다.
 - "Taken over by" 로 표시된 라인은 다시 확보되지 않습니다. 그 오더의 나머지를 진행하면 그 라인은 따로 떨어진 오더(예: SO-99001a)로 옮겨지고 나가지 않습니다. Proceed 창이 단추를 누르기 전에 알려 줍니다.
+- 새 오더들이 예전 오더의 라인을 **모두** 이어받으면 예전 오더는 비게 됩니다. 그 새 오더들이 출고되면 IMS 가 밤에 예전 오더를 스스로 닫습니다. **Cancelled** 가 아니라 **Taken over** 로 보입니다 — 고객이 취소한 것이 아닙니다. 오더의 **Closed** 에 어느 오더가 이어받았는지 나옵니다(예: "All lines were taken over by SO-99002 — closed by the backorder sweep"). 아직 모자란 수량은 새 오더 쪽(예: SO-99002a)에서 계속 기다립니다. 웹 오더라면 Shopify 오더는 그대로 둡니다. 이런 오더만 보려면 상태 필터에서 **Cancelled / taken over** 를 고릅니다.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals 탭: Ready to ship now 와 한 입고 아래 기다리는 고객들 -->
 
@@ -1569,7 +1570,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 3. 이 고객에게만 글을 바꾸려면 고치고 **Send** 를 누릅니다.
 - 판매 오더 메일과 같은 사람들에게 갑니다([인쇄와 메일](#sales-print-email)). **Sales ▾** › **Emails** 에 **Cancellation notice** 로 보입니다.
 - sales(쓰기) 권한이 필요합니다. 나중에 다시 보낼 수 있습니다 — 다만 앞의 것이 아직 기다리는 동안에는 두 번째를 거부합니다.
-- 다른 오더에 합쳐져 닫힌 오더에는 **Email cancellation…** 이 없습니다 — 고객에게는 취소가 아니기 때문입니다: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email"
+- 다른 오더에 합쳐져 닫힌 오더에는 **Email cancellation…** 이 없습니다 — 고객에게는 취소가 아니기 때문입니다: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email". **Taken over** 로 보이는 오더에도 없습니다 — [백오더](#sales-backorders)
 - 모두에게 쓰는 글은 **Settings** › **Documents** › **Order cancellation email** 에 있습니다([문서](07-settings.md#set-documents)).
 
 **웹 오더 — IMS 에서 취소하면 Shopify 가 따라온다**

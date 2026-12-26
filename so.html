@@ -26,6 +26,7 @@
   .sost.s-shipped{background:#d9480f}   /* so v5k — 인보이스 취소 뒤에만 · 사무실이 다시 발행할 차례 */
   .sost.s-fulfilled{background:#2f9e44}
   .sost.s-cancelled{background:#e03131}
+  .sost.s-taken{background:#5c6773}   /* so tk v1 — 판정 2229 · 2232: 다른 오더가 이어받아 닫힌 오더(손님 취소가 아니다) */
   .sost.s-backorder{background:#f08c00}   /* so chip v1 — 판정 465 · 479 · 480 */
   .sost.s-preorder{background:#0c8599}
   .sost.s-hold{background:#c2255c}
@@ -139,7 +140,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <option value="packed">Finalized — waiting for the office</option>
         <option value="fulfilled">Fulfilled</option>
         <option value="pickup">Waiting for pickup</option>
-        <option value="cancelled">Cancelled</option>
+        <option value="cancelled">Cancelled / taken over</option>
         <option value="all">All</option>
       </select>
       <select id="wsort" title="Order of the list"><option value="">Newest first</option><option value="old" title="Oldest order first — the ones waiting longest on top">Oldest first</option></select>   <!-- so age v1 -->
@@ -189,7 +190,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
             <option value="packed">Finalized — waiting for the office</option>
             <option value="fulfilled">Fulfilled</option>
         <option value="pickup">Waiting for pickup</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="cancelled">Cancelled / taken over</option>
             <option value="all">All</option>
           </select>
         </label>
@@ -224,7 +225,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 쓰기는 전부 창구(RPC)다 — SO 표는 select 만 열려 있다. 오류 문장은 DB 가 「… nothing was saved」로 준다 — 그대로 보인다.
    ⚠️ 화면 글자는 영어 · 날짜 기본값은 torontoToday() · 시각은 imsTs(토론토)
    ───────────────────────────────────────────────────────────── */
-const SO_BUILD = "2026-12-24 · so sup v3 · dk2";   // 대화 Claude — so sup v3(Caleb 12-24 「위에 다른 오더로 빠진 금액이 나오면」): 위 합계 줄에 Taken over 칸(세전 · 어느 오더로) · Lines 머리는 나갈 줄 · 수량만 + N taken over · 모두 이어받은 오더의 Release to WMS 는 꺼 둔다(DB 도 거부한다) ← 2026-12-24 · so sup v2 · dk2 · 대화 Claude — so sup v2(so-taken-amt-1 · 판정 2224 · 2225): DB 가 닫힌 줄을 합계에서 뺀다 — 줄 표 아래 글(이미 빠졌다) · GP 에서도 닫힌 줄을 뺀다(매출 · 원가 둘 다) · CSV 둘의 Price from 에 taken over by · Shopify 칸 differs 설명 ← 2026-12-23 · so pw wait v1 · dk2 · 대화 Claude — so pw wait v1(deferred 1032): 웹 오더 카드 Paid in Shopify 에 기다리는 까닭 넷(wait) · DB 무변 ← 2026-12-23 · so sup v1 · dk2 · 대화 Claude — so sup v1(so-sup-1 · asung-wms 41aacb2 · 판정 2210 · 2212 · 2214): 다른 오더가 이어받아 닫힌 줄 — so_detail taken_over · taken_by 로 흐리게 잠가 「Taken over by SO-…」 · 줄 표 아래 「얼마는 나가지 않는다」 · 계획 창(확정 · Proceed · 창고 바꾸기 · 보류 풀기)에 taken_over 줄 · siblings[].taken_lines · Clear lines lines_kept_taken · 병합 경고 taken_lines_not_merged ← 2026-12-19 · so svc cx v1 · dk2 · 대화 Claude — so svc cx v1(svc-close-1 · asung-wms 20261219162500 · deferred 983 · 판정 2174 · 2175): 인보이스가 취소된(shipped · 「Invoice cancelled」) 서비스 오더에 manager 「Cancel order…」 — so_cancel 이 받는다(살아 있는 인보이스 · 받아 둔 돈 · 크레딧 · 상품 줄이 있으면 서버 글로 거부) · DB 는 svc-close-1
+const SO_BUILD = "2026-12-26 · so tk v1 · dk2";   // 대화 Claude — so tk v1(판정 2229 · 2232 · 2230 · bo-sweep-1b): 다른 오더가 이어받아 닫힌 오더(cancelled + superseded)를 빨간 Cancelled 대신 회색 「Taken over」 로(목록 둘 · 상세 · 가족 표 · 이력 · CSV 둘) · 그 오더에는 Email cancellation… 없음 · DB 무변 ← 2026-12-24 · so sup v3 · dk2 · 대화 Claude — so sup v3(Caleb 12-24 「위에 다른 오더로 빠진 금액이 나오면」): 위 합계 줄에 Taken over 칸(세전 · 어느 오더로) · Lines 머리는 나갈 줄 · 수량만 + N taken over · 모두 이어받은 오더의 Release to WMS 는 꺼 둔다(DB 도 거부한다) ← 2026-12-24 · so sup v2 · dk2 · 대화 Claude — so sup v2(so-taken-amt-1 · 판정 2224 · 2225): DB 가 닫힌 줄을 합계에서 뺀다 — 줄 표 아래 글(이미 빠졌다) · GP 에서도 닫힌 줄을 뺀다(매출 · 원가 둘 다) · CSV 둘의 Price from 에 taken over by · Shopify 칸 differs 설명 ← 2026-12-23 · so pw wait v1 · dk2 · 대화 Claude — so pw wait v1(deferred 1032): 웹 오더 카드 Paid in Shopify 에 기다리는 까닭 넷(wait) · DB 무변 ← 2026-12-23 · so sup v1 · dk2 · 대화 Claude — so sup v1(so-sup-1 · asung-wms 41aacb2 · 판정 2210 · 2212 · 2214): 다른 오더가 이어받아 닫힌 줄 — so_detail taken_over · taken_by 로 흐리게 잠가 「Taken over by SO-…」 · 줄 표 아래 「얼마는 나가지 않는다」 · 계획 창(확정 · Proceed · 창고 바꾸기 · 보류 풀기)에 taken_over 줄 · siblings[].taken_lines · Clear lines lines_kept_taken · 병합 경고 taken_lines_not_merged ← 2026-12-19 · so svc cx v1 · dk2 · 대화 Claude — so svc cx v1(svc-close-1 · asung-wms 20261219162500 · deferred 983 · 판정 2174 · 2175): 인보이스가 취소된(shipped · 「Invoice cancelled」) 서비스 오더에 manager 「Cancel order…」 — so_cancel 이 받는다(살아 있는 인보이스 · 받아 둔 돈 · 크레딧 · 상품 줄이 있으면 서버 글로 거부) · DB 는 svc-close-1
 //   // 대화 Claude — so pw v1(Caleb 12-19 「1」 · 인계 1218 다음 할 일 2): waiting for pickup 꼬리표 옆에 며칠째(출고 shipped_at → 오늘 · 토론토 · 색 leadTag 와 같음 · 같은 날 「today」) — 좁은 · 넓은 목록 · 상세 Picked up 줄 · Waiting for pickup 거르기에서 Oldest first = 출고 시각 오름(오래 기다린 것 위) · DB 무변 ← so pk fix v1
 //   // 대화 Claude — so pk fix v1(Caleb 12-18): Waiting for pickup 거르기 오류 「column pgrst_call.kind does not exist」(so list v1 이 목록을 so_list RPC 로 바꾼 뒤 · 끼워 넣은 carrier.kind 거르기 · !inner 가 RPC 위에서 안 됨) → CARRIERS 의 pickup id 로 carrier_id in · DB 무변 ← so age v1
 //   // 대화 Claude — so age v1(Caleb 12-18): 넓은 목록 Fulfilled 칸 — 끝나지 않은 오더에 「open Nd」 · 정렬 Newest first / Oldest first(만든 시각 오름 · 좁은 목록도 같은 순서)(만든 날 → 오늘 · 토론토 · 색 leadTag 와 같음 · 같은 날 초록 · 1 ~ 3 일 호박 · 넘으면 빨강) · DB 무변 ← 2026-12-17 · so list v1 · dk2
@@ -303,13 +304,17 @@ const stem = (n) => String(n || "").replace(/[a-z]+$/, "");
    📌 공통 표(ims-ui.js)로 모으는 것은 뒤의 정리 차수(manager-list · pos · so-backorders 와 함께) */
 const SO_STATUS_LABEL = {
   draft: "Draft", confirmed: "Confirmed", at_wms: "Released to WMS", picking: "Working",
-  packed: "Finalized", shipped: "Invoice cancelled", fulfilled: "Fulfilled", cancelled: "Cancelled"
+  packed: "Finalized", shipped: "Invoice cancelled", fulfilled: "Fulfilled", cancelled: "Cancelled", taken: "Taken over"
 };
 const stLbl = (s) => SO_STATUS_LABEL[s] || s;
 /* so v5h — 판정 359: SO 상태는 단계별 채운 색 · 모르는 값(인보이스 상태 등)은 옛 칩(cancelled 빨강 · 나머지 회색) */
-const SO_ST_FILL = new Set(["draft","confirmed","at_wms","picking","packed","shipped","fulfilled","cancelled"]);
+const SO_ST_FILL = new Set(["draft","confirmed","at_wms","picking","packed","shipped","fulfilled","cancelled","taken"]);
 const SO_ST_HINT = { draft: "The office is writing it", confirmed: "Confirmed — next: release to the warehouse", at_wms: "Warehouse's turn", picking: "Warehouse's turn",
-  packed: "Finalized — ready; the office must Ship & invoice", shipped: "Shipped, but its invoice was cancelled — issue the invoice again", fulfilled: "Done", cancelled: "Cancelled" };
+  packed: "Finalized — ready; the office must Ship & invoice", shipped: "Shipped, but its invoice was cancelled — issue the invoice again", fulfilled: "Done", cancelled: "Cancelled",
+  taken: "Closed by IMS — newer orders took over every line · the customer did not cancel it" };
+/* so tk v1 — 화면에 보일 상태: 저장값 cancelled + closed_reason superseded 만 taken 으로 읽는다(DB 값 · 거르기는 그대로) */
+const stOf = (r) => r && r.status === "cancelled" && r.closed_reason === "superseded" ? "taken" : (r ? r.status : "");
+const REASON_IN_CHIP = (r) => stOf(r) === "taken";   // 칩이 이미 말한 까닭은 옆에 또 쓰지 않는다
 function stFill(s, txt){ return `<span class="sost s-${esc(s)}" title="${esc(SO_ST_HINT[s] || "")}">${esc(txt || stLbl(s))}</span>`; }
 function stChip(s){
   if(SO_ST_FILL.has(s)) return stFill(s);
@@ -346,7 +351,7 @@ function pickAge(from){
 function pickHtml(r){ const ps = pickupState(r); return ps ? PICK_TAG[ps] + (ps === "waiting" ? pickAge(r.shipped_at) : "") : ""; }
 function rowTags(r){
   const t = [];
-  if(r.status === "cancelled") t.push(stFill("cancelled", r.closed_reason === "merged" ? "merged" : "cancelled"));   // so v5h
+  if(r.status === "cancelled") t.push(stOf(r) === "taken" ? stFill("taken") : stFill("cancelled", r.closed_reason === "merged" ? "merged" : "cancelled"));   // so v5h
   else t.push(`<span data-chip="${r.id}" data-st="${esc(r.status)}">${SO_ST_FILL.has(r.status) ? stFill(r.status) : `<span class="tag">${esc(stLbl(r.status))}</span>`}</span>`);   // so chip v1
   if(r.channel !== "warehouse") t.push(`<span class="tag">${esc(CH_LBL[r.channel] || r.channel)}</span>`);
   if(r.intake === "shopify") t.push('<span class="tag">Shopify</span>');   // so v5r — 판정 435
@@ -574,7 +579,7 @@ async function loadWide(){
       <th>Status</th><th>SO</th><th>Invoice</th><th>Channel</th><th>Ordered</th><th>Fulfilled</th><th>Customer</th><th>Reference</th><th>Warehouse</th><th class="num">Total</th><th>Currency</th>
     </tr></thead><tbody>${data.map(r => `
       <tr data-id="${r.id}">
-        <td><span data-chip="${r.id}" data-st="${esc(r.status)}">${stChip(r.status)}</span>${r.closed_reason ? ` <span class="dim" style="font-size:11.5px">${esc(r.closed_reason)}</span>` : ""}${r.status === "draft" && r.reprice_suggested_at ? " " + REPRICE_TAG : ""}${pickupState(r) ? " " + pickHtml(r) : ""}</td>
+        <td><span data-chip="${r.id}" data-st="${esc(r.status)}">${stChip(stOf(r))}</span>${r.closed_reason && !REASON_IN_CHIP(r) ? ` <span class="dim" style="font-size:11.5px">${esc(r.closed_reason)}</span>` : ""}${r.status === "draft" && r.reprice_suggested_at ? " " + REPRICE_TAG : ""}${pickupState(r) ? " " + pickHtml(r) : ""}</td>
         <td><span class="mono">${esc(r.so_number)}</span> ${r.split_from_id ? '<span class="tag">split</span>' : ""}<span data-pay="${r.id}"></span><span data-mtag="${r.id}"></span>${r.intake === "shopify" ? `<span data-web="${r.id}"></span>` : ""}</td>
         <td class="mono" data-inv="${r.id}"></td>
         <td>${esc(chLbl(r))}</td>
@@ -4078,7 +4083,7 @@ async function exportSoList(btn){
         chg === "" ? "" : Math.round((chg - (cdis === "" ? 0 : Math.abs(cdis))) * 100) / 100, nv(t.surcharge_amount), bt, tax]; };
     all.forEach(r => {
       const t = tot[r.id], vs = inv[r.id] || [];
-      rows.push([csvStatus(r.id, r.status, chips) + (r.closed_reason ? " · " + r.closed_reason : ""), r.so_number, r.split_from_id ? "split" : "",
+      rows.push([csvStatus(r.id, stOf(r), chips) + (r.closed_reason && !REASON_IN_CHIP(r) ? " · " + r.closed_reason : ""), r.so_number, r.split_from_id ? "split" : "",
         vs.map(x => x.invoice_number).join(" "), payTxt(vs), csvPlain(chLbl(r)), r.order_date || "",
         r.status === "fulfilled" && r.closed_at ? new Date(r.closed_at).toLocaleDateString("sv-SE", { timeZone: "America/Toronto" }) : "",
         custName(r), r.ref || "", r.location_name || "", ...money6(t),
@@ -4196,7 +4201,7 @@ async function exportSoListLines(btn){
           : l.discount_source === "deal" ? "deal" : l.discount_source === "set" ? "set discount" : l.discount_source === "customer" ? "customer" : l.discount_source === "price_list" ? "price list" : "";
         const net = comp || l.unit_price === null || l.unit_price === undefined || !(odp > 0) ? ""
           : (manual ? Number(l.unit_price) : Math.round(Number(l.unit_price) * (1 - odp / 100) * 10000) / 10000);
-        rows.push([s.so_number, csvStatus(s.id, s.status, chips), s.order_date || "", cust, s.ref || "", s.ship_to_company || "", s.location_name || "",
+        rows.push([s.so_number, csvStatus(s.id, stOf(s), chips), s.order_date || "", cust, s.ref || "", s.ship_to_company || "", s.location_name || "",
           l.line_no, csvText(l.sku), csvText(bc[l.sku]), l.product_name || "", comp ? "component of " + (comboSku[l.combo_line_id] || "") : (l.is_combo ? "combo" : ""),
           csvNum(l.qty_ordered), csvNum(l.qty_shipped), csvNum(l.pack_factor),
           comp ? "" : csvNum(l.list_price), comp ? "" : csvNum(l.discount_pct), comp ? "" : csvNum(l.unit_price), odp > 0 ? odp : "", net,
@@ -4233,7 +4238,7 @@ function histWhat(e){
     case "split_off":    return `Split off ${histLink(e)}${rsn}`;
     case "merged":       return `Merged into ${histLink(e)}`;
     case "merged_from":  return `Merged from ${histLink(e)}`;
-    case "cancelled":    return "Cancelled" + (d.closed_reason ? ` <span class="dim">· ${esc(d.closed_reason)}</span>` : "") + (d.closed_note ? ` <span class="dim">— ${esc(d.closed_note)}</span>` : "");
+    case "cancelled":    return d.closed_reason === "superseded" ? "Taken over — closed by IMS" + (d.closed_note ? ` <span class="dim">— ${esc(d.closed_note)}</span>` : "") : "Cancelled" + (d.closed_reason ? ` <span class="dim">· ${esc(d.closed_reason)}</span>` : "") + (d.closed_note ? ` <span class="dim">— ${esc(d.closed_note)}</span>` : "");
     case "location":     return `Warehouse <b>${esc(e.from || "—")}</b> → <b>${esc(e.to || "—")}</b>`;
     case "status":       return `${e.from ? stChip(e.from) : '<span class="dim">—</span>'} → ${e.to ? stChip(e.to) : '<span class="dim">—</span>'}`;
     case "mail": {   // so mtag v1 — 문서 메일(so_history · somail-1)
@@ -4626,18 +4631,18 @@ async function loadDetail(id){
     prints.push('<button class="pobtn" data-act="printso" title="Print or save as PDF the order with the sales order layout in use">Order</button>');
   if(["draft", "confirmed", "at_wms", "picking", "packed"].includes(s.status) && !invLive && canSales())
     more.push('<button class="pobtn" data-act="mailso" title="Email the order to the customer with the PDF attached">Email order…</button>');   // so v5t9
-  if(s.status === "cancelled" && !s.merged_into_id && canSales())
+  if(s.status === "cancelled" && stOf(s) !== "taken" && !s.merged_into_id && canSales())
     more.push('<button class="pobtn" data-act="mailcxl" title="Tell the customer by email that this order was cancelled — a short note, no attachment">Email cancellation…</button>');   // so cx v1 · 판정 2130
   if((data.lines || []).length) more.push('<button class="pobtn" data-act="csvlines" title="Download this order\'s lines as a spreadsheet (CSV) — for internal use, not the customer document">↓ Lines CSV</button>');   // so csv v1
   acts.push(menu("Print", prints, { title: "Print or save as PDF" }));
   acts.push(menu("More", more.concat(more.length && risky.length ? ["<hr>"] : [], risky)));
 
-  const chips = [`<span data-chip="${s.id}" data-st="${esc(s.status)}">${stChip(s.status)}</span>`, `<span class="chip">${esc(CH_LBL[ch] || ch)}</span>`];   // so chip v1
+  const chips = [`<span data-chip="${s.id}" data-st="${esc(s.status)}">${stChip(stOf(s))}</span>`, `<span class="chip">${esc(CH_LBL[ch] || ch)}</span>`];   // so chip v1
   chips.push('<span id="arChips"></span>');   // so v5z1 — 손님 미수 · 기한 지남(그린 뒤 채운다)
   if(s.intake === "shopify") chips.push(`<a class="chip" href="shopify-orders.html?so=${encodeURIComponent(s.id)}" style="text-decoration:none" title="Open the web order">From Shopify${s.ref ? " · " + esc(s.ref) : ""}</a>`);   // so v5r — 판정 435
   else if(s.intake === "portal") chips.push('<span class="chip">From customer portal</span>');   // so pt v1
   else if(s.intake && s.intake !== "manual") chips.push(`<span class="chip">from ${esc(s.intake)}</span>`);
-  if(s.closed_reason) chips.push(`<span class="chip">${esc(s.closed_reason)}</span>`);
+  if(s.closed_reason && !REASON_IN_CHIP(s)) chips.push(`<span class="chip">${esc(s.closed_reason)}</span>`);
   if(s.split_reason) chips.push(`<span class="chip">${esc(s.split_reason.replace("_", " "))}</span>`);
 
   const WHO = WHS.map(w => [w.id, w.name]);
@@ -4930,7 +4935,7 @@ async function loadDetail(id){
   /* 뭉치 — 형제(갈라진 것) · 합쳐진 곳 */
   const famHtml = famRows.length > 1 || s.merged_into_id ? famRows.map(r => `
       <tr><td>${"&nbsp;&nbsp;".repeat(Number(r.depth) || 0)}${r.is_self ? `<b class="mono">${esc(r.so_number)}</b>` : `<a class="lnk mono" data-goto="${esc(r.so_number)}" data-gid="${r.so_id}">${esc(r.so_number)}</a>`}</td>
-        <td>${stChip(r.status)}</td><td class="dim">${esc(r.split_reason || "")}</td>
+        <td>${stChip(r.is_self ? stOf(s) : stOf(r))}</td><td class="dim">${esc(r.split_reason || "")}</td>
         <td class="num">${qty(r.open_qty)}</td>
         <td>${r.merged_into_id ? `merged into <a class="lnk mono" data-goto="${esc(mergedNo[r.merged_into_id] || "")}" data-gid="${r.merged_into_id}">${esc(mergedNo[r.merged_into_id] || "?")}</a>` : ""}</td></tr>`) : [];
 

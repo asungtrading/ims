@@ -536,6 +536,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 - A backorder of a free line (for example a replacement) never expires and is never taken over. It ends only when it is proceeded or cancelled.
 - A pre-order never expires and is never taken over either. It waits until it is proceeded or cancelled.
 - A line marked "Taken over by" is never reserved again. When you proceed the rest of that order, the line moves to a separate order (for example SO-99001a) and does not ship. The Proceed window says so before you press the button.
+- When newer orders took over **every** line of an old order, the old order is empty. Once those newer orders have shipped, IMS closes it by itself during the night. It shows **Taken over**, not **Cancelled** — the customer did not cancel anything. **Closed** on the order says which orders took it over, for example "All lines were taken over by SO-99002 — closed by the backorder sweep". A quantity that is still short keeps waiting on the newer order (for example SO-99002a). For a web order, the Shopify order is left as it is. To list these orders, choose **Cancelled / taken over** in the status filter.
 
 <!-- SCREENSHOT: sales-backorders-1 · Arrivals tab: Ready to ship now and the waiting customers under one arrival -->
 
@@ -1569,7 +1570,7 @@ Cancelling sends the customer nothing. To tell them:
 3. Change the words for this customer if you want, and press **Send**.
 - It goes to the same people as the sales order email (see [Print and email](#sales-print-email)). It is listed on **Sales ▾** › **Emails** as **Cancellation notice**.
 - You need sales (write). You can send it again later; while one is still waiting to go, IMS refuses a second.
-- An order closed by merging into another order has no **Email cancellation…** — for the customer it was not cancelled: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email".
+- An order closed by merging into another order has no **Email cancellation…** — for the customer it was not cancelled: "… was merged into … — it was not cancelled for the customer, so there is no cancellation to email". An order that shows **Taken over** has none either (see [Backorders](#sales-backorders)).
 - The wording for everyone is in **Settings** › **Documents** › **Order cancellation email** (see [Documents](07-settings.md#set-documents)).
 
 **Web orders — cancel in IMS, Shopify follows**
