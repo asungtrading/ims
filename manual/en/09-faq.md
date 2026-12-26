@@ -249,11 +249,19 @@ Claude reads the IMS for you. It cannot change anything. The numbers are the sam
 - [Health](06-action-centre.md#action-health): what needs attention in the IMS right now.
 - QuickBooks: what has or has not been sent, and the [Daily Reconciliation](12-reconciliation.md#recon-start).
 
+### How fresh are the numbers?
+- Sales totals can be up to 5 minutes old. `as_of` in the answer is the time they were counted — ask Claude for it if it matters.
+- [Website](11-calendar-analytics.md#an-website) numbers for a long period are counted at dawn and run through yesterday.
+
 ### Why does Claude say I have no permission?
 Claude sees only what your own keys open. Analytics, Operations and Website need `analytics`. Gross profit needs `cost`. QuickBooks needs `qbo`, and the daily reconciliation needs `recon` (see [Roles and keys](00-getting-started.md#start-roles-keys)). Emails, phone numbers and addresses are not shown to anyone.
+- Card numbers, QuickBooks internal ids and visitor internal ids are not shown either.
+- Website visitors who did not log in cannot be looked up one by one.
+- Claude cannot send or resend anything to QuickBooks, or mark a day closed. Do that on the screens.
 
 ### Claude does not have a tool I was told about.
 In Claude, open **Settings** → **Connectors**, disconnect **Asung IMS** and connect it again. Then start a **new chat**.
+If a tool still asks for approval every time after you reconnect, open the connector's **Permissions**. Change a tool that stays on **Needs approval** to **Always allow**.
 
 ### Claude says IMS is busy. What do I do?
 At most 3 sales summaries run at once across all staff. When all 3 are in use, IMS tells Claude:
@@ -268,4 +276,4 @@ To February 2022. One question can cover at most 3 years — ask for a shorter r
 - Sales before November 2025 come from the older systems: counted by document date, every line counted as a product line, and orders whose customer could not be matched are under **(no customer)**. Sales lines the old reports kept without a product are under **Product not recorded (old system)** — their sales and cost are exact, the product and brand are not known.
 - Gross profit needs cost. Cost is known for all sales from February 2022 on, with no gap. A sales line with no known cost stays out of gross profit — Claude's answer says where the cost comes from for each period.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030, 2226 -->
