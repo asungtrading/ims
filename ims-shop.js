@@ -1,6 +1,7 @@
 /* Asung IMS — Shopify 카드(shop-2c · 판정 404 ~ 415 · DB shop-2a1 81d779c · shop-2a2 0d3eb6e · EF shop-2b 2f6136f)
    ─────────────────────────────────────────────
    ⚠️ 부르는 순서: supabase-js → ims-config.js → ims-ui.js → ims-auth.js → ims-shop.js (esc · imsTs · imsPhotoUrl · imsAuth 를 쓴다)
+   📌 2026-12-28 · 대화 Claude · shop v5(fam-skip-1 · 판정 2242): 패밀리 구성원(낱개) 화면에 「이 스토어에는 보내지 않음」 한 줄(shop_member_skip_state p_product_id · 읽기만 · 못 읽으면 예전 그대로 · 바꾸는 곳은 Families)
    📌 2026-11-18 · Claude Code · shop v4(shop-del-1c · 판정 1387 · 1391 · 1397 A · EF shop-del-1b · DB shop-del-1a2): ① Send now 가 건너뛰었을 때 글을 사실대로 둘로 — 이어 놓고 IMS 판을 보낸 적이 없다 / 마지막으로 보낸 뒤 IMS 쪽이 안 바뀌었다(IMS 는 Shopify 를 읽어 견주지 않았다) · 「Shopify already has the same content」 는 쓰지 않는다
         ② 관리자(imsAuth.me.role === 'admin' · 서버 문은 EF 가 따로)에게만 그 결과 줄에 「Send anyway…」 → EF push_preview(쓰기 0) 결과 창(더할 · 뺄 변형 · 바뀌는 칸 옛 값 → 새 값 · 견주지 않은 것) → 확인 → push force · 403 은 서버 글 그대로
         ③ Shopify 에서 지워져 링크가 풀린 대상(표 shop_link_detached · 직원 읽기 · 가장 최근 줄 · 지금 이어진 상품이 없을 때만)은 그 스토어 줄에 한 줄 안내 — 안 파는 세트 화면에도 · 표를 못 읽으면 안내 없이 그대로
@@ -156,6 +157,7 @@
       const fam = family || {};
       const off = !(row.is_active && row.sellable !== false);
       const sk = await sb.from("shop_stock_list").select("store_id,store_code,product_id,sku,location_name,warehouse_name,quantity,sent_at,last_status,last_error,open_queue").eq("product_id", row.id);
+      const left = await readSkips(sb, row.id);                                                   // shop v5
       if (!el.isConnected) return;
       const skRows = sk.data || [];
       const byStoreCode = {}; skRows.forEach(r => { (byStoreCode[r.store_code || r.store_id] = byStoreCode[r.store_code || r.store_id] || []).push(r); });
@@ -163,7 +165,7 @@
       body.innerHTML = memberStock + `<div class="msg" style="text-align:left;padding:12px 14px">
         Sent to Shopify as a variant of its family
         <a class="lnk mono" href="families.html?id=${esc(row.family_id)}">${esc(fam.sku || "family")}</a>${fam.name ? " " + esc(fam.name) : ""}
-        — switch it on or off there.${off ? `<br><span style="color:var(--warn,#b54708)">This variant is inactive or not sellable — in Shopify it shows as not available, with stock 0 (it is not removed).</span>` : ""}</div>`;
+        — switch it on or off there.${off ? `<br><span style="color:var(--warn,#b54708)">This variant is inactive or not sellable — in Shopify it shows as not available, with stock 0 (it is not removed).</span>` : ""}${left.map(x => `<br><span style="color:var(--warn,#b54708)"><b>Not sent to ${esc(x.store_label || x.store_code)}</b>${x.note ? " — " + esc(x.note) : ""}${x.still_on_web ? (x.on_web === "single" ? " · still on the website as its own product — run Update family on Shopify on the family" : " · it leaves the website with the next send") : ""}. Change it on the family, under Items per web store.</span>`).join("")}</div>`;
       note.innerHTML = ""; nEl.textContent = "";
       const prevM = pollers.get(el); if (prevM) { clearTimeout(prevM); pollers.delete(el); }
       if (stockWaiting(skRows) && pollN < POLL_MAX) pollers.set(el, setTimeout(() => { if (el.isConnected) fill(el, opts, pollN + 1); }, POLL_MS));
@@ -277,6 +279,11 @@
       (r.data || []).forEach(d => { if (!out[d.store_id]) out[d.store_id] = d; });
     } catch (e) { /* 안내 없이 */ }
     return out;
+  }
+  /* shop v5 — 이 구성원을 보내지 않는 스토어(판정 2242) · 못 읽으면 빈 것 */
+  async function readSkips(sb, pid) {
+    try { const r = await sb.rpc("shop_member_skip_state", { p_family_id: null, p_product_id: pid }); return (Array.isArray(r.data) ? r.data : []).filter(x => x.not_sent); }
+    catch (e) { return []; }
   }
   const goneLine = (d, more) => `<div class="ishop-gone">This product was deleted in Shopify, so IMS removed its link on ${esc(imsTs(d.detached_at))}. Turning it on again puts it on Shopify as a new product.${more || ""}</div>`;
 

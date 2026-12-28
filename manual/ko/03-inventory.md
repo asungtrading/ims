@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## 제품 찾기 · 고치기
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -70,7 +70,7 @@
 
 <a id="stock-labels"></a>
 ## 바코드 라벨 찍기
-<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
+<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -104,7 +104,7 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 
 <a id="stock-new-product"></a>
 ## 새 제품 · 세트 · 콤보 만들기
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -150,7 +150,7 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 
 <a id="stock-families"></a>
 ## 패밀리
-<!-- screen: families.html · BUILD fam v9a · dk1 ; ims-shop.js · shop v3 -->
+<!-- screen: families.html · BUILD fam v10 · dk1 ; ims-shop.js · shop v5 -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -197,6 +197,19 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 - **Update failed** 면 **Try again**. **Cancel…** › **Cancel the update** 로 멈춥니다 — "Steps that are already done are not undone."(끝난 단계는 되돌리지 않는다)
 - 누가: "Someone with the master permission can update the website."(master 권한이 있는 사람)
 - 하루 넘게 남아 있으면 IMS 관리자에게 알림이 갑니다.
+
+**한 웹 스토어에만 보내지 않기**
+어떤 제품은 한 웹 스토어에서 팔지 않는 것이 나을 때가 있습니다 — 예: 배송 중 깨지는 큰 용량. **Members** 카드에 제품마다 어느 웹 스토어로 가는지 보입니다: **Sent**(보냄) · **Not sent**(보내지 않음) · "family is off"(그 스토어에는 패밀리가 꺼져 있음).
+1. 패밀리를 열고 **Members** 에서 **Items per web store…** 를 누릅니다.
+2. 보내지 않을 스토어 칸의 체크를 뺍니다. 여러 개를 한 번에 바꿀 수 있습니다. **Why**(까닭)는 안 적어도 됩니다 — 적으면 **Not sent** 에 마우스를 올렸을 때 보입니다.
+3. **Check and save** 를 누릅니다. 먼저 알아 둘 것이 있으면 보여 줍니다 — 예: 이 제품이 든 열린 웹 오더 · 아직 보내는 세트. **Save anyway** 를 누르면 저장합니다.
+- 1 분쯤 뒤 그 웹사이트에서 내려갑니다. 내려갈 때까지 "leaving the website…" 가 보입니다. 다른 제품과 다른 스토어는 그대로입니다.
+- "still on the website as its own product, press Update family on Shopify"(아직 낱개 제품으로 웹에 있음) — 패밀리 안이 아니라 따로 올라가 있는 제품입니다. 그 스토어의 **Update family on Shopify…** 를 누릅니다.
+- 다시 보내려면 체크를 넣고 **Check and save** 를 누릅니다. 재고는 한 시간 안에 따라옵니다 — 그때까지 품절로 보일 수 있습니다.
+- 패밀리의 마지막 한 개는 뺄 수 없습니다. 그 스토어에서 패밀리를 끕니다.
+- 세트는 패밀리 상품에 들지 않습니다. 세트는 그 제품 화면에서 끕니다.
+- 다른 패밀리로 옮겨도 **Not sent** 는 그대로 남습니다.
+- Shopify 권한이 필요합니다. 없으면 **Web stores** 칸만 보입니다.
 
 **조심할 것**
 - "A SKU already in another family moves out of it into this one — you will be asked to confirm. The website does not change by itself: after creating, press **Update family on Shopify** on the new family (and on the old family, if a SKU moved out of it)."(다른 패밀리에 있던 SKU 는 이 패밀리로 옮겨진다 · 웹은 저절로 안 바뀐다 · 만든 뒤 새 패밀리에서 — SKU 가 빠져나간 옛 패밀리에서도 — Update family on Shopify)
@@ -276,7 +289,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 
 <a id="stock-descriptions"></a>
 ## 설명 · 사진 · 태그 · 웹 숍
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v9a · dk1 -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v5 ; families.html · BUILD fam v10 · dk1 -->
 <!-- who: office, manager -->
 
 **설명**
@@ -301,7 +314,7 @@ IMS 에서 패밀리를 바꾸면 웹사이트도 같은 꼴로 바뀝니다 —
 2. **Send now** 는 바로 보내고 결과를 보여 줍니다. **Send stock now** 는 재고 숫자를 보냅니다.
 3. **Turn off** — "Stop sending — the Shopify product becomes Archived (not deleted)"(보내기를 멈추고 Shopify 제품은 보관됨 · 지우지 않음)
 4. **Choose photo** 는 Shopify 의 첫 사진을 고릅니다. 패밀리에서는 패밀리 사진이 목록 앞에 옵니다([패밀리](#stock-families)).
-- 패밀리에 묶인 제품에는 "Sent to Shopify as a variant of its family"(패밀리의 변형으로 보낸다)가 보입니다. 그 패밀리의 Shopify 카드에서 켭니다(**Inventory ▾** › **Families** — [패밀리](#stock-families)).
+- 패밀리에 묶인 제품에는 "Sent to Shopify as a variant of its family"(패밀리의 변형으로 보낸다)가 보입니다. 그 패밀리의 Shopify 카드에서 켭니다(**Inventory ▾** › **Families** — [패밀리](#stock-families)). "Not sent to …" 가 보이면 그 스토어에는 보내지 않기로 패밀리에서 정한 제품입니다.
 - "Sets are not sent to Shopify. Only a set marked sellable can be switched on."(세트는 보내지 않는다 · 팔 수 있다고 표시한 세트만 켤 수 있다)
 - 권한이 없으면: "You can see this, but turning it on or off needs the Shopify permission."
 

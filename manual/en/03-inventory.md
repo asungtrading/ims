@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## Find and change a product
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -70,7 +70,7 @@
 
 <a id="stock-labels"></a>
 ## Print barcode labels
-<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
+<!-- screen: ims-label.js · lbl v1b ; products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; settings.html · BUILD 2026-12-23 · set v25 · dk1 ; wms-stock.html · BUILD 2026-12-10 · ws v3 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -104,7 +104,7 @@ The screen remembers the last size, the fields and the turn on this computer. On
 
 <a id="stock-new-product"></a>
 ## Add a new product, sets and combos
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; combos.html · BUILD 2026-10-31 · cb v2 -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -150,7 +150,7 @@ Which one to use: if the bundle is sold by scanning its own case or pack barcode
 
 <a id="stock-families"></a>
 ## Families
-<!-- screen: families.html · BUILD fam v9a · dk1 ; ims-shop.js · shop v3 -->
+<!-- screen: families.html · BUILD fam v10 · dk1 ; ims-shop.js · shop v5 -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -197,6 +197,19 @@ Changing a family in IMS changes the website the same way — but only when some
 - **Update failed**: press **Try again**. **Cancel…** › **Cancel the update** stops it — "Steps that are already done are not undone."
 - Who: "Someone with the master permission can update the website."
 - An update left waiting for more than a day is reported to the IMS administrator.
+
+**Leaving an item out of one web store**
+Some items should not be sold on one of the web stores — for example large sizes that break in shipping. The **Members** card shows, for each item, which web store gets it: **Sent**, **Not sent**, or "family is off".
+1. Open the family. In **Members**, press **Items per web store…**.
+2. Untick the item under the store that should not get it. You can change several at once. **Why** is optional; it shows when you point at **Not sent**.
+3. Press **Check and save**. IMS lists anything to know first — for example open web orders with the item, or its sets that are still sent. **Save anyway** saves.
+- The item leaves that website in about a minute; the line shows "leaving the website…" until it has. The other items and the other store do not change.
+- "still on the website as its own product, press Update family on Shopify" — the item is there as a single product, not inside the family. Press **Update family on Shopify…** for that store.
+- To send it again, tick it and press **Check and save**. Its stock follows within the hour — until then it can show as sold out.
+- The last item of a family cannot be left out. Turn the family off for that store instead.
+- Sets are not part of the family product. Turn a set off on its own product screen.
+- An item that moves to another family stays **Not sent**.
+- Needs the Shopify key. Without it you see the **Web stores** column only.
 
 **Watch out**
 - "A SKU already in another family moves out of it into this one — you will be asked to confirm. The website does not change by itself: after creating, press **Update family on Shopify** on the new family (and on the old family, if a SKU moved out of it)."
@@ -276,7 +289,7 @@ Without the `cost` key the bar says "Price formulas work from supplier costs, so
 
 <a id="stock-descriptions"></a>
 ## Descriptions, photos, tags and the web shop
-<!-- screen: products.html · BUILD 2026-12-04 · pr photo v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v3 ; families.html · BUILD fam v9a · dk1 -->
+<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-desc.js ; ims-shop.js · shop v5 ; families.html · BUILD fam v10 · dk1 -->
 <!-- who: office, manager -->
 
 **Description**
@@ -301,7 +314,7 @@ Each store has a row on the product's Shopify card.
 2. **Send now** sends it at once and shows the result. **Send stock now** sends the stock numbers.
 3. **Turn off** — "Stop sending — the Shopify product becomes Archived (not deleted)".
 4. **Choose photo** picks the first photo on Shopify. On a family the list starts with the family photos (see [Families](#stock-families)).
-- A product in a family shows "Sent to Shopify as a variant of its family". Switch it on with the Shopify card on its family (**Inventory ▾** › **Families** — see [Families](#stock-families)).
+- A product in a family shows "Sent to Shopify as a variant of its family". Switch it on with the Shopify card on its family (**Inventory ▾** › **Families** — see [Families](#stock-families)). If it says "Not sent to" a store, the item was left out of that store on the family.
 - "Sets are not sent to Shopify. Only a set marked sellable can be switched on."
 - Without the key: "You can see this, but turning it on or off needs the Shopify permission."
 
