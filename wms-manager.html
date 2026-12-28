@@ -69,6 +69,12 @@
   .splitctl label{font-size:13px;color:var(--mut);font-weight:600}
   .splitctl input{width:72px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;text-align:center}
   .splitctl input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .segwrap{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .seg3{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .seg3 button{border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:8px 12px;cursor:pointer}
+  .seg3 button:first-child{border-left:0}
+  .seg3 button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .seg3 button:disabled{opacity:.45;cursor:default}
   .btn{border:0;border-radius:9px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:.12s;white-space:nowrap}
   .btn.primary{background:var(--ink);color:#fff}
   .btn.primary:hover{background:var(--ink-2)}
@@ -175,11 +181,17 @@
         <input id="batchSize" type="number" min="1" value="40">
         <label>max units</label>
         <input id="batchUnits" type="number" min="1" value="300">
+        <span class="segwrap"><label id="shapeLbl">hair &amp; skin care / other</label>
+        <span class="seg3" id="shapeSeg" role="group" aria-labelledby="shapeLbl">
+          <button type="button" data-shape="auto" aria-pressed="true" title="Small orders (15 lines and 100 units or less) stay in one list; bigger orders are separated">Auto</button>
+          <button type="button" data-shape="separate" aria-pressed="false" title="Always put hair &amp; skin care and other items in different lists">Separate</button>
+          <button type="button" data-shape="together" aria-pressed="false" title="Do not separate by category — cut only by the line and unit limits">Together</button>
+        </span></span>
         <button class="btn go" id="previewBtn">Preview</button>
         <span class="hint" id="splitHint"></span>
         <button class="btn primary" id="createBtn" style="margin-left:auto" disabled>Create batches</button>
       </div>
-      <div class="splitnote">Both values are ceilings applied together — a batch is cut when adding the next line would exceed <b>either</b> limit (whichever hits first; no priority). Every batch stays within both limits. Exception: a single line larger than max units becomes its own batch, since one line is never split.</div>
+      <div class="splitnote">Both values are ceilings applied together — a batch is cut when adding the next line would exceed <b>either</b> limit (whichever hits first; no priority). Every batch stays within both limits. Exception: a single line larger than max units becomes its own batch, since one line is never split.<br><b>Auto</b> keeps a small order (15 lines and 100 units or less) in one list even when it mixes hair &amp; skin care with other items; bigger orders are separated. <b>Separate</b> or <b>Together</b> decides it for this order only.</div>
       <div class="batches" id="batches"></div>
     </div>
     <div id="wsWave" style="display:none">
@@ -215,7 +227,7 @@
    접점 19 → 대기 목록 = so(at_wms · warehouse · 내 창고) + customer(name) + so_line · 분할 미리 보기 = so_pick_plan · 배치 = wms_batch_create · 웨이브 = wms_wave_create(각 한 번 · 한 트랜잭션).
    사라진 것(⑪): voided 목록 · holdBelt(Cin7 보류·void 재확인) · needs_review · 실패 청소 · 라벨 셈 — 창구가 문(권한 · 창고 · at_wms · 줄 검사)을 지키고, 오피스가 거둬들인 오더는 창구가 막는다 → 목록을 다시 읽어 알린다.
    판정 17 글자 = STATUS_LABEL 표 하나 · 판정 33 사진 없음 · 소유권 비교 없음(me.name 은 표시용만) · 동선 순서 열쇠 warehouse_id|zone. */
-const WM_BUILD="2026-12-16 · wm v1.6c";   // 대화 Claude — wm v1.6c(health-0 #19): wms-picklist.js?v=esc1(그 파일의 esc 가 작은따옴표도 바꾼다) ← 2026-12-14 · wm v1.6b · 대화 Claude — wm v1.6b(SO-22722a 「nothing to ship (1)」): 분할 미리 보기 줄 = 계획 줄 가운데 대기 목록의 줄(보낼 것 > 0 · 콤보 부모 아님)이고 to_ship > 0 인 것만 — 낱개로 푼 콤보 줄(qty_removed = qty_ordered · 구성품이 combo_broken_from 으로 떨어져 콤보 부모로 안 잡힘)이 0 줄로 끼어 Create batches 가 막혔다 ← 2026-12-09 · wm v1.6a · 대화 Claude — wm v1.6a(route-4 · 판정 2014): 픽리스트 머리 Zones = 걷는 순서(zonesInRoute · 처음 나오는 존 차례 · 순번 없는 존은 뒤에 글자 순) — 배치 인쇄 · 웨이브 인쇄(줄에 route_seq) ← wm v1.6 · 대화 Claude — wm v1.6(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 분할 미리 보기의 줄 순서 = 동선 순번 — 줄마다 so_pick_plan picks[].route_seq 중 가장 작은 값(routeSeqOf) · 순번 있는 줄 먼저(오름차순) · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴 — 동선 없음)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU) · 콤보 덩이 자리 = 첫 구성품의 자리(975 그대로 — 이제 순번 기준) · 모양 나누기 · 한도 · 서버 · Wave 무변 ← 2026-12-09 · wm v1.5 · 대화 Claude — wm v1.5(판정 2009 · Caleb 2026-12-09 「니가 제안한 방식으로 풀자」 · wms-split-0): 분할 미리 보기가 모양으로 먼저 나눈다 — 카테고리 「Hair & Skin Care」(병 · 액상) 줄과 그 밖 줄을 다른 배치로 · 그 안은 지금처럼 동선순 + 줄 · 낱개 한도 · 콤보 덩이는 첫 구성품의 모양을 따라 통째로(판정 973 이 앞선다) · 카테고리는 product 를 SKU 로 한 번 읽는다(100 개 묶음) · 못 읽으면 경고 띠 + 동선만으로 나눈다 · 서버 · Wave 무변 ← wm v1.4(판정 1565): 피킹 리스트에 Shipping notes — so 질의에 shipping_notes · Create batches · Create wave 오더 장에 넘김(wms-picklist.js 가 상자로) ← wm v1.3: 판정 970 · 973 · 975(Caleb 2026-11-02 · wms-split-combo-0): 한 콤보의 구성품은 한 조각에 — 분할 미리 보기가 같은 combo_line_id 의 구성품을 한 덩이로 묶어 덩이째 자른다(973: 덩이가 한도를 넘어도 쪼개지 않는다 · 975: 덩이는 첫 구성품이 동선에서 처음 나오는 자리에 선다) · 줄에 「for <콤보>」 꼬리표 · 대기 카드 · 머리 줄 수에서 콤보 부모 줄을 뺀다(SO-20839 111 → 110) · 서버 안전띠는 wms_batch_create(판정 972) ← 2026-09-29 · wm v1.2:   // tf-2a(판정 83) — 트랜스퍼 갈래
+const WM_BUILD="2026-12-28 · wm v1.7";   // 대화 Claude — wm v1.7(Caleb 12-28 「일정 수량이하는 카테고리와 상관없이 한 픽리스트」 · 판정 2236 — 2009 의 예외): 분할 창에 단추 셋 Auto · Separate · Together — Auto = 오더 전체가 15 줄 이하이면서 100 낱개 이하면 모양으로 가르지 않는다 · 넘으면 옛 규칙(모양 먼저) · 오더를 열 때마다 Auto · 합친 배치의 꼬리표 「Mixed」(인쇄 바닥글도) · 동선 순서 · 줄 · 낱개 한도 · 콤보 덩이 · 창구 무변 · DB 무변 ← 2026-12-16 · wm v1.6c · 대화 Claude — wm v1.6c(health-0 #19): wms-picklist.js?v=esc1(그 파일의 esc 가 작은따옴표도 바꾼다) ← 2026-12-14 · wm v1.6b · 대화 Claude — wm v1.6b(SO-22722a 「nothing to ship (1)」): 분할 미리 보기 줄 = 계획 줄 가운데 대기 목록의 줄(보낼 것 > 0 · 콤보 부모 아님)이고 to_ship > 0 인 것만 — 낱개로 푼 콤보 줄(qty_removed = qty_ordered · 구성품이 combo_broken_from 으로 떨어져 콤보 부모로 안 잡힘)이 0 줄로 끼어 Create batches 가 막혔다 ← 2026-12-09 · wm v1.6a · 대화 Claude — wm v1.6a(route-4 · 판정 2014): 픽리스트 머리 Zones = 걷는 순서(zonesInRoute · 처음 나오는 존 차례 · 순번 없는 존은 뒤에 글자 순) — 배치 인쇄 · 웨이브 인쇄(줄에 route_seq) ← wm v1.6 · 대화 Claude — wm v1.6(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 분할 미리 보기의 줄 순서 = 동선 순번 — 줄마다 so_pick_plan picks[].route_seq 중 가장 작은 값(routeSeqOf) · 순번 있는 줄 먼저(오름차순) · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴 — 동선 없음)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU) · 콤보 덩이 자리 = 첫 구성품의 자리(975 그대로 — 이제 순번 기준) · 모양 나누기 · 한도 · 서버 · Wave 무변 ← 2026-12-09 · wm v1.5 · 대화 Claude — wm v1.5(판정 2009 · Caleb 2026-12-09 「니가 제안한 방식으로 풀자」 · wms-split-0): 분할 미리 보기가 모양으로 먼저 나눈다 — 카테고리 「Hair & Skin Care」(병 · 액상) 줄과 그 밖 줄을 다른 배치로 · 그 안은 지금처럼 동선순 + 줄 · 낱개 한도 · 콤보 덩이는 첫 구성품의 모양을 따라 통째로(판정 973 이 앞선다) · 카테고리는 product 를 SKU 로 한 번 읽는다(100 개 묶음) · 못 읽으면 경고 띠 + 동선만으로 나눈다 · 서버 · Wave 무변 ← wm v1.4(판정 1565): 피킹 리스트에 Shipping notes — so 질의에 shipping_notes · Create batches · Create wave 오더 장에 넘김(wms-picklist.js 가 상자로) ← wm v1.3: 판정 970 · 973 · 975(Caleb 2026-11-02 · wms-split-combo-0): 한 콤보의 구성품은 한 조각에 — 분할 미리 보기가 같은 combo_line_id 의 구성품을 한 덩이로 묶어 덩이째 자른다(973: 덩이가 한도를 넘어도 쪼개지 않는다 · 975: 덩이는 첫 구성품이 동선에서 처음 나오는 자리에 선다) · 줄에 「for <콤보>」 꼬리표 · 대기 카드 · 머리 줄 수에서 콤보 부모 줄을 뺀다(SO-20839 111 → 110) · 서버 안전띠는 wms_batch_create(판정 972) ← 2026-09-29 · wm v1.2:   // tf-2a(판정 83) — 트랜스퍼 갈래
 const STATUS_LABEL={ at_wms:"Released to WMS", picking:"Working" };   // 판정 17 — 저장 값은 그대로 · 화면 글자만 · 오피스(so.html)와 같은 글자
 let sb=null, me=null, orders=[], zoneSeq={}, filterWh="all", filterTier="all";
 let staffName={};        // ims_staff.id → name (⑥ · 표시용 · 로그인 뒤 한 번)
@@ -252,7 +264,15 @@ function trTag(o){ return o&&o.is_transfer ? `<span class="tag" style="backgroun
 let selected=null, selLines=[], preview=null, plan=null;
 // wm v1.5 · 판정 2009 — 모양 나누기: 이 카테고리 = 병 · 액상(wms-split-0 실측 · 이름에 용량 표기 93.5 %) · 그 밖 = 도구 · 액세서리 · 가발 등
 const LIQUID_CATEGORY="Hair & Skin Care";
-const SHAPE_LABEL={ liquid:"Hair & skin care", other:"Tools & other" };
+const SHAPE_LABEL={ liquid:"Hair & skin care", other:"Tools & other", mixed:"Mixed" };
+const SHAPE_TAG={ liquid:"background:#e6f4ea;color:#1e7a3c", other:"background:#f1ecfb;color:#5b3fa8", mixed:"background:#fdf1dc;color:#8a5a06" };
+// wm v1.7 · 판정 2236 — 작은 오더(전체 줄 · 낱개가 둘 다 이 아래)는 Auto 에서 모양으로 가르지 않는다
+const SMALL_LINES=15, SMALL_UNITS=100;
+let shapeMode="auto";    // auto | separate | together — 오더를 열 때마다 auto
+function setShapeMode(m){
+  shapeMode=m;
+  document.querySelectorAll("#shapeSeg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.shape===m)));
+}
 let shapeOk=true;        // 카테고리를 읽었나 — false 면 동선만으로 나눈다(경고 띠)
 async function loadShapes(skus){
   const want=[...new Set(skus.filter(Boolean))], cat={};
@@ -416,6 +436,7 @@ async function selectOrder(id){
   document.getElementById("createBtn").disabled=true;
   document.getElementById("batches").innerHTML="";
   document.getElementById("splitHint").textContent="";
+  setShapeMode("auto");   // wm v1.7 — 앞 오더에서 고른 것이 따라오지 않게
 
   // 줄 + 계획 칸 — so_pick_plan(읽기 · 쓰지 않는다): 줄마다 to_ship · need_ea · picks[{bin,qty}] · short_ea · warnings. 배치 창구도 같은 계획으로 칸 행을 만든다.
   const {data,error}=await sb.rpc("so_pick_plan",{p_so_id:id});
@@ -477,6 +498,12 @@ function zoneOrder(l){
   return zoneSeq[key]!=null?zoneSeq[key]:9999; // unmatched zones go last
 }
 
+// wm v1.7 — 합친 뒤 한도로 잘린 배치가 한 종류만 담으면 그 이름으로, 섞였으면 Mixed
+function shapeOfBatch(b){
+  const set=new Set(b.map(l=>l.shape||"other"));
+  return set.size>1 ? "mixed" : [...set][0];
+}
+
 function buildPreview(){
   const maxLines=Math.max(1,parseInt(document.getElementById("batchSize").value,10)||40);
   const maxUnits=Math.max(1,parseInt(document.getElementById("batchUnits").value,10)||300);
@@ -503,14 +530,21 @@ function buildPreview(){
     } else blocks.push([l]);
   }
   // wm v1.5 · 판정 2009 — 모양으로 먼저 가른다(liquid 먼저 · other 다음). 덩이의 모양 = 첫 줄(동선상 첫 구성품)의 모양 · 덩이는 쪼개지 않는다(973).
-  const groups=shapeOk ? ["liquid","other"].map(sh=>({ shape:sh, blocks:blocks.filter(bl=>(bl[0].shape||"other")===sh) })).filter(g=>g.blocks.length)
+  // wm v1.7 · 판정 2236 — 합치기: Together 를 골랐거나, Auto 이고 오더 전체가 작다 → 한 묶음(동선 순서 그대로)
+  const totalU=sorted.reduce((s,l)=>s+Number(l.units||0),0);
+  const bothShapes=shapeOk && new Set(blocks.map(bl=>bl[0].shape||"other")).size>1;
+  const small=sorted.length<=SMALL_LINES && totalU<=SMALL_UNITS;
+  const together=bothShapes && (shapeMode==="together" || (shapeMode==="auto" && small));
+  document.querySelectorAll("#shapeSeg button").forEach(b=>{ b.disabled=!bothShapes; });   // 한 종류뿐이거나 카테고리를 못 읽었으면 고를 것이 없다
+  const groups=together ? [{ shape:"mixed", blocks }]
+             : shapeOk ? ["liquid","other"].map(sh=>({ shape:sh, blocks:blocks.filter(bl=>(bl[0].shape||"other")===sh) })).filter(g=>g.blocks.length)
                        : [{ shape:null, blocks }];
   // hybrid split: cut at whichever comes first — line-count limit or unit-count limit — between blocks only.
   // a block is never split (판정 973: a combo bigger than the limits goes whole into its own batch).
   const batches=[];
   for(const g of groups){
     let cur=[]; let curUnits=0;
-    const close=()=>{ if(cur.length){ cur.shape=g.shape; batches.push(cur); } cur=[]; curUnits=0; };
+    const close=()=>{ if(cur.length){ cur.shape=g.shape==="mixed" ? shapeOfBatch(cur) : g.shape; batches.push(cur); } cur=[]; curUnits=0; };
     for(const bl of g.blocks){
       const u=bl.reduce((s,l)=>s+Number(l.units||0),0);
       const wouldLines=cur.length+bl.length;
@@ -523,10 +557,10 @@ function buildPreview(){
   preview=batches;
   renderBatches();
   document.getElementById("createBtn").disabled=batches.length===0;
-  const totalU=sorted.reduce((s,l)=>s+Number(l.units||0),0);
+  const why=!bothShapes ? "" : shapeMode==="auto" ? (small ? " · small order — kept together" : " · over 15 lines or 100 units — separated") : shapeMode==="together" ? " · kept together" : " · separated";
   document.getElementById("splitHint").textContent=
-    sorted.length+" lines · "+totalU+" units → "+batches.length+" batches"+
-    (shapeOk ? " ("+["liquid","other"].map(sh=>SHAPE_LABEL[sh]+" "+batches.filter(b=>b.shape===sh).length).join(" · ")+")" : "");
+    sorted.length+" lines · "+totalU+" units → "+batches.length+(batches.length===1?" batch":" batches")+
+    (shapeOk ? " ("+["liquid","other","mixed"].map(sh=>[sh,batches.filter(b=>b.shape===sh).length]).filter(x=>x[1]>0).map(x=>SHAPE_LABEL[x[0]]+" "+x[1]).join(" · ")+")" : "")+why;
 }
 
 function renderBatches(){
@@ -544,13 +578,14 @@ function renderBatches(){
     }).join("");
     return `<div class="batch">
       <div class="bh"><span class="bn">${esc(selected.order_number)}-${i+1}</span>
-        <span class="bmeta">${b.shape?`<span class="tag" style="${b.shape==="liquid"?"background:#e6f4ea;color:#1e7a3c":"background:#f1ecfb;color:#5b3fa8"}">${esc(SHAPE_LABEL[b.shape])}</span> `:""}${b.length} lines · ${req} units</span></div>
+        <span class="bmeta">${b.shape?`<span class="tag" style="${SHAPE_TAG[b.shape]||""}">${esc(SHAPE_LABEL[b.shape])}</span> `:""}${b.length} lines · ${req} units</span></div>
       ${rows}
     </div>`;
   }).join("");
 }
 
 document.getElementById("previewBtn").onclick=buildPreview;
+document.querySelectorAll("#shapeSeg button").forEach(b=>{ b.onclick=()=>{ setShapeMode(b.dataset.shape); if(selected&&selLines.length) buildPreview(); }; });   // wm v1.7
 (function(){
   ["batchSize","batchUnits"].forEach(id=>{
     const el=document.getElementById(id);
