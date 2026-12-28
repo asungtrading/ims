@@ -250,7 +250,9 @@ Claude 가 IMS 를 대신 읽어 줍니다. 아무것도 바꾸지는 못합니�
 - QuickBooks: 보낸 것과 못 보낸 것, 그리고 [일일 대사](12-reconciliation.md#recon-start).
 
 ### 숫자는 얼마나 최신인가요?
-- 매출 집계는 길게는 5 분 전 숫자입니다. 답의 `as_of` 가 센 시각입니다 — 궁금하면 Claude 에게 물어보세요.
+- 매출 집계는 길게는 5 분 전 숫자입니다. 답의 `as_of` 가 센 시각입니다 — 궁금하면 Claude 에게 물어보세요. 아주 긴 매출 답의 뒷부분은 길게는 15 분 전 숫자입니다.
+- 재고 · 백오더 답은 길게는 5 분(밤에는 30 분) 전 숫자입니다. `as_of` 가 센 시각입니다. 지금 이 순간의 숫자가 필요하면 화면([Stock Availability](03-inventory.md#stock-availability) · [Backorders](01-sales.md#sales-backorders))을 봅니다.
+- Claude 가 백오더 목록을 여러 쪽 읽는 사이에 목록이 바뀌면 Claude 가 첫 쪽부터 다시 읽습니다.
 - [Website](11-calendar-analytics.md#an-website) 의 긴 기간 숫자는 새벽에 센 것이고 어제까지입니다.
 
 ### Claude 가 권한이 없다고 해요.

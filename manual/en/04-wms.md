@@ -52,7 +52,7 @@ Tasks given to you and notices sent to you on the IMS calendar also show in WMS,
 
 <a id="wms-waves"></a>
 ## Split orders into batches and waves
-<!-- screen: wms-manager.html · BUILD 2026-12-16 · wm v1.6c ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-28 · wm v1.7 ; wms-picklist.js -->
 <!-- who: manager -->
 
 **What it is**
@@ -62,8 +62,12 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 1. Open **Split & Waves** and keep **Split** selected.
 2. Pick an order on the left.
 3. Set **max lines per batch** and **max units**. "Both values are ceilings applied together — a batch is cut when adding the next line would exceed either limit." A single line larger than max units becomes its own batch.
-4. Press **Preview** to see the batches, then **Create batches** and confirm.
-5. A pick list prints for each batch — for example `SO-99001-1`, `SO-99001-2`. It tells a picker which batch to pick: the order, customer, ship-to, zones, the number of lines and units, and a barcode — not the lines themselves. Put them on the board. The lines are picked on the pad (**Picking**).
+4. Next to **hair & skin care / other**, choose how the categories are split. Every order opens on **Auto**:
+   - **Auto** — a small order (15 lines and 100 units or less) stays in one list; a bigger order is separated.
+   - **Separate** — always put hair and skin care and the other items in different lists, even for a small order.
+   - **Together** — do not separate by category, even for a big order. The batches are cut only at max lines and max units.
+5. Press **Preview** to see the batches, then **Create batches** and confirm. Changing the choice above redraws the preview.
+6. A pick list prints for each batch — for example `SO-99001-1`, `SO-99001-2`. It tells a picker which batch to pick: the order, customer, ship-to, zones, the number of lines and units, and a barcode — not the lines themselves. Put them on the board. The lines are picked on the pad (**Picking**).
 
 **How — Managers and above: group small orders into a wave**
 1. Press **Group**.
@@ -75,8 +79,10 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 - Filter by warehouse (**All**, TOR, EDM) or by price tier (**All tiers**).
 - Transfers between warehouses show with the tag **Transfer** and are split the same way.
 - Packing and fulfillment check every tote of a wave as its own order.
-- **Preview** puts hair and skin care lines and the other lines in separate batches first — tagged **Hair & skin care** and **Tools & other**. Inside each, lines go in walking order (see [Bin route](07-settings.md#set-bin-route)) and are cut at max lines and max units. Lines whose bin has no place on the route (and every Edmonton line) come after, by zone and bin.
+- With **Auto**, an order of 15 lines and 100 units or less is kept in one batch even when it has both kinds — tagged **Mixed**, on the screen and at the foot of the pick list. Next to **Preview** it says "small order — kept together", or "over 15 lines or 100 units — separated".
+- A bigger order (or **Separate**) puts hair and skin care lines and the other lines in separate batches first — tagged **Hair & skin care** and **Tools & other**. With **Together**, a batch that holds only one kind gets that kind's tag; a batch with both is **Mixed**. Inside each, lines go in walking order (see [Bin route](07-settings.md#set-bin-route)) and are cut at max lines and max units. Lines whose bin has no place on the route (and every Edmonton line) come after, by zone and bin.
 - If the categories cannot be read: "Could not read product categories — split by route only (hair & skin care not separated)".
+- When the order has only one kind, or its categories cannot be read, the three buttons are greyed out — there is nothing to choose.
 - On the pick list, **Zones** names the zones the batch goes through, in walking order. The order's **Shipping notes** print in a box.
 - **Combos stay in one batch.** The items of one combo are kept together in the preview, tagged "for CB-…" ("Part of a combo — kept in one batch with its other items"). The group sits where its first item is on the walk, and it is never cut — even if it is bigger than max lines or max units. A batch that would split a combo is refused: "CB-99001 on SO-99001 must stay in one split — its items are in splits 1 and 2 — nothing was saved".
 
@@ -590,4 +596,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 A transfer has no **Finalized**. When the warehouse finalizes it, it goes straight to **In transit**.
 The office words for the same steps: see [What each status means](03-inventory.md#stock-statuses).
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124, 2140, 2141 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022, 2118, 2120, 2121, 2124, 2140, 2141, 2236 -->

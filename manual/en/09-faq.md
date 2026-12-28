@@ -250,7 +250,9 @@ Claude reads the IMS for you. It cannot change anything. The numbers are the sam
 - QuickBooks: what has or has not been sent, and the [Daily Reconciliation](12-reconciliation.md#recon-start).
 
 ### How fresh are the numbers?
-- Sales totals can be up to 5 minutes old. `as_of` in the answer is the time they were counted — ask Claude for it if it matters.
+- Sales totals can be up to 5 minutes old. `as_of` in the answer is the time they were counted — ask Claude for it if it matters. In a very long sales answer, the later pages can be up to 15 minutes old.
+- Stock and backorder answers can be up to 5 minutes old (at night, up to 30 minutes). `as_of` is the time they were counted. If you need the number this minute, look at the screen ([Stock Availability](03-inventory.md#stock-availability), [Backorders](01-sales.md#sales-backorders)).
+- If the backorder list changes while Claude is reading it page by page, Claude starts again from the first page.
 - [Website](11-calendar-analytics.md#an-website) numbers for a long period are counted at dawn and run through yesterday.
 
 ### Why does Claude say I have no permission?
