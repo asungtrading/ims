@@ -250,7 +250,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-charges"></a>
 ## 운임 · 관세 · 그 밖의 비용
-<!-- screen: charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
+<!-- screen: charges.html · BUILD 2026-12-28 · chg need v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -278,6 +278,8 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 - 같은 비용을 트랜스퍼에서도 만들 수 있습니다: **More ▾** › **Add freight charge**([창고 간 트랜스퍼](03-inventory.md#stock-transfers)).
 
 **알아 둘 것**
+- 물건이 오기 전에 확정해도 됩니다: "it will be added automatically when the receipt is confirmed."(입고를 확정하면 저절로 원가에 얹힌다) 더 할 일은 없습니다.
+- 주황색 칸이 **Confirm** 을 막고 있는 칸입니다: 빈 **CAD per USD**("needed to confirm" · 확정하려면 필요) 또는 합이 안 맞는 나눔 금액. PO 의 공급처가 직접 보낸 빌이면 PO 의 환율이 칸 옆에 보입니다 — 저절로 채워지지 않으니 직접 적습니다.
 - "Allocated and Not allocated are before tax — only the amount before tax goes onto the cost of the goods; the tax is owed to the biller but comes back as a tax credit."(나눈 몫 · 안 나눈 몫은 세금 전 · 원가에는 세금 전 금액만 · 세금은 세금 공제로 돌아온다)
 - 필터 **Not fully allocated** 로 아직 다 나누지 않은 비용을 찾습니다.
 - 몫은 적은 순간 고정됩니다. PO 가 나중에 바뀌어도 몫은 저절로 움직이지 않습니다.

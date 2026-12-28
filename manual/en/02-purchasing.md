@@ -250,7 +250,7 @@ At the bottom of a PO and of a charge there is a **Documents** section. Keep the
 
 <a id="purch-charges"></a>
 ## Freight, duty and other charges
-<!-- screen: charges.html · BUILD 2026-12-20 · chg del v1 · dk1 -->
+<!-- screen: charges.html · BUILD 2026-12-28 · chg need v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -278,6 +278,8 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 - The same kind of charge can also be made from the transfer: **More ▾** › **Add freight charge** (see [Transfers between warehouses](03-inventory.md#stock-transfers)).
 
 **Good to know**
+- You can confirm a charge before the goods arrive: "it will be added automatically when the receipt is confirmed." Nothing more to do.
+- An orange box is what stops **Confirm**: an empty **CAD per USD** ("needed to confirm"), or amounts that do not add up to the total. When the bill comes from the PO's own supplier, the PO's rate is shown next to the box — type the rate yourself, it is never filled in for you.
 - "Allocated and Not allocated are before tax — only the amount before tax goes onto the cost of the goods; the tax is owed to the biller but comes back as a tax credit."
 - The filter **Not fully allocated** finds charges still to split.
 - A share is fixed when you write it. If a PO changes later, its share does not move by itself.
