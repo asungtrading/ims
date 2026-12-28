@@ -876,7 +876,7 @@ const STOCK_DATE = '2026-04-20';
    · 설정 넷 = IMS(pur_settings · pur_*_set · 판정 606) · 발주 초안 = IMS po_create + po_lines_paste
    · 고정 단가 💲 = IMS product_supplier 읽기 · product_update(supplier_set) 쓰기 — 지금 문은 master(판정 607 · pur-3)
    · Supplier 분석 · 입고 검증 = IMS 창구 pur_supplier_analysis · pur_receiving_audit(pur v4 · hist-bq-6 · 판정 1253 · 1273) */
-const PUR_BUILD = '2026-11-16 · pur v5';   // v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
+const PUR_BUILD = '2026-12-28 · pur v6';   // v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
 let sb = null;
 const PUR = {
   boundary: null, defaults: { leadtime:30, target:60, cycle:30, lt_sigma:0, w1:3, w2:2, w3:1 },
@@ -2979,6 +2979,26 @@ function initSupplierIntelligence(){
   }
 }
 
+/* pur v6 — PO 히스토리의 상태(판정 2240). r.status = 원문: IMS confirmed · closed / Core 「RECEIVED / CREDITED」 꼴(첫 조각만) / 옛 시스템 APPROVED(다 받은 발주)
+   IMS confirmed 는 받은 수량으로 가른다 · 창구가 아직 status 를 안 주면 is_complete 두 말로(옛 꼴) */
+function purPoStage(r){
+  const done = r.is_complete==='true'||r.is_complete===true;
+  const raw = String(r.status||'').trim(), w = raw.split('/')[0].trim().toUpperCase();
+  const T = {
+    COMPLETED:{label:'COMPLETED', done:true,  title:'끝난 발주'},
+    RECEIVED: {label:'RECEIVED',  done:false, title:'물건은 다 받음 · 인보이스나 마무리가 남음'},
+    RECEIVING:{label:'RECEIVING', done:false, title:'일부만 받음 · 나머지를 기다림'},
+    ORDERED:  {label:'ORDERED',   done:false, title:'주문함 · 받은 기록 없음'}
+  };
+  if(!w) return done ? T.COMPLETED : {label:'PENDING', done:false, title:'아직 닫히지 않은 발주'};
+  if(r.era==='ims'){
+    if(w==='CLOSED') return T.COMPLETED;
+    const got = Number(r.received_qty)||0, all = Number(r.total_qty)||0;
+    return got<=0 ? T.ORDERED : got<all ? T.RECEIVING : T.RECEIVED;
+  }
+  const t = w==='APPROVED' ? T.COMPLETED : (T[w] || {label:w, done:done, title:''});
+  return {label:t.label, done:t.done, title:(t.title?t.title+' · ':'')+'IMS 전 기록: '+raw};
+}
 /* pur v4 — Supplier 분석 상태 줄의 안내(창구 머리 값) */
 function purSiNotes(){
   const h = S.siHead || {}, out = [];
@@ -3382,9 +3402,9 @@ function renderSupplierIntelligence(){
   // ── PO 히스토리 테이블
   document.getElementById('si-po-count').textContent = `총 ${poRows.length}건`;
   document.getElementById('si-po-tbody').innerHTML = poRows.map(r=>{
-    const isComplete = r.is_complete==='true'||r.is_complete===true;
-    const statusBg = isComplete?'rgba(62,207,142,.15)':'rgba(247,196,79,.12)';
-    const statusColor = isComplete?'var(--green)':'var(--yellow)';
+    const st = purPoStage(r);
+    const statusBg = st.done?'rgba(62,207,142,.15)':'rgba(247,196,79,.12)';
+    const statusColor = st.done?'var(--green)':'var(--yellow)';
     return `<tr style="border-bottom:1px solid var(--border2)">
       <td style="padding:6px 10px;color:var(--accent)">${xe(r.po_number)}</td>
       <td style="padding:6px 10px;color:var(--text2)">${r.order_date||'—'}</td>
@@ -3393,7 +3413,7 @@ function renderSupplierIntelligence(){
       <td style="padding:6px 10px;text-align:right;color:var(--green)">${fmt2(r.total_amount)}</td>
       <td style="padding:6px 10px;color:var(--text3)">${xe(r.currency||'')}</td>
       <td style="padding:6px 10px;color:var(--text3)">${r.received_date||'—'}</td>
-      <td style="padding:6px 10px"><span style="background:${statusBg};color:${statusColor};padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600">${isComplete?'COMPLETED':'PENDING'}</span></td>
+      <td style="padding:6px 10px"><span title="${xe(st.title)}" style="background:${statusBg};color:${statusColor};padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600">${xe(st.label)}</span></td>
     </tr>`;
   }).join('');
 }
