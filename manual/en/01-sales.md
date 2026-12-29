@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-28 · cs web v2 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -65,7 +65,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **Shopify** shows this customer's company and website logins on each web shop, as IMS last sent them: "As last sent by IMS — changes made by hand in Shopify are not shown." You need the `sales` key to see it; without it the line is hidden.
   - **Company** (asung.ca only): "✓ Synced" with the time of the last sync and **Open in Shopify ↗**. "⚠ Last update refused by Shopify — the postal code" (or another part) means Shopify would not take the address: fix the address in this customer and IMS tries again. With no company, a line starting "No Shopify company — …" says why, for example "no website login is linked to this customer", "not on the Wholesale tier" or "the address is missing a street, city or postal code; fix it and the next sync makes it". "Not made yet — the next company sync makes it" needs nothing from you.
   - **Catalog**: the web price catalog the company is in, for example "base0 (Wholesale price)" or "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog" means there is no catalog for that discount, so the website shows the next lower one. "→ moving to … on the next sync" shows after the discount changed. "Leaves the company on the next sync — …" shows when the customer was turned off or left the Wholesale tier. A company not made yet shows "none yet — gets … when the company is made".
-  - **Web prices** (asung.ca): **Open** is normal. **Closed** shows who closed them, when and why. While closed, the customer sees "Please contact us for pricing" on the website and cannot order there; in IMS nothing changes and staff can still make orders for them. Managers and above: **Close web prices…** asks for a reason (staff only — the customer never sees it) and lists linked customers, which are not closed with this one. **Open web prices…** puts the prices back. The website follows within a minute or two. **Closed before** keeps the history.
+  - **Web prices** (asung.ca): **Open** is normal. **Closed** shows who closed them, when and why. While closed, the customer sees "Please contact us for pricing" on the website and cannot check out from the cart; in IMS nothing changes and staff can still make orders for them. If an order still comes in, IMS holds it in **Web Orders** (see [Web Orders](#sales-web-orders)). Managers and above: **Close web prices…** asks for a reason (staff only — the customer never sees it) and lists linked customers, which are not closed with this one. **Open web prices…** puts the prices back and lets the held web orders in as draft sales orders — check the line prices, then **Confirm**. The website follows within a minute or two. **Closed before** keeps the history.
   - **Logins**: every Shopify login linked to this customer, on every shop (aonebeauty.com too) — the email (click it to open the login in Shopify) and how it was linked: "made by IMS", "by e-mail", "from a web order", "linked by staff" (with who), or "e-mail match — joins on the next sync". "⚠ contact not added" means Shopify did not add this login to the company.
   - "In Accounts to sort — …" with a **Shopify Accounts** link shows when this customer has a row to sort there (see [Shopify Accounts](#sales-shopify-accounts)).
   - "No Shopify login" means no website login is linked. A customer made in IMS gets a Shopify company once they sign up on asung.ca with a contact's email (see [Shopify Accounts](#sales-shopify-accounts)).
@@ -1278,7 +1278,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-23 · so pw wait v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-28 · wo wc v1 · dk1 ; so.html · BUILD 2026-12-28 · so wc v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1309,6 +1309,11 @@ Before IMS makes a new customer from a web order, it looks for customers that ma
 4. If it is really a new person, press **Create as new customer…**. The window shows the Shopify name, email, phone, city and postal code, and the customers that looked alike. "Your name is kept on the order as the person who confirmed this." Press **Create new customer** — the order goes on as usual.
 - While a web order is stopped (Waiting, Needs review or Error, with no sales order yet), its quantity is kept off the stock the web shop shows, so it cannot be sold twice. When the sales order is made, the order's own reservation takes over.
 
+
+**Needs review — web prices are closed for the customer**
+An order from a customer whose web prices are closed is always held: "Web prices are closed for this customer — check the prices on this order before you accept it". The card shows who closed them, when and why, and how many line prices differ from this customer's IMS price. The prices on such an order can be far too high. Nothing is reserved and no sales order is made while it is held.
+1. **To take the order**: a manager opens web prices on the customer in **Customers** (**Open web prices…**). Within a minute or two the order comes in as a **draft** sales order — it is never confirmed by itself. Correct the line prices, press **Confirm**, then **Mark checked** on the warning.
+2. **To keep the customer closed**: cancel the order in Shopify. If you still want to sell to them, make the sales order by hand in **Sales Orders**.
 
 **Needs review — the same email at the other web shop**
 IMS matches a web order's email only with customers on that web shop's side: aonebeauty.com orders with **AONE** customers, asung.ca orders with customers on any other price tier. If the email belongs only to a customer on the other shop's side, IMS does not use that customer and stops the order: "… customer(s) on the other store's price tier use the email … — attach this order to one of them, or create a new customer for this store".
@@ -1359,6 +1364,7 @@ Business (B2B) orders — orders placed by a company account with its own catalo
 - "Customer's own IMS price is lower than the catalog price — the lower IMS price was used" — nothing to do; it is there so you know.
 - "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm" — the sales order stays a draft until you check the prices and press **Confirm**.
+- "Came in while web prices were closed for this customer — kept as a draft; check the line prices, then Confirm" — the line prices are the ones from the website and can be far too high. Correct them on the draft, press **Confirm**, then **Mark checked**.
 
 **On the sales order**
 A web order's sales order has the tag **Shopify** and a card with the Shopify details, including **Paid in Shopify**. When it says **Not yet**, the reason is written next to it — for example an order still open, an invoice still owing, or a quantity that will not ship but is still on the Shopify order.
@@ -1432,7 +1438,7 @@ Wholesale customers with a customer portal account can place an order on the por
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v9 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v10 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
@@ -1514,6 +1520,12 @@ Before you approve, look at the business papers the applicant sent: in the Shopi
 4. **Connect to an existing customer…** — search the customer, then **Connect**. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used." **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)** is not ticked at the start.
 5. **Reject…** — choose the **Reason (decides the email the customer gets)**: **Not a business**, **Business can't be verified**, **Outside our service area** or **Other**. Each time you choose, the email below changes to that reason's words — **Send decline email — the text below goes to the customer**. **Note (stays in IMS · optional · never in the email)** is for your own reason. Press **Reject**. **Undo the rejection…** works until the deletion starts.
 - The reason shows on the **Decided** line, and the **History** at the bottom of the application keeps every decision — also one that was undone.
+
+**A closed customer applying again**
+When an application matches a customer whose web prices are closed — same email, phone, address, tax number or a similar name — the list shows "closed customer", and the application says "This looks like a customer whose web prices are closed." with who closed them, when and why.
+- **Approve as a new customer…** asks you to tick that it is a different business. A new customer would see prices again.
+- If you connect the application to the closed customer, or add the person to it as a contact, the customer stays closed and the new login gets no prices. No email is sent, because it would say they can see wholesale prices.
+- The applicant is never told that the customer is closed, or why.
 
 **Someone who already has an account**
 - "This person already has an account (…)" — the person who applied already has an approved account (IMS reads the applicant's email that Shopify writes in the company's note). Most often they applied again instead of logging in. Press **Close — already has an account…**, check **Send a sign-in notice — the text below goes to the customer** and press **Close the application**. They get a notice to log in with that email — never a decline. Only the new, empty company is deleted from Shopify; their existing company and login stay as they are.

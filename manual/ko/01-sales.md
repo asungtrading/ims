@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-28 · cs web v2 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -65,7 +65,7 @@
 - **Shopify** 줄은 웹 숍마다 이 고객의 회사와 웹 로그인을 IMS 가 마지막으로 보낸 그대로 보여 줍니다: "As last sent by IMS — changes made by hand in Shopify are not shown."(IMS 가 마지막으로 보낸 값 · Shopify 에서 손으로 바꾼 것은 안 보인다) `sales` 권한이 있어야 보입니다 — 없으면 줄이 감춰집니다.
   - **Company**(회사 · asung.ca 만): "✓ Synced"(맞춰짐)와 마지막 동기화 시각 · **Open in Shopify ↗**(Shopify 에서 열기). "⚠ Last update refused by Shopify — the postal code"(Shopify 가 거부 — 우편번호 등)는 Shopify 가 주소를 받지 않았다는 뜻입니다: 이 고객의 주소를 고치면 IMS 가 다시 해 봅니다. 회사가 없으면 "No Shopify company — …"(Shopify 회사 없음)로 시작하는 줄이 까닭을 말합니다 — 예: "no website login is linked to this customer"(이어진 웹 로그인이 없다) · "not on the Wholesale tier"(Wholesale 등급이 아니다) · "the address is missing a street, city or postal code; fix it and the next sync makes it"(주소에 거리 · 도시 · 우편번호가 빠졌다 · 고치면 다음 동기화가 만든다). "Not made yet — the next company sync makes it"(아직 안 만듦 · 다음 동기화가 만든다)은 할 일이 없습니다.
   - **Catalog**(카탈로그): 회사가 든 웹 가격 카탈로그 — 예: "base0 (Wholesale price)" · "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog"(이 고객의 5 % 에 맞는 웹 카탈로그가 없다)는 그 할인에 맞는 카탈로그가 없어 웹에는 한 단계 낮은 것이 보인다는 뜻입니다. 할인을 바꾸면 "→ moving to … on the next sync"(다음 동기화에서 …로 옮김)가 보입니다. 고객을 끄거나 Wholesale 등급에서 빼면 "Leaves the company on the next sync — …"(다음 동기화에서 회사에서 빠짐)가 보입니다. 아직 회사가 없으면 "none yet — gets … when the company is made"(아직 없음 · 회사가 생기면 …)입니다.
-  - **Web prices** (asung.ca): 보통은 **Open** 입니다. **Closed** 면 누가 · 언제 · 왜 닫았는지 보입니다. 닫혀 있는 동안 고객은 웹에서 가격 대신 "Please contact us for pricing" 을 보고 주문할 수 없습니다. IMS 에서는 그대로여서 직원이 오더를 만들 수 있습니다. 매니저 이상: **Close web prices…** 는 이유를 적어야 하고(직원만 봅니다 — 고객에게는 안 보입니다) 이어진 고객을 보여 줍니다 — 그 고객들은 함께 닫히지 않습니다. **Open web prices…** 는 가격을 다시 보이게 합니다. 웹에는 1 ~ 2 분 안에 반영됩니다. **Closed before** 에 지난 이력이 남습니다.
+  - **Web prices** (asung.ca): 보통은 **Open** 입니다. **Closed** 면 누가 · 언제 · 왜 닫았는지 보입니다. 닫혀 있는 동안 고객은 웹에서 가격 대신 "Please contact us for pricing" 을 보고 장바구니에서 결제할 수 없습니다. IMS 에서는 그대로여서 직원이 오더를 만들 수 있습니다. 그래도 주문이 들어오면 IMS 가 **Web Orders** 에 붙잡아 둡니다([웹 오더](#sales-web-orders) 참고). 매니저 이상: **Close web prices…** 는 이유를 적어야 하고(직원만 봅니다 — 고객에게는 안 보입니다) 이어진 고객을 보여 줍니다 — 그 고객들은 함께 닫히지 않습니다. **Open web prices…** 는 가격을 다시 보이게 하고, 붙잡아 둔 웹 오더를 초안 판매 오더로 들여보냅니다 — 라인 가격을 보고 **Confirm** 합니다. 웹에는 1 ~ 2 분 안에 반영됩니다. **Closed before** 에 지난 이력이 남습니다.
   - **Logins**(로그인): 이 고객에 이어진 Shopify 로그인 전부 — 모든 숍(aonebeauty.com 도) · 이메일(누르면 Shopify 에서 그 로그인이 열림)과 이은 길: "made by IMS"(IMS 가 만듦) · "by e-mail"(이메일로) · "from a web order"(웹 오더로) · "linked by staff"(직원이 이음 · 누가) · "e-mail match — joins on the next sync"(이메일 짝 · 다음 동기화가 잇는다). "⚠ contact not added"(연락처 안 붙음)는 Shopify 가 이 로그인을 회사에 붙이지 않았다는 뜻입니다.
   - 이 고객이 [Shopify Accounts](#sales-shopify-accounts)에 정리할 줄이 있으면 "In Accounts to sort — …"(정리할 것에 있음)와 **Shopify Accounts** 링크가 보입니다.
   - "No Shopify login"(Shopify 로그인 없음)은 이어진 웹 로그인이 없다는 뜻입니다. IMS 에서 만든 고객은 연락처 이메일로 asung.ca 에 가입하면 Shopify 회사가 생깁니다([Shopify Accounts](#sales-shopify-accounts) 참고).
@@ -1278,7 +1278,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-14 · wo as v1 · dk1 ; so.html · BUILD 2026-12-23 · so pw wait v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-28 · wo wc v1 · dk1 ; so.html · BUILD 2026-12-28 · so wc v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1309,6 +1309,11 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 4. 정말 새 사람이면 **Create as new customer…** 를 누릅니다. 창에 Shopify 의 이름 · 이메일 · 전화 · 도시 · 우편번호와 닮은 고객들이 보입니다. "Your name is kept on the order as the person who confirmed this."(누른 사람의 이름이 오더에 남는다) **Create new customer** 를 누르면 오더가 평소대로 이어집니다.
 - 웹 오더가 멈춰 있는 동안(판매 오더 없이 Waiting · Needs review · Error) 그 수량은 웹 숍에 보이는 재고에서 빠집니다 — 두 번 팔리지 않게. 판매 오더가 만들어지면 그 오더의 예약이 이어받습니다.
 
+
+**Needs review — 웹 가격이 닫힌 고객의 오더**
+웹 가격이 닫힌 고객의 오더는 늘 붙잡습니다: "Web prices are closed for this customer — check the prices on this order before you accept it"(이 고객은 웹 가격이 닫혀 있다 · 받기 전에 가격을 봐라). 카드에 누가 · 언제 · 왜 닫았는지와, 이 고객의 IMS 가격과 다른 라인이 몇 개인지 보입니다. 이런 오더의 가격은 실제보다 훨씬 높을 수 있습니다. 붙잡혀 있는 동안 판매 오더도 재고 예약도 없습니다.
+1. **이 오더를 받으려면**: 매니저가 **Customers** 에서 그 고객의 웹 가격을 엽니다(**Open web prices…**). 1 ~ 2 분 안에 **초안** 판매 오더로 들어옵니다 — 저절로 확정되지 않습니다. 라인 가격을 고치고 **Confirm** 을 누른 뒤, 경고에 **Mark checked** 를 누릅니다.
+2. **계속 닫아 두려면**: Shopify 에서 그 오더를 취소합니다. 그래도 팔려면 **Sales Orders** 에서 판매 오더를 손으로 만듭니다.
 
 **Needs review — 같은 이메일이 다른 웹 숍 고객에게 있을 때**
 IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다: aonebeauty.com 오더는 **AONE** 고객과, asung.ca 오더는 그 밖의 가격 등급 고객과. 이메일이 다른 숍 쪽 고객에게만 있으면 그 고객을 쓰지 않고 오더를 멈춥니다: "… customer(s) on the other store's price tier use the email … — attach this order to one of them, or create a new customer for this store"(다른 숍 가격 등급의 고객이 이 이메일을 쓴다 · 그 고객에 붙이거나 이 숍의 새 고객을 만든다)
@@ -1359,6 +1364,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 - "Customer's own IMS price is lower than the catalog price — the lower IMS price was used"(고객의 IMS 가격이 더 낮아 그 가격을 썼다) — 할 일은 없습니다. 알려 주는 것입니다.
 - "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"(고객의 카탈로그를 몰라 예전 방식으로 가격을 봤다)
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm"(회사가 아닌 계정의 오더 — 회사 카탈로그 가격이 아니다 · 가격을 보고 Confirm) — 가격을 보고 **Confirm** 을 누를 때까지 판매 오더는 초안으로 남습니다.
+- "Came in while web prices were closed for this customer — kept as a draft; check the line prices, then Confirm"(웹 가격이 닫힌 동안 들어온 오더 — 초안으로 둠 · 라인 가격을 보고 Confirm) — 라인 가격은 웹에서 온 값이라 실제보다 훨씬 높을 수 있습니다. 초안에서 고치고 **Confirm** 을 누른 뒤 **Mark checked** 를 누릅니다.
 
 **판매 오더에서**
 웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다. **Not yet** 이면 까닭이 옆에 적힙니다 — 예: 아직 열린 오더가 있음 · 인보이스에 받을 돈이 남음 · 나가지 않을 수량이 Shopify 오더에 아직 남아 있음.
@@ -1432,7 +1438,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v9 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v10 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
@@ -1514,6 +1520,12 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 4. **Connect to an existing customer…** — 고객을 찾아 **Connect** 를 누릅니다. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."(Shopify 회사는 그 고객의 이름 · 주소 · 결제 조건을 IMS 에서 받는다 · 신청서 내용은 안 쓴다) **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)**(연락을 기다리는 사람이면 켠다 · 이미 우리와 주문하는 사람이면 끈다)는 처음에 꺼져 있습니다.
 5. **Reject…** — **Reason (decides the email the customer gets)**(사유 · 고객이 받을 메일을 정한다)를 고릅니다: **Not a business**(사업자 아님) · **Business can't be verified**(확인 안 됨) · **Outside our service area**(서비스 지역 밖) · **Other**(기타). 고를 때마다 아래 메일이 그 사유의 글로 바뀝니다 — **Send decline email — the text below goes to the customer**. 직원의 까닭은 **Note (stays in IMS · optional · never in the email)**(IMS 에만 남음 · 메일에 안 실림)에 적습니다. **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
 - 사유는 **Decided** 줄에 보이고, 신청 아래 **History**(이력)는 되돌린 결정까지 모두 남깁니다.
+
+**닫힌 고객이 다시 신청했을 때**
+신청이 웹 가격이 닫힌 고객과 맞으면 — 같은 이메일 · 전화 · 주소 · 사업자 번호, 또는 비슷한 상호 — 목록에 "closed customer"(닫힌 고객)가 뜨고, 신청을 열면 "This looks like a customer whose web prices are closed."(웹 가격이 닫힌 고객 같다)와 함께 누가 · 언제 · 왜 닫았는지 보입니다.
+- **Approve as a new customer…** 는 다른 사업체임을 확인하는 체크를 받습니다. 새 고객으로 만들면 가격이 다시 보이기 때문입니다.
+- 닫힌 고객에 잇거나 연락처로 붙이면 그 고객은 닫힌 채로 남고, 새 로그인에도 가격이 보이지 않습니다. 메일은 보내지 않습니다 — 메일 글이 도매 가격을 볼 수 있다고 말하기 때문입니다.
+- 신청한 사람에게는 닫혀 있다는 것도, 그 까닭도 알리지 않습니다.
 
 **이미 계정이 있는 사람**
 - "This person already has an account (…)" — 신청한 사람이 이미 승인된 계정을 가졌습니다(Shopify 가 회사 메모에 적는 신청자 이메일을 IMS 가 읽음). 대개 로그인 대신 다시 신청한 경우입니다. **Close — already has an account…** 를 누르고 **Send a sign-in notice — the text below goes to the customer**(로그인 안내)를 확인한 뒤 **Close the application** 을 누릅니다. 거절이 아니라 그 이메일로 로그인하라는 안내가 갑니다. Shopify 에서는 새로 생긴 빈 회사만 지우고, 원래 회사 · 로그인은 그대로입니다.

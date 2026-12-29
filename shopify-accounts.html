@@ -36,6 +36,8 @@
   .sasec h4{margin:0 0 8px;font-size:13px}
   .todo{border:1px solid var(--sa-todo-line);background:var(--sa-todo-bg);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
   .mgr{border:1px solid var(--sa-mgr-line);background:var(--sa-mgr-bg);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:12.5px}
+  .wcx{border:1px solid var(--ims-bad-line);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}   /* sa v10 — 웹 가격이 닫힌 손님 알림 */
+  .wcx b:first-child{color:var(--bad)}
   .miss{display:inline-block;border:1px solid var(--sa-miss-line);background:var(--sa-miss-bg);color:var(--sa-miss);border-radius:7px;padding:0 6px;margin:0 4px 2px 0;font-size:11.5px;font-weight:600}
   .cand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
   .cand .nm{font-weight:600}
@@ -163,7 +165,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
    ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const SA_BUILD = "2026-12-28 · sa v9";   // sa v9: web_closed 까닭 이름(web-close-1a) · 대화 Claude — sa v8(app-dup-3 · 판정 2235 · asung-wms 20261228151500 · 화면 계약 app-dup-3/contract.md): 닫기 창 — 신청에 쓸 이메일이 없으면 닮은 기존 손님의 로그인 이메일(notice_candidates)을 보여 주고 고른 곳으로 안내 메일(하나면 미리 고름 · 여럿이면 직원이 고름 → p_notice_gid 로 다시 미리 보기) · 저장 때 고른 gid 를 꼭 보낸다 · 받는 이가 없으면 빈 글을 보여 주지 않는다 · 닫은 뒤 「Sign-in notice goes to …」(notice_email) ← sa v7 · 대화 Claude — sa v7(app-dup-1a · 1b · 판정 2107 ~ 2110 · asung-wms 4bbf471 · 화면 계약 app-dup-1/contract.md): 신청 알아보기(recognize.kind same_person · other_person) — 같은 사람이면 「Close — already has an account…」(shop_application_close_existing · needs_ack 면 확인 칸) · 다른 사람이면 look-alike 의 Shopify 회사에 「Add as a contact…」(shop_application_attach) · 신청에 연락처가 없으면(has_contact false) Approve · Connect · Add 를 감춘다 · 거절 창에 사유 고르기(reject_reasons · p_code) + 고를 때마다 미리 보기로 손님이 받을 메일 글 · 직원 글은 「Note (stays in IMS)」 · 「Untick for a duplicate」 뺌 · 상태 글을 decided_as(declined · has_account · attach)로 가름 · Decided 줄에 사유 · 아래 History(Undo 뒤에도 남는다) · Applied by(메모에서 읽은 이메일) · 메일 줄 kind 넷 · DB 무변 ← sa v6(판정 2095 · nav v34): 탭 숫자를 그릴 때 메뉴 숫자(Sales · Shopify Accounts)도 같은 값으로(스토어가 하나일 때) ← sa v5a(accts-cand-0 · 12-11): possible_duplicate 카드에 「Link to a customer…」(기존 검색 창 searchCustomer → shop_company_link 미리 보기 → Link) — 후보는 멈춘 때 저장된 값이라 같은 이름 묶음의 둘째 줄부터 후보가 안 뜬다 · DB 무변 ← sa v5 · 대화 Claude — sa v5(app-mail-1 · 판정 1946 ~ 1952 · asung-wms 20261207234000 · EF shop-company send_mail): 승인 창 「Send approval email」(새 손님 기본 켜짐 · 기존 손님 기본 꺼짐 → EF send_mail) · 거절 창 「Send decline email」(기본 켜짐 → shop_application_reject p_send_mail) · 스토어 메일 스위치가 꺼져 있으면 두 체크 옆에 「Emails are switched off」 · 상세에 「Email」 줄(보냄 · 대기 · 실패 · 연결되면 나감 · 고르지 않음) · DB 무변 ← sa v4 · 대화 Claude — sa v4(cust-2ch-3b · 판정 1937 · 1940 · asung-wms a6a93c1 · EF shop-company same_person_id): 가입 승인(새 손님)의 중복 의심 칸에 다른 스토어 같은 이메일 후보마다 「Same person as <이름> (<등급>) — separate customer for this store」 고르기 → p_same_person_id 로 다시 미리 보기(답의 can_approve · blocked · needs_ack 를 따른다 — 다른 닮은 후보가 남으면 「the other look-alikes are different businesses」 확인) · 승인 EF 에 same_person_id · 후보에 「linked to … on the other store」 · DB 무변 ← sa v3 · 대화 Claude — sa v3(cust-2ch-1 · 판정 1917 · 1922 · 1926 · 1927 · asung-wms 20261207200000 · 화면 계약 contract.md §2 · §3): ① 회사 동기화 possible_duplicate 후보 글에 email_other_channel = 「same email, other store」 + 등급 · ② 가입 승인(새 손님) — 창구가 blocked possible_duplicate · needs_ack 로 답하면(그 이메일이 다른 스토어 쪽 손님에만 있거나 이름 · 전화가 겹칠 때) 「Cannot approve yet」 대신 후보 목록(Open · 같은 스토어 쪽 손님은 「Connect to this customer…」 = 기존 손님에 잇기) + 확인 칸 → 켜면 p_ack_duplicate true 로 다시 미리 보기 · 승인 때 ack_duplicate true · DB 무변 ← sa v2a · 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
+const SA_BUILD = "2026-12-28 · sa v10";   // sa v10(web-close-1b · 판정 2246 · asung-wms 49e7746 · 화면 계약 web-close-1b/contract.md): 다시 신청한 닫힌 손님 알리기 — 신청 목록 · 상세 · 승인 · 잇기 · 붙이기 · 가입 후보에 「web prices closed」 와 닫은 까닭 · 닫힌 손님에게는 안내 메일을 끈다 · 맞은 까닭 tax_id · 대화 Claude — sa v9: web_closed 까닭 이름(web-close-1a) · 대화 Claude — sa v8(app-dup-3 · 판정 2235 · asung-wms 20261228151500 · 화면 계약 app-dup-3/contract.md): 닫기 창 — 신청에 쓸 이메일이 없으면 닮은 기존 손님의 로그인 이메일(notice_candidates)을 보여 주고 고른 곳으로 안내 메일(하나면 미리 고름 · 여럿이면 직원이 고름 → p_notice_gid 로 다시 미리 보기) · 저장 때 고른 gid 를 꼭 보낸다 · 받는 이가 없으면 빈 글을 보여 주지 않는다 · 닫은 뒤 「Sign-in notice goes to …」(notice_email) ← sa v7 · 대화 Claude — sa v7(app-dup-1a · 1b · 판정 2107 ~ 2110 · asung-wms 4bbf471 · 화면 계약 app-dup-1/contract.md): 신청 알아보기(recognize.kind same_person · other_person) — 같은 사람이면 「Close — already has an account…」(shop_application_close_existing · needs_ack 면 확인 칸) · 다른 사람이면 look-alike 의 Shopify 회사에 「Add as a contact…」(shop_application_attach) · 신청에 연락처가 없으면(has_contact false) Approve · Connect · Add 를 감춘다 · 거절 창에 사유 고르기(reject_reasons · p_code) + 고를 때마다 미리 보기로 손님이 받을 메일 글 · 직원 글은 「Note (stays in IMS)」 · 「Untick for a duplicate」 뺌 · 상태 글을 decided_as(declined · has_account · attach)로 가름 · Decided 줄에 사유 · 아래 History(Undo 뒤에도 남는다) · Applied by(메모에서 읽은 이메일) · 메일 줄 kind 넷 · DB 무변 ← sa v6(판정 2095 · nav v34): 탭 숫자를 그릴 때 메뉴 숫자(Sales · Shopify Accounts)도 같은 값으로(스토어가 하나일 때) ← sa v5a(accts-cand-0 · 12-11): possible_duplicate 카드에 「Link to a customer…」(기존 검색 창 searchCustomer → shop_company_link 미리 보기 → Link) — 후보는 멈춘 때 저장된 값이라 같은 이름 묶음의 둘째 줄부터 후보가 안 뜬다 · DB 무변 ← sa v5 · 대화 Claude — sa v5(app-mail-1 · 판정 1946 ~ 1952 · asung-wms 20261207234000 · EF shop-company send_mail): 승인 창 「Send approval email」(새 손님 기본 켜짐 · 기존 손님 기본 꺼짐 → EF send_mail) · 거절 창 「Send decline email」(기본 켜짐 → shop_application_reject p_send_mail) · 스토어 메일 스위치가 꺼져 있으면 두 체크 옆에 「Emails are switched off」 · 상세에 「Email」 줄(보냄 · 대기 · 실패 · 연결되면 나감 · 고르지 않음) · DB 무변 ← sa v4 · 대화 Claude — sa v4(cust-2ch-3b · 판정 1937 · 1940 · asung-wms a6a93c1 · EF shop-company same_person_id): 가입 승인(새 손님)의 중복 의심 칸에 다른 스토어 같은 이메일 후보마다 「Same person as <이름> (<등급>) — separate customer for this store」 고르기 → p_same_person_id 로 다시 미리 보기(답의 can_approve · blocked · needs_ack 를 따른다 — 다른 닮은 후보가 남으면 「the other look-alikes are different businesses」 확인) · 승인 EF 에 same_person_id · 후보에 「linked to … on the other store」 · DB 무변 ← sa v3 · 대화 Claude — sa v3(cust-2ch-1 · 판정 1917 · 1922 · 1926 · 1927 · asung-wms 20261207200000 · 화면 계약 contract.md §2 · §3): ① 회사 동기화 possible_duplicate 후보 글에 email_other_channel = 「same email, other store」 + 등급 · ② 가입 승인(새 손님) — 창구가 blocked possible_duplicate · needs_ack 로 답하면(그 이메일이 다른 스토어 쪽 손님에만 있거나 이름 · 전화가 겹칠 때) 「Cannot approve yet」 대신 후보 목록(Open · 같은 스토어 쪽 손님은 「Connect to this customer…」 = 기존 손님에 잇기) + 확인 칸 → 켜면 p_ack_duplicate true 로 다시 미리 보기 · 승인 때 ack_duplicate true · DB 무변 ← sa v2a · 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
 console.log("shopify-accounts.html build:", SA_BUILD);
 
 let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
@@ -331,7 +333,7 @@ function openDetail(k){
     const ML = { phone: "same phone", name: "same name", similar: "similar name nearby", postal: "same postal code", email_other_channel: "same email, other store" };   // sa v3 — cust-2ch-1
     act = `<div class="dim" style="font-size:12px;margin-bottom:6px">From the sign-up: ${esc([nc.name, nc.email, nc.phone, nc.city, nc.postal_code].filter(Boolean).join(" · "))}</div>`
       + (cs.map(c => `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
-          <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => ML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
+          <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => ML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>${wcChip(c.web_closed)}
           <span class="sp"></span>
           <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
           ${c.is_active === false ? '<span class="dim" style="font-size:12px">inactive</span>' : (can ? `<button class="pobtn" data-link="${esc(c.customer_id)}" data-ln="${esc(c.name || "")}">Same customer — link…</button>` : "")}</div>`).join("") || '<div class="dim">No candidate listed.</div>')
@@ -502,7 +504,17 @@ const AST = {   // [이름, 칩 색, 할 일]
   rejected:       ["Rejected", "", "Rejected and the application's company was deleted from Shopify. If the business applies again, a new application appears."],
   gone:           ["Gone from Shopify", "", "The company disappeared from Shopify before anyone decided (someone deleted it there). If it comes back, the application returns to the list."],
 };
-const AML = { email: "same email", account: "same Shopify account", phone: "same phone", name: "same name", similar: "similar name", address: "same address" };
+/* sa v10 — 판정 2246: 웹 가격이 닫힌 손님(web_closed = {reason, closed_by, closed_at} · 아니면 null) — 지금 닫혔는지는 DB 가 읽을 때마다 말한다 */
+const wcChip = (w) => w ? ` <span class="chip bad" title="${esc(`Closed by ${w.closed_by || "staff"} · ${imsTs(w.closed_at)} — ${w.reason || ""}`)}">web prices closed</span>` : "";
+const wcWhy = (w) => `closed by ${esc(w.closed_by || "staff")} · ${esc(imsTs(w.closed_at))} — ${esc(w.reason || "")}`;
+function wcOf(...lists){   // 닫힌 손님만 · 손님마다 한 번
+  const m = new Map();
+  lists.forEach(l => (Array.isArray(l) ? l : []).forEach(c => { if(c && c.web_closed && !m.has(c.customer_id)) m.set(c.customer_id, c); }));
+  return [...m.values()];
+}
+const wcList = (cs) => cs.map(c => `<div style="margin-top:3px"><a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">${esc(c.name || "customer")}</a> — ${wcWhy(c.web_closed)}</div>`).join("");
+const wcNoMail = (id) => `<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px"><input type="checkbox" id="${id}" disabled> <span class="dim">No email — it would say they can see wholesale prices, and this customer's web prices are closed</span></label>`;
+const AML = { tax_id: "same tax number", email: "same email", account: "same Shopify account", phone: "same phone", name: "same name", similar: "similar name", address: "same address" };
 const astChip = (st) => `<span class="chip ${(AST[st] || [st, ""])[1]}">${esc((AST[st] || [st])[0])}</span>`;
 /* sa v7 — 판정 2107 · 2110: 거절 · 닫기 · 붙이기는 같은 상태(reject_pending → rejected)를 타고 decided_as 가 가른다 */
 function astOf(a){
@@ -597,7 +609,7 @@ function renderApps(){
     const box = document.getElementById("anRows");
     box.innerHTML = rows.length ? rows.map(a => `<div class="row ${a.id === curApp ? "cur" : ""}" data-a="${esc(a.id)}">
         <span class="l"><div class="pn">${esc(a.company_name || "—")}</div><div class="sn">${esc(a.contact_name || "")}${a.email ? " · " + esc(a.email) : ""}</div><div class="sn">${esc(aPlace(a))}</div></span>
-        <span class="r">${astChipA(a, true)}${(a.matches || []).length ? `<span class="dim" style="font-size:11px">${(a.matches || []).length} look alike</span>` : ""}</span></div>`).join("")
+        <span class="r">${astChipA(a, true)}${isOpen(a) && a.closed_match ? '<span class="chip bad">closed customer</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11px">${(a.matches || []).length} look alike</span>` : ""}</span></div>`).join("")
       : '<div class="msg">Nothing here.</div>';
     box.querySelectorAll("[data-a]").forEach(el => { el.onclick = () => { window.scrollTo(0, 0); openApp(el.dataset.a); }; });
     return;
@@ -611,7 +623,7 @@ function renderApps(){
       <td>${dv(a.contact_name)}${a.contact_title ? ` <span class="dim">· ${esc(a.contact_title)}</span>` : ""}</td>
       <td>${dv(a.email)}</td><td>${dv(a.phone)}</td><td>${dv(aPlace(a))}</td>
       <td>${aDay(a.submitted_at)}</td>
-      <td>${a.already_approved ? '<span class="miss">already has an account</span>' : (a.recognize && a.recognize.kind === "other_person") ? '<span class="miss">business already has a company</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11.5px">${esc((a.matches || []).slice(0, 2).map(m => m.name).join(", "))}${(a.matches || []).length > 2 ? " …" : ""}</span>` : ""}${!isOpen(a) && a.decided_by ? `<span class="dim" style="font-size:11.5px">${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}</span>` : ""}</td>
+      <td>${isOpen(a) && a.closed_match ? '<span class="chip bad" title="Looks like a customer whose web prices are closed — open the application">closed customer</span> ' : ""}${a.already_approved ? '<span class="miss">already has an account</span>' : (a.recognize && a.recognize.kind === "other_person") ? '<span class="miss">business already has a company</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11.5px">${esc((a.matches || []).slice(0, 2).map(m => m.name).join(", "))}${(a.matches || []).length > 2 ? " …" : ""}</span>` : ""}${!isOpen(a) && a.decided_by ? `<span class="dim" style="font-size:11.5px">${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}</span>` : ""}</td>
     </tr>`).join("")}</tbody></table>`;
   box.querySelectorAll("tr[data-a]").forEach(tr => { tr.onclick = () => { window.scrollTo(0, 0); openApp(tr.dataset.a); }; });
 }
@@ -654,11 +666,13 @@ function openApp(id){
   let alike = "";
   if(ms.length){
     alike = `<div class="sasec"><h4>Customers in IMS that look alike</h4>` + ms.map(m => `<div class="cand"><span class="nm">${esc(m.name || "")}</span>
-        <span class="dim" style="font-size:12px">${esc([m.price_tier, ...(m.match || []).map(x => AML[x] || x)].filter(Boolean).join(" · "))}${m.is_active === false ? " · inactive" : ""}${m.has_company ? " · already has a Shopify company" : ""}</span>
+        <span class="dim" style="font-size:12px">${esc([m.price_tier, ...(m.match || []).map(x => AML[x] || x)].filter(Boolean).join(" · "))}${m.is_active === false ? " · inactive" : ""}${m.has_company ? " · already has a Shopify company" : ""}</span>${wcChip(m.web_closed)}
         <span class="sp"></span>
         <a class="lnk" href="customers.html?id=${encodeURIComponent(m.customer_id)}" target="_blank" rel="noopener">Open</a>
         ${isOpen(a) && can ? (m.has_company ? (rc.kind === "same_person" ? '<span class="dim" style="font-size:12px">this person already has an account — use Close below</span>' : rc.has_contact === false ? '<span class="dim" style="font-size:12px">already has a Shopify company</span>' : rc.in_company ? '<span class="dim" style="font-size:12px">this login is already in that company</span>' : `<button class="pobtn" data-att="${esc(m.customer_id)}" data-atn="${esc(m.name || "")}">Add as a contact…</button>`) : m.is_active === false ? '<span class="dim" style="font-size:12px">inactive — reactivate first</span>' : `<button class="pobtn" data-con="${esc(m.customer_id)}" data-cn="${esc(m.name || "")}">Same customer — connect…</button>`) : ""}</div>`).join("") + `</div>`;
   }
+  const wcs = isOpen(a) ? wcOf(ms, rc.customers, rc.attach_to) : [];   // sa v10 — 판정 2246
+  const wcBox = wcs.length ? `<div class="sasec"><div class="wcx" style="margin:0"><b>This looks like a customer whose web prices are closed.</b> It may be the same business applying again.${wcList(wcs)}</div></div>` : "";
   let act = "";
   if(isOpen(a) && can){
     act = `<div class="sasec"><h4>Decide</h4>
@@ -684,7 +698,7 @@ function openApp(id){
   box.innerHTML = `<div class="card">
     <div class="sabar"><h3>${esc(a.company_name || "—")}</h3>${astChipA(a)}<span class="sp"></span><button class="pobtn" id="aToWide">☰ List</button></div>
     <div class="sasec" style="border-top:0"><div class="todo">${esc(astOf(a)[2])}</div></div>
-    <div class="kv">${kv}</div>${alike}${act}${hist}</div>`;
+    <div class="kv">${kv}</div>${wcBox}${alike}${act}${hist}</div>`;
   document.getElementById("aToWide").onclick = showAppsWide;
   box.querySelectorAll("[data-con]").forEach(b => { b.onclick = () => approveExisting(a, b.dataset.con, b.dataset.cn); });
   const q = (i) => document.getElementById(i);
@@ -760,14 +774,17 @@ async function approveNew(a){
     const p = await sb.rpc("shop_application_approve", args);
     if(p.error){ out.innerHTML = `<div class="msg err" style="margin-top:8px">${esc(p.error.message)}</div>`; go.disabled = true; return; }
     const d = p.data || {};
-    if(ackDup && d.can_approve !== false && d.needs_ack && !(Number(d.location_count) > 1) && !(d.matches || []).length) d.needs_ack = false;   // sa v3 — 확인을 이미 받았고 다른 확인 거리가 없으면 빈 확인 칸을 그리지 않는다
+    const wc = Array.isArray(d.closed_matches) ? d.closed_matches : [];   // sa v10 — 닫힌 후보(지금 상태)
+    const wcTop = wc.length ? `<div class="wcx"><b>Web prices are closed for a customer this looks like.</b> A new customer would see prices again.${wcList(wc)}</div>` : "";
+    if(d.needs_ack_closed) d.needs_ack = true;                             // 「같은 사람」 고름만으로는 못 넘어간다 — 확인 칸이 있어야
+    if(ackDup && d.can_approve !== false && d.needs_ack && !(Number(d.location_count) > 1) && !(d.matches || []).length && !wc.length) d.needs_ack = false;   // sa v3 — 확인을 이미 받았고 다른 확인 거리가 없으면 빈 확인 칸을 그리지 않는다
     if(d.can_approve === false && d.blocked === "possible_duplicate" && d.needs_ack){   /* sa v3 — 후보를 보이고 사람이 확인하면 p_ack_duplicate true 로 다시 */
       const dt = d.detail || {}, cs = Array.isArray(dt.candidates) ? dt.candidates : [];
       const oc = cs.some(c => Array.isArray(c.match) && c.match.includes("email_other_channel"));
-      out.innerHTML = `<div class="mgr" style="margin-top:8px"><b>Looks like a customer already in IMS</b>${oc ? " — the same e-mail is used by a customer on the <b>other store</b> (e.g. an aonebeauty.com customer). Do <b>not</b> connect this wholesale sign-up to that customer." : ""}</div>`
+      out.innerHTML = wcTop + `<div class="mgr" style="margin-top:8px"><b>Looks like a customer already in IMS</b>${oc ? " — the same e-mail is used by a customer on the <b>other store</b> (e.g. an aonebeauty.com customer). Do <b>not</b> connect this wholesale sign-up to that customer." : ""}</div>`
         + cs.map(c => { const o = Array.isArray(c.match) && c.match.includes("email_other_channel");
             return `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
-            <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => DML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
+            <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => DML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>${wcChip(c.web_closed)}
             <span class="sp"></span>
             <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
             ${!o && c.is_active !== false ? `<button class="pobtn" data-exc="${esc(c.customer_id)}" data-exn="${esc(c.name || "")}">Connect to this customer…</button>` : ""}
@@ -786,7 +803,7 @@ async function approveNew(a){
       go.disabled = true; return;
     }
     if(d.can_approve === false){ out.innerHTML = `<div class="msg err" style="margin-top:8px">Cannot approve yet — <b>${esc(d.blocked || "blocked")}</b>${d.detail ? `<div class="dim" style="font-size:12px">${esc(JSON.stringify(d.detail))}</div>` : ""}</div>`; go.disabled = true; return; }
-    out.innerHTML = (d.needs_ack ? `<label class="ack"><input type="checkbox" id="apAck"> <span>${Number(d.location_count) > 1 ? `The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify. ` : ""}${(d.matches || []).length ? `It looks like ${esc((d.matches || []).map(m => m.name).join(", "))} — I checked: <b>this is a different business</b>.` : ""}</span></label>` : "")
+    out.innerHTML = wcTop + (d.needs_ack ? `<label class="ack"><input type="checkbox" id="apAck"> <span>${Number(d.location_count) > 1 ? `The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify. ` : ""}${(d.matches || []).length ? `It looks like ${esc((d.matches || []).map(m => m.name).join(", "))} — I checked: <b>this is a different business</b>.` : wc.length ? `I checked: <b>this is a different business</b> from ${esc(wc.map(m => m.name).join(", "))}.` : ""}</span></label>` : "")
       + `<div class="dim" style="font-size:12px;margin-top:8px">Shopify will get: ${esc(planTxt(d.plan) || "—")}</div>`
       + (d.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(d.will_not_sync)}</b>.</div>` : "");
     last = { fix: fx, ack: !!d.needs_ack };
@@ -835,10 +852,11 @@ async function approveExisting(a, cid, cname){
   modalOpen(`<h4>Connect to an existing customer</h4>
     <div class="pbody"><div style="font-size:13px;line-height:1.6">The application <b>${esc(a.company_name || "")}</b> <span class="dim">(${esc(a.email || "")})</span><br>becomes the Shopify company of <b>${esc(d.customer_name || cname || "")}</b>.
       The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used.</div>
+      ${d.customer_web_closed ? `<div class="wcx"><b>Web prices are closed for this customer</b> — ${wcWhy(d.customer_web_closed)}<br>You can still connect the application. The customer stays closed: this login gets no prices until a manager opens them in Customers.</div>` : ""}
       ${d.needs_ack ? `<label class="ack"><input type="checkbox" id="exAck"> <span>The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify.</span></label>` : ""}
       <div class="dim" style="font-size:12px;margin-top:8px">Shopify will get: ${esc(planTxt(d.plan) || "—")}</div>
       ${d.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(d.will_not_sync)}</b>.</div>` : ""}
-      ${mailChk("exMail", "Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)", false)}
+      ${d.customer_web_closed ? wcNoMail("exMail") : mailChk("exMail", "Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)", false)}
       <div id="exErr"></div></div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="exGo" ${d.needs_ack ? "disabled" : ""}>Connect</button></div>`);
   wireClose();
@@ -920,6 +938,7 @@ async function closeApp(a){
   modalOpen(`<h4>${T}</h4>
     <div class="pbody"><div style="font-size:13px;line-height:1.55">${esc(d.message || "")}</div>
       ${(r.customers || []).length ? `<div style="font-size:12.5px;margin-top:8px">Their account: <b>${esc(r.customers.map(c => c.name).join(", "))}</b>${r.submitter_email ? ` <span class="dim">· ${esc(r.submitter_email)}</span>` : ""}</div>` : ""}
+      ${wcOf(r.customers).length ? `<div class="wcx"><b>Web prices are closed for this customer.</b>${wcList(wcOf(r.customers))}<div style="margin-top:3px">They will see no prices after they log in. Read the notice below before you send it.</div></div>` : ""}
       ${pick}
       ${d.needs_ack ? `<label class="ack"><input type="checkbox" id="clAck"> <span>${cands.length ? "IMS found a similar business but cannot tell whether this is the same person." : "IMS could not find an approved account for this person."} <b>I checked — this person already has an account.</b></span></label>` : ""}
       <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="clNote">Note (stays in IMS · optional)</label>
@@ -970,9 +989,10 @@ async function attachApp(a, cid, cname){
   modalOpen(`<h4>${T}</h4>
     <div class="pbody"><div style="font-size:13px;line-height:1.55"><b>${esc(ps.name || a.contact_name || "This person")}</b>${ps.email ? ` <span class="dim">(${esc(ps.email)})</span>` : ""} joins <b>${esc(d.customer_name || cname || "")}</b>'s Shopify company as a contact.</div>
       <div style="font-size:12.5px;line-height:1.55;margin-top:6px">${esc(d.message || "")}</div>
+      ${d.customer_web_closed ? `<div class="wcx"><b>Web prices are closed for this customer</b> — ${wcWhy(d.customer_web_closed)}<br>You can still add the person. The customer stays closed: this login gets no prices until a manager opens them in Customers.</div>` : ""}
       <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="atNote">Note (stays in IMS · optional)</label>
       <textarea id="atNote" maxlength="400"></textarea>
-      ${mailChkM("atMail", "Send an email that they were added — the text below goes to the customer", d.mail)}${mailPv(d.mail)}
+      ${d.customer_web_closed ? wcNoMail("atMail") : mailChkM("atMail", "Send an email that they were added — the text below goes to the customer", d.mail) + mailPv(d.mail)}
       <div id="atErr"></div></div>
     <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="atGo">Add as a contact</button></div>`);
   wireClose();
