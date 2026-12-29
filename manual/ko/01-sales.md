@@ -1270,7 +1270,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-freightcom"></a>
 ## Freightcom — 쉽먼트 보드
-<!-- screen: freightcom.html · BUILD 2026-12-29 · fcb v2 -->
+<!-- screen: freightcom.html · BUILD 2026-12-29 · fcb v2a -->
 <!-- who: office, warehouse, accounting -->
 
 **무엇인가**
@@ -1282,7 +1282,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 **어떻게**
 1. 위에 Freightcom 계정마다(토론토 · 에드먼턴) 한도 중 남은 금액 · 쓴 금액 · 아직 낼 인보이스가 나옵니다. "Pay on the Freightcom site."(결제는 Freightcom 사이트에서) — IMS 는 보여 주기만 하고, 결제는 Freightcom 사이트에서 등록한 카드로 합니다.
-   - 에드먼턴은 선불입니다. 카드에 wallet 에 남은 돈("in the wallet")이 나오고, 예약할 때마다 거기서 나갑니다. "Low — add money to the wallet on the Freightcom site"(잔액이 적다 · Freightcom 사이트에서 채운다)가 보이면 더 예약하기 전에 채웁니다.
+   - 에드먼턴은 선불입니다. 카드에 wallet 에 남은 돈("in the wallet")이 나오고, 예약할 때마다 거기서 나갑니다. $200 아래로 내려가면 저절로 채워지므로 따로 채우지 않아도 됩니다. "Low — auto reload has not topped it up. Check the wallet and the card on the Freightcom site"(자동 충전이 안 됐다 · wallet 과 카드를 확인한다)가 보이면 더 예약하기 전에 매니저에게 알립니다.
    - "This is an old balance — IMS has not been able to read it since …"(옛 잔액 — 그때부터 IMS 가 읽지 못했다)가 보이면 그 금액을 믿지 말고, Freightcom 사이트에서 확인한 뒤 매니저에게 알립니다.
 2. 탭을 고릅니다: **All** · **On the way**(가는 중) · **Needs a look**(볼 것) · **Delivered** · **Cancelled**. 오더 번호 · 고객 · 운송장 · 거래 번호로 찾습니다. 아직 가는 중인 쉽먼트는 날짜와 상관없이 늘 나옵니다.
 3. 줄을 누르면 열립니다: 추적 기록(최신 먼저) · 견적 대비 청구 · **Check status** · 필요하면 **Mark cancelled in IMS**.
