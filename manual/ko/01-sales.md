@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-29 · cs v9 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -32,7 +32,7 @@
    - **Never bought** — 인보이스가 한 번도 없는 고객.
    - **All customers** — 모든 고객을 같은 칸으로 봅니다.
 3. 열 제목을 누르면 정렬됩니다. **12 months** 는 세금 · 운임을 뺀 제품 금액(CAD)이고 반품은 빼지 않습니다. **Usual order** 는 오더 금액들의 가운데 값입니다. 본사와 매장은 합쳐서 셉니다.
-4. **Last visit** 의 **no web login** 은 이어진 웹 계정이 없어 모른다는 뜻입니다. 안 왔다는 뜻이 아닙니다. **Bot?** 은 기계처럼 아주 빠르게 본 고객입니다.
+4. 목록 위에서 **Last visit**(예: **in the last 30 days** 최근 30일에 옴, **not in the last 90 days** 90일 넘게 안 옴, **no web login** 웹 계정 없음, **between dates…** 날짜 직접)과 **Joined**(예: **12 months ago or more** 가입 12개월 넘음, **between months…** 달 직접)를 고를 수 있습니다. 다른 필터와 함께 걸립니다. **Clear both** 를 누르면 둘 다 풀립니다. 방문이나 가입 달을 모르는 고객은 빠지고, 몇 곳이 빠졌는지 옆에 보입니다. 방문 기록은 2026년 7월 16일부터 있습니다. **no web login** 은 이어진 웹 계정이 없어 모른다는 뜻입니다. 안 왔다는 뜻이 아닙니다. **Bot?** 은 기계처럼 아주 빠르게 본 고객입니다.
 5. **↓ Export…** 는 이 목록의 모든 고객을 이 칸들로 내려받습니다.
 6. **Buying: off** 를 고르거나 **Clear** 를 누르면 보통 목록으로 돌아갑니다.
 

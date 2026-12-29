@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-29 · cs v9 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -32,7 +32,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
    - **Never bought** — no invoice on record.
    - **All customers** — everyone, with the same columns.
 3. Click a column title to sort. **12 months** is products before tax and freight, in CAD; returns are not taken off. **Usual order** is the middle one of their order amounts. A head office and its stores are counted together.
-4. **no web login** under **Last visit** means IMS cannot tell — not that they never came. **Bot?** marks very fast, machine-like browsing.
+4. Above the list, choose **Last visit** (for example **in the last 30 days**, **not in the last 90 days**, **no web login** or **between dates…**) and **Joined** (for example **12 months ago or more** or **between months…**). They work together with everything else. **Clear both** takes them off. Customers whose visits or join date IMS does not know are left out — the line says how many. Visits are recorded since July 16, 2026. **no web login** means IMS cannot tell — not that they never came. **Bot?** marks very fast, machine-like browsing.
 5. **↓ Export…** downloads every customer in this list with these columns.
 6. Choose **Buying: off** or press **Clear** to go back to the normal list.
 
