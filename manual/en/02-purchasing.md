@@ -4,7 +4,7 @@
 
 <a id="purch-suppliers"></a>
 ## Find or add a supplier
-<!-- screen: suppliers.html · BUILD 2026-12-23 · sup hist v1 -->
+<!-- screen: suppliers.html · BUILD 2026-12-28 · sup hist v2 -->
 <!-- who: office -->
 
 **What it is**
@@ -35,7 +35,7 @@
 
 **Good to know**
 - **Purchase history** lists this supplier's orders, newest first. Press **Show … more** for older ones.
-- Orders from before IMS are marked **Before IMS** and are read only. Orders from 2022 to 2024 are marked **Before IMS · older**: their amount is rounded to whole dollars (**≈**, approximate — do not use it as cost), **Received** shows the date they came in, and opening the order shows the quantities received. Orders from November 2025 to the switch to IMS have no received quantities.
+- Orders from before IMS are marked **Before IMS** and are read only. Orders from 2022 to October 2025 are marked **Before IMS · older**: their amount is the order total in the currency of that order — after discounts, with freight and tax included — so it can differ from the sum of the lines. **Received** shows the date they came in, and opening the order shows the quantities received. Orders from November 2025 to the switch to IMS have no received quantities.
 - The wide list shows **A/P** (what we still owe on confirmed bills), **Overdue** (the part past its due date) and **Credit** (credit notes and overpaid bills — what the supplier owes us). **Sort** puts **A/P — largest first** or **Overdue — latest first** on top.
 - The **Payables** card on a supplier shows the same per currency, and the bills past their due date. Click a bill to open it.
 - The **Supplier deposits** card shows money paid to the supplier before the bill came — kept apart from **A/P** (see [Supplier deposits](#purch-deposits)).
@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-11-16 · pur v5 -->
+<!-- screen: purchasing.html · BUILD 2026-12-28 · pur v6 -->
 <!-- who: office -->
 
 **What it is**
@@ -77,11 +77,11 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
   - **New** — never sold yet and registered in the last 90 days. The registration date is the date the product was first registered, or the day it was made in IMS.
 - **Forecast** — expected sales for the next 30, 60 or 90 days.
 - **📊 Supplier 분석** (Supplier analysis) — one supplier's orders, receipts, sales, backorders and lost demand, by year, month and product. Pick the period (**전체 기간** = all, or the last 3 years down to 3 months). The line under the title explains gaps:
-  - "≈ 2022 ~ 2024 금액은 옛 시스템의 반올림 값" — order amounts from 2022 to 2024 are rounded to whole dollars. They are marked **≈**. Do not use them as cost.
   - "Core PO …건은 받은 수량 대신 주문 수량 기준" — for orders from November 2025 to the switch to IMS, the quantity received was not recorded, so the ordered quantity is counted as received.
-  - "… 발주 이력 없음" — there is no order history for that stretch (November 2024 to October 2025).
   - "미충족 수요는 … 만" — lost demand (backorders that were cancelled) is only known for those dates.
   - **평균 리드타임** (average lead time) counts only orders received in IMS.
+  - Order amounts are in the currency of each order. Amounts in different currencies are not converted.
+  - **📋 PO 히스토리** (PO history) shows the status of each order: **ORDERED** (ordered, nothing received yet), **RECEIVING** (part of it received), **RECEIVED** (all received — the invoice or the closing is still open) and **COMPLETED** (finished). Orders from 2022 to October 2025 show **COMPLETED**. An order from before IMS can also show **INVOICED** or **CREDITED**, as it was recorded then. Hold the mouse over a status to see what it means.
 - **📦 입고 검증** (Receiving check) — order lines where what came in differs from what was ordered: received but not ordered, more than ordered, or less than ordered. Pick **전체 기간** (all) or the last 30, 60, 90 or 180 days; **↺** reloads. Orders from November 2025 to the switch to IMS have no received quantities and are left out — the status line says "…개 PO(…)는 받은 수량 기록이 없어 빠짐".
 - **보정 Override** (adjustments) on the left — type your own **계절보정** (season) or **트렌드** (trend) for the supplier. Empty uses the automatic value. **Override 초기화** (Reset overrides) clears them.
 
@@ -559,4 +559,4 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030, 2133 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030, 2133, 2237, 2238, 2240 -->

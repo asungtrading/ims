@@ -287,16 +287,16 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 <a id="an-overview"></a>
 ## The sales overview
-<!-- screen: analytics.html · BUILD 2026-12-24 · an v18 -->
+<!-- screen: analytics.html · BUILD 2026-12-28 · an v21a -->
 <!-- who: manager, admin, accounting -->
 
 **What you see**
 
 | Part | What it shows |
 |---|---|
-| Period cards | **Net sales**, **Orders**, **Average order** (and **GP %**) for the period you chose. Under each number, its comparison lines (see [The periods](#an-periods)) |
-| Breakdown line | **Product sales** − **Credits (returns)** = **Net sales** + **Freight, service, surcharge, order discounts** = **Total before tax** |
-| Year to date | Net sales, orders and average order from January 1 to today, against last year to the same date |
+| Period cards | **Total sales**, **Orders**, **Average order** (and **GP %**) for the period you chose. **Total sales** is "CAD + USD sales + freight and service, before tax". Under each number, its comparison lines (see [The periods](#an-periods)) |
+| **How total sales is made** | A table in three steps, with a **CSV** button: **Product sales in CAD** − **Credits (returns)** = **1. Net sales, CAD**; + USD sales at the Bank of Canada rate of each day = **2. Net sales incl. USD**; + **Freight, service, surcharge, order discounts** = **3. Total sales**. The charts and tables below use net sales in CAD (line 1) |
+| Year to date | Net sales, orders and average order from January 1 to today, against last year to the same date. Not shown when the period is this year — the numbers would be the same as the cards above |
 | **Net sales by day** | Shown when the period is about three months or shorter: a bar per day and a line for the same date last year. Weekend bars are faded |
 | **Net sales by month** | A bar per month. The bar shades and the legend show which part of the history the month comes from: **2022 – Oct 2025**, **Nov 2025 – Oct 2026** or **IMS (Nov 2026 –)**. The current month is faded |
 | **Year against year** | A line per year and a table, month by month. This month is cut to today, with the same days last year under it. "·" means no data |
@@ -309,12 +309,14 @@ Without the key, the screen says "Analytics is not switched on for you".
 - Point at a bar to see its numbers: product sales, credits, net, freight etc., orders (and GP). The box stays on the screen near the edges.
 
 **Good to know**
+- Freight and service lines were not kept before November 2025. **Total sales** is compared with an earlier period only when both periods are from November 2025 on. Otherwise the comparison says "without freight" and compares line 2, and line 3 of the table says "no freight kept before Nov 2025".
+- **Average order** is CAD net sales ÷ orders.
 - **Not recorded** in **By branch** is sales with no branch in the older history — mostly credits. It is not added to Toronto. Its GP % says little.
 - Opened on **This month** with all branches, the page first shows numbers counted a little earlier — "Counted at 12:44 · updating…" next to the filters — and replaces them with the current ones a moment later. **Show** always counts again.
 - With a brand chosen, **Orders** counts the orders that contain that brand.
 - For a week or a month, **By branch** and **Top brands** count the exact dates of the period.
 
-<!-- SCREENSHOT: an-overview-1 · Sales overview with period cards, breakdown line and Net sales by month -->
+<!-- SCREENSHOT: an-overview-1 · Sales overview with period cards, the How total sales is made table and Net sales by month -->
 
 <a id="an-customers"></a>
 ## The Customers tab
@@ -475,14 +477,14 @@ The **Website** tab shows how people use asung.ca and aonebeauty.com: who visits
 
 <a id="an-net-sales"></a>
 ## What "net sales" means
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-28 · an v21a -->
 <!-- who: manager, admin, accounting -->
 
 **Net sales** = product lines, after line discounts, before tax, in CAD — minus product credits.
 
 **What is left out of net sales**
 - Tax — nowhere on this screen.
-- Freight, service, surcharge and order-discount lines. They show separately as **Freight, service, surcharge, order discounts**, and are in **Total before tax**.
+- Freight, service, surcharge and order-discount lines. They show separately as **Freight, service, surcharge, order discounts**, and are in **3. Total sales** on the sales overview.
 - Carried-over invoices (balances brought in when IMS started) — they are not sales.
 - The parts of a combo — the combo line counts once.
 - Invoices and credits in a currency other than CAD (listed under **About these numbers**).
@@ -501,7 +503,8 @@ The old system's sales reports kept some sales lines without a product. They sho
 
 **Good to know**
 - The Claude connector's sales summary uses the same meaning, so the two give the same net sales.
-- The older history has no freight lines, so for those months **Total before tax** equals net sales.
+- The older history (before November 2025) has no freight lines, so for those months **3. Total sales** has no freight in it.
+- **GP %** for several months together leaves the sales with no known cost out of both sides, the same as for one month.
 
 <a id="an-gaps"></a>
 ## About these numbers
@@ -619,4 +622,4 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 - A changed quantity on a line is not recorded yet, so it does not show under **Changes after confirm**.
 - **CSV** at the top downloads the whole table, one row per item column.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613, 2233, 2234 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613, 2233, 2234, 2241 -->

@@ -477,9 +477,9 @@ Press **Follow Wholesale…**. From then on, a new Wholesale price changes the R
 **How — put the Regular catalog on asung.ca**
 Do the steps under **2 · Regular catalog on asung.ca** in order:
 1. **Make it the Regular catalog** — press **Change…**. The catalog stays off.
-2. **Turn it on** — IMS starts sending the prices. The window says how many customers would go in right away. Turn it on when that number is 0.
+2. **Turn it on** — IMS starts sending the prices. The window says how many customers would go in right away. Turn it on when that number is 0. If customers are already on the Regular tier, do step 4 first — set the catalog to Active in Shopify — and then turn it on; otherwise those customers are put into a catalog that is not active yet.
 3. **Wait until the prices are in Shopify** — press **Refresh** to see how many were sent.
-4. **Set the catalog to Active in Shopify** — by hand, in the Shopify admin.
+4. **Set the catalog to Active in Shopify** — by hand, in the Shopify admin. IMS cannot see this, so the step gets no check mark on the screen even after it is done.
 5. **Try it with the test customer**.
 
 **When IMS says no**
@@ -491,6 +491,7 @@ Do the steps under **2 · Regular catalog on asung.ca** in order:
 - Orders already made keep their prices.
 - Sets take the price of their single times the count, so their cents may not end in 9.
 - A deal reaches Regular customers unless its **Customers** rules leave them out. See [Discount rules and deals](#set-deals).
+- On asung.ca a customer who does not get a sale price — a Regular customer, for example — does not see the "Sale ends" text or the SALE ribbon on that product either.
 
 <a id="set-surcharge"></a>
 ## Surcharge groups
@@ -829,4 +830,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134, 1557, 1558, 1559, 1824, 1825, 1838, 1839, 1848 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026, 2107, 2109, 2110, 2119, 2123, 2124, 2130, 2134, 1557, 1558, 1559, 1824, 1825, 1838, 1839, 1848, 2251, 2252, 2257, 2258, 2262, 2265 -->
