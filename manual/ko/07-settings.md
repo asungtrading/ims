@@ -90,7 +90,7 @@
 
 <a id="set-customer-portal"></a>
 ## 고객 포털 계정(Customer Portal)
-<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -392,7 +392,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-price-lists"></a>
 ## 가격표(Price lists)
-<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **무엇인가**

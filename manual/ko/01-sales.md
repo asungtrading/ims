@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -65,6 +65,7 @@
 - **Shopify** 줄은 웹 숍마다 이 고객의 회사와 웹 로그인을 IMS 가 마지막으로 보낸 그대로 보여 줍니다: "As last sent by IMS — changes made by hand in Shopify are not shown."(IMS 가 마지막으로 보낸 값 · Shopify 에서 손으로 바꾼 것은 안 보인다) `sales` 권한이 있어야 보입니다 — 없으면 줄이 감춰집니다.
   - **Company**(회사 · asung.ca 만): "✓ Synced"(맞춰짐)와 마지막 동기화 시각 · **Open in Shopify ↗**(Shopify 에서 열기). "⚠ Last update refused by Shopify — the postal code"(Shopify 가 거부 — 우편번호 등)는 Shopify 가 주소를 받지 않았다는 뜻입니다: 이 고객의 주소를 고치면 IMS 가 다시 해 봅니다. 회사가 없으면 "No Shopify company — …"(Shopify 회사 없음)로 시작하는 줄이 까닭을 말합니다 — 예: "no website login is linked to this customer"(이어진 웹 로그인이 없다) · "not on the Wholesale tier"(Wholesale 등급이 아니다) · "the address is missing a street, city or postal code; fix it and the next sync makes it"(주소에 거리 · 도시 · 우편번호가 빠졌다 · 고치면 다음 동기화가 만든다). "Not made yet — the next company sync makes it"(아직 안 만듦 · 다음 동기화가 만든다)은 할 일이 없습니다.
   - **Catalog**(카탈로그): 회사가 든 웹 가격 카탈로그 — 예: "base0 (Wholesale price)" · "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog"(이 고객의 5 % 에 맞는 웹 카탈로그가 없다)는 그 할인에 맞는 카탈로그가 없어 웹에는 한 단계 낮은 것이 보인다는 뜻입니다. 할인을 바꾸면 "→ moving to … on the next sync"(다음 동기화에서 …로 옮김)가 보입니다. 고객을 끄거나 Wholesale 등급에서 빼면 "Leaves the company on the next sync — …"(다음 동기화에서 회사에서 빠짐)가 보입니다. 아직 회사가 없으면 "none yet — gets … when the company is made"(아직 없음 · 회사가 생기면 …)입니다.
+  - **Web prices** (asung.ca): 보통은 **Open** 입니다. **Closed** 면 누가 · 언제 · 왜 닫았는지 보입니다. 닫혀 있는 동안 고객은 웹에서 가격 대신 "Please contact us for pricing" 을 보고 주문할 수 없습니다. IMS 에서는 그대로여서 직원이 오더를 만들 수 있습니다. 매니저 이상: **Close web prices…** 는 이유를 적어야 하고(직원만 봅니다 — 고객에게는 안 보입니다) 이어진 고객을 보여 줍니다 — 그 고객들은 함께 닫히지 않습니다. **Open web prices…** 는 가격을 다시 보이게 합니다. 웹에는 1 ~ 2 분 안에 반영됩니다. **Closed before** 에 지난 이력이 남습니다.
   - **Logins**(로그인): 이 고객에 이어진 Shopify 로그인 전부 — 모든 숍(aonebeauty.com 도) · 이메일(누르면 Shopify 에서 그 로그인이 열림)과 이은 길: "made by IMS"(IMS 가 만듦) · "by e-mail"(이메일로) · "from a web order"(웹 오더로) · "linked by staff"(직원이 이음 · 누가) · "e-mail match — joins on the next sync"(이메일 짝 · 다음 동기화가 잇는다). "⚠ contact not added"(연락처 안 붙음)는 Shopify 가 이 로그인을 회사에 붙이지 않았다는 뜻입니다.
   - 이 고객이 [Shopify Accounts](#sales-shopify-accounts)에 정리할 줄이 있으면 "In Accounts to sort — …"(정리할 것에 있음)와 **Shopify Accounts** 링크가 보입니다.
   - "No Shopify login"(Shopify 로그인 없음)은 이어진 웹 로그인이 없다는 뜻입니다. IMS 에서 만든 고객은 연락처 이메일로 asung.ca 에 가입하면 Shopify 회사가 생깁니다([Shopify Accounts](#sales-shopify-accounts) 참고).
@@ -177,7 +178,7 @@
 
 <a id="sales-paste-customer-order"></a>
 ## 고객 오더 붙여 넣기
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -817,7 +818,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1401,7 +1402,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-portal-orders"></a>
 ## 고객 포털에서 들어온 오더
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
@@ -1431,7 +1432,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v8 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v9 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**

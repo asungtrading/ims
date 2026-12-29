@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -39,7 +39,7 @@ Managers open it once a day.
 
 <a id="action-sold-short"></a>
 ## Sold without stock
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; 2026-11-11 · ml v1.6 (Count & check) -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 ; 2026-11-11 · ml v1.6 (Count & check) -->
 <!-- who: manager -->
 
 **What shows here**
@@ -74,7 +74,7 @@ Each open row has two buttons (managers and above):
 
 <a id="action-unpaid"></a>
 ## Unpaid at hand-over
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager, accounting -->
 
 **What shows here**
@@ -92,7 +92,7 @@ Each row shows **Invoice**, **Issued** (and how many days ago), **Customer**, **
 
 <a id="action-pos"></a>
 ## POS not finished
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -111,7 +111,7 @@ Each row shows **Sale**, **Customer**, **Branch**, **Confirmed** (when and who),
 
 <a id="action-counter"></a>
 ## Counter orders
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager -->
 
 **What shows here**
@@ -128,7 +128,7 @@ Each row shows **Order**, **Status**, **Ordered**, **Customer**, **Branch** and 
 
 <a id="action-new-customers"></a>
 ## New customers to review
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager -->
 
 **What shows here**
@@ -150,7 +150,7 @@ Each row shows **Customer**, **City**, **Created** (when and who), **Terms now**
 
 <a id="action-pickups"></a>
 ## Pickups not scheduled
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -174,7 +174,7 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-my-tasks"></a>
 ## My tasks
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; dashboard.html · BUILD 2026-12-23 · db v11a -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 ; dashboard.html · BUILD 2026-12-23 · db v11a -->
 <!-- who: manager, sales -->
 
 **What shows here**
@@ -199,7 +199,7 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-portal-orders"></a>
 ## Portal orders
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: manager, sales, office -->
 
 **What shows here**
@@ -216,7 +216,7 @@ Orders customers placed on the customer portal that are still waiting for staff.
 
 <a id="action-shopify-accounts"></a>
 ## Shopify accounts to sort
-<!-- screen: manager-list.html · BUILD 2026-12-16 · ml v1.13 ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
+<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
 <!-- who: manager, sales -->
 
 **What shows here**

@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -65,6 +65,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **Shopify** shows this customer's company and website logins on each web shop, as IMS last sent them: "As last sent by IMS — changes made by hand in Shopify are not shown." You need the `sales` key to see it; without it the line is hidden.
   - **Company** (asung.ca only): "✓ Synced" with the time of the last sync and **Open in Shopify ↗**. "⚠ Last update refused by Shopify — the postal code" (or another part) means Shopify would not take the address: fix the address in this customer and IMS tries again. With no company, a line starting "No Shopify company — …" says why, for example "no website login is linked to this customer", "not on the Wholesale tier" or "the address is missing a street, city or postal code; fix it and the next sync makes it". "Not made yet — the next company sync makes it" needs nothing from you.
   - **Catalog**: the web price catalog the company is in, for example "base0 (Wholesale price)" or "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog" means there is no catalog for that discount, so the website shows the next lower one. "→ moving to … on the next sync" shows after the discount changed. "Leaves the company on the next sync — …" shows when the customer was turned off or left the Wholesale tier. A company not made yet shows "none yet — gets … when the company is made".
+  - **Web prices** (asung.ca): **Open** is normal. **Closed** shows who closed them, when and why. While closed, the customer sees "Please contact us for pricing" on the website and cannot order there; in IMS nothing changes and staff can still make orders for them. Managers and above: **Close web prices…** asks for a reason (staff only — the customer never sees it) and lists linked customers, which are not closed with this one. **Open web prices…** puts the prices back. The website follows within a minute or two. **Closed before** keeps the history.
   - **Logins**: every Shopify login linked to this customer, on every shop (aonebeauty.com too) — the email (click it to open the login in Shopify) and how it was linked: "made by IMS", "by e-mail", "from a web order", "linked by staff" (with who), or "e-mail match — joins on the next sync". "⚠ contact not added" means Shopify did not add this login to the company.
   - "In Accounts to sort — …" with a **Shopify Accounts** link shows when this customer has a row to sort there (see [Shopify Accounts](#sales-shopify-accounts)).
   - "No Shopify login" means no website login is linked. A customer made in IMS gets a Shopify company once they sign up on asung.ca with a contact's email (see [Shopify Accounts](#sales-shopify-accounts)).
@@ -177,7 +178,7 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 
 <a id="sales-paste-customer-order"></a>
 ## Paste a customer's order
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -817,7 +818,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: office -->
 
 **What it is**
@@ -1401,7 +1402,7 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-portal-orders"></a>
 ## Orders from the customer portal
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-16 · ml v1.13 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
@@ -1431,7 +1432,7 @@ Wholesale customers with a customer portal account can place an order on the por
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v8 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v9 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **What it is**

@@ -182,7 +182,7 @@ The screen changes at once and the list stays open, so you can see the result.
 
 <a id="start-list-detail"></a>
 ## Lists and details
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-15 · cs ic v2 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
 <!-- who: all -->
 
 **What it is**
