@@ -449,7 +449,7 @@ The `master` key at write makes and changes lists and puts them on customers. Pe
 
 <a id="set-regular-price"></a>
 ## Regular price
-<!-- screen: regular-price.html · BUILD 2026-12-28 · rg v1 ; ims-auth.js · BUILD nav v39 -->
+<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2 ; ims-auth.js · BUILD nav v39 -->
 <!-- who: admin -->
 
 **What it is**
@@ -477,9 +477,9 @@ Press **Follow Wholesale…**. From then on, a new Wholesale price changes the R
 **How — put the Regular catalog on asung.ca**
 Do the steps under **2 · Regular catalog on asung.ca** in order:
 1. **Make it the Regular catalog** — press **Change…**. The catalog stays off.
-2. **Turn it on** — IMS starts sending the prices. The window says how many customers would go in right away. Turn it on when that number is 0. If customers are already on the Regular tier, do step 4 first — set the catalog to Active in Shopify — and then turn it on; otherwise those customers are put into a catalog that is not active yet.
-3. **Wait until the prices are in Shopify** — press **Refresh** to see how many were sent.
-4. **Set the catalog to Active in Shopify** — by hand, in the Shopify admin. IMS cannot see this, so the step gets no check mark on the screen even after it is done.
+2. **Set the catalog to Active in Shopify** — by hand, in the Shopify admin, before you turn it on here. IMS cannot see this: once the catalog is on, the step shows **by hand** and never gets a check mark.
+3. **Turn it on** — IMS starts sending the prices. The window says how many customers go in right away. They can see old prices until all prices are sent.
+4. **Wait until the prices are in Shopify** — press **Refresh** to see how many were sent.
 5. **Try it with the test customer**.
 
 **When IMS says no**

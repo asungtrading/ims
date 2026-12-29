@@ -449,7 +449,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-regular-price"></a>
 ## Regular 가격
-<!-- screen: regular-price.html · BUILD 2026-12-28 · rg v1 ; ims-auth.js · BUILD nav v39 -->
+<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2 ; ims-auth.js · BUILD nav v39 -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -477,9 +477,9 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 **하는 법 — Regular 카탈로그를 asung.ca에 올리기**
 **2 · Regular catalog on asung.ca**의 단계를 순서대로 합니다.
 1. **Make it the Regular catalog** — **Change…**를 누릅니다. 카탈로그는 꺼진 채로 있습니다.
-2. **Turn it on** — IMS가 가격을 보내기 시작합니다. 바로 들어가게 될 고객 수가 창에 나옵니다. 그 수가 0일 때 켜세요. 이미 Regular 등급인 고객이 있으면 4번(Shopify에서 카탈로그를 Active로)을 먼저 하고 나서 켭니다 — 그러지 않으면 그 고객이 아직 Active가 아닌 카탈로그에 들어갑니다.
-3. **Wait until the prices are in Shopify** — **Refresh**를 눌러 몇 개가 보내졌는지 봅니다.
-4. **Set the catalog to Active in Shopify** — Shopify 관리자 화면에서 손으로 켭니다. IMS는 이것을 볼 수 없어서, 끝낸 뒤에도 화면의 이 단계에는 체크가 붙지 않습니다.
+2. **Set the catalog to Active in Shopify** — 여기서 켜기 전에 Shopify 관리자 화면에서 손으로 켭니다. IMS는 이것을 볼 수 없습니다. 그래서 카탈로그가 켜진 뒤에는 이 단계에 **by hand**(손으로)라고 나오고 체크는 붙지 않습니다.
+3. **Turn it on** — IMS가 가격을 보내기 시작합니다. 바로 들어가는 고객 수가 창에 나옵니다. 가격이 다 보내질 때까지 그 고객에게 옛 가격이 보일 수 있습니다.
+4. **Wait until the prices are in Shopify** — **Refresh**를 눌러 몇 개가 보내졌는지 봅니다.
 5. **Try it with the test customer** — 시험용 고객으로 확인합니다.
 
 **IMS가 거절할 때**

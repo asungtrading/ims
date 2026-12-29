@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-28 · cs web v2 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs web v2a · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -63,7 +63,7 @@
 - 고객 상세의 **Balance** 카드는 통화마다 **Open invoices** · **Open A/R** · **Overdue** · **Credit owed** · **Money on account** · **Held for orders** · **Available to use**(받아 둔 돈 + 크레딧 − 오더에 잡아 둔 돈)와 기한 지난 인보이스를 보여 줍니다. 기한 지난 인보이스가 있으면 머리에 칩이 보입니다. 다른 고객에게 청구되는 고객은 그렇게 적혀 있습니다 — 잔액은 그쪽에 있습니다.
 - 통화가 섞여 있으면 목록은 숫자를 그대로 더합니다 — 환산하지 않습니다.
 - **Shopify** 줄은 웹 숍마다 이 고객의 회사와 웹 로그인을 IMS 가 마지막으로 보낸 그대로 보여 줍니다: "As last sent by IMS — changes made by hand in Shopify are not shown."(IMS 가 마지막으로 보낸 값 · Shopify 에서 손으로 바꾼 것은 안 보인다) `sales` 권한이 있어야 보입니다 — 없으면 줄이 감춰집니다.
-  - **Company**(회사 · asung.ca 만): "✓ Synced"(맞춰짐)와 마지막 동기화 시각 · **Open in Shopify ↗**(Shopify 에서 열기). "⚠ Last update refused by Shopify — the postal code"(Shopify 가 거부 — 우편번호 등)는 Shopify 가 주소를 받지 않았다는 뜻입니다: 이 고객의 주소를 고치면 IMS 가 다시 해 봅니다. 회사가 없으면 "No Shopify company — …"(Shopify 회사 없음)로 시작하는 줄이 까닭을 말합니다 — 예: "no website login is linked to this customer"(이어진 웹 로그인이 없다) · "not on the Wholesale tier"(Wholesale 등급이 아니다) · "the address is missing a street, city or postal code; fix it and the next sync makes it"(주소에 거리 · 도시 · 우편번호가 빠졌다 · 고치면 다음 동기화가 만든다). "Not made yet — the next company sync makes it"(아직 안 만듦 · 다음 동기화가 만든다)은 할 일이 없습니다.
+  - **Company**(회사 · asung.ca 만): "✓ Synced"(맞춰짐)와 마지막 동기화 시각 · **Open in Shopify ↗**(Shopify 에서 열기). "⚠ Last update refused by Shopify — the postal code"(Shopify 가 거부 — 우편번호 등)는 Shopify 가 주소를 받지 않았다는 뜻입니다: 이 고객의 주소를 고치면 IMS 가 다시 해 봅니다. 회사가 없으면 "No Shopify company — …"(Shopify 회사 없음)로 시작하는 줄이 까닭을 말합니다 — 예: "no website login is linked to this customer"(이어진 웹 로그인이 없다) · "this price tier has no web catalog"(이 가격 등급에는 웹 카탈로그가 없다) · "the address is missing a street, city or postal code; fix it and the next sync makes it"(주소에 거리 · 도시 · 우편번호가 빠졌다 · 고치면 다음 동기화가 만든다). "Not made yet — the next company sync makes it"(아직 안 만듦 · 다음 동기화가 만든다)은 할 일이 없습니다.
   - **Catalog**(카탈로그): 회사가 든 웹 가격 카탈로그 — 예: "base0 (Wholesale price)" · "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog"(이 고객의 5 % 에 맞는 웹 카탈로그가 없다)는 그 할인에 맞는 카탈로그가 없어 웹에는 한 단계 낮은 것이 보인다는 뜻입니다. 할인을 바꾸면 "→ moving to … on the next sync"(다음 동기화에서 …로 옮김)가 보입니다. 고객을 끄거나 Wholesale 등급에서 빼면 "Leaves the company on the next sync — …"(다음 동기화에서 회사에서 빠짐)가 보입니다. 아직 회사가 없으면 "none yet — gets … when the company is made"(아직 없음 · 회사가 생기면 …)입니다.
   - **Web prices** (asung.ca): 보통은 **Open** 입니다. **Closed** 면 누가 · 언제 · 왜 닫았는지 보입니다. 닫혀 있는 동안 고객은 웹에서 가격 대신 "Please contact us for pricing" 을 보고 장바구니에서 결제할 수 없습니다. IMS 에서는 그대로여서 직원이 오더를 만들 수 있습니다. 그래도 주문이 들어오면 IMS 가 **Web Orders** 에 붙잡아 둡니다([웹 오더](#sales-web-orders) 참고). 매니저 이상: **Close web prices…** 는 이유를 적어야 하고(직원만 봅니다 — 고객에게는 안 보입니다) 이어진 고객을 보여 줍니다 — 그 고객들은 함께 닫히지 않습니다. **Open web prices…** 는 가격을 다시 보이게 하고, 붙잡아 둔 웹 오더를 초안 판매 오더로 들여보냅니다 — 라인 가격을 보고 **Confirm** 합니다. 웹에는 1 ~ 2 분 안에 반영됩니다. **Closed before** 에 지난 이력이 남습니다.
   - **Logins**(로그인): 이 고객에 이어진 Shopify 로그인 전부 — 모든 숍(aonebeauty.com 도) · 이메일(누르면 Shopify 에서 그 로그인이 열림)과 이은 길: "made by IMS"(IMS 가 만듦) · "by e-mail"(이메일로) · "from a web order"(웹 오더로) · "linked by staff"(직원이 이음 · 누가) · "e-mail match — joins on the next sync"(이메일 짝 · 다음 동기화가 잇는다). "⚠ contact not added"(연락처 안 붙음)는 Shopify 가 이 로그인을 회사에 붙이지 않았다는 뜻입니다.
@@ -1438,7 +1438,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v10 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-29 · sa v10a ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
@@ -1460,7 +1460,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 | Email on an inactive customer | 매니저: **Customers** 에서 그 고객을 다시 켭니다. 또는 다른 켜진 고객에 잇습니다. |
 | Looks like an existing customer | 아래 참고. |
 | Account has no email · Account has no name · Customer could not be made | **Link to a customer…** 로 찾아 잇습니다. 이름 없는 가입은 Shopify 에 이름을 채우면 다시 시도합니다. |
-| Not on a wholesale tier | 매니저: 도매 고객이면 **Customers** 에서 가격 등급을 바꿉니다. 아니면 줄을 둡니다. |
+| Price tier has no web catalog | 매니저: 가격 등급이 잘못됐으면 **Customers** 에서 바꿉니다. 맞으면 줄을 둡니다. |
 | Address incomplete · No address · Province not recognised · Country not recognised | **Customers** 에서 주소를 고칩니다(예: ON · AB · QC). |
 | Customer inactive | 매니저: 아직 사는 고객이면 **Customers** 에서 다시 켭니다. |
 | Payment term not matched · No catalog for the tier · No market for the tier | IT 에 묻습니다. |

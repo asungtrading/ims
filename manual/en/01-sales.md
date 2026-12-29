@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-28 · cs web v2 · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs web v2a · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -63,7 +63,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - The **Balance** card on a customer shows, per currency, **Open invoices**, **Open A/R**, **Overdue**, **Credit owed**, **Money on account**, **Held for orders** and **Available to use** (money on account + credit owed − held for orders), and the overdue invoices. A chip at the top shows when invoices are past due. A customer billed to another customer says so — the balance is kept there.
 - When currencies are mixed, the list adds the numbers as they are — it does not convert them.
 - **Shopify** shows this customer's company and website logins on each web shop, as IMS last sent them: "As last sent by IMS — changes made by hand in Shopify are not shown." You need the `sales` key to see it; without it the line is hidden.
-  - **Company** (asung.ca only): "✓ Synced" with the time of the last sync and **Open in Shopify ↗**. "⚠ Last update refused by Shopify — the postal code" (or another part) means Shopify would not take the address: fix the address in this customer and IMS tries again. With no company, a line starting "No Shopify company — …" says why, for example "no website login is linked to this customer", "not on the Wholesale tier" or "the address is missing a street, city or postal code; fix it and the next sync makes it". "Not made yet — the next company sync makes it" needs nothing from you.
+  - **Company** (asung.ca only): "✓ Synced" with the time of the last sync and **Open in Shopify ↗**. "⚠ Last update refused by Shopify — the postal code" (or another part) means Shopify would not take the address: fix the address in this customer and IMS tries again. With no company, a line starting "No Shopify company — …" says why, for example "no website login is linked to this customer", "this price tier has no web catalog" or "the address is missing a street, city or postal code; fix it and the next sync makes it". "Not made yet — the next company sync makes it" needs nothing from you.
   - **Catalog**: the web price catalog the company is in, for example "base0 (Wholesale price)" or "base7 (7 % off Wholesale)". "— this customer's 5 % has no web catalog" means there is no catalog for that discount, so the website shows the next lower one. "→ moving to … on the next sync" shows after the discount changed. "Leaves the company on the next sync — …" shows when the customer was turned off or left the Wholesale tier. A company not made yet shows "none yet — gets … when the company is made".
   - **Web prices** (asung.ca): **Open** is normal. **Closed** shows who closed them, when and why. While closed, the customer sees "Please contact us for pricing" on the website and cannot check out from the cart; in IMS nothing changes and staff can still make orders for them. If an order still comes in, IMS holds it in **Web Orders** (see [Web Orders](#sales-web-orders)). Managers and above: **Close web prices…** asks for a reason (staff only — the customer never sees it) and lists linked customers, which are not closed with this one. **Open web prices…** puts the prices back and lets the held web orders in as draft sales orders — check the line prices, then **Confirm**. The website follows within a minute or two. **Closed before** keeps the history.
   - **Logins**: every Shopify login linked to this customer, on every shop (aonebeauty.com too) — the email (click it to open the login in Shopify) and how it was linked: "made by IMS", "by e-mail", "from a web order", "linked by staff" (with who), or "e-mail match — joins on the next sync". "⚠ contact not added" means Shopify did not add this login to the company.
@@ -1438,7 +1438,7 @@ Wholesale customers with a customer portal account can place an order on the por
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-28 · sa v10 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-29 · sa v10a ; ims-auth.js · BUILD nav v36 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
@@ -1460,7 +1460,7 @@ The line on top counts the rows: "… to sort", how many are set aside, and the 
 | Email on an inactive customer | Managers: reactivate the customer in **Customers**. Or link the account to another active customer. |
 | Looks like an existing customer | See below. |
 | Account has no email · Account has no name · Customer could not be made | **Link to a customer…** and search. A sign-up with no name is tried again when the name is filled in on Shopify. |
-| Not on a wholesale tier | Managers: change the price tier in **Customers** if they are wholesale. If not, set the row aside. |
+| Price tier has no web catalog | Managers: if the tier is wrong, change it in **Customers**. If it is right, set the row aside. |
 | Address incomplete · No address · Province not recognised · Country not recognised | Fix the address in **Customers** (for example ON, AB, QC). |
 | Customer inactive | Managers: reactivate it in **Customers** if they still buy. |
 | Payment term not matched · No catalog for the tier · No market for the tier | Ask IT. |

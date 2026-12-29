@@ -33,6 +33,7 @@
   .rgsteps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--ims-line-soft)}
   .rgsteps li:first-child{border-top:0}
   .rgsteps .no{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;color:var(--muted)}
+  .rgsteps li.hand .no{border-style:dashed}
   .rgsteps li.done .no{border-color:var(--ims-good-line);color:var(--good)}
   .rgsteps .tx{flex:1;font-size:13px;line-height:1.5} .rgsteps .tx b{display:block}
   .rgsteps .tx span{color:var(--muted);font-size:12.5px}
@@ -69,7 +70,7 @@
      ⭐ 순서 = 가격 저장 → 카탈로그를 Regular 로 → 켜기(들어올 손님 0 에서) → 다 찼나 → Shopify 에서 Active(손) → 시험 손님
      ⭐ 저장은 미리 보기의 token 으로 · blocked · stale_preview 는 ok:false 로 온다(예외 아님)
    ───────────────────────────────────────────────────────────── */
-const RG_BUILD = "2026-12-28 · rg v1";   // 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
+const RG_BUILD = "2026-12-29 · rg v2";   // 대화 Claude — rg v2(2026-12-29 · Caleb 「4번은 체크마크가 안되었는데, 상관없지?」): 켜는 순서 = Shopify Active 를 IMS 켜기보다 먼저(들어갈 손님이 있어도 맞다 · rt-2 2-2) · 손으로 하는 단계는 켜진 뒤 번호 대신 「by hand」 ← 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
 console.log("regular-price.html build:", RG_BUILD);
 
 const CAT = "base3", TIER_CODE = 4, PAGE = 50;
@@ -306,14 +307,14 @@ function renderCat(){
   const el = $("cCat"), k = cat;
   if(!k){ el.innerHTML = `<div class="rgbar"><h2 class="s">2 · Regular catalog on asung.ca</h2></div><div class="rgmsg err">${esc(catErr || "The catalog was not found.")}</div>`; return; }
   const isReg = Number(k.tier_code) === TIER_CODE, L = k.ledger, need = Number(k.prices.priced), sent = Number(L.sent_since_switch), full = k.push_on && sent >= need && !Number(L.not_ok) && !Number(k.price_queue_open);
-  const li = (n, done, title, text, btn) => `<li class="${done ? "done" : ""}"><span class="no">${done ? "✓" : n}</span><div class="tx"><b>${title}</b><span>${text}</span></div>${btn || ""}</li>`;
+  const li = (n, done, title, text, btn, hand) => `<li class="${done ? "done" : hand ? "hand" : ""}"><span class="no">${done ? "✓" : hand ? "–" : n}</span><div class="tx"><b>${title}</b><span>${text}</span></div>${btn || ""}</li>`;
   el.innerHTML = `<div class="rgbar"><h2 class="s">2 · Regular catalog on asung.ca</h2><span class="chip ${k.push_on ? "good" : ""}">${k.push_on ? "on" : "off"}</span><span class="sp"></span><button class="pobtn" id="kRef">Refresh</button></div>
     <div class="rgfacts"><div>Catalog<b>${esc(k.name)}</b></div><div>Price tier<b>${esc(k.tier)}${Number(k.base_pct) ? ` − ${esc(Number(k.base_pct))}%` : ""}</b></div><div>Customers in it<b>${n0(k.customers)}</b></div><div>Products with a price<b>${n0(need)} of ${n0(k.prices.variants)}</b></div></div>
     <ol class="rgsteps">
       ${li(1, isReg, "Make it the Regular catalog", isReg ? "It uses the Regular tier." : "It still holds the old Wholesale prices. Nothing goes out while it is off.", isReg ? (k.can_undo_tier ? '<button class="pobtn" id="kUndo">Take back…</button>' : "") : `<button class="pobtn go" id="kTier" ${k.push_on ? "disabled" : ""}>Change…</button>`)}
-      ${li(2, k.push_on && isReg, "Turn it on", k.push_on ? "IMS keeps its prices up to date in Shopify." : "IMS starts sending prices. Do this before any customer is on the Regular tier.", k.push_on ? '<button class="pobtn" id="kOff">Turn off…</button>' : `<button class="pobtn go" id="kOn" ${isReg ? "" : "disabled"}>Turn on…</button>`)}
-      ${li(3, full, "Wait until the prices are in Shopify", k.push_on ? `${n0(sent)} of ${n0(need)} sent${Number(L.not_ok) ? ` · <b class="warn" style="display:inline">${n0(L.not_ok)} failed</b>` : ""}${Number(k.price_queue_open) ? ` · ${n0(k.price_queue_open)} product(s) waiting` : ""}` : "Starts when the catalog is on.")}
-      ${li(4, false, "Set the catalog to Active in Shopify", "Done by hand in the Shopify admin, after step 3. IMS cannot see it here.")}
+      ${li(2, false, "Set the catalog to Active in Shopify", k.push_on ? "Done by hand in the Shopify admin. IMS cannot see it, so this step never gets a check mark." : "By hand, in the Shopify admin, before you turn it on here. No customer is in the catalog yet, so nobody sees a change.", k.push_on ? '<span class="chip">by hand</span>' : "", k.push_on)}
+      ${li(3, k.push_on && isReg, "Turn it on", k.push_on ? "IMS keeps its prices up to date in Shopify." : "IMS starts sending prices, and customers on the Regular tier go in. Do step 2 first.", k.push_on ? '<button class="pobtn" id="kOff">Turn off…</button>' : `<button class="pobtn go" id="kOn" ${isReg ? "" : "disabled"}>Turn on…</button>`)}
+      ${li(4, full, "Wait until the prices are in Shopify", k.push_on ? `${n0(sent)} of ${n0(need)} sent${Number(L.not_ok) ? ` · <b class="warn" style="display:inline">${n0(L.not_ok)} failed</b>` : ""}${Number(k.price_queue_open) ? ` · ${n0(k.price_queue_open)} product(s) waiting` : ""}` : "Starts when the catalog is on.")}
       ${li(5, Number(k.companies_in_market) > 0, "Try it with the test customer", `Change the price tier of the test customer to Regular CAD on Customers. ${n0(k.companies_in_market)} customer(s) are in the Shopify market now.`)}
     </ol>
     ${(k.changes || []).length ? `<div style="overflow:auto"><table class="rgtbl"><thead><tr><th>When</th><th>By</th><th>Change</th></tr></thead><tbody>${k.changes.map(c => `<tr><td>${day(c.at)}</td><td>${esc(c.by || "")}</td><td class="nm">${c.kind === "push" ? (c.after.push_on ? "Turned on" : "Turned off") : `${c.kind === "tier_undo" ? "Taken back: " : ""}${esc(c.before.name)} (${esc(c.before.tier)}) → ${esc(c.after.name)} (${esc(c.after.tier)})`}${c.undone_at ? ' <span class="chip">taken back</span>' : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
@@ -353,7 +354,7 @@ async function openPush(on){
   $("mX").onclick = modalClose; $("mGo").disabled = true;
   const show = d => { tok = d.can_save ? d.token : null; const c = d.customers, ent = Number(c.entering);
     $("tOut").className = "";
-    $("tOut").innerHTML = on ? `<div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">IMS sends ${n0(d.prices.priced)} Regular prices to Shopify. This can take up to about 40 minutes.</div>
+    $("tOut").innerHTML = on ? `<div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">IMS sends ${n0(d.prices.priced)} Regular prices to Shopify. This can take up to about 40 minutes. The catalog must already be Active in Shopify (step 2).</div>
       <div class="rgbox ${ent ? "bad" : "good"}">${ent ? `<b>${n0(ent)} customer(s) go in right away</b>${Number(c.entering_new_company) ? `, ${n0(c.entering_new_company)} of them with a new Shopify company` : ""}. They can see old prices until all prices are sent.<div style="margin-top:8px"><label><input type="checkbox" id="pAck"> I know these customers — turn it on anyway</label></div>` : "<b>No customer goes in now.</b> Wholesale customers stay where they are."}</div>${priceNote(d.prices)}`
       : `<div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">IMS stops sending prices for this catalog. ${n0(c.in_now)} customer(s) are in it now.</div>`;
     if(d.blockers.length) $("tOut").innerHTML += `<div class="rgbox bad">${whyList(d.blockers)}</div>`;

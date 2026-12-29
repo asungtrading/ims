@@ -216,7 +216,7 @@ Orders customers placed on the customer portal that are still waiting for staff.
 
 <a id="action-shopify-accounts"></a>
 ## Shopify accounts to sort
-<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
+<!-- screen: manager-list.html · BUILD 2026-12-29 · ml v1.14a ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
 <!-- who: manager, sales -->
 
 **What shows here**
