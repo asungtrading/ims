@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-12-29 · cs web v2a · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs v9 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -22,6 +22,29 @@ Before a new order, when a customer calls with a change, or when a new customer 
 5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Shopify**, **Other store**, **Customer portal** (people with the master key — the customer's portal accounts, linked to [Customer Portal](07-settings.md#set-customer-portal)), **Order history**, **Addresses** and **Contacts**.
 
 **↓ Export…** on the wide list downloads the customers that match the filters, with the columns you pick — see [↓ Export…](00-getting-started.md#start-search-filter).
+
+**How to see what customers buy — Tier and Buying**
+1. On the wide list, choose **Tier** to see one price tier only.
+2. Choose **Buying**. The columns change to what each customer bought in the last 12 months. It works together with **Tier** and the search box. The number after each choice is how many customers it has.
+   - **Buys little** — bought less than the yearly limit and usually less than the order limit. The line above the list shows the limits. Customers who joined recently, have a discount or are staff are left out: tick **Also show the … left out** to see them.
+   - **Visits, no orders** — bought nothing in 12 months but keep coming to the website. Change the two numbers (months since joining, visit days in the last 90) to see more or fewer. These are only candidates.
+   - **No orders in 12 months** — bought before, but not in the last 12 months.
+   - **Never bought** — no invoice on record.
+   - **All customers** — everyone, with the same columns.
+3. Click a column title to sort. **12 months** is products before tax and freight, in CAD; returns are not taken off. **Usual order** is the middle one of their order amounts. A head office and its stores are counted together.
+4. **no web login** under **Last visit** means IMS cannot tell — not that they never came. **Bot?** marks very fast, machine-like browsing.
+5. **↓ Export…** downloads every customer in this list with these columns.
+6. Choose **Buying: off** or press **Clear** to go back to the normal list.
+
+**Move customers between Wholesale and Regular** (managers and above who also have the `master` key)
+1. In a **Buying** list, tick the customers and press **Move to Regular…**. Nobody is moved down by itself — you decide each one.
+2. Read the window: who will move, who stays and why. A head office and its stores move together. ⚠ marks customers who joined recently. Type a reason if you like, then press **Move**.
+3. Their prices on asung.ca change within a few minutes. Open orders keep their prices. No email goes to the customer.
+4. **Keep on Wholesale…** protects a customer who buys little: type the reason. They show **keep Wholesale** and cannot be moved until someone presses **Stop…**.
+5. Tick a customer on Regular to get **Move to Wholesale…**.
+6. **Recent moves…** lists every move. **Undo…** puts that group back; a customer whose tier was changed again since then is left alone.
+
+If a customer asks about the price, everyone gives the same answer: "Our pricing is based on how much an account has purchased over the past 12 months. Your account is on our Regular price right now. As your orders grow, it moves to wholesale pricing." Do not give the exact limits.
 
 **How to add a customer**
 1. Press **+ New customer**.

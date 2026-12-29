@@ -71,6 +71,20 @@
   .hist tr.hx .sub{font-size:12px;font-weight:600;margin:6px 0 2px;color:var(--ink)}
   .hist tr.hx .sub .dim{font-weight:400}
   .histnote{padding:0 14px 10px;font-size:12px;color:var(--muted)}
+  /* cs v9(cust-buy-1 · 판정 2267 · 2269) — Tier · Buying 거르기 */
+  .bbar{padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6}
+  .bbar .bl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bbar .bl + .bl{margin-top:7px}
+  .bbar .sp{flex:1}
+  .bbar input[type=number]{width:58px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font:inherit;font-size:12.5px}
+  .bbar label{display:inline-flex;align-items:center;gap:5px}
+  #wide.busy #wrows{opacity:.5}
+  #wide td.ck,#wide th.ck{width:30px;padding-right:0}
+  #wide th[data-bs]{cursor:pointer;white-space:nowrap}
+  .bsub{font-size:11px;color:var(--muted);font-weight:400}
+  .blist{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 10px}
+  .blist table{width:100%;font-size:12.5px}
+  .nfilt{padding:8px 10px 0;font-size:12px;color:var(--muted)}
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-eef3ff:#eef3ff;--dk-bg-f1f3f5:#f1f3f5;--dk-bg-f2f4f8:#f2f4f8;--dk-bg-fafbfd:#fafbfd;--dk-bg-ffffff:#ffffff;--dk-ln-ced4da:#ced4da;--dk-ln-ecdcb4:#ecdcb4;--dk-tx-3b5bdb:#3b5bdb;--dk-tx-495057:#495057;--dk-tx-a86400:#a86400;--dk-tx-dc2626:#dc2626}
@@ -100,11 +114,14 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <option value="od">Sort: Overdue — latest first</option>
         <option value="cr">Sort: Credit / on account — largest first</option>
       </select>
+      <select id="wtier" title="Show only customers on this price tier"><option value="">Tier: all</option></select>
+      <select id="wbuy" title="Show what each customer bought in the last 12 months"></select>
       <button class="pobtn" id="wclear">Clear</button>
       <span class="sp"></span>
       <button class="pobtn" id="wexport" title="Download the customers in this list as a spreadsheet (CSV) — you pick the columns">↓ Export…</button>
       <button class="pobtn go" id="wnewBtn" hidden>+ New customer</button>
     </div>
+    <div class="bbar" id="wbar" hidden></div>
     <div id="wrows"><div class="msg">Loading…</div></div>
     <div class="foot">
       <span class="range" id="wrange"></span><span class="sp"></span>
@@ -123,6 +140,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <label><input type="checkbox" id="onlyNew"> New — not reviewed</label>
       </div>
     </div>
+    <div class="nfilt" id="nfilt" hidden></div>
     <div class="rows" id="rows"><div class="msg">Loading…</div></div>
     <div class="foot">
       <span class="range" id="range"></span><span class="sp"></span>
@@ -151,7 +169,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⭐ 옛 값(old)은 지금 읽은 값을 문자열로(빈 값 = "") — 창구가 칸마다 text · numeric · boolean 으로 견준다 · 다른 사람이 먼저 바꿨으면 changed_elsewhere
    ⭐ 입력 칸의 값은 속성이 아니라 DOM 으로 넣는다(esc 는 큰따옴표를 막지 않는다 · 정본 §37-d 7)
    ───────────────────────────────────────────────────────────── */
-const CS_BUILD = "2026-12-29 · cs web v2a · dk1"   /* cs web v2a(rt-2): 등급 까닭 글 — Regular 도 웹 카탈로그가 있으므로 「Wholesale 등급이 아님」 이 아니라 「이 등급의 웹 카탈로그가 없음」 ← cs web v2(web-close-1b · 판정 2253 · 2256): 닫기 · 열기 창에 붙잡힌 웹 오더 — 닫은 뒤 들어오는 주문은 붙잡힌다 · 열면 몇 건이 초안으로 들어오는지 · 저장 뒤 결과 ← cs web v1(web-close-1a · 판정 2243 ~ 2245 · 2253): Shopify 줄에 Web prices — 닫기 · 열기 · 이력 · 닫은 뒤 동기화가 끝날 때까지 따라가기 · 대화 Claude — cs ic v2(Caleb 12-15 「csv로 다운로드」): Item codes 찾기 옆 ↓ CSV — 지금 찾기 그대로(빈 찾기 = 전부 · 꺼진 줄 포함) · customer_code_lines 1,000 줄씩 · 칸 12 · UTF-8 BOM · DB 무변 ← cs ic v1 · cs ic v1(판정 2090 · 2091 · 2093 · clore-1a d7d5d4e · 계약 clore-2-contract.md): 「Item codes」 카드 — 코드 표가 있는 손님(Clore 본사 · 매장 13 · customer_code_list_of)만 · 찾기 · 50 줄씩 · Edit(우리 SKU · 통 수 · check · 메모 · 꺼진 줄 다시 켬) · Turn off · + Add codes(코드 · SKU · 통 수 붙여 넣기 · 300 줄 · Check → Save · JAR · DP 인데 통 수 없으면 표시) · 쓰기 = customer_code_line_save · _off(sales 쓰기) · DB 무변 ← 2026-12-15 · cs shop v1 · dk1 · cs shop v1(cust-shop-1 · 판정 2076 · asung-wms 1ec48d2 · deferred 936): 상세에 「Shopify」 줄(Other store 위) — customer_shopify_of(sales 보기 · 없거나 막히면 줄을 감춘다) · 스토어마다 회사 상태(✓ Synced · 시각 · Open in Shopify ↗ / 회사가 없을 때 까닭 한 줄 · 우편번호 거부는 고치라는 말) · 카탈로그(보낸 것 · 할인율 > 카탈로그 % 면 「has no web catalog」 · moving / leaving) · 로그인(이메일 → Shopify 고객 화면 · 이은 길) · Accounts to sort 기본 목록에 줄이 있으면 링크 · 「As last sent by IMS」 · 연락처 역할 이름은 쓰지 않는다(기록 없음) · DB 무변 ← cs sp v1 · */ /* 대화 Claude — cs sp v1(cust-2ch-3a · 3b · 판정 1937 ~ 1940 · asung-wms b60ae5e · a6a93c1): 상세에 「Other store」 줄 — 같은 사람의 다른 스토어 손님(customer_same_person_of) · 이은 길(손 · 웹 오더 · 가입 승인) · master 만 「Link…」(미리 보기 → 같은 이메일 · 전화 · 이름 신호 → 저장) · 「Unlink」 · DB 무변 ← cs pl v1 · 대화 Claude — cs pl v1(cp-1a · 판정 1693 · 1697 · 1704 · 1706): 상세에 「Price list」 줄 — 이름(price_list_list · 누르면 price-lists.html?id=) · 없으면 「none — tier prices」 · master 쓰기만 Change(켜진 가격표 중 손님 통화와 같은 것 · None = 뗀다 · customer_price_list_set) · 저장 뒤 flagged(다시 매기기 권함이 선 초안 수) 알림 · DB 무변 */ /* ← cs v8f(port-6 · 판정 1558): 상세에 「Customer portal」 줄(Settings 쓰기 · master 직원만 — 계정 창구의 문이 master) — 이 손님이 든 포털 계정 아이디 → portal-accounts.html?q=아이디 · 없으면 「not on a portal account」 · portal_account_list 를 한 번 읽어 화면에서 거름(계정 수가 작다) · 막히면 줄에 한 마디 · DB 무변 */ /* ← cs v8e(Caleb 「display name이 수정이 안돼」): v8d 의 안내 글이 .cf(가로 flex) 의 셋째 칸으로 들어가 입력 칸을 거의 0 너비로 눌렀다(값을 넣을 수 없음) → 입력 칸 + 안내 글을 세로 칸 하나로 묶음 · 저장 길 무변 */ /* ← cs v8d(판정 1153 · qbo-dname-1): Display name 칸 아래 안내 한 줄 — QuickBooks 손님 이름으로도 쓰인다 · 손님이 볼 수 있다 · 동명이인이면 여기서 가른다 */;   // 대화 Claude — cs v8c(qbo-sync-3-1 · 판정 1088 · 1091 · deferred 499 · asung-wms 20261108150000): A/R · Sale account 고르기 글에 계정 통화(ref_account.currency_code · 빈 값 = 본사 CAD) · 통화를 바꾸면 A/R 을 같은 종류의 그 통화 계정이 하나뿐일 때 그것으로 바꾸고 한 줄로 알림(여럿 · 없음이면 알림만) — DB 는 통화 ≠ A/R 통화를 거부한다(지연 트리거 · 창구 block) · 저장 길 무변 ← cs v8b: 대화 Claude — 판정 912(cbal-1 · so_customer_balance_many): 넓은 목록에 Credit(owed_credit — 돌려줄 크레딧) · On account(received — 오버페이 · 선결제 · 이월된 받아 둔 돈) 칸 · Sort 에 「Credit / on account — largest first」(null 모드 = 0 아닌 손님 전부 → 그 손님만 · Credit + On account 합 큰 순) · 그 밖 모드는 보이는 줄의 id 를 100 씩 many · 값은 그 손님 자신의 행(결제 · 크레딧은 돈을 낸 손님 축 — 청구처로 되돌리지 않는다 · cbal-1 이견 2) · 창구가 없거나 막히면 칸 「—」 ← cs v8a: 대화 Claude — Caleb 「오픈 a/r, overdue로 정렬」: 넓은 목록 거르기 줄에 Sort(Name · Open A/R 큰 순 · Overdue 가장 오래 늦은 순 — 같으면 금액) · 열 제목 Open A/R · Overdue 를 눌러도 · 정렬 모드 = 열린 인보이스가 있는 청구처만(OPEN.by 열쇠 · Overdue 는 늦은 것만) · 같은 거르기(Active · New · 검색) · 100 씩 id.in 으로 읽어 화면이 정렬 · 쪽 넘김 없이 한 번에 · 통화가 섞이면 숫자 합으로(환산 안 함) · Clear 는 Name 으로 ← cs v8: 대화 Claude — Caleb 「손님의 AR발란스와 크레딧 어마운트, 그리고 오버페이먼트, 오버 듀 스테이터스」 · 「email로도 검색」: ① 검색 = 이름 · 표시 이름 · 세금 번호 + 연락처(이메일 · 이름 · 전화 · 휴대폰) · 주소(거리 · 도시 · 우편번호) — 연락처 · 주소는 먼저 손님 id 를 찾아(각 100 · 두 글자부터) or 에 id.in · 무엇으로 찾았는지 줄 아래 작게 ② 넓은 목록 Open A/R · Overdue 칸 — so_invoice_list(is_open) 를 한 번 읽어 청구처(bill_to_customer_id)별 · 매장이 본사로 청구되면 「billed to head office」 ③ 상세 머리 기한 지남 칩 + Balance 카드 — so_customer_balance(통화마다 open_invoices · open_invoices_due · owed_credit · received · reserved_deposit · available) + 기한 지난 인보이스(청구처 = 이 손님 · 매장이면 이 매장 이름의 열린 인보이스도) · 크레딧 · 오버페이는 상세에만(함수가 손님 하나씩) · DB 무변 ← cs v7c: 대화 Claude — Caleb 「아무리 부모라 하더라도, 부모 스토어 이름으로 오더된 것들만 나왔으면 좋겠어」: 주문 이력 카드가 본사 손님에 매장 오더까지 섞던 것(cs v6 · 두 출처 모두)을 그 손님 이름의 오더만으로 · 매장이 있으면 「매장 오더는 그 매장을 열어」 한 줄 · Store 칸 없앰 · 적재 · DB 무변 ← cs v7b: 대화 Claude — 판정 876(Caleb 「그래도 가자」 · 동료 피드백 4 · asung-wms cdc-1): Default carrier 에 Change — 창구 customer_default_carrier_set(p_customer_id, p_carrier_id, p_old · sales · 셋 다 carrier · pickup · delivery · 켜진 행 · null = 비움 · 글자 칸도 표 이름 / 비우면 둘 다 비움) ← cs v7a: 대화 Claude — 판정 849(Caleb 「빌링에는 안보이는게 낫지 않을까」): 배송 조건은 Shipping · Business 주소에만 — Billing 줄은 「—」 · 창에서 Type 이 Billing 이면 칸을 숨기고 값을 보내지 않는다 · 칸 배치를 한 줄로 ← cs v7: 대화 Claude — fc-1c ④(판정 839 · 840 · 843 · asung-wms fc-1a 1157e98): 주소 표에 Delivery 칸(주거지 auto · business · home · 테일게이트 · 인사이드) · 주소 창에 그 셋(customer_update address_add · address_set · olds = 글자 true/false · 빈칸 = auto) · 손님 머리에 Default carrier(보기) · Carriers to avoid(칩 + Change — customer_carrier_avoid_set · sales) ← cs v6b: 대화 Claude — exp-2(deferred 300 · 판정 699 · 700 · 761 · 762 · 763 · asung-wms 6e9734b): 넓은 목록 거르기 줄에 「↓ Export…」 — 공용 ims-export.js · 행 = 지금 거르기 그대로(customer_export p_q · p_only_active · p_only_new) · 주소 · 연락처 칸은 sales · master 쓰기만(DB 가 목록에서 뺀다) ← 2026-10-25 · cs v6a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · Reviewed 「— (from before IMS)」 · 이전 오더 표 설명 글 · 목록 Source 칸 · 머리 칩 · 동작 무변 ← 2026-10-23 · cs v6: 대화 Claude — 판정 654 B · 666 · 667(Caleb 「2」 · 「가」): Order history 카드에 IMS 이전 오더(hist_so · Cin7 Core 시절 · 읽기 전용)를 함께 — 두 출처를 따로 읽어 화면이 날짜순으로 섞는다(IMS = order_date · 이전 = invoice_date · DB 무변) · 「Before IMS」 꼬리표 · 이전 금액은 세전(hist_so.total · IMS 줄은 세후 — 카드 머리 · 꼬리에 적음) · 통화가 빈 이전 오더 = 그 손님(매장)의 currency_code · ▸ 로 펼치면 줄(hist_so_line 바로 읽기 · 최대 584 줄) — 제품 줄과 제품에 안 이어진 줄(운임 · 배송 · 크레딧 · 할인 · IMS 에 없는 SKU)을 따로 · 반품 줄 표시 · hist_so 를 못 읽으면 IMS 오더만 + 한 줄 ← cs v5: 대화 Claude — 판정 654 A(Caleb 「현재 customer와 supplier의 판매 또는 구매 히스토리가 없어」 → 「일단 A로 하자 · B도 짓고 싶어」): 상세에 Order history 카드(머리 · Stores 아래) — IMS so 표만 · 본사 손님은 매장 오더까지(Store 칸) · 최근 20 · Show 20 more · 줄 금액 so_totals_many(판정 350 · 총액 없음) · SO 번호 → so.html?so= · 지난 이력(BQ)은 B · deferred 301 ← cs v4e: 대화 Claude — cs v4e: Split invoice by store 를 「·」 대신 on · off + 뜻(본사 손님에서 켜는 스위치 · 함께 Ship & invoice 할 때 장수만 나눔 · Bill to 는 본사 그대로) · 편집 칸 옆에도 한 줄 ← cs v4d · Caleb 화면 시험: New customer 의 Contact 에 Add contact 창과 같은 칸이 없었다 → Mobile · Website · Include in email 더함(customer_create 가 이미 mobile_phone · website · include_in_email 을 받는다 · 20261006131814) ← cs v4c: 대화 Claude — Caleb 화면 시험: ① Tax rule 을 글자 칸 → 고르기(켜진 판매 세금 규칙 ref_tax_rule direction sale · 이름 그대로 저장 · 목록에 없는 옛 값은 「(current · inactive)」로 남김 · 비움 = — none —) ② Contacts 표에 Website · Include in email 열(창에는 있던 칸) ← cs v4b: 대화 Claude — 판정 529(doc-3a): 「Final invoice emails」 줄 — 켜면 인보이스가 발행될 때 PDF 를 붙여 저절로 보낸다 · 바꾸기 = manager 이상(Backorder emails 와 같은 문 · customer_update) ← cs v4a: 대화 Claude — Caleb 「가로 스크롤이 생기는게 좀 불편」: 두 칸 폼(.cgrid)을 minmax(0,1fr) · 선택 칸 너비 100% · 라벨 150 → 130 · 좁은 화면은 한 칸 ← cs v4 2026-10-16: 대화 Claude — mail-4b(판정 507 · 517 · asung-wms mail-4a): 상세에 「Backorder emails」 줄 · 끄기 · 켜기는 manager 이상(customer_backorder_mail 의 can_edit · customer_update field backorder_mail · 막히면 manager_needed) ← cs v3 2026-10-06: 대화 Claude — cs-par-1(판정 251 ~ 256): 부모 · 자식(Parent · Stores) · 청구처(Bill to)를 IMS 에서 세우고 없앤다 · is_bill_parent 는 화면에서 뺀다(판정 254)
+const CS_BUILD = "2026-12-29 · cs v9 · dk1"   /* cs v9(cust-buy-1 · 판정 2266 ~ 2269): Tier · Buying 거르기 — 구매 정보 칸 · Move to Regular… · Keep on Wholesale… · Recent moves… ← cs web v2a(rt-2): 등급 까닭 글 — Regular 도 웹 카탈로그가 있으므로 「Wholesale 등급이 아님」 이 아니라 「이 등급의 웹 카탈로그가 없음」 ← cs web v2(web-close-1b · 판정 2253 · 2256): 닫기 · 열기 창에 붙잡힌 웹 오더 — 닫은 뒤 들어오는 주문은 붙잡힌다 · 열면 몇 건이 초안으로 들어오는지 · 저장 뒤 결과 ← cs web v1(web-close-1a · 판정 2243 ~ 2245 · 2253): Shopify 줄에 Web prices — 닫기 · 열기 · 이력 · 닫은 뒤 동기화가 끝날 때까지 따라가기 · 대화 Claude — cs ic v2(Caleb 12-15 「csv로 다운로드」): Item codes 찾기 옆 ↓ CSV — 지금 찾기 그대로(빈 찾기 = 전부 · 꺼진 줄 포함) · customer_code_lines 1,000 줄씩 · 칸 12 · UTF-8 BOM · DB 무변 ← cs ic v1 · cs ic v1(판정 2090 · 2091 · 2093 · clore-1a d7d5d4e · 계약 clore-2-contract.md): 「Item codes」 카드 — 코드 표가 있는 손님(Clore 본사 · 매장 13 · customer_code_list_of)만 · 찾기 · 50 줄씩 · Edit(우리 SKU · 통 수 · check · 메모 · 꺼진 줄 다시 켬) · Turn off · + Add codes(코드 · SKU · 통 수 붙여 넣기 · 300 줄 · Check → Save · JAR · DP 인데 통 수 없으면 표시) · 쓰기 = customer_code_line_save · _off(sales 쓰기) · DB 무변 ← 2026-12-15 · cs shop v1 · dk1 · cs shop v1(cust-shop-1 · 판정 2076 · asung-wms 1ec48d2 · deferred 936): 상세에 「Shopify」 줄(Other store 위) — customer_shopify_of(sales 보기 · 없거나 막히면 줄을 감춘다) · 스토어마다 회사 상태(✓ Synced · 시각 · Open in Shopify ↗ / 회사가 없을 때 까닭 한 줄 · 우편번호 거부는 고치라는 말) · 카탈로그(보낸 것 · 할인율 > 카탈로그 % 면 「has no web catalog」 · moving / leaving) · 로그인(이메일 → Shopify 고객 화면 · 이은 길) · Accounts to sort 기본 목록에 줄이 있으면 링크 · 「As last sent by IMS」 · 연락처 역할 이름은 쓰지 않는다(기록 없음) · DB 무변 ← cs sp v1 · */ /* 대화 Claude — cs sp v1(cust-2ch-3a · 3b · 판정 1937 ~ 1940 · asung-wms b60ae5e · a6a93c1): 상세에 「Other store」 줄 — 같은 사람의 다른 스토어 손님(customer_same_person_of) · 이은 길(손 · 웹 오더 · 가입 승인) · master 만 「Link…」(미리 보기 → 같은 이메일 · 전화 · 이름 신호 → 저장) · 「Unlink」 · DB 무변 ← cs pl v1 · 대화 Claude — cs pl v1(cp-1a · 판정 1693 · 1697 · 1704 · 1706): 상세에 「Price list」 줄 — 이름(price_list_list · 누르면 price-lists.html?id=) · 없으면 「none — tier prices」 · master 쓰기만 Change(켜진 가격표 중 손님 통화와 같은 것 · None = 뗀다 · customer_price_list_set) · 저장 뒤 flagged(다시 매기기 권함이 선 초안 수) 알림 · DB 무변 */ /* ← cs v8f(port-6 · 판정 1558): 상세에 「Customer portal」 줄(Settings 쓰기 · master 직원만 — 계정 창구의 문이 master) — 이 손님이 든 포털 계정 아이디 → portal-accounts.html?q=아이디 · 없으면 「not on a portal account」 · portal_account_list 를 한 번 읽어 화면에서 거름(계정 수가 작다) · 막히면 줄에 한 마디 · DB 무변 */ /* ← cs v8e(Caleb 「display name이 수정이 안돼」): v8d 의 안내 글이 .cf(가로 flex) 의 셋째 칸으로 들어가 입력 칸을 거의 0 너비로 눌렀다(값을 넣을 수 없음) → 입력 칸 + 안내 글을 세로 칸 하나로 묶음 · 저장 길 무변 */ /* ← cs v8d(판정 1153 · qbo-dname-1): Display name 칸 아래 안내 한 줄 — QuickBooks 손님 이름으로도 쓰인다 · 손님이 볼 수 있다 · 동명이인이면 여기서 가른다 */;   // 대화 Claude — cs v8c(qbo-sync-3-1 · 판정 1088 · 1091 · deferred 499 · asung-wms 20261108150000): A/R · Sale account 고르기 글에 계정 통화(ref_account.currency_code · 빈 값 = 본사 CAD) · 통화를 바꾸면 A/R 을 같은 종류의 그 통화 계정이 하나뿐일 때 그것으로 바꾸고 한 줄로 알림(여럿 · 없음이면 알림만) — DB 는 통화 ≠ A/R 통화를 거부한다(지연 트리거 · 창구 block) · 저장 길 무변 ← cs v8b: 대화 Claude — 판정 912(cbal-1 · so_customer_balance_many): 넓은 목록에 Credit(owed_credit — 돌려줄 크레딧) · On account(received — 오버페이 · 선결제 · 이월된 받아 둔 돈) 칸 · Sort 에 「Credit / on account — largest first」(null 모드 = 0 아닌 손님 전부 → 그 손님만 · Credit + On account 합 큰 순) · 그 밖 모드는 보이는 줄의 id 를 100 씩 many · 값은 그 손님 자신의 행(결제 · 크레딧은 돈을 낸 손님 축 — 청구처로 되돌리지 않는다 · cbal-1 이견 2) · 창구가 없거나 막히면 칸 「—」 ← cs v8a: 대화 Claude — Caleb 「오픈 a/r, overdue로 정렬」: 넓은 목록 거르기 줄에 Sort(Name · Open A/R 큰 순 · Overdue 가장 오래 늦은 순 — 같으면 금액) · 열 제목 Open A/R · Overdue 를 눌러도 · 정렬 모드 = 열린 인보이스가 있는 청구처만(OPEN.by 열쇠 · Overdue 는 늦은 것만) · 같은 거르기(Active · New · 검색) · 100 씩 id.in 으로 읽어 화면이 정렬 · 쪽 넘김 없이 한 번에 · 통화가 섞이면 숫자 합으로(환산 안 함) · Clear 는 Name 으로 ← cs v8: 대화 Claude — Caleb 「손님의 AR발란스와 크레딧 어마운트, 그리고 오버페이먼트, 오버 듀 스테이터스」 · 「email로도 검색」: ① 검색 = 이름 · 표시 이름 · 세금 번호 + 연락처(이메일 · 이름 · 전화 · 휴대폰) · 주소(거리 · 도시 · 우편번호) — 연락처 · 주소는 먼저 손님 id 를 찾아(각 100 · 두 글자부터) or 에 id.in · 무엇으로 찾았는지 줄 아래 작게 ② 넓은 목록 Open A/R · Overdue 칸 — so_invoice_list(is_open) 를 한 번 읽어 청구처(bill_to_customer_id)별 · 매장이 본사로 청구되면 「billed to head office」 ③ 상세 머리 기한 지남 칩 + Balance 카드 — so_customer_balance(통화마다 open_invoices · open_invoices_due · owed_credit · received · reserved_deposit · available) + 기한 지난 인보이스(청구처 = 이 손님 · 매장이면 이 매장 이름의 열린 인보이스도) · 크레딧 · 오버페이는 상세에만(함수가 손님 하나씩) · DB 무변 ← cs v7c: 대화 Claude — Caleb 「아무리 부모라 하더라도, 부모 스토어 이름으로 오더된 것들만 나왔으면 좋겠어」: 주문 이력 카드가 본사 손님에 매장 오더까지 섞던 것(cs v6 · 두 출처 모두)을 그 손님 이름의 오더만으로 · 매장이 있으면 「매장 오더는 그 매장을 열어」 한 줄 · Store 칸 없앰 · 적재 · DB 무변 ← cs v7b: 대화 Claude — 판정 876(Caleb 「그래도 가자」 · 동료 피드백 4 · asung-wms cdc-1): Default carrier 에 Change — 창구 customer_default_carrier_set(p_customer_id, p_carrier_id, p_old · sales · 셋 다 carrier · pickup · delivery · 켜진 행 · null = 비움 · 글자 칸도 표 이름 / 비우면 둘 다 비움) ← cs v7a: 대화 Claude — 판정 849(Caleb 「빌링에는 안보이는게 낫지 않을까」): 배송 조건은 Shipping · Business 주소에만 — Billing 줄은 「—」 · 창에서 Type 이 Billing 이면 칸을 숨기고 값을 보내지 않는다 · 칸 배치를 한 줄로 ← cs v7: 대화 Claude — fc-1c ④(판정 839 · 840 · 843 · asung-wms fc-1a 1157e98): 주소 표에 Delivery 칸(주거지 auto · business · home · 테일게이트 · 인사이드) · 주소 창에 그 셋(customer_update address_add · address_set · olds = 글자 true/false · 빈칸 = auto) · 손님 머리에 Default carrier(보기) · Carriers to avoid(칩 + Change — customer_carrier_avoid_set · sales) ← cs v6b: 대화 Claude — exp-2(deferred 300 · 판정 699 · 700 · 761 · 762 · 763 · asung-wms 6e9734b): 넓은 목록 거르기 줄에 「↓ Export…」 — 공용 ims-export.js · 행 = 지금 거르기 그대로(customer_export p_q · p_only_active · p_only_new) · 주소 · 연락처 칸은 sales · master 쓰기만(DB 가 목록에서 뺀다) ← 2026-10-25 · cs v6a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · Reviewed 「— (from before IMS)」 · 이전 오더 표 설명 글 · 목록 Source 칸 · 머리 칩 · 동작 무변 ← 2026-10-23 · cs v6: 대화 Claude — 판정 654 B · 666 · 667(Caleb 「2」 · 「가」): Order history 카드에 IMS 이전 오더(hist_so · Cin7 Core 시절 · 읽기 전용)를 함께 — 두 출처를 따로 읽어 화면이 날짜순으로 섞는다(IMS = order_date · 이전 = invoice_date · DB 무변) · 「Before IMS」 꼬리표 · 이전 금액은 세전(hist_so.total · IMS 줄은 세후 — 카드 머리 · 꼬리에 적음) · 통화가 빈 이전 오더 = 그 손님(매장)의 currency_code · ▸ 로 펼치면 줄(hist_so_line 바로 읽기 · 최대 584 줄) — 제품 줄과 제품에 안 이어진 줄(운임 · 배송 · 크레딧 · 할인 · IMS 에 없는 SKU)을 따로 · 반품 줄 표시 · hist_so 를 못 읽으면 IMS 오더만 + 한 줄 ← cs v5: 대화 Claude — 판정 654 A(Caleb 「현재 customer와 supplier의 판매 또는 구매 히스토리가 없어」 → 「일단 A로 하자 · B도 짓고 싶어」): 상세에 Order history 카드(머리 · Stores 아래) — IMS so 표만 · 본사 손님은 매장 오더까지(Store 칸) · 최근 20 · Show 20 more · 줄 금액 so_totals_many(판정 350 · 총액 없음) · SO 번호 → so.html?so= · 지난 이력(BQ)은 B · deferred 301 ← cs v4e: 대화 Claude — cs v4e: Split invoice by store 를 「·」 대신 on · off + 뜻(본사 손님에서 켜는 스위치 · 함께 Ship & invoice 할 때 장수만 나눔 · Bill to 는 본사 그대로) · 편집 칸 옆에도 한 줄 ← cs v4d · Caleb 화면 시험: New customer 의 Contact 에 Add contact 창과 같은 칸이 없었다 → Mobile · Website · Include in email 더함(customer_create 가 이미 mobile_phone · website · include_in_email 을 받는다 · 20261006131814) ← cs v4c: 대화 Claude — Caleb 화면 시험: ① Tax rule 을 글자 칸 → 고르기(켜진 판매 세금 규칙 ref_tax_rule direction sale · 이름 그대로 저장 · 목록에 없는 옛 값은 「(current · inactive)」로 남김 · 비움 = — none —) ② Contacts 표에 Website · Include in email 열(창에는 있던 칸) ← cs v4b: 대화 Claude — 판정 529(doc-3a): 「Final invoice emails」 줄 — 켜면 인보이스가 발행될 때 PDF 를 붙여 저절로 보낸다 · 바꾸기 = manager 이상(Backorder emails 와 같은 문 · customer_update) ← cs v4a: 대화 Claude — Caleb 「가로 스크롤이 생기는게 좀 불편」: 두 칸 폼(.cgrid)을 minmax(0,1fr) · 선택 칸 너비 100% · 라벨 150 → 130 · 좁은 화면은 한 칸 ← cs v4 2026-10-16: 대화 Claude — mail-4b(판정 507 · 517 · asung-wms mail-4a): 상세에 「Backorder emails」 줄 · 끄기 · 켜기는 manager 이상(customer_backorder_mail 의 can_edit · customer_update field backorder_mail · 막히면 manager_needed) ← cs v3 2026-10-06: 대화 Claude — cs-par-1(판정 251 ~ 256): 부모 · 자식(Parent · Stores) · 청구처(Bill to)를 IMS 에서 세우고 없앤다 · is_bill_parent 는 화면에서 뺀다(판정 254)
 /* cs v3 — 집안(판정 251 ~ 256 · 마이그레이션 20261006131814_master_cs_par_1)
    ⭐ 관계 = customer.parent_id · 청구처 = default_bill_to_customer_id(null = 자기 자신 · 판정 251) · 둘 다 master 만(판정 252)
    ⭐ Add store · Detach · 부모 바꾸기는 모두 「자식」에 대한 customer_update 한 호출 — old 는 자식의 지금 parent_id
@@ -227,6 +245,7 @@ function baseQuery(cols){
   let qry = sb.from("customer").select(cols, { count: "exact" });
   if(onlyActive) qry = qry.eq("is_active", true);
   if(onlyNew) qry = qry.eq("source", "manual").is("reviewed_at", null);
+  if(tierF) qry = qry.eq("price_tier", tierF);   // cs v9
   if(q){   // cs v8 — 이름 · 표시 이름 · 세금 번호 + 연락처 · 주소로 찾은 손님 id(ensureSearch)
     const t = qSafe(q), parts = [`name.ilike.%${t}%`, `display_name.ilike.%${t}%`, `tax_number.ilike.%${t}%`];
     if(SRCH.q === q && SRCH.ids.length) parts.push(`id.in.(${SRCH.ids.join(",")})`);
@@ -361,6 +380,9 @@ async function openCustomer(id){
 let wideSeq = 0;
 async function loadWide(){
   const seq = ++wideSeq;
+  buyChrome();
+  if(buyF) return loadBuy(seq);   // cs v9
+  $("wide").classList.remove("busy");
   await Promise.all([ensureSearch(), loadOpenInv()]);   // cs v8
   if(seq !== wideSeq) return;
   const WCOLS = "id,name,display_name,is_active,source,reviewed_at,price_tier,payment_term_name,currency_code,discount_pct,default_location_name,created_at";
@@ -382,6 +404,8 @@ async function loadWide(){
   else { $("wrange").textContent = `${data.length} customer${data.length === 1 ? "" : "s"} with ${sortMode === "od" ? "overdue invoices" : sortMode === "cr" ? "credit or money on account" : "open invoices"} · sorted ${sortMode === "od" ? "by days late" : sortMode === "cr" ? "by credit + on account" : "by amount owed"}`; $("wprev").disabled = true; $("wnext").disabled = true; }
 }
 async function loadList(){
+  narrowNote();   // cs v9
+  if(buyF) return loadBuyNarrow();
   await ensureSearch();   // cs v8
   const { data, error } = await pg.run(baseQuery("id,name,display_name,is_active,source,reviewed_at,price_tier"));
   if(error){ $("rows").innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
@@ -394,6 +418,277 @@ async function loadList(){
   }).join("") : '<div class="msg">No customers match.</div>';
   document.querySelectorAll(".list .row").forEach(el => { el.onclick = () => openCustomer(el.dataset.id); });
   pg.render({ range: "#range", prev: "#prev", next: "#next" }, loadList);
+}
+
+/* ── cs v9 — Tier · Buying 거르기(cust-buy-1 · 판정 2247 · 2266 ~ 2269) ─────────
+   창구: cust_buy_list(읽기) · cust_tier_move(미리 보기 → key 로 저장) · cust_tier_pin_set · cust_tier_batches · cust_tier_undo
+   ⭐ 셈 · 가르기 · 옮길 수 있는지는 모두 창구가 정한다 — 화면은 보이기만 · 문턱 숫자는 rule · watch 에서 읽는다(글에 박지 않는다)
+   ⭐ 거르기는 후보를 보일 뿐 — 내리는 것은 늘 사람(2269) · 단추는 can_act(매니저 이상 그리고 master)일 때만
+   ⭐ bot_level null = 세지 않음(watching 갈래에서만 센다) · visit_state no_account = 모른다(「안 왔다」 가 아니다) */
+let tierF = "", buyF = "";
+const BUY = { off: 0, lim: 100, sort: "name", dir: "asc", rest: false, wm: null, wd: null, d: null, seq: 0 };
+const SEL = new Map();   // id → 줄(쪽을 넘겨도 남는다 · 거르기가 바뀌면 비운다)
+const BUY_OPT = [["little", "Buys little"], ["watching", "Visits, no orders"], ["lapsed", "No orders in 12 months"], ["never", "Never bought"], ["all", "All customers"]];
+const BUY_SORT = { little: ["sales_12m", "asc"], watching: ["visit_days_90", "desc"], lapsed: ["last_purchase", "desc"], never: ["visit_days_90", "desc"], all: ["sales_12m", "desc"] };
+const WHY = { inactive: "turned off", other_tier: "other price tier", already_regular: "already Regular", pinned: "kept on Wholesale", discount: "has a discount", price_list: "has a price list", deal: "named in a deal",
+  staff: "staff login", group: "another store of the same head office cannot move", not_buys_little: "buys more than the limits", no_recent_visits: "no website visit in 90 days", not_regular: "not on Regular", customer_unknown: "not found", too_new: "joined recently" };
+const whyTxt = (a) => (a || []).map(k => WHY[k] || k).join(" · ");
+const n0 = (v) => Number(v || 0).toLocaleString("en-CA");
+const plu = (n, w) => `${n0(n)} ${w}${Number(n) === 1 ? "" : "s"}`;
+const buyName = () => (BUY_OPT.find(x => x[0] === buyF) || ["", ""])[1];
+function buyReset(){ SEL.clear(); BUY.off = 0; }
+function buySet(v){
+  buyF = v; buyReset(); BUY.rest = false; BUY.d = null; BUY.wm = null; BUY.wd = null;
+  if(v){ [BUY.sort, BUY.dir] = BUY_SORT[v]; onlyNew = false; sortMode = "name"; $("wsort").value = "name"; $("wnew").checked = false; $("onlyNew").checked = false; }
+}
+function buyChrome(){
+  const c = buyF && BUY.d ? BUY.d.counts : null;
+  const cnt = c ? { little: c.little, watching: c.watching, lapsed: c.lapsed, never: c.never, all: c.all } : {};
+  $("wbuy").innerHTML = '<option value="">Buying: off</option>' + BUY_OPT.map(([k, t]) => `<option value="${k}">Buying: ${t}${c ? ` (${n0(cnt[k])})` : ""}</option>`).join("");
+  $("wbuy").value = buyF; $("wtier").value = tierF;
+  $("wnew").disabled = !!buyF; $("onlyNew").disabled = !!buyF; $("wsort").disabled = !!buyF;
+  if(!buyF) $("wbar").hidden = true;
+}
+function narrowNote(){
+  const t = [tierF ? "Tier: " + tierF : "", buyF ? "Buying: " + buyName() : ""].filter(Boolean);
+  $("nfilt").hidden = !t.length;
+  if(!t.length) return;
+  $("nfilt").innerHTML = `${esc(t.join(" · "))} <button class="xs" id="nfClear">Clear</button>`;
+  $("nfClear").onclick = () => { tierF = ""; buySet(""); buyChrome(); pg.reset(); wpg.reset(); loadList(); };
+}
+const buyArgs = () => ({ p_tiers: tierF ? [tierF] : null, p_bucket: buyF === "all" ? null : buyF, p_q: q || null, p_only_active: onlyActive, p_sort: BUY.sort, p_dir: BUY.dir,
+  p_limit: BUY.lim, p_offset: BUY.off, p_movable_only: buyF === "little" ? !BUY.rest : null, p_watch_months: BUY.wm, p_watch_days: BUY.wd });
+async function buyFetch(){
+  const s = ++BUY.seq;
+  let r = await sb.rpc("cust_buy_list", buyArgs());
+  if(s !== BUY.seq) return null;
+  if(!r.error && !r.data.rows.length && BUY.off > 0 && r.data.total <= BUY.off){   // 옮긴 뒤 마지막 쪽이 비었다 — 앞 쪽으로
+    BUY.off = Math.max(0, Math.floor((r.data.total - 1) / BUY.lim) * BUY.lim);
+    r = await sb.rpc("cust_buy_list", buyArgs());
+    if(s !== BUY.seq) return null;
+  }
+  if(!r.error){ BUY.d = r.data; r.data.rows.forEach(x => { if(SEL.has(x.id)){ if(canPick(x)) SEL.set(x.id, x); else SEL.delete(x.id); } }); }
+  return r;
+}
+const canPick = (r) => r.can_raise || (r.is_active && !r.pin && !(r.blocked || []).length);
+const ymTxt = (v) => v ? new Date(v + "-15T12:00:00").toLocaleDateString("en-CA", { month: "short", year: "numeric" }) : "";
+function visitTxt(r){
+  if(r.visit_state === "seen") return esc(r.last_visit);
+  if(r.visit_state === "not_since") return `<span class="dim">not since ${esc(BUY.d.web_since)}</span>`;
+  return '<span class="dim" title="No website login is linked to this customer, so visits are not known">no web login</span>';
+}
+function noteTxt(r){
+  const o = [];
+  if(r.pin) o.push(`<span class="tag" title="${escA(`${r.pin.reason} — ${r.pin.by || ""} · ${imsTs(r.pin.at)}`)}">keep Wholesale</span>${BUY.d.can_act ? ` <button class="xs" data-unpin="${esc(r.id)}">Stop…</button>` : ""}`);
+  const b = (r.blocked || []).filter(k => k !== "pinned" && k !== "already_regular");
+  if(b.length && r.bucket !== "other") o.push(`<span class="dim">${esc(b.map(k => k === "discount" && r.discount_pct ? `${Number(r.discount_pct)} % discount` : WHY[k] || k).join(" · "))}</span>`);
+  if(r.too_new) o.push(`<span class="dim">${r.signup_months_ago == null ? "join date unknown" : `joined under ${esc(BUY.d.rule.signup_months)} months ago`}</span>`);
+  return o.join(" ");
+}
+const escA = (v) => esc(v).replace(/"/g, "&quot;");
+const money0 = (v) => v == null ? '<span class="dim">—</span>' : esc(money2(v));
+function buyCols(){
+  const w = buyF === "watching";
+  return [
+    { k: "name", t: "Name", f: r => `<td class="nmc">${esc(r.name)}${r.hit ? `<div class="bsub">${esc(r.hit)}</div>` : ""}${r.basis === "group" ? `<div class="bsub">counted with ${r.parent_id ? "its head office and stores" : "its stores"} (${n0(r.group_size)})</div>` : ""}</td>` },
+    { k: "tier", t: "Tier", f: r => `<td>${dim(r.price_tier)}</td>` },
+    w && { k: "visit_days_90", t: "Visit days", num: 1, tip: "Different days with a signed-in visit in the last 90 days, through yesterday", f: r => `<td class="num"><b>${n0(r.visit_days_90)}</b></td>` },
+    w && { k: "views_90", t: "Pages seen", num: 1, tip: "Pages looked at while signed in, last 90 days", f: r => `<td class="num">${n0(r.views_90)}</td>` },
+    w && { k: "bot_level", t: "Bot?", tip: "Very fast, machine-like browsing — the same mark as Analytics › Website", f: r => `<td>${r.bot_level === 2 ? '<span class="chip bad">likely</span>' : r.bot_level === 1 ? '<span class="tag newchip">maybe</span>' : '<span class="dim">—</span>'}</td>` },
+    !w && { k: "sales_12m", t: "12 months", num: 1, tip: "Products bought in the last 12 months, before tax and freight, in CAD — returns are not taken off", f: r => `<td class="num"${r.basis === "group" ? ` title="This customer alone: ${escA(money2(r.own.sales_12m || 0))}"` : ""}><b>${money0(r.sales_12m)}</b></td>` },
+    !w && { k: "orders_12m", t: "Orders", num: 1, tip: "Orders invoiced in the last 12 months — a split order counts once", f: r => `<td class="num">${n0(r.orders_12m)}</td>` },
+    !w && { k: "median_12m", t: "Usual order", num: 1, tip: "The middle one of their order amounts in the last 12 months", f: r => `<td class="num">${money0(r.median_12m)}</td>` },
+    { k: "last_purchase", t: "Last bought", f: r => `<td>${r.last_purchase ? esc(r.last_purchase) : '<span class="dim">never</span>'}</td>` },
+    { k: "last_visit", t: "Last visit", tip: "Last signed-in visit to our web stores", f: r => `<td>${visitTxt(r)}</td>` },
+    { k: "signup_month", t: "Joined", f: r => `<td>${r.signup_month ? esc(ymTxt(r.signup_month)) : '<span class="dim">unknown</span>'}</td>` },
+  ].filter(Boolean);
+}
+function buyBar(){
+  const d = BUY.d, R = d.rule, c = d.counts, W = d.watch, line = [];
+  if(buyF === "little"){
+    const w = d.little_blocked_why || {}, parts = Object.keys(w).filter(k => w[k]).map(k => `${n0(w[k])} ${k === "too_new" ? `joined under ${R.signup_months} months ago` : WHY[k] || k}`);
+    line.push(`<div class="bl"><span>Bought less than <b>$${n0(R.min_sales_12m)}</b> in ${esc(R.window_months)} months <b>and</b> usually less than <b>$${n0(R.min_median)}</b> an order.</span>
+      ${c.little_blocked ? `<label title="${escA(parts.join(" · "))}"><input type="checkbox" id="bRest"${BUY.rest ? " checked" : ""}> Also show the ${n0(c.little_blocked)} left out</label><span class="dim">${esc(parts.join(" · "))}</span>` : ""}</div>`);
+  } else if(buyF === "watching"){
+    line.push(`<div class="bl"><span>Bought nothing in ${esc(R.window_months)} months, joined at least</span><input type="number" id="bWm" min="0" max="60" value="${esc(W.signup_months)}"><span>months ago, and came on at least</span>
+      <input type="number" id="bWd" min="1" max="${esc(W.window_days)}" value="${esc(W.min_days)}"><span>different days in the last ${esc(W.window_days)}.</span>
+      <span class="dim">${n0(c.watching_never)} never bought · ${n0(c.watching_lapsed)} bought before${c.watching_too_new ? ` · ${n0(c.watching_too_new)} more came that often but joined more recently` : ""}${c.watching_signup_unknown ? ` · ${n0(c.watching_signup_unknown)} with no join date` : ""}</span></div>
+      <div class="bl dim">These are only candidates — look at each one before you move it.</div>`);
+  } else if(buyF === "lapsed") line.push(`<div class="bl">Bought before, but nothing in the last ${esc(R.window_months)} months.</div>`);
+  else if(buyF === "never") line.push('<div class="bl">No invoice on record.</div>');
+  const s = [...SEL.values()], down = s.filter(r => r.can_move), up = s.filter(r => r.can_raise), keep = s.filter(r => r.price_tier === R.wholesale && !r.pin);
+  line.push(`<div class="bl">${d.can_act ? `<b>${n0(s.length)} selected</b>
+      <button class="pobtn go" id="bDown"${down.length ? "" : " disabled"}>Move to Regular…</button>
+      <button class="pobtn" id="bKeep"${keep.length ? "" : " disabled"}>Keep on Wholesale…</button>
+      ${up.length ? '<button class="pobtn" id="bUp">Move to Wholesale…</button>' : ""}
+      ${s.length ? '<button class="xs" id="bNone">Clear selection</button>' : ""}` : ""}
+    <button class="pobtn" id="bLog">Recent moves…</button><span class="sp"></span><span class="dim">Purchases through ${esc(d.as_of)}</span></div>`);
+  $("wbar").innerHTML = line.join(""); $("wbar").hidden = false;
+  const on = (id, f) => { if($(id)) $(id).onclick = f; };
+  on("bDown", () => openMove(true)); on("bUp", () => openMove(false)); on("bKeep", openKeep); on("bLog", openBatches);
+  on("bNone", () => { SEL.clear(); buyDraw(); });
+  if($("bRest")) $("bRest").onchange = e => { BUY.rest = e.target.checked; buyReset(); loadWide(); };
+  const num = (id, key, lo, hi) => { const el = $(id); if(!el) return; el.onchange = () => {
+    const v = el.value.trim() === "" ? NaN : Number(el.value);
+    if(!Number.isInteger(v) || v < lo || v > hi){ alert(`Type a whole number from ${lo} to ${hi}.`); el.value = key === "wm" ? W.signup_months : W.min_days; return; }
+    BUY[key] = v; buyReset(); loadWide(); }; };
+  num("bWm", "wm", 0, 60); num("bWd", "wd", 1, W.window_days);
+}
+function buyDraw(){
+  const d = BUY.d, rows = d.rows, cols = buyCols(), act = d.can_act, box = $("wrows");
+  buyChrome(); buyBar();
+  const pickable = rows.filter(canPick), allOn = pickable.length > 0 && pickable.every(r => SEL.has(r.id));
+  box.innerHTML = rows.length ? `<table><thead><tr>${act ? `<th class="ck"><input type="checkbox" id="bAll" title="Select every customer on this page that can be selected"${allOn ? " checked" : ""}${pickable.length ? "" : " disabled"}></th>` : ""}
+      ${cols.map(c => `<th data-bs="${c.k}"${c.num ? ' class="num"' : ""} title="${escA((c.tip ? c.tip + " · " : "") + "click to sort")}">${esc(c.t)}${BUY.sort === c.k ? (BUY.dir === "asc" ? " ↑" : " ↓") : ""}</th>`).join("")}<th></th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-id="${esc(r.id)}" class="${r.is_active ? "" : "off"}">${act ? `<td class="ck"><input type="checkbox" data-ck="${esc(r.id)}"${SEL.has(r.id) ? " checked" : ""}${canPick(r) ? "" : ` disabled title="${escA("Cannot be selected — " + whyTxt(r.pin ? ["pinned"] : r.blocked))}"`}></td>` : ""}${cols.map(c => c.f(r)).join("")}<td>${noteTxt(r)}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="msg">No customers match.</div>';
+  box.querySelectorAll("tr[data-id]").forEach(tr => { tr.onclick = () => openCustomer(tr.dataset.id); });
+  box.querySelectorAll("td.ck").forEach(td => { td.onclick = e => e.stopPropagation(); });
+  box.querySelectorAll("[data-ck]").forEach(el => { el.onchange = () => { const r = rows.find(x => x.id === el.dataset.ck); if(el.checked) SEL.set(r.id, r); else SEL.delete(r.id); buyDraw(); }; });
+  if($("bAll")) $("bAll").onchange = e => { pickable.forEach(r => e.target.checked ? SEL.set(r.id, r) : SEL.delete(r.id)); buyDraw(); };
+  box.querySelectorAll("[data-unpin]").forEach(b => { b.onclick = e => { e.stopPropagation(); openUnpin(rows.find(x => x.id === b.dataset.unpin)); }; });
+  box.querySelectorAll("th[data-bs]").forEach(th => { th.onclick = () => {
+    const k = th.dataset.bs;
+    if(BUY.sort === k) BUY.dir = BUY.dir === "asc" ? "desc" : "asc"; else { BUY.sort = k; BUY.dir = k === "name" || k === "tier" ? "asc" : "desc"; }
+    BUY.off = 0; loadWide(); }; });
+  buyFoot("wrange", "wprev", "wnext", loadWide);
+}
+function buyFoot(range, prev, next, go){
+  const d = BUY.d, n = d.rows.length;
+  $(range).textContent = d.total ? `${n0(d.offset + 1)}–${n0(d.offset + n)} of ${n0(d.total)}` : "0";
+  $(prev).disabled = d.offset <= 0; $(next).disabled = d.offset + n >= d.total;
+  $(prev).onclick = () => { BUY.off = Math.max(0, d.offset - BUY.lim); go(); };
+  $(next).onclick = () => { BUY.off = d.offset + BUY.lim; go(); };
+}
+async function loadBuy(seq){
+  $("wide").classList.add("busy"); $("wrange").textContent = "Loading…";
+  const r = await buyFetch();
+  if(!r || seq !== wideSeq) return;
+  $("wide").classList.remove("busy");
+  if(r.error){ $("wbar").hidden = true; $("wrange").textContent = ""; $("wrows").innerHTML = `<div class="msg err">${esc(r.error.message)}</div>`; return; }
+  buyDraw();
+}
+async function loadBuyNarrow(){   // 좁은 목록 — 넓은 목록과 같은 거르기 · 같은 순서 · 같은 쪽
+  const r = await buyFetch();
+  if(!r || !buyF) return;
+  if(r.error){ $("rows").innerHTML = `<div class="msg err">${esc(r.error.message)}</div>`; return; }
+  $("rows").innerHTML = r.data.rows.length ? r.data.rows.map(x => `<div class="row ${x.id === curId ? "cur" : ""}" data-id="${esc(x.id)}"><span>${esc(x.name)}<div class="bsub">${buyF === "watching" ? `${n0(x.visit_days_90)} visit days` : `${esc(money2(x.sales_12m || 0))} in 12 months`}</div></span></div>`).join("") : '<div class="msg">No customers match.</div>';
+  document.querySelectorAll(".list .row").forEach(el => { el.onclick = () => openCustomer(el.dataset.id); });
+  buyFoot("range", "prev", "next", loadList);
+}
+/* 옮기기 — 미리 보기(key) → 저장 · stale_preview 면 새 미리 보기를 다시 보인다 */
+async function openMove(down){
+  const R = BUY.d.rule, to = down ? R.regular : R.wholesale, ids = [...SEL.values()].filter(r => down ? r.can_move : r.can_raise).map(r => r.id);
+  const from = buyF === "little" || buyF === "watching" ? buyF : "other";
+  if(ids.length > 1000){ alert("Select 1,000 customers or fewer at a time."); return; }
+  const skipped = SEL.size - ids.length;
+  const call = (key, commit, reason) => sb.rpc("cust_tier_move", { p_customer_ids: ids, p_to: to, p_reason: reason || null, p_key: key || null, p_commit: !!commit, p_picked_from: from });
+  modalOpen(`<h4>Move to ${esc(to)}</h4><div class="pbody" id="mvBody"><div class="msg">Checking…</div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" id="mvX">Cancel</button><button class="pobtn go" id="mvGo" disabled>Move</button></div>`);
+  $("mvX").onclick = modalClose;
+  const draw = (p, msg, reason) => {
+    if(!$("mvBody")) return;
+    const W = p.warnings || {};
+    $("mvBody").innerHTML = `${msg ? `<div class="cmsg"><div class="w">⚠ ${esc(msg)}</div></div>` : ""}
+      ${p.count ? `<div><b>${plu(p.count, "customer")}</b> will move from ${esc(p.from)} to <b>${esc(p.to)}</b>.</div>
+      <div class="blist"><table><tbody>${p.move.map(m => `<tr><td>${esc(m.name)}${m.picked ? "" : ' <span class="tag">same head office</span>'}${(m.warn || []).includes("too_new") ? ` <span class="tag newchip">joined ${esc(ymTxt(m.signup_month))}</span>` : (m.warn || []).includes("signup_unknown") ? ' <span class="tag newchip">join date unknown</span>' : ""}</td>
+        <td class="num dim">${from === "watching" ? `${n0(m.visit_days_90)} visit days` : `${esc(money2(m.sales_12m || 0))} in 12 months`}</td></tr>`).join("")}</tbody></table></div>` : '<div class="cmsg"><div class="b">None of these customers can be moved.</div></div>'}
+      ${W.too_new ? `<div class="cmsg"><div class="w">⚠ ${plu(W.too_new, "customer")} joined less than ${esc(R.signup_months)} months ago.</div></div>` : ""}
+      ${(p.blocked || []).length ? `<div class="cnote" style="margin-top:8px"><b>${n0(p.blocked.length)} will stay as they are:</b><br>${p.blocked.slice(0, 30).map(b => `${esc(b.name || "(unknown)")} — ${esc(whyTxt(b.why))}`).join("<br>")}${p.blocked.length > 30 ? `<br>and ${n0(p.blocked.length - 30)} more` : ""}</div>` : ""}
+      ${skipped ? `<div class="cnote">${n0(skipped)} of the selected customers cannot take this move and were left out.</div>` : ""}
+      ${p.count ? `<div class="cnote">${p.with_web_company ? `${plu(p.with_web_company, "customer")} will see ${esc(p.to)} prices on asung.ca after the next sync, usually within a few minutes. ` : ""}${p.open_orders ? `${plu(p.open_orders, "open order")} will keep the prices they have now. ` : ""}No email goes to these customers. You can undo this under Recent moves.</div>
+      <div class="cf"><label>Reason</label><input type="text" id="mvWhy" maxlength="500" placeholder="Optional — staff only"></div>` : ""}<div id="mvMsg" class="cmsg"></div>`;
+    if($("mvWhy")) $("mvWhy").value = reason || "";
+    $("mvGo").textContent = p.count ? `Move ${plu(p.count, "customer")}` : "Move"; $("mvGo").disabled = !p.count;
+    $("mvGo").onclick = async () => {
+      const why = $("mvWhy").value.trim();
+      $("mvGo").disabled = true; $("mvX").disabled = true;
+      const { data, error } = await call(p.key, true, why);
+      if(!$("mvBody")){ loadWide(); return; }
+      $("mvX").disabled = false;
+      if(error){ $("mvMsg").innerHTML = `<div class="b">✕ ${esc(error.message)}</div>`; $("mvGo").disabled = false; return; }
+      if(!data.ok){ if(data.move) draw(data, data.message, why); else { $("mvMsg").innerHTML = `<div class="b">✕ ${esc(data.message)}</div>`; $("mvGo").disabled = false; } return; }
+      SEL.clear();
+      $("mvBody").innerHTML = `<div class="cmsg">✓ Moved ${plu(data.moved, "customer")} to ${esc(data.to)}.</div>`;
+      $("mvGo").hidden = true; $("mvX").textContent = "Close";
+      loadWide();
+    };
+  };
+  const { data, error } = await call(null, false);
+  if(!$("mvBody")) return;
+  if(error || !data.ok){ $("mvBody").innerHTML = `<div class="cmsg"><div class="b">✕ ${esc(error ? error.message : data.message)}</div></div>`; return; }
+  draw(data);
+}
+function pinCall(ids, on, title, note, btn, need){
+  modalOpen(`<h4>${esc(title)}</h4><div class="pbody"><div class="cnote">${esc(note)}</div>
+      <div class="cf"><label>Reason</label><input type="text" id="pnWhy" maxlength="500" placeholder="${need ? "Required — staff only" : "Optional — staff only"}"></div><div id="pnMsg" class="cmsg"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" id="pnX">Cancel</button><button class="pobtn go" id="pnGo">${esc(btn)}</button></div>`);
+  $("pnX").onclick = modalClose; $("pnWhy").focus();
+  $("pnGo").onclick = async () => {
+    const why = $("pnWhy").value.trim();
+    if(need && why.length < 3){ $("pnMsg").innerHTML = '<div class="b">Type the reason first.</div>'; return; }
+    $("pnGo").disabled = true;
+    const { data, error } = await sb.rpc("cust_tier_pin_set", { p_customer_ids: ids, p_on: on, p_reason: why || null });
+    if(!$("pnMsg")){ loadWide(); return; }
+    if(error || !data.ok){ $("pnMsg").innerHTML = `<div class="b">✕ ${esc(error ? error.message : data.message)}</div>`; $("pnGo").disabled = false; return; }
+    ids.forEach(id => SEL.delete(id)); modalClose(); loadWide();
+  };
+}
+function openKeep(){
+  const l = [...SEL.values()].filter(r => r.price_tier === BUY.d.rule.wholesale && !r.pin);
+  pinCall(l.map(r => r.id), true, `Keep ${l.length === 1 ? l[0].name : plu(l.length, "customer")} on ${BUY.d.rule.wholesale}`, "They stay on Wholesale however little they buy, and cannot be moved to Regular here until someone stops it.", "Keep on Wholesale", true);
+}
+function openUnpin(r){ pinCall([r.id], false, `Stop keeping ${r.name} on ${BUY.d.rule.wholesale}`, `Their price tier does not change now. After this they can be moved to Regular again. It was kept because: ${r.pin.reason}`, "Stop keeping", false); }
+/* 최근 옮긴 묶음 · 되돌리기 */
+async function openBatches(){
+  modalOpen('<h4>Recent moves</h4><div class="pbody" id="btBody"><div class="msg">Loading…</div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" id="btX">Close</button></div>');
+  $("btX").onclick = modalClose;
+  const { data, error } = await sb.rpc("cust_tier_batches", { p_limit: 50 });
+  if(!$("btBody")) return;
+  if(error){ $("btBody").innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+  $("btBody").innerHTML = data.batches.length ? `<div class="blist" style="max-height:420px"><table><thead><tr><th>When</th><th>By</th><th>Moved</th><th>Reason</th><th></th></tr></thead><tbody>${data.batches.map(b => `<tr><td>${esc(imsTs(b.at))}</td><td>${b.kind === "auto" ? "automatic" : dim(b.by)}</td>
+      <td>${n0(b.total)} → ${esc(b.to_tier)}</td><td>${dim(b.reason)}</td><td>${b.undone_by ? '<span class="dim">undone</span>' : data.can_act && b.can_undo ? `<button class="xs" data-undo="${esc(b.id)}">Undo…</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<div class="msg">No customers have been moved here yet.</div>';
+  $("btBody").querySelectorAll("[data-undo]").forEach(b => { b.onclick = () => openUndo(Number(b.dataset.undo)); });
+}
+async function openUndo(id){
+  modalOpen('<h4>Undo this move</h4><div class="pbody" id="udBody"><div class="msg">Checking…</div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" id="udX">Back</button><button class="pobtn go" id="udGo" disabled>Undo</button></div>');
+  $("udX").onclick = openBatches;
+  const { data: p, error } = await sb.rpc("cust_tier_undo", { p_batch_id: id, p_commit: false });
+  if(!$("udBody")) return;
+  if(error || !p.ok){ $("udBody").innerHTML = `<div class="cmsg"><div class="b">✕ ${esc(error ? error.message : p.message)}</div></div>`; return; }
+  $("udBody").innerHTML = `<div><b>${plu(p.count, "customer")}</b> will go back to <b>${esc(p.back_to)}</b>.</div>
+    ${p.left_alone.length ? `<div class="cnote" style="margin-top:8px"><b>${n0(p.left_alone.length)} will stay as they are:</b><br>${p.left_alone.slice(0, 30).map(x => `${esc(x.name)} — ${x.why === "pinned" ? "kept on Wholesale since" : "price tier was changed again since"}`).join("<br>")}${p.left_alone.length > 30 ? `<br>and ${n0(p.left_alone.length - 30)} more` : ""}</div>` : ""}
+    <div class="cnote">${p.with_web_company ? `${plu(p.with_web_company, "customer")} will see the new prices on asung.ca after the next sync, usually within a few minutes. ` : ""}Open orders keep the prices they have now.</div><div id="udMsg" class="cmsg"></div>`;
+  $("udGo").disabled = !p.count;
+  $("udGo").onclick = async () => {
+    $("udGo").disabled = true;
+    const r = await sb.rpc("cust_tier_undo", { p_batch_id: id, p_commit: true });
+    if($("udMsg") && (r.error || !r.data.ok)){ $("udMsg").innerHTML = `<div class="b">✕ ${esc(r.error ? r.error.message : r.data.message)}</div>`; $("udGo").disabled = false; return; }
+    if($("udBody")){ $("udBody").innerHTML = `<div class="cmsg">✓ ${plu(r.data.moved, "customer")} went back to ${esc(p.back_to)}.</div>`; $("udGo").hidden = true; }
+    SEL.clear(); loadWide();
+  };
+}
+/* CSV — 지금 거르기의 모든 쪽(1,000 씩) */
+async function buyCsv(){
+  const btn = $("wexport"), was = btn.textContent, args = buyArgs(), name = buyF;
+  btn.disabled = true;
+  const all = new Map();
+  try {
+    for(let off = 0, total = 1; off < total; off += 1000){
+      btn.textContent = off ? `${n0(off)} of ${n0(total)}…` : "Preparing…";
+      const { data, error } = await sb.rpc("cust_buy_list", { ...args, p_limit: 1000, p_offset: off });
+      if(error){ alert(error.message); return; }
+      data.rows.forEach(r => all.set(r.id, r)); total = data.total;
+    }
+  } finally { btn.disabled = false; btn.textContent = was; }
+  if(!all.size){ alert("No customers match."); return; }
+  const head = ["Name", "Tier", "Active", "Counted with stores", "12 months (CAD)", "Orders", "Usual order", "This customer alone, 12 months", "First bought", "Last bought", "Last visit", "Visit days (90 days)", "Pages seen (90 days)", ...(name === "watching" ? ["Bot level"] : []), "Joined", "Discount %", "Can move to Regular", "Why not / note", "Keep on Wholesale reason"];
+  const cell = v => { const t = v == null ? "" : String(v); return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const rows = [...all.values()].map(r => [r.name, r.price_tier, r.is_active ? "Yes" : "No", r.basis === "group" ? r.group_size : "", r.sales_12m, r.orders_12m, r.median_12m, r.own.sales_12m, r.first_purchase, r.last_purchase,
+    r.visit_state === "no_account" ? "no web login" : r.last_visit, r.visit_days_90, r.views_90, ...(name === "watching" ? [r.bot_level] : []), r.signup_month, r.discount_pct, r.can_move ? "Yes" : "No", whyTxt((r.blocked || []).concat(r.too_new ? ["too_new"] : [])), r.pin ? r.pin.reason : ""]);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `customers-${name}-${new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date())}.csv`; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 /* ── 집안(cs v3) ─────────────────────────────────────────── */
@@ -1640,18 +1935,21 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   await loadFamily();
   refs.tiers = t.data || []; refs.terms = p.data || []; refs.currencies = c.data || []; refs.accounts = a.data || []; refs.warehouses = w.data || []; refs.taxes = tx.data || [];
   // 필터 값은 한 벌 — 좁은 목록 칸과 넓은 목록 칸이 같은 값을 쓴다(products 와 같다)
-  $("onlyActive").onchange = e => { onlyActive = e.target.checked; pg.reset(); loadList(); };
+  $("onlyActive").onchange = e => { onlyActive = e.target.checked; pg.reset(); buyReset(); loadList(); };
   $("onlyNew").onchange = e => { onlyNew = e.target.checked; pg.reset(); loadList(); };
-  imsQ("#q", v => { q = v; pg.reset(); loadList(); });
-  $("wactive").onchange = e => { onlyActive = e.target.checked; wpg.reset(); loadWide(); };
+  imsQ("#q", v => { q = v; pg.reset(); buyReset(); loadList(); });
+  $("wactive").onchange = e => { onlyActive = e.target.checked; wpg.reset(); buyReset(); loadWide(); };
   $("wnew").onchange = e => { onlyNew = e.target.checked; wpg.reset(); loadWide(); };
-  imsQ("#wq", v => { q = v; wpg.reset(); loadWide(); });
-  $("wclear").onclick = () => { q = ""; onlyActive = true; onlyNew = false; sortMode = "name"; $("wsort").value = "name"; syncCtl(); wpg.reset(); loadWide(); };
+  imsQ("#wq", v => { q = v; wpg.reset(); buyReset(); loadWide(); });
+  $("wclear").onclick = () => { q = ""; onlyActive = true; onlyNew = false; tierF = ""; buySet(""); sortMode = "name"; $("wsort").value = "name"; syncCtl(); wpg.reset(); loadWide(); };
+  $("wtier").innerHTML = '<option value="">Tier: all</option>' + refs.tiers.map(x => `<option value="${esc(x.name)}">Tier: ${esc(x.name)}</option>`).join("");   // cs v9
+  $("wtier").onchange = e => { tierF = e.target.value; SEL.clear(); BUY.off = 0; wpg.reset(); pg.reset(); loadWide(); };
+  $("wbuy").onchange = e => { buySet(e.target.value); wpg.reset(); pg.reset(); loadWide(); };
   $("wsort").onchange = e => { sortMode = e.target.value; wpg.reset(); loadWide(); };   // cs v8a
-  $("wexport").onclick = () => imsExport.open({   // exp-2 — 지금 거르기 그대로(loadWide 와 같은 조건)
+  $("wexport").onclick = () => buyF ? buyCsv() : imsExport.open({   // exp-2 — 지금 거르기 그대로(loadWide 와 같은 조건)
     sb, kind: "customer", title: "Export customers", file: "customers",
     args: () => ({ p_q: q || null, p_only_active: onlyActive, p_only_new: onlyNew }),
-    note: canWrite ? "" : "Address and contact columns are only for staff who can edit customers.",
+    note: [tierF ? `The Tier filter is not applied to this file — it has every tier. For ${tierF} only, choose Buying: All customers first, then ↓ Export….` : "", canWrite ? "" : "Address and contact columns are only for staff who can edit customers."].filter(Boolean).join(" "),
   });
   const want = new URLSearchParams(location.search);
   if(want.get("new") === "1") onlyNew = true;

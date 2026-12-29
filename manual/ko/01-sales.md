@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-12-29 · cs web v2a · dk1 -->
+<!-- screen: customers.html · BUILD 2026-12-29 · cs v9 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -22,6 +22,29 @@
 5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Shopify**, **Other store**(다른 숍), **Customer portal**(master 권한만 — 그 손님의 포털 계정 · [고객 포털 계정](07-settings.md#set-customer-portal) 으로 이어짐), **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
 
 넓은 목록의 **↓ Export…** 는 필터에 맞는 고객을 내가 고른 칸으로 내려받습니다 — [↓ Export…](00-getting-started.md#start-search-filter).
+
+**고객이 얼마나 사는지 보는 법 — Tier 와 Buying**
+1. 넓은 목록에서 **Tier** 를 고르면 그 가격 등급의 고객만 보입니다.
+2. **Buying** 을 고릅니다. 칸이 최근 12개월에 산 것으로 바뀝니다. **Tier** · 검색과 함께 걸립니다. 이름 뒤의 숫자는 고객 수입니다.
+   - **Buys little**(조금씩 삼) — 1년 구매액과 평소 한 번 금액이 모두 기준보다 작은 고객. 기준 금액은 목록 위에 보입니다. 얼마 전에 가입했거나 할인이 있거나 직원인 고객은 빠져 있습니다. **Also show the … left out** 을 체크하면 보입니다.
+   - **Visits, no orders**(자주 오는데 안 삼) — 12개월 동안 산 것이 없는데 웹에는 계속 오는 고객. 두 숫자(가입한 지 몇 개월 · 최근 90일에 온 날 수)를 바꾸면 더 많이 또는 더 적게 보입니다. 후보일 뿐입니다.
+   - **No orders in 12 months** — 전에 샀지만 최근 12개월에는 안 산 고객.
+   - **Never bought** — 인보이스가 한 번도 없는 고객.
+   - **All customers** — 모든 고객을 같은 칸으로 봅니다.
+3. 열 제목을 누르면 정렬됩니다. **12 months** 는 세금 · 운임을 뺀 제품 금액(CAD)이고 반품은 빼지 않습니다. **Usual order** 는 오더 금액들의 가운데 값입니다. 본사와 매장은 합쳐서 셉니다.
+4. **Last visit** 의 **no web login** 은 이어진 웹 계정이 없어 모른다는 뜻입니다. 안 왔다는 뜻이 아닙니다. **Bot?** 은 기계처럼 아주 빠르게 본 고객입니다.
+5. **↓ Export…** 는 이 목록의 모든 고객을 이 칸들로 내려받습니다.
+6. **Buying: off** 를 고르거나 **Clear** 를 누르면 보통 목록으로 돌아갑니다.
+
+**Wholesale 과 Regular 사이로 옮기기** (매니저 이상이면서 `master` 권한이 있는 사람)
+1. **Buying** 목록에서 고객을 체크하고 **Move to Regular…** 를 누릅니다. 저절로 내려가는 고객은 없습니다 — 사람이 하나하나 정합니다.
+2. 창에서 옮겨질 고객과, 그대로 남는 고객 · 까닭을 봅니다. 본사와 매장은 함께 옮겨집니다. ⚠ 는 얼마 전에 가입한 고객입니다. 필요하면 이유를 적고 **Move** 를 누릅니다.
+3. asung.ca 의 가격은 몇 분 안에 바뀝니다. 열린 오더의 가격은 그대로입니다. 고객에게 메일은 가지 않습니다.
+4. **Keep on Wholesale…** 은 조금 사더라도 도매로 둘 고객을 지킵니다. 이유를 적습니다. **keep Wholesale** 이 보이고, 누군가 **Stop…** 을 누를 때까지 옮길 수 없습니다.
+5. Regular 고객을 체크하면 **Move to Wholesale…** 이 나옵니다.
+6. **Recent moves…** 에 옮긴 기록이 있습니다. **Undo…** 를 누르면 그 묶음이 되돌아갑니다. 그 뒤에 등급이 따로 바뀐 고객은 건드리지 않습니다.
+
+고객이 가격을 물으면 모두 똑같이 답합니다: "Our pricing is based on how much an account has purchased over the past 12 months. Your account is on our Regular price right now. As your orders grow, it moves to wholesale pricing." 정확한 기준 금액은 말하지 않습니다.
 
 **고객 더하는 법**
 1. **+ New customer** 를 누릅니다.
