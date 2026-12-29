@@ -1270,7 +1270,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-freightcom"></a>
 ## Freightcom — shipment board
-<!-- screen: freightcom.html · BUILD 2026-11-10 · fcb v1 -->
+<!-- screen: freightcom.html · BUILD 2026-12-29 · fcb v2 -->
 <!-- who: office, warehouse, accounting -->
 
 **What it is**
@@ -1282,6 +1282,8 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 **How**
 1. At the top, each Freightcom account (Toronto, Edmonton) shows the credit left of its limit, how much is used, and the invoices still to pay. "Pay on the Freightcom site." — IMS only shows it; payment is made on the Freightcom site with the card on file.
+   - Edmonton is prepaid: the card shows the money left "in the wallet", and each booking is paid from it. When it says "Low — add money to the wallet on the Freightcom site", top it up before booking more.
+   - "This is an old balance — IMS has not been able to read it since …" — do not trust the amount. Check it on the Freightcom site and tell your manager.
 2. Pick a tab: **All**, **On the way**, **Needs a look**, **Delivered**, **Cancelled**. Search by order number, customer, tracking or transaction number. Shipments still on the way are always listed, whatever the dates.
 3. Click a row to open it: tracking events (newest first), the quote against what Freightcom billed, **Check status** and, when needed, **Mark cancelled in IMS**.
 
