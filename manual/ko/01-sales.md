@@ -201,7 +201,7 @@
 
 <a id="sales-paste-customer-order"></a>
 ## 고객 오더 붙여 넣기
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -841,7 +841,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: office -->
 
 **무엇인가**

@@ -184,7 +184,7 @@ IMS 와 POS 화면을 밝게(흰 바탕에 짙은 글씨) 또는 어둡게(짙�
 
 <a id="start-list-detail"></a>
 ## 목록과 상세
-<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-17 · so list v1 · dk2 ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: all -->
 
 **무엇인가**

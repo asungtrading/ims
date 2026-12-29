@@ -201,7 +201,7 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 
 <a id="sales-paste-customer-order"></a>
 ## Paste a customer's order
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -841,7 +841,7 @@ The warnings and what to do are in [Web orders](#sales-web-orders).
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7a ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: office -->
 
 **What it is**

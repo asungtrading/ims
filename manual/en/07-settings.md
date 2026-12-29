@@ -91,7 +91,7 @@ The new person signs in and sets their own password with **Change Password** (se
 
 <a id="set-customer-portal"></a>
 ## Customer Portal accounts
-<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 -->
+<!-- screen: portal-accounts.html · BUILD 2026-11-23 · pa v1b ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -393,7 +393,7 @@ The `master` key at write.
 
 <a id="set-price-lists"></a>
 ## Price lists
-<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-28 · cs web v1 · dk1 ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-12-29 · cs v9a · dk1 ; ims-auth.js · BUILD nav v36 -->
 <!-- who: manager, admin -->
 
 **What it is**
