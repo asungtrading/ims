@@ -25,6 +25,7 @@
 | **Customer Portal** | the `master` key | the `master` key at write |
 | **Discount Rules** | the `master` key | the `master` key at write |
 | **Price Lists** | the `master` key (with the `sales` key, from a customer's **Price list** link) | the `master` key at write |
+| **Regular Price** | admins only | admins only |
 | **Settings** — QuickBooks matching, with Supplier invoice lines | the `master` key and the QuickBooks key (`qbo`) | the QuickBooks key at write — the **Rounding limit** there: the `master` key at write |
 | **Shopify Stores** | the `shopify` key | the `shopify` key at write — check, link and push · admins add, change and pair stores |
 | **System Check** | no key | — it only shows |
@@ -35,7 +36,7 @@ For the keys themselves, see [Roles and keys](00-getting-started.md#start-roles-
 - [Staff](#set-staff) · [Customer Portal accounts](#set-customer-portal)
 - [Lists: brands, units, payment terms, bins, carriers, services](#set-master) · [Bin route](#set-bin-route)
 - [Shipping quotes](#set-shipping-quotes) · [Carrier pickups](#set-carrier-pickups)
-- [Discount rules and deals](#set-deals) · [Coupons](#set-coupons) · [Price lists](#set-price-lists)
+- [Discount rules and deals](#set-deals) · [Coupons](#set-coupons) · [Price lists](#set-price-lists) · [Regular price](#set-regular-price)
 - [Surcharge groups](#set-surcharge)
 - [Documents](#set-documents) · [Backorder emails](#set-mail) · [Google Drive](#set-drive)
 - [Shopify stores](#set-shopify)
@@ -299,7 +300,7 @@ One table for each active warehouse, with its time zone and closing time ("close
 
 <a id="set-deals"></a>
 ## Discount rules and deals
-<!-- screen: discount-rules.html · BUILD dr v6a · dk1 ; ims-export.js · export v2 -->
+<!-- screen: discount-rules.html · BUILD dr v7 · dk1 ; ims-export.js · export v2 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -320,7 +321,7 @@ Everyone with the `master` key sees the deals. The `master` key at write makes a
 3. Under **Lines**, press **+ Add line**. Type the **Discount (%)**.
 4. **Minimum**: **None**, **At least** a number each, or **Full case**.
 5. Add what the line covers: **Applies to** or **Except**, then **Brand**, **Category**, **Tag** or **Product**, and press **Add**.
-6. **Customers** (optional): **Only** or **Not**, then **Customer**, **Branch** or **Price tier**, and press **Add**. "No customer rules — every active customer."
+6. **Customers** (optional): **Only** or **Not**, then **Customer**, **Branch** or **Price tier**, and press **Add**. "No customer rules — every active customer." A deal with no price tier rule reaches Regular customers too.
 7. Press **Create deal**.
 
 **Example**
@@ -445,6 +446,51 @@ The `master` key at write makes and changes lists and puts them on customers. Pe
 - Customers who use the customer portal see their list prices there too, after the portal's next price refresh.
 
 <!-- SCREENSHOT: set-price-lists-1 · a price list with Prices, Customers on this list and Paste lines -->
+
+<a id="set-regular-price"></a>
+## Regular price
+<!-- screen: regular-price.html · BUILD 2026-12-28 · rg v1 ; ims-auth.js · BUILD nav v39 -->
+<!-- who: admin -->
+
+**What it is**
+**Regular CAD** is the price tier for customers who buy a little at a time. A Regular price is the Wholesale price times one number — for example × 1.05 — with cents that end in 9. This screen keeps those prices and the Regular catalog on asung.ca. **Settings ▾** › **Regular Price**.
+
+**Who**
+Admins only. Other people with the `master` key see the line in the menu, but the screen does not open for them.
+
+**How — change the prices**
+1. Under **1 · Prices**, pick the products: **Products on asung.ca**, **All active products** or **Every product with a price**.
+2. Set **Wholesale ×**, **Cents** and **Rounding**, and press **Preview**. Nothing changes yet.
+3. Look through the groups: **Below Wholesale**, **Same as Wholesale**, **No Regular price**, **Big rise**, **Big drop**, **Small change**. **↓ CSV** downloads a whole group.
+4. For a product that must keep its own price, tick it and press **Does not follow…**. Type why.
+5. Press **Save these prices…**, then **Save**. Keep the page open until it says how many prices were saved.
+
+**Example**
+Wholesale 4.79 × 1.05 = 5.03. Rounded up to cents that end in 9, the Regular price is 5.09. A Regular price is always higher than Wholesale.
+
+**How — take a save back**
+Under **Saved batches**, press **Undo…**. Prices changed after that batch stay as they are.
+
+**How — let Regular follow Wholesale**
+Press **Follow Wholesale…**. From then on, a new Wholesale price changes the Regular price too. A Regular price typed by hand on **Products** stays only until the next Wholesale change. For a price that must stay, use **Does not follow…**.
+
+**How — put the Regular catalog on asung.ca**
+Do the steps under **2 · Regular catalog on asung.ca** in order:
+1. **Make it the Regular catalog** — press **Change…**. The catalog stays off.
+2. **Turn it on** — IMS starts sending the prices. The window says how many customers would go in right away. Turn it on when that number is 0.
+3. **Wait until the prices are in Shopify** — press **Refresh** to see how many were sent.
+4. **Set the catalog to Active in Shopify** — by hand, in the Shopify admin.
+5. **Try it with the test customer**.
+
+**When IMS says no**
+- "Prices, the multiplier or the "does not follow" marks changed since the preview" — press **Preview** again.
+- **Batch … is not finished** — press **Continue saving** or **Continue undoing**.
+- The catalog cannot be turned off while customers are in it and have no other catalog. Put those customers back on Wholesale first.
+
+**Good to know**
+- Orders already made keep their prices.
+- Sets take the price of their single times the count, so their cents may not end in 9.
+- A deal reaches Regular customers unless its **Customers** rules leave them out. See [Discount rules and deals](#set-deals).
 
 <a id="set-surcharge"></a>
 ## Surcharge groups

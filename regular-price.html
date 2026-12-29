@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-ims-mode="ims">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regular Price · Asung IMS</title>
+<link rel="stylesheet" href="ims-ui.css">
+<style>
+  /* 이 화면에만 — 공통은 ims-ui.css · 고정 색 없음(다크 모드는 공통 변수) */
+  .rgwrap{max-width:1300px;margin:0 auto;padding:18px;display:grid;gap:14px}
+  .rgbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px}
+  .rgbar .sp{flex:1}
+  .rgbar h2{margin:0;font-size:17px}
+  .rgbar h2.s{font-size:15px}
+  .rgfacts{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 14px 14px}
+  .rgfacts div{font-size:11.5px;color:var(--muted)}
+  .rgfacts b{display:block;font-size:15px;color:var(--ink);margin-top:2px;font-weight:650}
+  .rgfacts b.warn{color:var(--warn)} .rgfacts b.good{color:var(--good)}
+  .rgform{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:0 14px 12px}
+  .rgform label{font-size:11.5px;color:var(--muted);display:grid;gap:4px}
+  .rgform input,.rgform select,.pobox input[type=text]{border:1px solid var(--ims-input-line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;background:var(--ims-surface);color:var(--ink)}
+  .rgbox{margin:0 14px 12px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.5}
+  .rgbox.warn{border-color:var(--ims-warn-line)} .rgbox.bad{border-color:var(--ims-bad-line)} .rgbox.good{border-color:var(--ims-good-line)}
+  .rgbk{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+  .rgbk button{border:1px solid var(--line);background:var(--ims-surface);color:var(--ink);border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+  .rgbk button.cur{border-color:var(--ims-brand);color:var(--ims-brand);background:var(--ims-sel-bg);font-weight:650}
+  .rgbk button b{margin-left:5px}
+  .rgtbl td,.rgtbl th{font-size:12.5px;white-space:nowrap}
+  .rgtbl td.nm{white-space:normal;min-width:220px}
+  .mono{font-family:var(--mono)}
+  .up{color:var(--warn)} .dn{color:var(--good)}
+  .rgsteps{list-style:none;margin:0;padding:0 14px 6px}
+  .rgsteps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--ims-line-soft)}
+  .rgsteps li:first-child{border-top:0}
+  .rgsteps .no{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;color:var(--muted)}
+  .rgsteps li.done .no{border-color:var(--ims-good-line);color:var(--good)}
+  .rgsteps .tx{flex:1;font-size:13px;line-height:1.5} .rgsteps .tx b{display:block}
+  .rgsteps .tx span{color:var(--muted);font-size:12.5px}
+  .rgmsg{font-size:12.5px;line-height:1.5;padding:0 14px 12px} .rgmsg.err{color:var(--bad)} .rgmsg.on{color:var(--good)}
+  .pobox .rgmsg{padding:8px 0 0} .pobox .rgbox{margin:0 0 10px}
+  .rgkv td{font-size:13px;padding:6px 8px}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">ASUNG IMS</span>
+  <span class="dim" style="font-size:10.5px" id="buildTag"></span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button title="Main menu">☰ Menu</button>
+  <button id="logoutBtn">Sign Out</button>
+</header>
+
+<div class="rgwrap" id="wrap"><div class="card"><div class="msg">Loading…</div></div></div>
+<div class="pomodal" id="modal" hidden><div class="pobox" id="modalBox" style="max-width:640px"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ims-config.js"></script>
+<script src="ims-ui.js"></script>
+<script src="ims-auth.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   Regular Price — Regular 가격(도매 × 배수)과 asung.ca 의 Regular 카탈로그(base3) · admin 만(창구의 문)
+   rt-1(20261229030000 · 판정 2252 · 2254 · 2255 · 2257 · 2258): price_regular_status · _preview · _save · _undo · _switch · _hold_set
+     ⭐ 저장 = 미리 본 그 인자 넷 + token · running 인 동안 run_id 로 되풀이 · 끊기면 상태의 running 묶음을 Continue
+     ⭐ 배수 · 끝자리는 저장의 첫 호출에서 함께 바뀐다 · 범위 web 으로 배수를 바꾸면 웹 밖 제품은 옛 값으로 남는다 → 저장 창이 말한다
+   rt-2(20261229050000 · 판정 2251 · 2262): shop_catalog_admin · _tier_preview · _tier_save · _tier_undo · _push_preview · _push_save
+     ⭐ 순서 = 가격 저장 → 카탈로그를 Regular 로 → 켜기(들어올 손님 0 에서) → 다 찼나 → Shopify 에서 Active(손) → 시험 손님
+     ⭐ 저장은 미리 보기의 token 으로 · blocked · stale_preview 는 ok:false 로 온다(예외 아님)
+   ───────────────────────────────────────────────────────────── */
+const RG_BUILD = "2026-12-28 · rg v1";   // 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
+console.log("regular-price.html build:", RG_BUILD);
+
+const CAT = "base3", TIER_CODE = 4, PAGE = 50;
+const ALL_ENDS = [9,19,29,39,49,59,69,79,89,99];
+let sb = null, st = null, cat = null, catErr = null, pv = null, pvArgs = null, bucket = null, q = "", off = 0, sel = new Set(), busy = false, seq = 0;
+const $ = (id) => document.getElementById(id);
+function modalOpen(html){ $("modalBox").innerHTML = html; $("modal").hidden = false; }
+function modalClose(){ if(busy) return; $("modal").hidden = true; $("modalBox").innerHTML = ""; }
+document.addEventListener("keydown", e => { if(e.key === "Escape") modalClose(); });
+const money = v => v === null || v === undefined ? "—" : Number(v).toFixed(2);
+const dOnly = v => v ? esc(imsTs(v)).slice(0, 10) : "—";
+const n0 = v => Number(v || 0).toLocaleString("en-CA");
+const day = v => v ? esc(imsTs(v)) : "—";
+const sameEnds = (a, b) => JSON.stringify((a || []).map(Number)) === JSON.stringify((b || []).map(Number));
+const endsText = e => sameEnds(e, ALL_ENDS) ? "ends in 9" : "ends in ." + (e || []).map(x => String(x).padStart(2, "0")).join(" · .");
+const BK = [["below_wholesale","Below Wholesale"],["same_as_wholesale","Same as Wholesale"],["no_regular","No Regular price"],["up_big","Big rise"],["down_big","Big drop"],["small","Small change"],["unchanged","No change"],["held","Does not follow"],["no_wholesale","No Wholesale price"]];
+const SCOPE = { web: "Products on asung.ca", active: "All active products", all: "Every product with a price" };
+const WHY = {
+  catalog_is_on: "The catalog is on. Turn it off first.", catalog_inactive: "The catalog is inactive.", tier_not_for_sale: "That price tier is not a sale tier.",
+  tier_other_currency: "That price tier is in another currency.", tier_is_a_store_default: "That price tier is a store's own tier.", tier_already_has_catalog: "Another catalog already uses that price tier.",
+  name_required: "Type a name.", name_has_percent: "Leave the % out of the name.", no_change: "It is already like this.",
+  other_tier_customers_move: "Customers of another price tier would move to this catalog.", customers_dropped: "Some customers would be left without a catalog and could see wrong prices. Move them to Wholesale first.",
+  no_price_list: "The catalog has no Shopify price list yet.", no_market: "The catalog has no Shopify market yet.", tier_is_another_store_default: "That price tier belongs to another store.",
+  no_prices: "No product has a price in this tier.", changed_since: "The catalog was changed another way after that."
+};
+const whyList = b => (b || []).map(x => `<div>${esc(WHY[x] || x)}</div>`).join("");
+async function rpc(fn, args){ const { data, error } = await sb.rpc(fn, args || {}); if(error) throw new Error(error.message); return data; }
+
+/* ── 읽기 ── */
+async function loadAll(){
+  const [a, b] = await Promise.allSettled([rpc("price_regular_status"), rpc("shop_catalog_admin", { p_code: CAT })]);
+  if(a.status === "rejected"){ $("wrap").innerHTML = `<div class="card"><div class="msg err">${esc(a.reason.message)}</div></div>`; return false; }
+  st = a.value;
+  cat = b.status === "fulfilled" ? (b.value.catalogs || [])[0] || null : null;
+  catErr = b.status === "rejected" ? b.reason.message : null;
+  return true;
+}
+async function reload(){ if(await loadAll()) render(); }
+
+/* ── 그리기 ── */
+function render(){
+  const p = st.params;
+  $("wrap").innerHTML = `
+    <div class="card" id="cHead"></div>
+    <div class="card">
+      <div class="rgbar"><h2 class="s">1 · Prices</h2><span class="dim" style="font-size:12px">Preview first — nothing changes until you press Save.</span></div>
+      <div class="rgform">
+        <label>Products<select id="fScope">${Object.entries(SCOPE).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
+        <label>Wholesale ×<input id="fFactor" inputmode="decimal" style="width:80px" value="${esc(Number(p.factor))}"></label>
+        <label>Cents<select id="fEnds"><option value="nine">end in 9 (x.x9)</option><option value="99">end in .99</option><option value="4999">end in .49 or .99</option>${[ALL_ENDS,[99],[49,99]].some(e => sameEnds(e, p.endings)) ? "" : `<option value="cur">as saved — ${esc(endsText(p.endings))}</option>`}</select></label>
+        <label>Rounding<select id="fMode"><option value="up">up</option><option value="nearest">nearest</option></select></label>
+        <button class="pobtn go" id="pvBtn">Preview</button>
+      </div>
+      <div id="pvOut"></div>
+    </div>
+    <div class="card" id="cCat"></div>
+    <div class="card" id="cRuns"></div>`;
+  $("fEnds").value = sameEnds(p.endings, ALL_ENDS) ? "nine" : sameEnds(p.endings, [99]) ? "99" : sameEnds(p.endings, [49, 99]) ? "4999" : "cur";
+  $("fMode").value = p.round_mode;
+  if(pvArgs){ $("fScope").value = pvArgs.p_scope; }
+  $("pvBtn").onclick = preview;
+  ["fScope", "fFactor", "fEnds", "fMode"].forEach(i => $(i).addEventListener(i === "fFactor" ? "input" : "change", stale));
+  renderHead(); renderCat(); renderRuns(); renderPv();
+}
+function renderHead(){
+  const p = st.params, open = (st.runs || []).find(r => r.status === "running" || r.status === "undoing");
+  $("cHead").innerHTML = `
+    <div class="rgbar"><h2>Regular price</h2><span class="sp"></span>
+      <button class="pobtn" id="swBtn">${st.follow_on ? "Stop following…" : "Follow Wholesale…"}</button></div>
+    <div class="rgfacts">
+      <div>Regular price<b>Wholesale ${p.op === "div" ? "÷" : "×"} ${esc(Number(p.factor))}</b></div>
+      <div>Cents<b>${esc(endsText(p.endings))}, ${p.round_mode === "up" ? "rounded up" : "nearest"}</b></div>
+      <div>When Wholesale changes<b class="${st.follow_on ? "good" : ""}">${st.follow_on ? "Regular follows" : "Regular stays"}</b></div>
+      <div>Not at this price now<b class="${Number(st.drift.all) ? "warn" : "good"}">${n0(st.drift.web)} on asung.ca · ${n0(st.drift.all)} in all</b></div>
+      <div>Does not follow<b>${n0(st.held)}</b></div>
+    </div>
+    ${open ? `<div class="rgbox warn"><b>Batch ${esc(open.id)} is not finished.</b> ${n0(open.status === "running" ? open.applied : open.undone)} of ${n0(open.total)} done. New saves wait until it is finished.
+      <div style="margin-top:8px"><button class="pobtn go" id="contBtn">${open.status === "running" ? "Continue saving" : "Continue undoing"}</button></div></div>` : ""}`;
+  $("swBtn").onclick = () => openSwitch();
+  if(open) $("contBtn").onclick = () => open.status === "running" ? runSave({ p_run_id: open.id }, open.total) : runUndo(open.id, open.applied);
+}
+
+/* ── 미리 보기 ── */
+function readArgs(){
+  const f = Number(String($("fFactor").value).trim());
+  if(!(f > 0) || f > 10) throw new Error("Type a number like 1.05.");
+  const e = $("fEnds").value;
+  return { p_scope: $("fScope").value, p_factor: f, p_endings: e === "nine" ? ALL_ENDS : e === "99" ? [99] : e === "4999" ? [49, 99] : st.params.endings, p_mode: $("fMode").value };
+}
+const isStale = () => { try{ return !pvArgs || JSON.stringify(readArgs()) !== JSON.stringify(pvArgs); }catch(e){ return true; } };
+function stale(){ const b = $("svBtn"); if(b) b.disabled = !canSave(); const s = $("pvStale"); if(s) s.hidden = !isStale(); }
+const changesRule = () => pvArgs && (Number(st.params.factor) !== pvArgs.p_factor || !sameEnds(st.params.endings, pvArgs.p_endings) || st.params.round_mode !== pvArgs.p_mode);
+const hasOpen = () => (st.runs || []).some(r => r.status === "running" || r.status === "undoing");
+const canSave = () => !!pv && !isStale() && !hasOpen() && (Number(pv.will_write) > 0 || changesRule());
+async function preview(){
+  let a; try{ a = readArgs(); }catch(e){ $("pvOut").innerHTML = `<div class="rgmsg err">${esc(e.message)}</div>`; return; }
+  pvArgs = a; pv = null; bucket = null; q = ""; off = 0; sel.clear();
+  await fetchPv(true);
+}
+async function fetchPv(first){
+  const my = ++seq;
+  if(first) $("pvOut").innerHTML = '<div class="msg">Working out the prices…</div>';
+  try{
+    let d = await rpc("price_regular_preview", { ...pvArgs, p_bucket: bucket, p_q: q || null, p_limit: PAGE, p_offset: off });
+    if(first){ const b = BK.find(([k]) => d.counts[k]); if(b){ bucket = b[0]; d = await rpc("price_regular_preview", { ...pvArgs, p_bucket: bucket, p_q: null, p_limit: PAGE, p_offset: 0 }); } }
+    if(my !== seq) return;
+    pv = d; renderPv();
+  }catch(e){ if(my === seq) $("pvOut").innerHTML = `<div class="rgmsg err">${esc(e.message)}</div>`; }
+}
+function renderPv(){
+  const o = $("pvOut"); if(!o) return;
+  if(!pv){ o.innerHTML = '<div class="rgmsg dim">Press Preview to see what would change.</div>'; return; }
+  const d = pv, diff = Number(d.sum_new) - Number(d.sum_now), hold = bucket === "held", last = Math.min(off + d.rows.length, d.total);
+  o.innerHTML = `
+    <div class="rgbox"><b>${n0(d.will_write)} of ${n0(d.products)} prices would change.</b> ${Number(d.will_write) ? `Added together they go ${diff >= 0 ? "up" : "down"} by $${money(Math.abs(diff))}.` : ""}
+      ${changesRule() ? `<div>The rule changes too: × ${esc(Number(st.params.factor))}, ${esc(endsText(st.params.endings))} → × ${esc(pvArgs.p_factor)}, ${esc(endsText(pvArgs.p_endings))}.</div>` : ""}
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="pobtn go" id="svBtn">Save these prices…</button><span class="warn" id="pvStale" style="font-size:12.5px" hidden>The settings changed — press Preview again.</span></div></div>
+    <div class="rgbk">${BK.filter(([k]) => d.counts[k]).map(([k, v]) => `<button data-b="${k}" class="${k === bucket ? "cur" : ""}">${v}<b>${n0(d.counts[k])}</b></button>`).join("")}</div>
+    <div class="rgform" style="align-items:center"><input id="fq" type="search" placeholder="SKU · name · brand" autocomplete="off" value="${esc(q)}" style="width:240px">
+      <button class="pobtn" id="holdBtn" disabled>${hold ? "Follow again" : "Does not follow…"}</button><button class="pobtn" id="csvBtn">↓ CSV</button><span class="sp" style="flex:1"></span>
+      <span class="dim" style="font-size:12.5px">${d.total ? `${n0(off + 1)}–${n0(last)} of ${n0(d.total)}` : "0"}</span>
+      <button class="pobtn" id="prev" ${off ? "" : "disabled"} aria-label="Previous page">←</button><button class="pobtn" id="next" ${last < d.total ? "" : "disabled"} aria-label="Next page">→</button></div>
+    ${d.rows.length ? `<div style="overflow:auto"><table class="rgtbl"><thead><tr><th><input type="checkbox" id="all" aria-label="Select this page"></th><th>SKU</th><th>Product</th><th>Brand</th><th class="num">Wholesale</th><th class="num">Regular now</th><th class="num">New</th><th class="num">Change</th><th>Wholesale changed</th><th>Regular changed</th></tr></thead><tbody>
+      ${d.rows.map(r => `<tr><td><input type="checkbox" data-p="${esc(r.product_id)}" ${sel.has(r.product_id) ? "checked" : ""} aria-label="Select ${esc(r.sku)}"></td>
+        <td class="mono">${esc(r.sku)}${r.on_web ? "" : ' <span class="chip">not on asung.ca</span>'}</td><td class="nm">${esc(r.name || "")}${r.hold_reason ? `<div class="dim" style="font-size:11.5px">${esc(r.hold_reason)}</div>` : ""}</td><td>${esc(r.brand || "")}</td>
+        <td class="num">${money(r.wholesale)}</td><td class="num">${money(r.regular_now)}</td><td class="num"><b>${r.will_write ? money(r.regular_new) : '<span class="dim">stays</span>'}</b></td>
+        <td class="num ${!r.will_write || r.diff === null ? "" : Number(r.diff) > 0 ? "up" : "dn"}">${!r.will_write ? "" : r.diff === null ? "new" : `${Number(r.diff) > 0 ? "+" : ""}${money(r.diff)} (${Number(r.pct) > 0 ? "+" : ""}${Number(r.pct).toFixed(1)}%)`}</td>
+        <td>${dOnly(r.wholesale_changed_at)}</td><td>${dOnly(r.regular_changed_at)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="rgmsg dim" style="padding-top:8px">Dates come from the price history, which starts on 2026-11-23. "—" means no change since then.</div>` : '<div class="msg">Nothing here.</div>'}`;
+  $("svBtn").onclick = openSave; stale();
+  o.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { bucket = b.dataset.b; off = 0; sel.clear(); fetchPv(); });
+  $("prev").onclick = () => { off = Math.max(0, off - PAGE); fetchPv(); };
+  $("next").onclick = () => { off += PAGE; fetchPv(); };
+  $("fq").onkeydown = e => { if(e.key === "Enter"){ q = $("fq").value.trim(); off = 0; sel.clear(); fetchPv(); } };
+  $("fq").onsearch = () => { if(!$("fq").value && q){ q = ""; off = 0; fetchPv(); } };
+  const cnt = () => { $("holdBtn").disabled = !sel.size; $("holdBtn").textContent = (hold ? "Follow again" : "Does not follow…") + (sel.size ? ` (${sel.size})` : ""); };
+  o.querySelectorAll("[data-p]").forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.p) : sel.delete(c.dataset.p); cnt(); });
+  if($("all")) $("all").onchange = () => { o.querySelectorAll("[data-p]").forEach(c => { c.checked = $("all").checked; c.checked ? sel.add(c.dataset.p) : sel.delete(c.dataset.p); }); cnt(); };
+  cnt();
+  $("holdBtn").onclick = () => openHold(!hold);
+  $("csvBtn").onclick = csv;
+}
+async function csv(){
+  $("csvBtn").disabled = true;
+  try{
+    const d = await rpc("price_regular_preview", { ...pvArgs, p_bucket: bucket, p_q: q || null, p_limit: null, p_offset: 0 });
+    const c = v => { let s = v === null || v === undefined ? "" : String(v); if(/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const cols = ["sku","name","brand","on_web","wholesale","regular_now","regular_new","will_write","diff","pct","source","wholesale_changed_at","regular_changed_at","hold_reason"];
+    const url = URL.createObjectURL(new Blob(["\ufeff" + [cols.join(",")].concat(d.rows.map(r => cols.map(k => c(r[k])).join(","))).join("\r\n")], { type: "text/csv" }));
+    const a = document.createElement("a"); a.href = url; a.download = `regular-price-${bucket}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }catch(e){ alert(e.message); }
+  if($("csvBtn")) $("csvBtn").disabled = false;
+}
+
+/* ── 저장 · 되돌리기(덩이) ── */
+const foot = (go, label = "Cancel") => `<div class="pfoot"><span class="sp"></span><button class="pobtn" id="mX">${label}</button>${go ? `<button class="pobtn go" id="mGo">${go}</button>` : ""}</div>`;
+function mErr(t){ const m = $("mMsg"); if(m){ m.className = "rgmsg err"; m.innerHTML = t; } }
+function openSave(){
+  if(!canSave()) return;
+  const c = pv.counts;
+  modalOpen(`<h4>Save Regular prices</h4><div class="pbody">
+    <div class="rgbox"><b>${n0(pv.will_write)} prices will be written.</b> ${esc(SCOPE[pvArgs.p_scope])}, Wholesale × ${esc(pvArgs.p_factor)}, ${esc(endsText(pvArgs.p_endings))}.
+      ${c.below_wholesale || c.same_as_wholesale ? `<div>This includes ${n0(c.below_wholesale)} product(s) below Wholesale and ${n0(c.same_as_wholesale)} the same as Wholesale.</div>` : ""}</div>
+    ${changesRule() && pvArgs.p_scope !== "all" ? `<div class="rgbox warn">The multiplier changes for every product, but only <b>${esc(SCOPE[pvArgs.p_scope].toLowerCase())}</b> get new prices now. The others keep their old price until you save them too.</div>` : ""}
+    <div style="font-size:13px;line-height:1.5">Orders already made keep their prices. You can undo this batch later. ${cat && cat.push_on ? "The Regular catalog is on, so the new prices go to asung.ca." : "The Regular catalog is off, so nothing goes to asung.ca yet."}</div>
+    <div id="mMsg"></div></div>${foot("Save")}`);
+  $("mX").onclick = modalClose;
+  $("mGo").onclick = () => runSave({ ...pvArgs, p_token: pv.token }, pv.will_write);
+}
+async function runSave(args, total){ await loop("Saving Regular prices", total, async (id) => rpc("price_regular_save", id ? { p_run_id: id } : args), "running", d => d.applied + d.skipped,
+  d => `<b>${n0(d.applied)} prices saved.</b>${d.skipped ? ` ${n0(d.skipped)} were skipped because they changed while saving — press Preview again to see them.` : ""}`); }
+async function runUndo(id, total){ await loop(`Undoing batch ${id}`, total, async () => rpc("price_regular_undo", { p_run_id: id }), "undoing", d => d.undone + d.kept,
+  d => `<b>${n0(d.undone)} prices put back.</b>${d.kept ? ` ${n0(d.kept)} were changed after the batch and stay as they are.` : ""}${d.multiplier_restored ? " The multiplier is back too." : ""}`); }
+async function loop(title, total, call, going, done, text){
+  busy = true;
+  modalOpen(`<h4>${esc(title)}</h4><div class="pbody"><div id="mP" style="font-size:13.5px">Starting…</div><div class="dim" style="font-size:12.5px;margin-top:6px">Keep this page open. If it stops, you can continue the batch from this screen.</div><div id="mMsg"></div></div>${foot("", "Close")}`);
+  $("mX").disabled = true;
+  let id = null, d = null;
+  try{
+    for(let i = 0; i < 200; i++){
+      d = await call(id);
+      if(!d.ok) throw new Error(d.message);
+      id = d.run_id; $("mP").textContent = `${n0(done(d))} of ${n0(d.total || total)}`;
+      if(d.status !== going) break;
+      if(!d.this_call) throw new Error("The batch did not move on — close this and press Continue.");
+    }
+    $("mP").innerHTML = text(d);
+    pv = null; sel.clear();
+  }catch(e){ mErr(esc(e.message)); }
+  busy = false; $("mX").disabled = false;
+  $("mX").onclick = modalClose;
+  await reload();
+}
+function openUndo(r){
+  modalOpen(`<h4>Undo batch ${esc(r.id)}</h4><div class="pbody"><div style="font-size:13.5px;line-height:1.5">Put ${n0(r.applied)} prices back to what they were before this batch. Prices changed after it stay as they are.${Number(r.prev_factor) !== Number(r.factor) ? ` The multiplier goes back to × ${esc(Number(r.prev_factor))}.` : ""}</div><div id="mMsg"></div></div>${foot("Undo")}`);
+  $("mX").onclick = modalClose; $("mGo").onclick = () => runUndo(r.id, r.applied);
+}
+function renderRuns(){
+  const S = { running: "not finished", done: "saved", undoing: "undo not finished", undone: "undone" };
+  $("cRuns").innerHTML = `<div class="rgbar"><h2 class="s">Saved batches</h2></div>${(st.runs || []).length ? `<div style="overflow:auto"><table class="rgtbl"><thead><tr><th>#</th><th>When</th><th>By</th><th>Products</th><th>Rule</th><th class="num">Saved</th><th class="num">Skipped</th><th>State</th><th></th></tr></thead><tbody>
+    ${st.runs.map((r, i) => `<tr><td>${esc(r.id)}</td><td>${day(r.started_at)}</td><td>${esc(r.started_by || "")}</td><td>${esc(SCOPE[r.scope] || r.scope)}</td><td>× ${esc(Number(r.factor))}, ${esc(endsText(r.endings))}</td><td class="num">${n0(r.applied)}</td><td class="num">${n0(r.skipped)}</td>
+      <td>${esc(S[r.status] || r.status)}${r.status === "undone" ? ` · ${n0(r.undone)} put back${r.kept ? `, ${n0(r.kept)} kept` : ""}` : ""}</td><td>${r.status === "done" && r.applied && !hasOpen() ? `<button class="xbtn" data-u="${i}">Undo…</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<div class="msg">No prices saved with this tool yet.</div>'}`;
+  $("cRuns").querySelectorAll("[data-u]").forEach(b => b.onclick = () => openUndo(st.runs[b.dataset.u]));
+}
+
+/* ── 따르지 않음 · 따라가기 스위치 ── */
+function openHold(on){
+  const ids = [...sel];
+  modalOpen(`<h4>${on ? "Does not follow" : "Follow again"}</h4><div class="pbody"><div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">${on ? `${n0(ids.length)} product(s) keep the Regular price they have now, whatever happens to Wholesale or the multiplier.` : `${n0(ids.length)} product(s) follow the multiplier again. Their price changes at the next save, or when Wholesale changes.`}</div>
+    ${on ? '<div class="frow"><label>Why</label><input type="text" id="hWhy" maxlength="300"></div>' : ""}<div id="mMsg"></div></div>${foot("Save")}`);
+  $("mX").onclick = modalClose; if(on) $("hWhy").focus();
+  $("mGo").onclick = async () => {
+    if(on && !$("hWhy").value.trim()){ mErr("Type why."); return; }
+    $("mGo").disabled = true;
+    try{ await rpc("price_regular_hold_set", { p_product_ids: ids, p_on: on, p_reason: on ? $("hWhy").value.trim() : null }); modalClose(); sel.clear(); st = await rpc("price_regular_status"); renderHead(); await fetchPv(); }
+    catch(e){ mErr(esc(e.message)); $("mGo").disabled = false; }
+  };
+}
+function openSwitch(){
+  const on = !st.follow_on, d = Number(st.drift.all);
+  modalOpen(`<h4>${on ? "Follow Wholesale" : "Stop following Wholesale"}</h4><div class="pbody"><div style="font-size:13.5px;line-height:1.5">${on ? "From now on, when a Wholesale price changes, the Regular price changes with it. Turning this on changes no price by itself." : "Regular prices stay as they are when Wholesale changes. No price changes now."}</div>
+    ${on && d ? `<div class="rgbox warn" style="margin-top:10px"><b>${n0(d)} Regular prices are not at the multiplier now.</b> It is better to save prices first. If you turn it on now, they stay as they are until their Wholesale price changes.<div style="margin-top:8px"><label><input type="checkbox" id="swAck"> Turn it on anyway</label></div></div>` : ""}<div id="mMsg"></div></div>${foot(on ? "Turn on" : "Turn off")}`);
+  $("mX").onclick = modalClose;
+  if($("swAck")){ $("mGo").disabled = true; $("swAck").onchange = () => { $("mGo").disabled = !$("swAck").checked; }; }
+  $("mGo").onclick = async () => {
+    $("mGo").disabled = true;
+    try{ const r = await rpc("price_regular_switch", { p_on: on, p_ack_drift: !!($("swAck") && $("swAck").checked) }); if(!r.ok) throw new Error(r.message); modalClose(); await reload(); }
+    catch(e){ mErr(esc(e.message)); $("mGo").disabled = false; }
+  };
+}
+
+/* ── 카탈로그 ── */
+function renderCat(){
+  const el = $("cCat"), k = cat;
+  if(!k){ el.innerHTML = `<div class="rgbar"><h2 class="s">2 · Regular catalog on asung.ca</h2></div><div class="rgmsg err">${esc(catErr || "The catalog was not found.")}</div>`; return; }
+  const isReg = Number(k.tier_code) === TIER_CODE, L = k.ledger, need = Number(k.prices.priced), sent = Number(L.sent_since_switch), full = k.push_on && sent >= need && !Number(L.not_ok) && !Number(k.price_queue_open);
+  const li = (n, done, title, text, btn) => `<li class="${done ? "done" : ""}"><span class="no">${done ? "✓" : n}</span><div class="tx"><b>${title}</b><span>${text}</span></div>${btn || ""}</li>`;
+  el.innerHTML = `<div class="rgbar"><h2 class="s">2 · Regular catalog on asung.ca</h2><span class="chip ${k.push_on ? "good" : ""}">${k.push_on ? "on" : "off"}</span><span class="sp"></span><button class="pobtn" id="kRef">Refresh</button></div>
+    <div class="rgfacts"><div>Catalog<b>${esc(k.name)}</b></div><div>Price tier<b>${esc(k.tier)}${Number(k.base_pct) ? ` − ${esc(Number(k.base_pct))}%` : ""}</b></div><div>Customers in it<b>${n0(k.customers)}</b></div><div>Products with a price<b>${n0(need)} of ${n0(k.prices.variants)}</b></div></div>
+    <ol class="rgsteps">
+      ${li(1, isReg, "Make it the Regular catalog", isReg ? "It uses the Regular tier." : "It still holds the old Wholesale prices. Nothing goes out while it is off.", isReg ? (k.can_undo_tier ? '<button class="pobtn" id="kUndo">Take back…</button>' : "") : `<button class="pobtn go" id="kTier" ${k.push_on ? "disabled" : ""}>Change…</button>`)}
+      ${li(2, k.push_on && isReg, "Turn it on", k.push_on ? "IMS keeps its prices up to date in Shopify." : "IMS starts sending prices. Do this before any customer is on the Regular tier.", k.push_on ? '<button class="pobtn" id="kOff">Turn off…</button>' : `<button class="pobtn go" id="kOn" ${isReg ? "" : "disabled"}>Turn on…</button>`)}
+      ${li(3, full, "Wait until the prices are in Shopify", k.push_on ? `${n0(sent)} of ${n0(need)} sent${Number(L.not_ok) ? ` · <b class="warn" style="display:inline">${n0(L.not_ok)} failed</b>` : ""}${Number(k.price_queue_open) ? ` · ${n0(k.price_queue_open)} product(s) waiting` : ""}` : "Starts when the catalog is on.")}
+      ${li(4, false, "Set the catalog to Active in Shopify", "Done by hand in the Shopify admin, after step 3. IMS cannot see it here.")}
+      ${li(5, Number(k.companies_in_market) > 0, "Try it with the test customer", `Change the price tier of the test customer to Regular CAD on Customers. ${n0(k.companies_in_market)} customer(s) are in the Shopify market now.`)}
+    </ol>
+    ${(k.changes || []).length ? `<div style="overflow:auto"><table class="rgtbl"><thead><tr><th>When</th><th>By</th><th>Change</th></tr></thead><tbody>${k.changes.map(c => `<tr><td>${day(c.at)}</td><td>${esc(c.by || "")}</td><td class="nm">${c.kind === "push" ? (c.after.push_on ? "Turned on" : "Turned off") : `${c.kind === "tier_undo" ? "Taken back: " : ""}${esc(c.before.name)} (${esc(c.before.tier)}) → ${esc(c.after.name)} (${esc(c.after.tier)})`}${c.undone_at ? ' <span class="chip">taken back</span>' : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  $("kRef").onclick = async () => { $("kRef").disabled = true; await reload(); };
+  if($("kTier")) $("kTier").onclick = openTier;
+  if($("kUndo")) $("kUndo").onclick = openTierUndo;
+  if($("kOn")) $("kOn").onclick = () => openPush(true);
+  if($("kOff")) $("kOff").onclick = () => openPush(false);
+}
+const priceNote = p => `${Number(p.no_price) ? `<div class="rgbox warn"><b>${n0(p.no_price)} product(s) have no Regular price</b> and are not sent: ${esc((p.no_price_skus || []).join(", "))}. A Regular customer may see another price for them.</div>` : ""}
+  ${p.regular_rule && (Number(p.regular_rule.below_wholesale) || Number(p.regular_rule.same_as_wholesale)) ? `<div class="rgbox warn"><b>${n0(p.regular_rule.below_wholesale)} below Wholesale · ${n0(p.regular_rule.same_as_wholesale)} the same.</b> Save the prices in part 1 first.</div>` : ""}`;
+function openTier(){
+  let tok = null;
+  modalOpen(`<h4>Make it the Regular catalog</h4><div class="pbody"><div class="frow"><label>Name</label><input type="text" id="tName" maxlength="80" value="B2B Regular"></div><div id="tOut"><div class="dim">Checking…</div></div><div id="mMsg"></div></div>${foot("Save")}`);
+  $("mX").onclick = modalClose; $("mGo").disabled = true;
+  let my = 0;
+  const show = d => { tok = d.can_save ? d.token : null; $("mGo").disabled = !tok;
+    $("tOut").innerHTML = `<table class="rgkv"><tbody><tr><td>Name</td><td>${esc(d.now.name)}</td><td>→ <b>${esc(d.after.name || "")}</b></td></tr><tr><td>Price tier</td><td>${esc(d.now.tier)} − ${esc(Number(d.now.base_pct))}%</td><td>→ <b>${esc(d.after.tier)}</b></td></tr></tbody></table>
+      <div style="font-size:13px;margin:8px 0">The catalog stays off. No customer sees a change. When you turn it on later, ${n0(d.when_turned_on.entering)} customer(s) would go in.</div>${priceNote(d.prices)}${d.blockers.length ? `<div class="rgbox bad">${whyList(d.blockers)}</div>` : ""}`; };
+  const check = async () => { const m = ++my; $("mGo").disabled = true; try{ const d = await rpc("shop_catalog_tier_preview", { p_code: CAT, p_tier_code: TIER_CODE, p_name: $("tName").value }); if(m === my && $("tOut")) show(d); }catch(e){ if(m === my) mErr(esc(e.message)); } };
+  $("tName").onchange = check; $("tName").oninput = () => { $("mGo").disabled = true; };
+  $("mGo").onclick = async () => { $("mGo").disabled = true; try{ const r = await rpc("shop_catalog_tier_save", { p_code: CAT, p_tier_code: TIER_CODE, p_name: $("tName").value, p_token: tok }); if(!r.ok){ mErr(esc(r.message)); show(r); return; } modalClose(); await reload(); }catch(e){ mErr(esc(e.message)); $("mGo").disabled = false; } };
+  check();
+}
+async function openTierUndo(){
+  modalOpen(`<h4>Take the change back</h4><div class="pbody"><div id="tOut" class="dim">Checking…</div><div id="mMsg"></div></div>${foot("Take back")}`);
+  $("mX").onclick = modalClose; $("mGo").disabled = true;
+  try{ const d = await rpc("shop_catalog_tier_undo", { p_code: CAT, p_commit: false }); if(!$("tOut")) return;
+    if(!d.can_undo){ $("tOut").innerHTML = d.blockers ? whyList(d.blockers) : esc(d.message); return; }
+    $("tOut").className = ""; $("tOut").innerHTML = `The catalog goes back to <b>${esc(d.restore.name)}</b> (${esc(d.restore.tier)} − ${esc(Number(d.restore.base_pct))}%). It stays off.`; $("mGo").disabled = false;
+  }catch(e){ mErr(esc(e.message)); }
+  $("mGo").onclick = async () => { $("mGo").disabled = true; try{ const r = await rpc("shop_catalog_tier_undo", { p_code: CAT, p_commit: true }); if(!r.ok) throw new Error(r.message); modalClose(); await reload(); }catch(e){ mErr(esc(e.message)); } };
+}
+async function openPush(on){
+  let tok = null;
+  modalOpen(`<h4>${on ? "Turn the Regular catalog on" : "Turn the Regular catalog off"}</h4><div class="pbody"><div id="tOut" class="dim">Checking…</div><div id="mMsg"></div></div>${foot(on ? "Turn on" : "Turn off")}`);
+  $("mX").onclick = modalClose; $("mGo").disabled = true;
+  const show = d => { tok = d.can_save ? d.token : null; const c = d.customers, ent = Number(c.entering);
+    $("tOut").className = "";
+    $("tOut").innerHTML = on ? `<div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">IMS sends ${n0(d.prices.priced)} Regular prices to Shopify. This can take up to about 40 minutes.</div>
+      <div class="rgbox ${ent ? "bad" : "good"}">${ent ? `<b>${n0(ent)} customer(s) go in right away</b>${Number(c.entering_new_company) ? `, ${n0(c.entering_new_company)} of them with a new Shopify company` : ""}. They can see old prices until all prices are sent.<div style="margin-top:8px"><label><input type="checkbox" id="pAck"> I know these customers — turn it on anyway</label></div>` : "<b>No customer goes in now.</b> Wholesale customers stay where they are."}</div>${priceNote(d.prices)}`
+      : `<div style="font-size:13.5px;line-height:1.5;margin-bottom:10px">IMS stops sending prices for this catalog. ${n0(c.in_now)} customer(s) are in it now.</div>`;
+    if(d.blockers.length) $("tOut").innerHTML += `<div class="rgbox bad">${whyList(d.blockers)}</div>`;
+    const set = () => { $("mGo").disabled = !tok || !!($("pAck") && !$("pAck").checked); }; if($("pAck")) $("pAck").onchange = set; set(); };
+  $("mGo").onclick = async () => { $("mGo").disabled = true; try{ const r = await rpc("shop_catalog_push_save", { p_code: CAT, p_on: on, p_token: tok }); if(!r.ok){ show(r); mErr(esc(r.message)); return; } modalClose(); await reload(); }catch(e){ mErr(esc(e.message)); $("mGo").disabled = false; } };
+  try{ const d = await rpc("shop_catalog_push_preview", { p_code: CAT, p_on: on }); if($("tOut")) show(d); }catch(e){ mErr(esc(e.message)); }
+}
+
+/* ── 시작 ── */
+imsAuth.start({ changePw: true }, async (client, me) => {
+  sb = client; window.sb = client;
+  imsHeader(me);
+  $("buildTag").textContent = RG_BUILD;
+  if(!me || me.role !== "admin"){ $("wrap").innerHTML = '<div class="card"><div class="msg">Only an admin can open this screen.</div></div>'; return; }
+  await reload();
+});
+</script>
+</body>
+</html>

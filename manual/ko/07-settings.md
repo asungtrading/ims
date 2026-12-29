@@ -25,6 +25,7 @@
 | **Customer Portal** | `master` 권한 | `master` 권한 write |
 | **Discount Rules** | `master` 권한 | `master` 권한 write |
 | **Price Lists** | `master` 권한(`sales` 권한은 고객의 **Price list** 링크로) | `master` 권한 write |
+| **Regular Price** | 관리자만 | 관리자만 |
 | **Settings** — QuickBooks matching(Supplier invoice lines 포함) | `master` 권한과 QuickBooks 권한(`qbo`) | QuickBooks 권한 write — 거기 **Rounding limit** 은 `master` 권한 write |
 | **Shopify Stores** | `shopify` 권한 | `shopify` 권한 write — 연결 확인 · 잇기 · 보내기 · 가게 더하기 · 고치기 · 짝 맞추기는 admin |
 | **System Check** | 권한 없이 | — 보여 주기만 한다 |
@@ -35,7 +36,7 @@
 - [직원](#set-staff) · [고객 포털 계정](#set-customer-portal)
 - [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](#set-master) · [Bin route(bin 동선)](#set-bin-route)
 - [운임 견적](#set-shipping-quotes) · [운송사 픽업](#set-carrier-pickups)
-- [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons) · [가격표](#set-price-lists)
+- [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons) · [가격표](#set-price-lists) · [Regular 가격](#set-regular-price)
 - [Surcharge 그룹](#set-surcharge)
 - [문서](#set-documents) · [백오더 메일](#set-mail) · [Google Drive](#set-drive)
 - [Shopify 가게](#set-shopify)
@@ -299,7 +300,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-deals"></a>
 ## 할인 규칙과 딜
-<!-- screen: discount-rules.html · BUILD dr v6a · dk1 ; ims-export.js · export v2 -->
+<!-- screen: discount-rules.html · BUILD dr v7 · dk1 ; ims-export.js · export v2 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -320,7 +321,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 3. **Lines** 에서 **+ Add line** 을 누릅니다. **Discount (%)** 를 적습니다.
 4. **Minimum**: **None** · **At least**(몇 개 이상) · **Full case**(케이스 단위)
 5. 그 라인이 덮는 것을 더합니다: **Applies to** 또는 **Except**, 그다음 **Brand** · **Category** · **Tag** · **Product**, **Add**.
-6. **Customers**(선택): **Only** 또는 **Not**, 그다음 **Customer** · **Branch** · **Price tier**, **Add**. "No customer rules — every active customer."(고객 규칙이 없으면 모든 활성 고객)
+6. **Customers**(선택): **Only** 또는 **Not**, 그다음 **Customer** · **Branch** · **Price tier**, **Add**. "No customer rules — every active customer."(고객 규칙이 없으면 모든 활성 고객) 가격 등급 조건이 없는 할인은 Regular 고객도 받습니다.
 7. **Create deal** 을 누릅니다.
 
 **예**
@@ -445,6 +446,51 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 - 고객 포털을 쓰는 고객은 포털의 다음 가격 갱신 뒤 포털에서도 가격표 가격을 봅니다.
 
 <!-- SCREENSHOT: set-price-lists-1 · Prices · Customers on this list · Paste lines 가 보이는 가격표 -->
+
+<a id="set-regular-price"></a>
+## Regular 가격
+<!-- screen: regular-price.html · BUILD 2026-12-28 · rg v1 ; ims-auth.js · BUILD nav v39 -->
+<!-- who: admin -->
+
+**무엇인가**
+**Regular CAD**는 조금씩 사는 고객에게 쓰는 가격 등급입니다. Regular 가격은 도매가에 숫자 하나(예: × 1.05)를 곱하고, 센트가 9로 끝나게 맞춘 값입니다. 이 화면에서 그 가격과 asung.ca의 Regular 카탈로그를 관리합니다. **Settings ▾** › **Regular Price**.
+
+**누가**
+관리자만 씁니다. `master` 권한이 있는 다른 직원은 메뉴에서 이름은 보이지만 화면은 열리지 않습니다.
+
+**하는 법 — 가격 바꾸기**
+1. **1 · Prices**에서 제품 범위를 고릅니다: **Products on asung.ca**, **All active products**, **Every product with a price**.
+2. **Wholesale ×**, **Cents**, **Rounding**을 정하고 **Preview**를 누릅니다. 아직 아무것도 바뀌지 않습니다.
+3. 묶음별로 살펴봅니다: **Below Wholesale**(도매보다 쌈), **Same as Wholesale**(도매와 같음), **No Regular price**(Regular 가격 없음), **Big rise**(많이 오름), **Big drop**(많이 내림), **Small change**(조금 바뀜). **↓ CSV**는 묶음 전체를 내려받습니다.
+4. 가격을 따로 지켜야 하는 제품은 체크하고 **Does not follow…**를 누른 뒤 이유를 적습니다.
+5. **Save these prices…**를 누르고 **Save**를 누릅니다. 몇 개가 저장됐는지 나올 때까지 페이지를 닫지 마세요.
+
+**예**
+도매 4.79 × 1.05 = 5.03입니다. 센트가 9로 끝나게 올리면 Regular 가격은 5.09입니다. Regular 가격은 늘 도매가보다 높습니다.
+
+**하는 법 — 저장한 것 되돌리기**
+**Saved batches**에서 **Undo…**를 누릅니다. 그 뒤에 따로 바뀐 가격은 그대로 둡니다.
+
+**하는 법 — 도매가를 따라가게 하기**
+**Follow Wholesale…**를 누릅니다. 그때부터 도매가가 바뀌면 Regular 가격도 함께 바뀝니다. **Products**에서 손으로 고친 Regular 가격은 다음 도매가 변경 때까지만 남습니다. 계속 지켜야 하는 가격은 **Does not follow…**를 쓰세요.
+
+**하는 법 — Regular 카탈로그를 asung.ca에 올리기**
+**2 · Regular catalog on asung.ca**의 단계를 순서대로 합니다.
+1. **Make it the Regular catalog** — **Change…**를 누릅니다. 카탈로그는 꺼진 채로 있습니다.
+2. **Turn it on** — IMS가 가격을 보내기 시작합니다. 바로 들어가게 될 고객 수가 창에 나옵니다. 그 수가 0일 때 켜세요.
+3. **Wait until the prices are in Shopify** — **Refresh**를 눌러 몇 개가 보내졌는지 봅니다.
+4. **Set the catalog to Active in Shopify** — Shopify 관리자 화면에서 손으로 켭니다.
+5. **Try it with the test customer** — 시험용 고객으로 확인합니다.
+
+**IMS가 거절할 때**
+- "Prices, the multiplier or the "does not follow" marks changed since the preview" — **Preview**를 다시 누르세요.
+- **Batch … is not finished** — **Continue saving** 또는 **Continue undoing**을 누르세요.
+- 다른 카탈로그가 없는 고객이 들어 있으면 카탈로그를 끌 수 없습니다. 그 고객을 먼저 Wholesale로 돌려놓으세요.
+
+**알아 두기**
+- 이미 만든 오더의 가격은 바뀌지 않습니다.
+- 세트는 낱개 가격 × 개수로 계산하므로 센트가 9로 끝나지 않을 수 있습니다.
+- 할인은 **Customers** 조건으로 빼지 않으면 Regular 고객도 받습니다. [할인 규칙](#set-deals)을 보세요.
 
 <a id="set-surcharge"></a>
 ## Surcharge 그룹
