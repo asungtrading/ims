@@ -1301,7 +1301,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-28 · wo wc v1 · dk1 ; so.html · BUILD 2026-12-28 · so wc v1 · dk2 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-29 · wo pnr v1 · dk1 ; so.html · BUILD 2026-12-29 · so pnr v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1388,6 +1388,7 @@ aonebeauty.com 의 세일 가격(거기 세일은 IMS 딜 — IMS 가 세일 가
 - "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"(고객의 카탈로그를 몰라 예전 방식으로 가격을 봤다)
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm"(회사가 아닌 계정의 오더 — 회사 카탈로그 가격이 아니다 · 가격을 보고 Confirm) — 가격을 보고 **Confirm** 을 누를 때까지 판매 오더는 초안으로 남습니다.
 - "Came in while web prices were closed for this customer — kept as a draft; check the line prices, then Confirm"(웹 가격이 닫힌 동안 들어온 오더 — 초안으로 둠 · 라인 가격을 보고 Confirm) — 라인 가격은 웹에서 온 값이라 실제보다 훨씬 높을 수 있습니다. 초안에서 고치고 **Confirm** 을 누른 뒤 **Mark checked** 를 누릅니다.
+- "A line came in with a price that is not a real price — kept as a draft; type the right unit price on that line, then Confirm"(진짜가 아닌 가격이 든 라인이 있음 — 초안으로 둠 · 그 라인에 맞는 단가를 넣고 Confirm) — 웹 오더의 라인 가격이 우리 가격보다 터무니없이 높습니다(예: 9,999). 그 라인에 맞는 단가를 직접 넣고 **Confirm** 을 누른 뒤 **Mark checked** 를 누릅니다. 고치기 전에는 **Confirm** 이 거부됩니다. **Reprice** 로는 웹 라인이 고쳐지지 않고, **Mark checked** 만 눌러서는 풀리지 않습니다.
 
 **판매 오더에서**
 웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다. **Not yet** 이면 까닭이 옆에 적힙니다 — 예: 아직 열린 오더가 있음 · 인보이스에 받을 돈이 남음 · 나가지 않을 수량이 Shopify 오더에 아직 남아 있음.
