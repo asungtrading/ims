@@ -70,7 +70,7 @@
      ⭐ 순서 = 가격 저장 → 카탈로그를 Regular 로 → 켜기(들어올 손님 0 에서) → 다 찼나 → Shopify 에서 Active(손) → 시험 손님
      ⭐ 저장은 미리 보기의 token 으로 · blocked · stale_preview 는 ok:false 로 온다(예외 아님)
    ───────────────────────────────────────────────────────────── */
-const RG_BUILD = "2026-12-29 · rg v2";   // 대화 Claude — rg v2(2026-12-29 · Caleb 「4번은 체크마크가 안되었는데, 상관없지?」): 켜는 순서 = Shopify Active 를 IMS 켜기보다 먼저(들어갈 손님이 있어도 맞다 · rt-2 2-2) · 손으로 하는 단계는 켜진 뒤 번호 대신 「by hand」 ← 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
+const RG_BUILD = "2026-12-29 · rg v2a";   // 대화 Claude — rg v2a(base-price-1 · 판정 2276): Undo 글 — 웹에 나가 있는 제품의 Regular 가격은 지우지 않으므로 남는 까닭이 둘 ← rg v2(2026-12-29 · Caleb 「4번은 체크마크가 안되었는데, 상관없지?」): 켜는 순서 = Shopify Active 를 IMS 켜기보다 먼저(들어갈 손님이 있어도 맞다 · rt-2 2-2) · 손으로 하는 단계는 켜진 뒤 번호 대신 「by hand」 ← 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
 console.log("regular-price.html build:", RG_BUILD);
 
 const CAT = "base3", TIER_CODE = 4, PAGE = 50;
@@ -243,7 +243,7 @@ function openSave(){
 async function runSave(args, total){ await loop("Saving Regular prices", total, async (id) => rpc("price_regular_save", id ? { p_run_id: id } : args), "running", d => d.applied + d.skipped,
   d => `<b>${n0(d.applied)} prices saved.</b>${d.skipped ? ` ${n0(d.skipped)} were skipped because they changed while saving — press Preview again to see them.` : ""}`); }
 async function runUndo(id, total){ await loop(`Undoing batch ${id}`, total, async () => rpc("price_regular_undo", { p_run_id: id }), "undoing", d => d.undone + d.kept,
-  d => `<b>${n0(d.undone)} prices put back.</b>${d.kept ? ` ${n0(d.kept)} were changed after the batch and stay as they are.` : ""}${d.multiplier_restored ? " The multiplier is back too." : ""}`); }
+  d => `<b>${n0(d.undone)} prices put back.</b>${d.kept ? ` ${n0(d.kept)} stay as they are — they were changed after the batch, or the product is on the website and must keep a Regular price.` : ""}${d.multiplier_restored ? " The multiplier is back too." : ""}`); }
 async function loop(title, total, call, going, done, text){
   busy = true;
   modalOpen(`<h4>${esc(title)}</h4><div class="pbody"><div id="mP" style="font-size:13.5px">Starting…</div><div class="dim" style="font-size:12.5px;margin-top:6px">Keep this page open. If it stops, you can continue the batch from this screen.</div><div id="mMsg"></div></div>${foot("", "Close")}`);
@@ -265,7 +265,7 @@ async function loop(title, total, call, going, done, text){
   await reload();
 }
 function openUndo(r){
-  modalOpen(`<h4>Undo batch ${esc(r.id)}</h4><div class="pbody"><div style="font-size:13.5px;line-height:1.5">Put ${n0(r.applied)} prices back to what they were before this batch. Prices changed after it stay as they are.${Number(r.prev_factor) !== Number(r.factor) ? ` The multiplier goes back to × ${esc(Number(r.prev_factor))}.` : ""}</div><div id="mMsg"></div></div>${foot("Undo")}`);
+  modalOpen(`<h4>Undo batch ${esc(r.id)}</h4><div class="pbody"><div style="font-size:13.5px;line-height:1.5">Put ${n0(r.applied)} prices back to what they were before this batch. Prices changed after it stay as they are. So do products on the website that had no Regular price before.${Number(r.prev_factor) !== Number(r.factor) ? ` The multiplier goes back to × ${esc(Number(r.prev_factor))}.` : ""}</div><div id="mMsg"></div></div>${foot("Undo")}`);
   $("mX").onclick = modalClose; $("mGo").onclick = () => runUndo(r.id, r.applied);
 }
 function renderRuns(){

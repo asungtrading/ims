@@ -66,6 +66,7 @@
   - You stop selling a product for a while: keep **Active** on and turn **Sellable** off.
   - You turn **Active** back on: **Discontinued** stays ticked. Untick it if you are buying the product again.
   - An inactive color or size leaves the web store when other options of the product are still active.
+- A product that is on asung.ca must keep its **Wholesale** and **Regular** prices. You can change them, but Save refuses to remove them: "… is on the website — its Wholesale price can be changed but not removed". Take the product off the website first. A new product with one of the two prices missing does not go to asung.ca.
 - Products are never hidden — inactive products can still be found.
 - The kind list starts on **Singles**, so sets do not show in the search. To find a set, choose **Sets only** (or **All**).
 - To change many products at once, use [Product Sheet](#stock-sheet).

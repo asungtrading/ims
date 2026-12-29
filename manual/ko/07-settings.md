@@ -449,7 +449,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 
 <a id="set-regular-price"></a>
 ## Regular 가격
-<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2 ; ims-auth.js · BUILD nav v39 -->
+<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2a ; ims-auth.js · BUILD nav v39 -->
 <!-- who: admin -->
 
 **무엇인가**
@@ -469,7 +469,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 도매 4.79 × 1.05 = 5.03입니다. 센트가 9로 끝나게 올리면 Regular 가격은 5.09입니다. Regular 가격은 늘 도매가보다 높습니다.
 
 **하는 법 — 저장한 것 되돌리기**
-**Saved batches**에서 **Undo…**를 누릅니다. 그 뒤에 따로 바뀐 가격은 그대로 둡니다.
+**Saved batches**에서 **Undo…**를 누릅니다. 그 뒤에 따로 바뀐 가격은 그대로 둡니다. 웹에 나가 있는 제품 중 전에 Regular 가격이 없던 것도 새 가격을 그대로 둡니다.
 
 **하는 법 — 도매가를 따라가게 하기**
 **Follow Wholesale…**를 누릅니다. 그때부터 도매가가 바뀌면 Regular 가격도 함께 바뀝니다. **Products**에서 손으로 고친 Regular 가격은 다음 도매가 변경 때까지만 남습니다. 계속 지켜야 하는 가격은 **Does not follow…**를 쓰세요.

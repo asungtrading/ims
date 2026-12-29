@@ -449,7 +449,7 @@ The `master` key at write makes and changes lists and puts them on customers. Pe
 
 <a id="set-regular-price"></a>
 ## Regular price
-<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2 ; ims-auth.js · BUILD nav v39 -->
+<!-- screen: regular-price.html · BUILD 2026-12-29 · rg v2a ; ims-auth.js · BUILD nav v39 -->
 <!-- who: admin -->
 
 **What it is**
@@ -469,7 +469,7 @@ Admins only. Other people with the `master` key see the line in the menu, but th
 Wholesale 4.79 × 1.05 = 5.03. Rounded up to cents that end in 9, the Regular price is 5.09. A Regular price is always higher than Wholesale.
 
 **How — take a save back**
-Under **Saved batches**, press **Undo…**. Prices changed after that batch stay as they are.
+Under **Saved batches**, press **Undo…**. Prices changed after that batch stay as they are. A product on the website that had no Regular price before the batch keeps its new one.
 
 **How — let Regular follow Wholesale**
 Press **Follow Wholesale…**. From then on, a new Wholesale price changes the Regular price too. A Regular price typed by hand on **Products** stays only until the next Wholesale change. For a price that must stay, use **Does not follow…**.

@@ -66,6 +66,7 @@
   - 잠시 팔지 않을 때: **Active** 는 켜 두고 **Sellable** 만 끕니다.
   - **Active** 를 다시 켤 때: **Discontinued** 는 체크된 채 남습니다. 다시 들여올 제품이면 체크를 풉니다.
   - 같은 제품의 다른 옵션이 켜져 있으면, 꺼진 색이나 크기는 웹 숍에서 빠집니다.
+- asung.ca 에 나가 있는 제품은 **Wholesale** 과 **Regular** 가격이 꼭 있어야 합니다. 값은 바꿀 수 있지만 지우면 저장이 거부됩니다: "… is on the website — its Wholesale price can be changed but not removed"(웹에 있는 제품이라 도매 가격을 지울 수 없다). 지우려면 먼저 웹에서 내립니다. 둘 중 하나라도 빈 새 제품은 asung.ca 로 나가지 않습니다.
 - 제품은 감추지 않습니다 — 꺼진 제품도 찾을 수 있습니다.
 - 종류 목록은 **Singles** 로 시작하므로 세트는 검색에 나오지 않습니다. 세트를 찾을 때는 **Sets only**(또는 **All**)를 고릅니다.
 - 여러 제품을 한꺼번에 고치려면 [Product Sheet](#stock-sheet)를 씁니다.
