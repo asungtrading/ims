@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## 제품 찾기 · 고치기
-<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-29 · pr disc v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **무엇인가**
@@ -61,6 +61,11 @@
 - 자기 가격이 없는 세트는 **calculated** 로 보입니다 — 낱개 가격을 따릅니다.
 - **Last change before IMS** 는 IMS 이전에 마지막으로 바뀐 날입니다.
 - 제품의 surcharge 그룹은 **Edit** 에서 제품 카드의 **Surcharge group** 으로 고릅니다([Surcharge 그룹](07-settings.md#set-surcharge)).
+- **Active** 를 끄면 **Discontinued** 도 함께 체크됩니다. 끝난 제품은 다시 들여오지도 않기 때문입니다. 한 방향으로만 됩니다.
+  - 공급처가 생산을 멈췄고 재고가 남았을 때: **Discontinued** 를 체크하고, 다 팔릴 때까지 **Active** 는 켜 둡니다. 웹 숍은 남은 재고까지만 팔고 백오더를 받지 않습니다.
+  - 잠시 팔지 않을 때: **Active** 는 켜 두고 **Sellable** 만 끕니다.
+  - **Active** 를 다시 켤 때: **Discontinued** 는 체크된 채 남습니다. 다시 들여올 제품이면 체크를 풉니다.
+  - 같은 제품의 다른 옵션이 켜져 있으면, 꺼진 색이나 크기는 웹 숍에서 빠집니다.
 - 제품은 감추지 않습니다 — 꺼진 제품도 찾을 수 있습니다.
 - 종류 목록은 **Singles** 로 시작하므로 세트는 검색에 나오지 않습니다. 세트를 찾을 때는 **Sets only**(또는 **All**)를 고릅니다.
 - 여러 제품을 한꺼번에 고치려면 [Product Sheet](#stock-sheet)를 씁니다.

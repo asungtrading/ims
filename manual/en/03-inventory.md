@@ -38,7 +38,7 @@
 
 <a id="stock-products"></a>
 ## Find and change a product
-<!-- screen: products.html · BUILD 2026-12-28 · pr skip v1 · dk1 ; ims-label.js · lbl v1b -->
+<!-- screen: products.html · BUILD 2026-12-29 · pr disc v1 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: office, manager -->
 
 **What it is**
@@ -61,6 +61,11 @@
 - A set with no price of its own shows **calculated** — it follows the single product's price.
 - **Last change before IMS** shows when the product was last changed before IMS.
 - A product's surcharge group is picked on its card in **Edit** (see [Surcharge groups](07-settings.md#set-surcharge)).
+- When you turn **Active** off, **Discontinued** is ticked with it: a product that is finished is not bought again either. It works one way only.
+  - The supplier stops making a product and you still have stock: tick **Discontinued** and keep **Active** on until the stock is sold. The web store sells what is left and takes no backorders.
+  - You stop selling a product for a while: keep **Active** on and turn **Sellable** off.
+  - You turn **Active** back on: **Discontinued** stays ticked. Untick it if you are buying the product again.
+  - An inactive color or size leaves the web store when other options of the product are still active.
 - Products are never hidden — inactive products can still be found.
 - The kind list starts on **Singles**, so sets do not show in the search. To find a set, choose **Sets only** (or **All**).
 - To change many products at once, use [Product Sheet](#stock-sheet).
