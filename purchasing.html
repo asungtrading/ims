@@ -898,7 +898,7 @@ const STOCK_DATE = '2026-04-20';
    · 설정 넷 = IMS(pur_settings · pur_*_set · 판정 606) · 발주 초안 = IMS po_create + po_lines_paste
    · 고정 단가 💲 = IMS product_supplier 읽기 · product_update(supplier_set) 쓰기 — 지금 문은 master(판정 607 · pur-3)
    · Supplier 분석 · 입고 검증 = IMS 창구 pur_supplier_analysis · pur_receiving_audit(pur v4 · hist-bq-6 · 판정 1253 · 1273) */
-const PUR_BUILD = '2026-12-30 · pur v13';   // v13 — 대화 Claude(판정 2292 · Caleb 14:51 「좋아 ㄴ으로 가자」): 추천 = 90일 판매 ÷ 물건이 있던 날 × 채울 날 + 안전 재고 + 백오더 − 가용 − 오는 것 · 계절과 추세는 참고로만(직접 넣은 값은 곱함) · 물건이 있던 날이 30일 미만이면 확인 표시 ← v12 — 대화 Claude: 전 · 후 견줌이 「지금 계산 ↔ 새 하루 판매량(90일 판매 ÷ 물건이 있던 날) ↔ 거기서 계절 · 추세를 뺀 것」 을 견준다 · 추천은 아직 그대로 ← v11 — 대화 Claude: 합산에서 「품절 전 기준」 이 토론토가 품절된 날을 기준으로 흐름을 잰다(두 창고 합이 0 이 된 날로 재면 이미 무너진 판매를 재어 5% 로 나오던 것) ← v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
+const PUR_BUILD = '2026-12-30 · pur v14';   // v14 — 대화 Claude(Caleb 16:02 「처음 열때 좀 느린 것 같아」): 두 번에 나눠 읽는다 — 추천에 필요한 것 먼저 · 데드 스톡과 예전 계산의 자료는 뒤에(셈 무변) ← v13 — 대화 Claude(판정 2292 · Caleb 14:51 「좋아 ㄴ으로 가자」): 추천 = 90일 판매 ÷ 물건이 있던 날 × 채울 날 + 안전 재고 + 백오더 − 가용 − 오는 것 · 계절과 추세는 참고로만(직접 넣은 값은 곱함) · 물건이 있던 날이 30일 미만이면 확인 표시 ← v12 — 대화 Claude: 전 · 후 견줌이 「지금 계산 ↔ 새 하루 판매량(90일 판매 ÷ 물건이 있던 날) ↔ 거기서 계절 · 추세를 뺀 것」 을 견준다 · 추천은 아직 그대로 ← v11 — 대화 Claude: 합산에서 「품절 전 기준」 이 토론토가 품절된 날을 기준으로 흐름을 잰다(두 창고 합이 0 이 된 날로 재면 이미 무너진 판매를 재어 5% 로 나오던 것) ← v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
 let sb = null;
 const PUR = {
   boundary: null, defaults: { leadtime:30, target:60, cycle:30, lt_sigma:0, w1:3, w2:2, w3:1 },
@@ -1303,71 +1303,41 @@ function purSalesStatus(state, txt){
   banner.innerHTML = state === 'load' ? '⟳ ' + txt
     : '⚠ ' + txt + ' <a onclick="loadSalesData()">다시 읽기 →</a>';
 }
+/* pur v14(Caleb 12-30 16:02 「처음 열때 좀 느린 것 같아」) — 두 번에 나눠 읽는다. 전에는 지금 추천이 쓰지 않는 자료(데드 스톡 · 예전 계산 · 주문기반 ADU · 백오더 나이)까지 든 pur_sales_summary 5.3 초를 기다렸다
+   ① 추천에 필요한 넷: 하루 판매(pur_sales_90d — summary 의 adu_daily 와 같은 줄) · 계절 참고 · 열린 백오더 · 물건이 있던 날 → 곧바로 추천을 그린다
+   ② 나머지(purLate): 품절 전 기준을 읽은 뒤 · 또는 데드 스톡 탭을 열 때 → 그 칸만 채운다(입력 중인 표를 다시 그리지 않는다)
+   ① 이 안 되면 ② 를 먼저 읽어 예전 길로 선다 */
+const purSku = r => String(r.sku || '');
 async function loadSalesData(){
   const t0 = performance.now();
-  PUR.salesPending = true; PUR.salesParts = {};
+  PUR.salesPending = true; PUR.salesParts = {}; PUR.latePromise = null; S.sumReady = false;
   const imsGate = p => p ? p.catch(() => { throw new Error('IMS_FAIL'); }) : null;   // IMS 기본이 실패하면 시작 자리가 알린다
+  const soft = p => p.catch(e => ({ err: e.message || String(e) })), T = (k, n) => purTimed(PUR.salesParts, k, purRpc(n, {}));
   try {
-    if(PUR.headPromise) await imsGate(PUR.headPromise);                    // 설정(리드타임)을 먼저
-    const SEA_LT = Math.max(0, Math.min(365, Math.round(Number(getSetting(S.supplier, 'leadtime')) || 30)));
+    if(PUR.headPromise) await imsGate(PUR.headPromise);                    // 설정(리드타임 · 이음)을 먼저
     purSalesStatus('load', '판매 이력 읽는 중...');
-    const [sum, boRows, newMat] = await Promise.all([
-      purTimed(PUR.salesParts, 'summary', purRpc('pur_sales_summary', { p_sea_lt: SEA_LT })),
-      purTimed(PUR.salesParts, 'backorders', purImsBackorders()),
-      purTimed(PUR.salesParts, 'new', Promise.all([purRpc('pur_season_ly', {}), purRpc('pur_backorders_open', {}), purRpc('pur_instock_days', {}).catch(e => ({ err: e.message || String(e) }))]).then(([season, bo, inst]) => ({ season, bo, inst }), e => ({ err: e.message }))),   // 새 셈의 재료 — 실패하면 예전 계산으로 서고 화면에 알린다
+    const [day, newMat, inst] = await Promise.all([
+      soft(T('daily', 'pur_sales_90d')),
+      soft(Promise.all([T('season', 'pur_season_ly'), T('backorders', 'pur_backorders_open')]).then(([season, bo]) => ({ season, bo }))),   // 실패하면 예전 계산으로 서고 화면에 알린다
+      soft(T('instock', 'pur_instock_days')),
     ]);
     PUR.tSales = purSec(t0);
     if(PUR.basePromise) await imsGate(PUR.basePromise);                    // 줄을 셈하려면 마스터 · 재고가 있어야 한다
-    const S_ = r => String(r.sku || '');
-    const deadRows = (sum.dead || []).map(r => ({ SKU: S_(r), last_sale_date: r.last_sale_date ? String(r.last_sale_date).slice(0, 10) : null, qty_90d: r.qty_90d, qty_365d: r.qty_365d }));
-    PUR.salesHead = { today: sum.today, boundary: sum.boundary, pre_rows: sum.pre_rows, counts: sum.counts };
-    console.log('[pur 판매 · ' + PUR_BUILD + '] ' + PUR.tSales + 's', PUR.salesParts, PUR.salesHead);
-
-    // ── 데드 스톡 분석 데이터 (SKU → {last_sale_date, qty_90d, qty_365d})
-    S.salesAgg = {};
-    deadRows.forEach(r => {
-      const sku = r.SKU;
-      if(!sku) return;
-      S.salesAgg[sku] = {
-        last_sale_date: r.last_sale_date || null,
-        qty_90d:        parseFloat(r.qty_90d)  || 0,
-        qty_365d:       parseFloat(r.qty_365d) || 0,
-      };
-    });
-
-    // ── 백오더 맵
-    const boMap = {};
-    boRows.forEach(r => {
-      boMap[r.SKU] = {
-        bo0_30:  parseFloat(r.bo_0_30)  || 0,
-        bo30_60: parseFloat(r.bo_30_60) || 0,
-        bo60_90: parseFloat(r.bo_60_90) || 0,
-        total:   parseFloat(r.bo_qty)   || 0
-      };
-    });
-
-    // ── 셈 재료 → pur-calc.js(pur v7) : 옛 셈 · 새 셈 두 벌을 세워 두고 화면은 고른 것을 쓴다
-    const orderAdu = {}, n0 = v => v !== null && v !== undefined ? parseFloat(v) : null;
-    (sum.order_adu || []).forEach(r => { if(r.order_adu !== null && r.order_adu !== undefined) orderAdu[S_(r)] = { adu: parseFloat(r.order_adu) || 0, adu_p1: n0(r.adu_p1), adu_p2: n0(r.adu_p2), adu_p3: n0(r.adu_p3), adu_p4: n0(r.adu_p4) }; });
-    PUR.mat = { daily: sum.adu_daily || [], sea: sum.sea || [], season: newMat.season ? newMat.season.rows || [] : null, orderAdu, instock: newMat.inst && newMat.inst.rows ? newMat.inst.rows.reduce((o, r) => { o[r.sku] = Number(r.days); return o; }, {}) : null };
-    PUR.instErr = PUR.mat.instock ? null : (newMat.inst && newMat.inst.err) || 'no answer';
+    PUR.instErr = inst.rows ? null : inst.err || 'no answer'; PUR.newErr = newMat.err || null;
+    PUR.mat = { daily: day.rows || [], sea: [], season: newMat.season ? newMat.season.rows || [] : null, orderAdu: {}, instock: inst.rows ? inst.rows.reduce((o, r) => { o[r.sku] = Number(r.days); return o; }, {}) : null };
     PUR.boOpen = {}; ((newMat.bo && newMat.bo.rows) || []).forEach(r => { PUR.boOpen[r.sku] = { tor: purNum(r.tor), edm: purNum(r.edm) }; });
-    PUR.newErr = newMat.err || null;
+    S.backorderData = {}; S.salesAgg = {};
+    if(!day.rows || !PUR.mat.season || !PUR.mat.instock){ await purLate(); if(!S.sumReady) throw new Error(PUR.lateErr || day.err || 'no answer'); }   // 예전 계산이 쓸 자료까지 있어야 선다
+    console.log('[pur 판매 · ' + PUR_BUILD + '] ' + PUR.tSales + 's', PUR.salesParts);
     purPrepare();
-
-    S.backorderData = boMap; // { SKU: { bo0_30, bo30_60, bo60_90, total } }
-    purLoadRegDates();                                                     // pur v3a(판정 1257) — 판매 0 SKU 의 등록일(기다리지 않는다 · 오면 데드 스톡을 다시 그림)
-
     S.salesReady = true;
     purSalesStatus('ok');
     hideLoading();
-
     recompute();
     renderTable();
-    purLoadRef();                                                          // 참고 칸 재료(3초 안팎) — 기다리지 않는다
+    purLoadRef().then(purLate);                                            // 참고 칸 재료(3초 안팎) → 나머지 — 기다리지 않는다
     if(document.getElementById('fc-view').style.display!=='none') renderForecast();
     if(document.getElementById('ds-view').style.display!=='none' && typeof renderDeadStock === 'function') renderDeadStock();
-
   } catch(err) {
     hideLoading();
     if(err.message === 'IMS_FAIL') return;                                 // IMS 실패는 시작 자리가 이미 알렸다
@@ -1376,6 +1346,47 @@ async function loadSalesData(){
   } finally {
     PUR.salesPending = false;
   }
+}
+const purWait = () => S.sumReady ? '' : '<span class="vz" title="읽는 중">…</span>';
+const purOrderTip = r => r.orderAduData?'주문ADU 기간별:\n전달말-3M: '+(r.orderAduData.adu_p1!==null?r.orderAduData.adu_p1.toFixed(2):'—')+'\n전달말-6M: '+(r.orderAduData.adu_p2!==null?r.orderAduData.adu_p2.toFixed(2):'—')+'\n전달말-1Y: '+(r.orderAduData.adu_p3!==null?r.orderAduData.adu_p3.toFixed(2):'—')+'\n오늘-3M: '+(r.orderAduData.adu_p4!==null?r.orderAduData.adu_p4.toFixed(2):'—'):'주문 데이터 없음';
+const purOrderCell = r => purWait() || `${r.orderAdu!==null?r.orderAdu.toFixed(2):'—'}`;
+const purBo3060 = r => purWait() || ((r.boData?.bo30_60||0)>0?`<span style="color:var(--yellow)">${r.boData.bo30_60}</span>`:'<span class="vz">—</span>');
+const purBo6090 = r => purWait() || ((r.boData?.bo60_90||0)>0?`<span style="color:var(--text2)">${r.boData.bo60_90}</span>`:'<span class="vz">—</span>');
+function purLate(){ return PUR.latePromise || (PUR.latePromise = purLoadLate()); }
+async function purLoadLate(){
+  const t0 = performance.now(); PUR.lateErr = null;
+  try{
+    const SEA_LT = Math.max(0, Math.min(365, Math.round(Number(getSetting(null, 'leadtime')) || 30)));   // 열 때와 같게 — 고른 공급처에 따라 달라지지 않는다
+    const [sum, boRows] = await Promise.all([purTimed(PUR.salesParts, 'summary', purRpc('pur_sales_summary', { p_sea_lt: SEA_LT })), purTimed(PUR.salesParts, 'backorder_age', purImsBackorders())]);
+    PUR.salesHead = { today: sum.today, boundary: sum.boundary, pre_rows: sum.pre_rows, counts: sum.counts };
+    // ── 데드 스톡 분석 데이터 (SKU → {last_sale_date, qty_90d, qty_365d})
+    S.salesAgg = {};
+    (sum.dead || []).forEach(r => { const sku = purSku(r); if(sku) S.salesAgg[sku] = { last_sale_date: r.last_sale_date ? String(r.last_sale_date).slice(0, 10) : null, qty_90d: parseFloat(r.qty_90d) || 0, qty_365d: parseFloat(r.qty_365d) || 0 }; });
+    // ── 백오더 나이(지난 30 · 60 · 90 일)
+    S.backorderData = {};
+    boRows.forEach(r => { S.backorderData[r.SKU] = { bo0_30: parseFloat(r.bo_0_30) || 0, bo30_60: parseFloat(r.bo_30_60) || 0, bo60_90: parseFloat(r.bo_60_90) || 0, total: parseFloat(r.bo_qty) || 0 }; });
+    // ── 예전 계산의 재료 · 주문기반 ADU
+    const n0 = v => v !== null && v !== undefined ? parseFloat(v) : null;
+    PUR.mat.orderAdu = {};
+    (sum.order_adu || []).forEach(r => { if(r.order_adu !== null && r.order_adu !== undefined) PUR.mat.orderAdu[purSku(r)] = { adu: parseFloat(r.order_adu) || 0, adu_p1: n0(r.adu_p1), adu_p2: n0(r.adu_p2), adu_p3: n0(r.adu_p3), adu_p4: n0(r.adu_p4) }; });
+    PUR.mat.sea = sum.sea || []; if(!PUR.mat.daily.length) PUR.mat.daily = sum.adu_daily || [];
+    S.sumReady = true;
+    console.log('[pur 나머지] ' + purSec(t0) + 's', PUR.salesParts, PUR.salesHead);
+  }catch(e){
+    PUR.lateErr = e.message || String(e); PUR.latePromise = null;          // 다시 누르면 다시 읽는다
+    console.error('[pur 나머지] ', e);
+    const el = document.getElementById('ds-empty'); if(el) el.textContent = '데드 스톡 자료를 읽지 못했습니다: ' + PUR.lateErr + ' — 탭을 다시 누르면 다시 읽습니다';
+    purCalcBar(); return;
+  }
+  if(!S.salesReady) return;                                                // 처음 그리기 전이면 부른 자리가 그린다
+  purPrepare(); purFillLate();
+  purLoadRegDates();                                                       // pur v3a(판정 1257) — 판매 0 SKU 의 등록일(기다리지 않는다 · 오면 데드 스톡을 다시 그림)
+  if(document.getElementById('ds-view').style.display!=='none' && typeof renderDeadStock === 'function') renderDeadStock();
+}
+function purFillLate(){   // 늦게 온 세 칸만 — 추천 · 입력값은 그대로
+  const by = {}; S.computed.forEach(r => { const n = purRow(r.sku); r.orderAdu = n.orderAdu; r.orderAduData = n.orderAduData; r.boData = n.boData; by[r.sku] = r; });
+  const F = { orderAdu: purOrderCell, bo3060: purBo3060, bo6090: purBo6090 };
+  document.querySelectorAll('[data-late]').forEach(td => { const r = by[td.dataset.late]; if(!r) return; td.innerHTML = F[td.dataset.colId](r); if(td.dataset.colId === 'orderAdu'){ td.title = purOrderTip(r); td.classList.toggle('vz', !(r.orderAdu > 0)); } });
 }
 
 
@@ -1587,7 +1598,7 @@ const purAduTip = r => !(r.adu > 0) ? '판매 데이터 없음' : r.sold !== und
 const REF_WHY = { no_start_date: '언제 품절됐는지 기록으로 알 수 없습니다', last_year_under_30: '작년 같은 때 판매가 30개보다 적어 견줄 수 없습니다' };
 function purLoadRef(){
   const seq = PUR.refSeq = (PUR.refSeq || 0) + 1; PUR.ref = null; PUR.refErr = null;
-  purRpc('pur_stockout_ref', {}).then(d => {
+  return purRpc('pur_stockout_ref', {}).then(d => {
     if(seq !== PUR.refSeq) return;
     PUR.ref = { toronto: {}, edmonton: {}, all: {} }; (d.rows || []).forEach(r => { if(PUR.ref[r.branch]) PUR.ref[r.branch][r.sku] = r; });
   }, e => { if(seq === PUR.refSeq) PUR.refErr = e.message || String(e); }).then(() => { if(seq === PUR.refSeq) purFillRef(); });
@@ -1638,8 +1649,8 @@ function purCalcBar(){
   const bb = document.querySelector('.col-btn[data-col="bo030"]'); if(bb) bb.textContent = PUR.calc !== 'old' ? '백오더' : 'BO 0-30';
   const el = document.getElementById('calc-bar'); if(!el) return;
   if(!PUR.sets){ el.innerHTML = ''; return; }
-  const nw = PUR.sets.rate ? 'rate' : 'new', b = (m, l, t) => `<button class="btn${PUR.calc === m ? ' primary' : ''}" onclick="purSwitch('${m}')" title="${t}"${!PUR.sets[m] ? ' disabled' : ''}>${l}</button>`;
-  el.innerHTML = b(nw, '새 계산', '90일 판매 ÷ 물건이 있던 날 × 채울 일수 + 안전 재고 + 기다리는 백오더 − 가용 − 오는 물건') + b('old', '예전 계산', '2026-12-30 까지 쓰던 추천 계산 — 견주어 볼 때만') +
+  const nw = PUR.sets.rate ? 'rate' : 'new', b = (m, l, t) => `<button class="btn${PUR.calc === m ? ' primary' : ''}" onclick="purSwitch('${m}')" title="${t}"${!PUR.sets[m] || (m === 'old' && !S.sumReady) ? ' disabled' : ''}>${l}</button>`;
+  el.innerHTML = b(nw, '새 계산', '90일 판매 ÷ 물건이 있던 날 × 채울 일수 + 안전 재고 + 기다리는 백오더 − 가용 − 오는 물건') + b('old', '예전 계산', S.sumReady ? '2026-12-30 까지 쓰던 추천 계산 — 견주어 볼 때만' : '예전 계산의 자료를 읽는 중입니다 — 잠시 뒤 눌러 주세요') +
     `<button class="btn" onclick="openCmp()"${PUR.sets.rate ? '' : ` disabled title="${xe('물건이 있던 날의 자료를 읽지 못했습니다: ' + (PUR.instErr || ''))}"`}>전 · 후 견줌</button>` + (PUR.newErr ? `<span style="font-size:12px;font-weight:600;color:var(--red)" title="${xe(PUR.newErr)}">새 계산의 자료를 읽지 못해 예전 계산으로 보입니다 — 새로 고침 하세요</span>` : !PUR.sets.rate ? `<span style="font-size:12px;font-weight:600;color:var(--red)" title="${xe(PUR.instErr || '')}">물건이 있던 날을 읽지 못해 바꾸기 전 계산으로 보입니다 — 새로 고침 하세요</span>` : '');
 }
 function purSwitch(m){
@@ -1851,7 +1862,7 @@ function renderTable(){
         <td onmouseenter="showSparkline('${jse(r.sku)}','${jse(r.name)}',event)" onmouseleave="hideSparkline()" style="cursor:default">${xe(r.sku)} ${r.abc?`<span class="abc-${r.abc.toLowerCase()}" title="ABC 등급: A=상위20%(핵심제품) B=상위21~50%(중간) C=하위50%(저판매) | ADU 기준 자동분류">${r.abc}</span>`:''} ${(S.salesData[r.sku]?.linkedFrom||[]).length?`<span style="color:var(--yellow);font-size:9px" title="구 SKU 데이터 합산: ${(S.salesData[r.sku]?.linkedFrom||[]).join(', ')}">🔗</span>`:''}</td>
         <td style="max-width:var(--name-col-width,180px);overflow:hidden;text-overflow:ellipsis;cursor:default" title="${xe(r.name)}"><span style="float:right;margin-left:4px">${fpCell(r.sku)}</span>${xe(r.name)}</td>
         <td class="${r.adu>0?'':'vz'}" title="${purAduTip(r)}">${r.adu>0?r.adu.toFixed(2):'—'}${purFew(r)}</td>
-        <td data-col-id="orderAdu" class="${r.orderAdu!==null&&r.orderAdu>0?'':'vz'}" title="${r.orderAduData?'주문ADU 기간별:\n전달말-3M: '+(r.orderAduData.adu_p1!==null?r.orderAduData.adu_p1.toFixed(2):'—')+'\n전달말-6M: '+(r.orderAduData.adu_p2!==null?r.orderAduData.adu_p2.toFixed(2):'—')+'\n전달말-1Y: '+(r.orderAduData.adu_p3!==null?r.orderAduData.adu_p3.toFixed(2):'—')+'\n오늘-3M: '+(r.orderAduData.adu_p4!==null?r.orderAduData.adu_p4.toFixed(2):'—'):'주문 데이터 없음'}">${r.orderAdu!==null?r.orderAdu.toFixed(2):'—'}</td>
+        <td data-col-id="orderAdu" data-late="${xe(r.sku)}" class="${r.orderAdu!==null&&r.orderAdu>0?'':'vz'}" title="${purOrderTip(r)}">${purOrderCell(r)}</td>
         <td data-col-id="sea" class="${r.sea>1.1?'vp':r.sea<0.9?'vw':''}" onclick="editSkuOverride('${jse(r.sku)}','sea',${r.flat?r.seaOv??r.seaAuto:r.sea},event)" onmouseenter="showOvHistory('${jse(r.supplier)}','sea',event)" onmouseleave="hideOvHistory()" title="${purAdjTip(r,'sea')}">${r.adu>0?purAdjCell(r,'sea'):'—'}</td>
         <td data-col-id="trd" class="${r.trd>1.05?'vp':r.trd<0.95?'vw':''}" onclick="editSkuOverride('${jse(r.sku)}','trd',${r.flat?r.trdOv??r.trdAuto:r.trd},event)" onmouseenter="showOvHistory('${jse(r.supplier)}','trd',event)" onmouseleave="hideOvHistory()" title="${purAdjTip(r,'trd')}">${r.adu>0?purAdjCell(r,'trd'):'—'}</td>
         <td data-col-id="cov" class="sep ${cc}">${ct}</td>
@@ -1865,8 +1876,8 @@ function renderTable(){
           return '<span class="vz">—</span>';
         })()}</td>
         <td data-col-id="bo030">${r.bo>0?`<span class="vn">${r.bo}</span>`:'<span class="vz">—</span>'}</td>
-        <td data-col-id="bo3060">${(r.boData?.bo30_60||0)>0?`<span style="color:var(--yellow)">${r.boData.bo30_60}</span>`:'<span class="vz">—</span>'}</td>
-        <td data-col-id="bo6090">${(r.boData?.bo60_90||0)>0?`<span style="color:var(--text2)">${r.boData.bo60_90}</span>`:'<span class="vz">—</span>'}</td>
+        <td data-col-id="bo3060" data-late="${xe(r.sku)}">${purBo3060(r)}</td>
+        <td data-col-id="bo6090" data-late="${xe(r.sku)}">${purBo6090(r)}</td>
         <td class="sep ${rc}">${recTxt}</td>
         <td data-col-id="ref" data-ref="${xe(r.sku)}">${purRefCell(r)}</td>
         <td><input type="number" class="qov" data-sku="${xe(r.sku)}" value="${r._ov??''}" placeholder="${r.rec??'—'}"
@@ -2274,7 +2285,8 @@ function _dsBuildRows(){
 }
 
 function renderDeadStock(){
-  if(!S.salesReady){
+  if(!S.sumReady){
+    if(S.salesReady) purLate();   // pur v14 — 이 탭의 자료는 따로 읽는다(오면 다시 그린다)
     document.getElementById('ds-empty').style.display='block';
     document.getElementById('ds-tbl-wrap').style.display='none';
     document.getElementById('ds-stats').innerHTML='';
@@ -2382,7 +2394,7 @@ document.addEventListener('click', e => {
 });
 
 function dlDeadStockCSV(){
-  if(!S.salesReady){alert('판매 이력을 읽는 중입니다 — 잠시 뒤 다시 눌러 주세요.');return;}
+  if(!S.sumReady){alert('판매 이력을 읽는 중입니다 — 잠시 뒤 다시 눌러 주세요.');return;}
   let rows = _dsBuildRows();
   if(S.dsStock === 'instock') rows = rows.filter(r=>r.total > 0);
   else if(S.dsStock === 'zero') rows = rows.filter(r=>r.total === 0);
