@@ -106,6 +106,14 @@
 
   /* 로그인 문(.gate)은 ims-auth.js 가 그린다 — 원본 규칙 여섯은 뺐다 */
   /* ---- mobile ---- */
+  /* Stats · work by worker (wa v1.22) */
+  .sw{font-size:12.5px} .sw th,.sw td{padding-left:5px;padding-right:5px} .sw th{letter-spacing:0;font-size:10.5px} .sw>tbody>tr>td{padding-top:8px;padding-bottom:8px} .sw th[data-swsort]{cursor:pointer;user-select:none;white-space:nowrap} .sw .sw-g th{border-bottom:0;padding-bottom:0;text-align:left;color:var(--ink)}
+  .sw .g{border-left:1px solid var(--line);padding-left:8px} .sw td{white-space:nowrap} .sw .sw-r{cursor:pointer} .sw .sw-r:hover>td,.sw .sw-o>td{background:var(--line-2)}
+  .sw .sw-n{font-weight:600} .sw-0{color:var(--mut-2)} .sw-st{font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px} .sw-at{color:var(--mut)}
+  .sw .sw-x>td{padding:0 0 12px 18px;white-space:normal;background:transparent} .sw-p{display:grid;gap:14px;padding-top:10px} .sw-p h4{margin:0 0 4px;font-size:13px} .sw-p h4 span{font-weight:400;color:var(--mut)} .sw-p table{font-size:12.5px;width:auto;min-width:560px}
+  .sw-bar{display:flex;width:72px;height:6px;margin:3px 0 0 auto;background:var(--line-2);border-radius:3px;overflow:hidden} .sw-bar i{display:block;height:100%} .sw-bar .p{background:var(--accent)} .sw-bar .k{background:var(--violet)} .sw-bar .r{background:var(--recv)} .sw .sw-o .sw-bar{background:#fff}
+  .sw-days{max-height:460px;overflow:auto} .sw-b{font-family:var(--mono);font-weight:600} .sw-gap td{color:var(--mut);font-style:italic}
+  .sw-note{font-size:12.5px;color:var(--mut);margin:0 0 10px} .sw-about{margin-top:12px;font-size:12.5px;color:var(--mut)} .sw-about summary{cursor:pointer;font-weight:600} .sw-about li{margin:3px 0}
   .card>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tabs{-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   @media(max-width:700px){
@@ -181,14 +189,15 @@
     <!-- Stats -->
     <div class="view" id="v-stats">
       <div class="period" id="statsPeriod"></div>
-      <div class="sect-h">Throughput by worker <span style="font-weight:400;color:var(--mut);font-size:12.5px">— pick/pack batches completed · avg time · lines/units actually handled (qty&gt;0 — untouched lines don't count) · "minus holds" = start&rarr;complete minus recorded hold time · held = total hold time (count), tracked since Aug 24</span></div>
-      <div class="card" style="padding:14px 16px"><div id="prodTable"></div></div>
+      <div class="period" id="swBar"></div>
+      <div class="sect-h">Work by worker <span style="font-weight:400;color:var(--mut);font-size:12.5px">— completed batches, from Jul 21, 2026 (old WMS records included) · time = start to completion minus holds, overlapping time counted once · press a name for the days and batches</span></div>
+      <div class="card" style="padding:14px 8px"><div id="prodTable"></div></div>
       <div class="sect-h">Quality reports by worker <span style="font-weight:400;color:var(--mut);font-size:12.5px">— wrong location · barcode · image · box barcode (picking/packing/receiving)</span></div>
       <div class="card" style="padding:14px 16px"><div id="qualityTable"></div></div>
       <div class="sect-h">Mistakes by worker (discrepancy responsibility)</div>
       <div class="card" style="padding:14px 16px"><div id="mistakeTable"></div></div>
 
-      <div class="sect-h">Receiving <span style="font-weight:400;color:var(--mut);font-size:12.5px">— receipts started in this period · receive = start → warehouse Complete (includes putaway — Complete is pressed after placing) · confirm = Complete → office confirmation (Purchase Receipts) · durations in work hours · "− holds" = start&rarr;complete wall clock minus recorded hold time — per receipt, not per worker (several people can share one receipt)</span></div>
+      <div class="sect-h">Receiving <span style="font-weight:400;color:var(--mut);font-size:12.5px">— IMS receipts only (from Nov 2026) · receipts started in this period · receive = start → warehouse Complete (includes putaway — Complete is pressed after placing) · confirm = Complete → office confirmation (Purchase Receipts) · durations in work hours · "− holds" = start&rarr;complete wall clock minus recorded hold time — per receipt, not per worker (several people can share one receipt)</span></div>
       <div class="grid" id="recvStatGrid"></div>
       <div class="card" style="padding:14px 16px;margin-top:12px"><div id="recvTypeTable"><div class="loading"><div class="spin"></div>Loading…</div></div></div>
       <p style="color:var(--mut);font-size:12px;margin:8px 2px 0">⚠ Durations count <b>work hours only</b> (Mon–Fri 09:00–17:00, warehouse-local time; statutory holidays not excluded). This is elapsed work time from start to completion — <b>not</b> hands-on time: a receipt left open while doing other work still counts. "&lt; 1 min" means the whole span fell outside work hours.</p>
@@ -306,7 +315,7 @@
 /* inv-basis-4 (2026-09-29 · wa v1.14) — 판정 88 ⑧ · 93 · 98 (inv_basis_2 20260929195458): Receiving 탭(배지 · 「waiting for a decision」 · 「Rejected — still on a shelf」) · Review 모달 · Stats 차이 카드가 off_invoice 를 off_po 옆에 본다(글자 「Off-invoice」 · 옛 off_po 행은 옛 이름) ·
    수량 = received − expected(줄 있는 off_invoice = 오피스 확정이 만든 인보이스 초과 · 줄 없는 행 = PO 밖 품목 · expected 0) · Health 151 off_invoice_undecided 는 RPC 반환(title · hint)을 그대로 그린다 — 화면 글자 없음 · 판매 · 트랜스퍼 · PO 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · Health 161 없음 ⇒ 「Rejected — still on a shelf」 · Review 의 rejected 글자 · Stats 의 rejected 카드는 옛 off_po 행에만 */
-const WK_BUILD="2026-12-19 · wa v1.21";   // 대화 Claude — wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
+const WK_BUILD="2026-12-30 · wa v1.22";   // 대화 Claude — wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
 //   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 let sb=null, me=null, whById={}, staffName={};
@@ -318,12 +327,6 @@ let discRange=null, statsRange=null;
 let discCustom={from:null,to:null}, statsCustom={from:null,to:null};
 // Reports 탭 기간 상태 — 탭별 독립(Stats 를 1년으로 보다가 넘어와도 안 무겁게 · 2026-08-11)
 let repPeriodKey="week", repCustom={from:null,to:null}, repRange=null;
-// Throughput by worker 병합 상태 — pick/pack(loadStats)이 채운다 · prodRecv 는 입고가 IMS 로 오기 전까지 비어 있다(renderProd 가 빈 값으로 받아 그대로 선다)
-let prodPP=null, prodRecv=null;
-const RECV_FB_PREFIX="~";
-const RECV_FB_TIP="Rows predate the line-level worker column — attributed to who STARTED the receipt, not who received the lines.";
-// 배치 목록 펼침 상태 — "이름|pick|pack|recv" 단일 키(하나만 펼침)
-let prodExpanded=null;
 const REASON_LABEL={short_pick:"pick short", short_after_pack:"short after pack", over_pick:"Over-pick", stock_short:"Stock short (inventory)", pack_scan_mistake:"Packer double scan", resolved_pack_recovery:"pack recovery resolve", missed_at_pick:"Missed at pick", wrong_location:"Wrong location", barcode_mismatch:"Barcode changed", image_mismatch:"Image differs"};
 // 되돌리기 로그의 단계 값 → 화면 글자(값은 wms_rollback · wms_rollback_batch · wms_unwave 가 적는 것 · 20260926204246 · 모르는 값은 그대로)
 const STAGE_LABEL={finalized:"Finalized", fulfilled:"On pallets", pack_complete:"Pack complete", pick_complete:"Pick complete", pick_reset:"Pick reset", split:"Split", unsplit:STATUS_LABEL.at_wms, wave:"Wave"};
@@ -2630,236 +2633,113 @@ async function fixDisc(id){
   toast("Done"); loadDisc();
 }
 
-/* ---------- Stats ---------- */
+/* ---------- Stats: work by worker (staff-work-1b · wa v1.22) ----------
+   창구 하나: staff_work(report, from, to, warehouse, staff, size) — 옛 WMS 기록(2026-07-21 ~ 10-30) + 지금 표를 DB 가 한 셈으로 센다.
+   커넥터(mcp_staff_work)도 같은 속 함수를 읽는다 ⇒ 여기서 다시 셈하지 않는다(화면과 커넥터의 숫자가 갈리지 않게).
+   시간(busy) = 시작 → 완료 − Hold · 사람별로 겹친 시간은 한 번만(옛 화면의 avg 는 묶음의 전체 시간을 오더마다 셌다).
+   순위 · 점수 · 색 차등 없음(2026-08-11 사용자 결정) — 머리글을 눌러 줄 차례만 바꾼다. */
+const SW_FIRST="2026-07-21", SW_HOLDS="2026-08-24";
+let swWh="all", swSize="", swData=null, swSort={k:"pick",dir:-1}, swOpen=null, swDays=null, swDay=null, swBatches=null, swSeq=0;
+const swYmd=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));
+function swRange(r){ const f=swYmd(r.fromISO), t=swYmd(r.toISO); return {from:f<SW_FIRST?SW_FIRST:f, to:t}; }
+const swWhId=()=>swWh==="all"?null:((Object.entries(whById).find(([,w])=>w.key===swWh)||[])[0]||null);
+const swMin=m=>{ const n=Number(m)||0; return !n?"—":(n<90?`${Math.round(n)} min`:`${n<6000?(n/60).toFixed(1):nf(n/60)} h`); };
+const swRate=v=>v==null?"—":Number(v).toFixed(1);
+const swCall=(report,x)=>sb.rpc("staff_work",{p_report:report,p_from:x.from,p_to:x.to,p_warehouse_id:swWhId(),p_staff:x.staff||null,p_size:x.size===undefined?(swSize||null):x.size});
 async function loadStats(){
   const r=rangeFor(statsPeriodKey,statsCustom); statsRange=r; setRangeLabel("statsPeriod",r.label);
-  prodPP=null; prodRecv=null; // new period — both halves refill, renderProd merges whatever has arrived
-  prodExpanded=null; // 기간 변경 = 펼침 접기(사용자 확정) — 다른 기간의 목록이 펼쳐진 채 남으면 오독한다
-  // throughput: completed pick/pack batches (by completion time)
-  // 2026-08-11: 라인·유닛(base 낱개)까지 — 라인 테이블은 PostgREST 임베드로(왕복 수 불변, 규칙 34 패턴).
-  //   "실제 한 일" 기준(리시빙 통계와 동일 규칙): 라인 = 수량>0 인 라인 수 · 유닛 = 수량 합
-  //   (픽 picked_base / 팩 verified_base — 손대지 않은 라인은 처리량에 안 잡힌다, 섹션 부제에 명시).
-  // 캡 위험 #5 근본 해결(2026-08-12 4단계): 기간 전량 조회 4곳을 sbAll 페이지 누적으로 —
-  // 종전 무LIMIT 은 1 year/All 에서 이미 1000+ 로 지표가 과소였다(수정 후 장기 기간 숫자 증가가 정상).
-  // 집계는 순서 무관·펼침 목록은 아래 byAt 재정렬이라 표시 불변. 임베드 라인은 최상위 행에 실려
-  // 페이지와 함께 온전하다(라인 합계도 캡 무관). .order("id") = 페이지 결정성(규칙 20).
-  const [picks, packs, disc, reps]=await Promise.all([
-    sbAll(()=>sb.from("wms_pick_tasks").select("id,wave_id,assigned_to,batch_label,started_at,completed_at,wms_pick_task_lines(picked_base)").eq("status","completed").gte("completed_at",r.fromISO).lte("completed_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
-    sbAll(()=>sb.from("wms_pack_tasks").select("id,assigned_to,batch_label,started_at,completed_at,wms_pack_task_lines(verified_base)").eq("status","completed").gte("completed_at",r.fromISO).lte("completed_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
-    sbAll(()=>sb.from("wms_worker_mistakes").select("responsible,reason,created_at").gte("created_at",r.fromISO).lte("created_at",r.toISO).is("voided_at",null).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5) · ⑤-5c2 표 이름만
-    // 품질 리포트 활동 — source 무필터(receiver 포함, 사용자 확정 2026-08-11). 평가·포상 표현 없음(조건 1) — 데이터 표로만.
-    sbAll(()=>sb.from("wms_reports").select("reported_by,kind,created_at,pack_task_id").gte("created_at",r.fromISO).lte("created_at",r.toISO).order("id")),   // caps-ok: sbAll 페이지 누적 — 기간 전량(#5)
-  ]);
-  if(statsRange!==r) return; // period changed while loading — the newer call renders
-  // ── Hold 이력 조회 (2026-08-25 C 단계 · 2차 수정) — 하한 = 조회된 eligible 태스크의 min(started_at).
-  // ⚠️ 종전 from−48h 는 캡이 raw 에 걸릴 때의 논리였다 — 캡을 net 으로 옮긴 순간(주말 Hold 배치를
-  // 살리는 결정) raw 는 얼마든지 길 수 있어, 하한 밖 hold 가 조회에서 빠지면 **부분 공제로 캡을
-  // 통과한 틀린 숫자가 조용히 표시**된다. min(started_at) 하한은 상수 없이 완전하다:
-  // started_at 은 최초 시작이 보존되고(08-11 원칙 + 08-24 wave 합류 — 어떤 재개도 안 덮는다)
-  // hold 는 반드시 그 이후에만 생기므로, 이 하한으로 그 태스크들의 hold 집합이 완전하다.
-  // eligible(SINCE 이후 완료)로 좁히는 이유: 도입 전 태스크는 새 자를 계산하지 않으므로 그
-  // started_at 이 하한을 불필요하게 끌어내리면 안 된다. 직렬 왕복 +1 은 holds 뿐(수십 행 규모).
-  // 임베드 불가(task_id 다형 — FK 없음) · RPC 는 병기 단계에 과접촉(옛 자와 같은 층에서 계산해야 대조).
-  const HOLD_TRACKING_SINCE=new Date("2026-08-24T19:57:49Z");   // wms_task_holds 첫 행 실측(id 1) — 추정 아님. 그 이전엔 테이블이 없었다(실물 하한)
-  let holdMinStart=null;
-  for(const p of [...(picks.data||[]),...(packs.data||[])]){
-    if(!p.started_at||!p.completed_at)continue;
-    if(new Date(p.completed_at)<HOLD_TRACKING_SINCE)continue;
-    if(holdMinStart==null||p.started_at<holdMinStart)holdMinStart=p.started_at;
-  }
-  const holds=holdMinStart==null?{data:[]}   // eligible 태스크 0 = 조회 생략 (기간이 추적 도입 전)
-    :await sbAll(()=>sb.from("wms_task_holds").select("task_kind,task_id,held_at,resumed_at").gte("held_at",holdMinStart).lte("held_at",r.toISO).order("id"));   // caps-ok: sbAll 페이지 누적 — 하한은 min(started_at), 근거는 위 주석
-  if(statsRange!==r) return; // period changed while the hold query ran
-  // throughput + avg duration tally
-  const prod={};
-  const mkP=n=>(prod[n]=prod[n]||{pick:0,pack:0,pickMin:0,pickN:0,packMin:0,packN:0,pickLines:0,pickUnits:0,packLines:0,packUnits:0,pickList:[],packList:[],
-    pickNetMin:0,pickNetN:0,pickHeldMin:0,pickHeldCnt:0,pickElig:0,packNetMin:0,packNetN:0,packHeldMin:0,packHeldCnt:0,packElig:0,_heldWaves:new Set()});
-  // dur = 옛 자(벽시계). 24h 캡은 이 자 전용 — 벽시계에선 밤샘 Hold 가 avg 를 오염시키는 방어였다.
-  // 새 자(아래 net)는 캡을 「공제 후 값」에 건다: 오염원(Hold)을 실제로 빼므로 같은 배치가
-  // 이상치가 아니라 정확히 재진 값이 된다(2026-08-25 판단 — 실측 pick 1767: 989.7분 → 30.8분).
-  const dur=t=>{ if(!t.started_at||!t.completed_at)return null; const m=(new Date(t.completed_at)-new Date(t.started_at))/60000; return (m>=0&&m<24*60)?m:null; };
-  // ── Hold 공제 (2026-08-25 C 단계 · 병기 — 교체 아님. 옛 벽시계 avg 가 새 자의 유일한 대조군) ──
-  // HOLD_TRACKING_SINCE 는 위(조회 하한 절)에서 선언. 도입 전 완료 태스크는 새 자 계산 불가 —
-  // 분모에서 제외(⚠️ 백필 금지: 공제 0 으로 섞으면 평균이 옛 값 쪽으로 끌린다).
-  // holdMap: kind\u0001id → {min(구간 합·분), cnt}. ⚠️ 열린 행(resumed_at null)은 제외 — 완료
-  // 태스크에 열린 행 = 닫힘 유실(health hold_leak 이 감시)이라 구간을 만들 수 없다. ⚠️ 음수 구간은
-  // greatest(0) 클램프 — 과거 11행의 태블릿 시계 음수(−1.2초 규모 = 실제 0분 hold)의 실체에 대응
-  // (2026-08-25 부터는 닫기가 RPC 서버 시계라 신규 음수는 구조적으로 불가).
-  const holdMap={};
-  (holds.data||[]).forEach(h=>{ if(!h.resumed_at)return;
-    const k=h.task_kind+"\u0001"+h.task_id;
-    const e=holdMap[k]=holdMap[k]||{min:0,cnt:0};
-    e.min+=Math.max(0,(new Date(h.resumed_at)-new Date(h.held_at))/60000); e.cnt++; });
-  // netDur: 공제 후 값. wave hold 는 멤버 각각에 **전액** 공제(2026-08-25 Caleb 확정 — 멤버의
-  // dur 자체가 wave 전체 벽시계로 각자 통째로 부풀어 있으므로 빼는 것도 각자 통째여야 자가 맞는다.
-  // 5로 나누면 「wave 시간 − hold/5」라는 현실에 없는 수가 된다).
-  const netDur=(t,kind)=>{
-    if(!t.started_at||!t.completed_at)return null;
-    if(new Date(t.completed_at)<HOLD_TRACKING_SINCE)return null;   // 도입 전 — 계산 불가(백필 금지)
-    const raw=(new Date(t.completed_at)-new Date(t.started_at))/60000;
-    if(raw<0)return null;
-    const own=holdMap[kind+"\u0001"+t.id], wv=(kind==="pick"&&t.wave_id)?holdMap["wave\u0001"+t.wave_id]:null;
-    const net=Math.max(0,raw-((own?own.min:0)+(wv?wv.min:0)));
-    return net<24*60?net:null;   // held 합산은 밖(eligible 블록)에서 — 공제는 자의 성질, held 는 사실
-  };
-  // 펼침 목록(2026-08-11)은 표시 전용 push — 집계식은 무변(태스크별 tl/tu 를 합산하는 형태로만 재배열, 합계 동일).
-  // ⑤-5c2 고침(wa v1.4 · 2026-09-27 대화 Claude): 사람 칸 uuid → 이름(표 열쇠) — 이 주석이 줄 가운데 들어가 v.pick++ · const m 을 삼켜 loadStats 가 ReferenceError(m)로 멈췄다
-  (picks.data||[]).forEach(p=>{ if(!p.assigned_to)return; const v=mkP(nameOf(p.assigned_to)||p.assigned_to); v.pick++; const m=dur(p); if(m!=null){v.pickMin+=m;v.pickN++;}
-    if(new Date(p.completed_at)>=HOLD_TRACKING_SINCE){ v.pickElig++;
-      const nd=netDur(p,"pick");
-      if(nd!=null){ v.pickNetMin+=nd; v.pickNetN++; }
-      // held 합산은 netDur 성공과 **무관** (2026-08-25 2차 수정): 새 자가 캡(net≥24h)에 걸린
-      // 배치도 실제로 멈춘 시간은 사실이다 — netDur 안에서 합산하면 그 배치가 "held 0 min" 으로
-      // 거짓 표기된다. **공제는 자의 성질이고, held 는 사실이다.**
-      // wave hold 는 사람이 멈춘 1회 — 멤버 수만큼 이중 계상하지 않는다(_heldWaves dedup).
-      const own=holdMap["pick\u0001"+p.id];
-      if(own){ v.pickHeldMin+=own.min; v.pickHeldCnt+=own.cnt; }
-      if(p.wave_id!=null&&!v._heldWaves.has(String(p.wave_id))){ v._heldWaves.add(String(p.wave_id));
-        const wv=holdMap["wave\u0001"+p.wave_id]; if(wv){ v.pickHeldMin+=wv.min; v.pickHeldCnt+=wv.cnt; } }
-    }
-    let tl=0,tu=0;
-    (p.wms_pick_task_lines||[]).forEach(l=>{ const q=Number(l.picked_base)||0; if(q<=0)return; tl++; tu+=q; });
-    v.pickLines+=tl; v.pickUnits+=tu;
-    v.pickList.push({label:p.batch_label||"", lines:tl, units:tu, min:m, at:p.completed_at}); });
-  (packs.data||[]).forEach(p=>{ if(!p.assigned_to)return; const v=mkP(nameOf(p.assigned_to)||p.assigned_to); v.pack++; const m=dur(p); if(m!=null){v.packMin+=m;v.packN++;}
-    if(new Date(p.completed_at)>=HOLD_TRACKING_SINCE){ v.packElig++;
-      const nd=netDur(p,"pack");
-      if(nd!=null){ v.packNetMin+=nd; v.packNetN++; }
-      // held 는 nd 와 무관 — pick 루프의 같은 주석 참조 (공제는 자의 성질, held 는 사실)
-      const own=holdMap["pack\u0001"+p.id];
-      if(own){ v.packHeldMin+=own.min; v.packHeldCnt+=own.cnt; }
-    }
-    let tl=0,tu=0;
-    (p.wms_pack_task_lines||[]).forEach(l=>{ const q=Number(l.verified_base)||0; if(q<=0)return; tl++; tu+=q; });
-    v.packLines+=tl; v.packUnits+=tu;
-    v.packList.push({label:p.batch_label||"", lines:tl, units:tu, min:m, at:p.completed_at}); });
-  // 펼침 목록 정렬 = 완료시각 내림차순 (최근 먼저 — 상한 30 표시가 "가장 최근 30개"가 되는 근거)
-  Object.values(prod).forEach(v=>{ const byAt=(a,b)=>new Date(b.at)-new Date(a.at); v.pickList.sort(byAt); v.packList.sort(byAt); });
-  prodPP=prod; renderProd();
-  loadRecvStats(r); // receiving/putaway stats fill in independently — never blocks pick/pack render (rule 34)
-  // quality reports by worker (2026-08-11) — 종류별 건수. 정렬은 표시 순서일 뿐, 순위·강조·색 차등 없음(조건 1).
-  const qual={};
-  (reps.data||[]).forEach(x=>{ if(!x.reported_by)return; if(x.kind==="wrong_location"&&x.pack_task_id)return;   // wa v1.21 — 팩 완료가 쓴 위치 신고는 사람의 신고가 아니다(pack-found-1 이견 9)
-    const who=nameOf(x.reported_by)||x.reported_by;
-    const q=qual[who]=qual[who]||{wrong_location:0,barcode_mismatch:0,image_mismatch:0,box_barcode:0,stock_short:0,total:0};
-    if(q[x.kind]!=null)q[x.kind]++; q.total++; });
-  renderQuality(qual);
-  // mistake tally (by responsible person, resolved not excluded — count occurrences themselves)
-  // NOT mistakes (2026-08-04): stock_short/pack_scan_mistake are inventory-mismatch/self-caught rows
-  // (responsible=null anyway — belt and suspenders); recv_* 는 이 표에 없다(입고 차이는 po_receipt_diff) — 목록은 원본 그대로 둔다.
-  const NOT_MISTAKE=new Set(["resolved_pack_recovery","stock_short","pack_scan_mistake","recv_over","recv_short","recv_off_po"]);
-  const mistakes={};
-  (disc.data||[]).forEach(d=>{ if(!d.responsible)return; if(NOT_MISTAKE.has(d.reason))return;
-    const who=nameOf(d.responsible)||d.responsible;
-    const m=mistakes[who]=mistakes[who]||{short_after_pack:0,over_pick:0,short_pick:0,missed_at_pick:0,total:0};   // wa v1.21 missed_at_pick
-    if(m[d.reason]!=null)m[d.reason]++; m.total++; });
-  renderMistakes(mistakes);
+  loadRecvStats(r);   // 입고 문서 절은 따로 채워진다(IMS 표만)
+  loadStaffWork();
 }
-function renderProd(){
-  // one row per worker = pick/pack (prodPP) ∪ receiving (prodRecv) — 두 조회가 도착하는 대로 병합 재렌더
-  const el=document.getElementById("prodTable");
-  const pp=prodPP||{}, rv=prodRecv||{};
-  // ── ~폴백 그룹을 실명 행에 접어 넣는다 (2026-08-20 Caleb — 렌더 단계 병합) ──
-  // 집계(loadRecvStats)는 그대로 두 키로 나눠 두고(합치면 구분이 사라진다), 여기서 행만 하나로 —
-  // 수치는 exact(라인별 실작업자)/attr(2026-08-17 컬럼 도입 전 — 시작자 귀속 추정) 두 벌 분리 유지.
-  // ⚠️ 한 숫자로 합산 금지: PO-01131 형("들어갔다 나온 사람이 전량 작업자") 거짓이 부활한다(규칙 24).
-  const rvm={};
-  Object.entries(rv).forEach(([k,v])=>{
-    const fb=k.startsWith(RECV_FB_PREFIX);
-    const nm=fb?k.slice(RECV_FB_PREFIX.length):k;
-    const m=rvm[nm]=rvm[nm]||{exact:null,attr:null};
-    if(fb)m.attr=v; else m.exact=v;
-  });
-  const rvLines=rc=>rc?(((rc.exact&&rc.exact.lines)||0)+((rc.attr&&rc.attr.lines)||0)):0;   // 정렬·막대 스케일 = 표시 총량(exact+attr)
-  const names=[...new Set([...Object.keys(pp),...Object.keys(rvm)])];
-  if(!names.length){ el.innerHTML=`<div class="empty">No work completed in this period.</div>`; return; }
-  const P0={pick:0,pack:0,pickMin:0,pickN:0,packMin:0,packN:0,pickLines:0,pickUnits:0,packLines:0,packUnits:0};
-  const rows=names.map(nm=>[nm,pp[nm]||P0,rvm[nm]||null])
-    .sort((a,b)=>((b[1].pick+b[1].pack)-(a[1].pick+a[1].pack))||(rvLines(b[2])-rvLines(a[2])));
-  const batchMax=Math.max(...rows.map(([,v])=>Math.max(v.pick,v.pack)),1);
-  // receive bar has its OWN scale: a receipt can be 5 or 344 lines — sharing the batch scale would flatten pick/pack
-  const lineMax=Math.max(...rows.map(([,,rc])=>rvLines(rc)),1);
-  el.innerHTML=rows.map(([nm,v,rc])=>{
-    // rc = {exact, attr} (위 rvm) — 본문 수치(units·receipts·putaway%)는 exact 만, attr 는
-    // "(+N attributed)" 로 분리 표기(툴팁 = RECV_FB_TIP). putaway% 분모도 exact lines 만
-    // (추정 라인을 섞으면 비율이 거짓이 된다). ~~avg work time~~ 은 2026-08-25 제거(⑤) —
-    // 근거는 loadRecvStats 의 maxAt 주석(Place all 재스탬프 붕괴 · receipt 67 실측).
-    const rx=rc&&rc.exact, ra=rc&&rc.attr;
-    const exL=rx?rx.lines:0, exU=rx?rx.units:0, exN=rx?rx.n:0, atL=ra?ra.lines:0;
-    const attrTag=ra?` <span title="${RECV_FB_TIP}" style="color:var(--mut-2);border-bottom:1px dotted var(--mut-2)">(+${nf(atL)} lines · ${nf(ra.units)} units attributed)</span>`:"";
-    const recvTxt=rc?`Receive ${nf(exL)} line${exL===1?"":"s"} · ${nf(exU)} units (base) / ${exN} receipt${exN===1?"":"s"}${exL?` · putaway ${Math.round(rx.pDone/exL*100)}%`:""}${attrTag}`:"";   // 선두 구분자 " · " 는 템플릿(segBtn 앞)이 붙인다 (2026-08-11)
-    // 라인·유닛 보조 줄 (2026-08-11) — ⚠️ 세 지표(배치/라인/유닛)를 나란히 보여줄 뿐, 종합 점수·순위·정렬·
-    // 강조에 쓰지 않는다(사용자 확정 — 한 숫자로 줄이면 그 숫자에 맞춰 행동이 왜곡된다: 작은 오더 골라잡기.
-    // min/line 도 같은 이유로 회색 텍스트만 — 작은 라인만 골라잡으면 좋아지는 지표다).
-    // min/line 은 근사치 — 분모(라인)는 전 배치, 분자(시간)는 소요시간이 유효한 배치만(결측·24h+ 이상치 제외, 기존 dur 규칙).
-    const seg=(label,lines,units,min)=>lines?`${label} ${nf(lines)} line${lines===1?"":"s"} · ${nf(units)} units (base)${min!=null?` · ${(min/lines).toFixed(1)} min/line`:""}`:"";
-    // 세그 병기 (2026-08-25 C 단계 · Caleb 확정 형식): Pick 12 (avg 34.2 min · 31.1 minus holds) · held 37 min (3×)
-    //  · "minus holds" = 새 자(start→complete 에서 기록된 Hold 구간을 뺀 값 — 근무시간이 아니다)
-    //  · held 는 **합계 + 횟수**(avg 아님 — 70분 1회와 5분 14회가 같은 평균이 되는 것을 횟수가 가른다)
-    //  · 분모가 다르면(옛 캡 초과 배치가 새 자에만 들어옴) (n=N) 병기 — 조용히 다른 분모 금지
-    //  · elig=0(기간이 추적 도입 전) = 새 값·held 통째 생략 / elig>0 + hold 0 = "held 0 min" 명시
-    //    (「안 했다」와 「기록이 없던 때다」가 화면에서 같아 보이면 안 된다 — Caleb 지시)
-    const durSegTxt=(label,cnt,min,nOld,netMin,netN,heldMin,heldCnt,elig)=>{
-      let x=`${label} ${cnt}`;
-      if(nOld||netN){
-        x+=` (avg ${nOld?(min/nOld).toFixed(1)+" min":"—"}`;
-        if(netN) x+=` · ${(netMin/netN).toFixed(1)} minus holds${netN!==nOld?` (n=${netN})`:""}`;
-        x+=")";
-      }
-      if(elig) x+=` · held ${heldMin?fmtWorkDur(heldMin):"0 min"}${heldCnt?` (${heldCnt}\u00d7)`:""}`;   // fmtWorkDur = 리시빙과 같은 포맷터(90분 경계) — 네 번째 시간 포맷 규칙을 만들지 않는다. avg·minus holds 는 분 유지(뺄셈 쌍 = 같은 단위)
-      return x;
-    };
-    const subParts=[seg("Pick",v.pickLines,v.pickUnits,v.pickN?v.pickMin:null),seg("Pack",v.packLines,v.packUnits,v.packN?v.packMin:null)].filter(Boolean);
-    const subLine=subParts.length?`<div style="font-size:11px;color:var(--mut);margin:0 0 3px">${subParts.join(" — ")}</div>`:"";
-    // 배치 목록 펼침 (2026-08-11 · 표시 전용 — 메모리의 pickList/packList/recvList 를 그릴 뿐, 추가 조회 없음)
-    // 클릭 대상 = 항목 세그먼트 + 해당 막대 행 둘 다(태블릿 터치 면적). 항목별 독립 토글 — 이름 클릭 아님.
-    const expKey=k=>nm+"|"+k;
-    const caret=k=>prodExpanded===expKey(k)?"▾ ":"▸ ";
-    const segBtn=(k,txt)=>`<span data-expand="${esc(expKey(k))}" style="cursor:pointer;border-bottom:1px dotted var(--mut)">${caret(k)}${txt}</span>`;
-    // 막대 = 정확분 진하게 + 추정분 연하게(opacity .35) 이어 붙임 — 스케일(lineMax)은 표시 총량 기준
-    const recvBar=rc?`
-      <div class="bar-row" data-expand="${esc(expKey("recv"))}" style="cursor:pointer"><span class="nm" style="color:var(--recv)">Receive lines</span><div class="track" style="display:flex"><div class="fill recv" style="width:${Math.round(exL/lineMax*100)}%${atL?";border-radius:5px 0 0 5px":""}"></div>${atL?`<div class="fill recv" title="${RECV_FB_TIP}" style="width:${Math.round(atL/lineMax*100)}%;opacity:.35;border-radius:0 5px 5px 0"></div>`:""}</div><span class="val" style="width:auto;min-width:44px">${exL}${atL?`<span style="color:var(--mut-2);font-weight:400" title="${RECV_FB_TIP}">+${atL}</span>`:""}</span></div>`:"";
-    // 펼침 목록 = exact + attr 병합(attr 항목은 라벨에 " (attributed)" — esc 되므로 평문), 완료시각 재정렬
-    const recvList=rc?[...(rx?rx.list:[]),...(ra?ra.list.map(b=>({...b,label:(b.label||"—")+" (attributed)"})):[])]
-      .sort((a,b)=>(b.at?new Date(b.at).getTime():Infinity)-(a.at?new Date(a.at).getTime():Infinity)):null;
-    const exp=prodExpanded===expKey("pick")?["Pick batches",v.pickList,false]
-      :prodExpanded===expKey("pack")?["Pack batches",v.packList,false]
-      :(rc&&prodExpanded===expKey("recv"))?["Receipts",recvList,true]:null;
-    return `
-    <div style="margin:10px 0">
-      <div style="font-weight:600;font-size:13px;margin-bottom:3px">${esc(nm)} <span style="color:var(--mut);font-weight:400;font-size:12px">· ${segBtn("pick",durSegTxt("Pick",v.pick,v.pickMin,v.pickN,v.pickNetMin,v.pickNetN,v.pickHeldMin,v.pickHeldCnt,v.pickElig))} · ${segBtn("pack",durSegTxt("Pack",v.pack,v.packMin,v.packN,v.packNetMin,v.packNetN,v.packHeldMin,v.packHeldCnt,v.packElig))}${rc?` · ${segBtn("recv",recvTxt)}`:""}</span></div>
-      ${subLine}
-      <div class="bar-row" data-expand="${esc(expKey("pick"))}" style="cursor:pointer"><span class="nm" style="color:var(--tor)">Pick batches</span><div class="track"><div class="fill" style="width:${Math.round(v.pick/batchMax*100)}%"></div></div><span class="val">${v.pick}</span></div>
-      <div class="bar-row" data-expand="${esc(expKey("pack"))}" style="cursor:pointer"><span class="nm" style="color:var(--violet)">Pack batches</span><div class="track"><div class="fill pack" style="width:${Math.round(v.pack/batchMax*100)}%"></div></div><span class="val">${v.pack}</span></div>${recvBar}
-      ${exp?renderProdExpand(exp[0],exp[1],exp[2]):""}
-    </div>`;}).join("");
-  // 하나만 펼침: 같은 키 재클릭 = 접기, 다른 키 클릭 = 이전 것 자동 접힘 (단일 상태 prodExpanded)
-  el.querySelectorAll("[data-expand]").forEach(x=>x.onclick=()=>{
-    const k=x.dataset.expand;
-    prodExpanded=(prodExpanded===k)?null:k;
-    renderProd();
-  });
+async function loadStaffWork(){
+  const seq=++swSeq, x=swRange(statsRange);
+  swData=null; swOpen=swDays=swDay=swBatches=null;   // 기간 · 거르기를 바꾸면 펼침을 접는다(다른 기간의 목록이 남으면 오독한다)
+  renderSwBar();
+  const ids=["prodTable","qualityTable","mistakeTable"], el=document.getElementById("prodTable");
+  ids.forEach(i=>document.getElementById(i).innerHTML=`<div class="loading"><div class="spin"></div>Loading…</div>`);
+  if(x.from>x.to){ ids.forEach(i=>document.getElementById(i).innerHTML=`<div class="empty">Work records start on Jul 21, 2026.</div>`); return; }
+  const {data,error}=await swCall("staff",x);
+  if(seq!==swSeq) return;   // 그 사이 기간이 바뀌었다 — 새 호출이 그린다
+  if(error){ ids.forEach(i=>document.getElementById(i).innerHTML=`<div class="empty">Failed to load: ${esc(error.message||error)}</div>`); return; }
+  swData=data; renderStaffWork();
+  const by=f=>Object.fromEntries((data.data.staff||[]).map(s=>[s.name,f(s)]).filter(([,v])=>v.total));
+  renderQuality(by(s=>({wrong_location:0,barcode_mismatch:0,image_mismatch:0,box_barcode:0,stock_short:0,...s.reports.by_kind,total:s.reports.total})));
+  renderMistakes(by(s=>({short_after_pack:0,over_pick:0,missed_at_pick:0,...s.mistakes.by_reason,total:s.mistakes.total})));
 }
-// 펼침 패널 — 배치 수준까지만(⚠️ 라인/SKU 수준 금지: 수백~수천 행이라 화면이 감당 못 한다 — 특정 배치는
-// 오더번호로 따로 찾는다). 정렬은 완료시각 내림차순으로 이미 정렬돼 들어온다. 상한 30 = 가장 최근 30개.
-function renderProdExpand(title,list,isRecv){
-  const CAP=30;
-  const fmtAt=at=>at
-    ? new Date(at).toLocaleDateString()+" "+new Date(at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})
-    : `<i style="color:var(--mut)">in progress</i>`;   // 미완료 receipt — 빈칸이면 "데이터 없음"으로 오독한다 (2026-08-11)
-  // 리시빙 펼침의 시간 열은 2026-08-25 제거(⑤ — 사람별 시간은 못 낸다 · loadRecvStats maxAt 주석 참조).
-  // 문서 시간으로의 대체는 기각: 사람 행 아래 펼침에 문서 시간을 넣으면 표기를 붙여도 자리가 거짓말을 한다.
-  const rows=list.slice(0,CAP).map(b=>`<tr>
-      <td style="font-family:var(--mono);font-weight:600">${esc(b.label||"—")}</td>
-      <td class="num">${nf(b.lines)}</td><td class="num">${nf(b.units)}</td>
-      ${isRecv?"":`<td class="num">${b.min!=null?b.min.toFixed(1)+" min":"—"}</td>`}
-      <td style="color:var(--mut);font-size:12px">${fmtAt(b.at)}</td></tr>`).join("");
-  const more=list.length>CAP
-    ? `<div style="font-size:11px;color:var(--mut);margin:4px 0 0">showing the ${CAP} most recent — ${list.length-CAP} older hidden (narrow the period to see them)</div>`:"";
-  return `<div style="margin:6px 0 2px;padding:8px 10px;background:#f7f8fa;border:1px solid var(--line);border-radius:8px">
-    <table style="font-size:12px"><thead><tr><th>${isRecv?"PO / TR":"Batch"}</th><th class="num">Lines</th><th class="num">Units (base)</th>${isRecv?"":'<th class="num">Time</th>'}<th>${isRecv?"Last touch":"Completed"}</th></tr></thead>
-    <tbody>${rows||`<tr><td colspan="${isRecv?4:5}" style="color:var(--mut)">None in this period.</td></tr>`}</tbody></table>${more}</div>`;
+function renderSwBar(){
+  const el=document.getElementById("swBar"), b=(a,v,l,c)=>`<button data-${a}="${v}" class="${c===v?"active":""}">${l}</button>`;
+  el.innerHTML=`<div class="seg">${b("swwh","all","All warehouses",swWh)+b("swwh","toronto","Toronto",swWh)+b("swwh","edmonton","Edmonton",swWh)}</div>
+    <div class="seg">${b("swsz","","All batches",swSize)+b("swsz","small","10 lines or fewer",swSize)+b("swsz","large","11 or more",swSize)}</div>`;
+  el.querySelectorAll("[data-swwh]").forEach(x=>x.onclick=()=>{ swWh=x.dataset.swwh; loadStaffWork(); });
+  el.querySelectorAll("[data-swsz]").forEach(x=>x.onclick=()=>{ swSize=x.dataset.swsz; loadStaffWork(); });
 }
+const SW_COLS=[["name","Worker",s=>s.name.toLowerCase()],["pick","Batches",s=>s.pick.batches],["pickl","Lines",s=>s.pick.lines],["picku","Units",s=>s.pick.units],["pickm","Time",s=>s.pick.busy_minutes],["pickr","Min/line",s=>s.pick.min_per_line],
+  ["pack","Batches",s=>s.pack.batches],["packl","Lines",s=>s.pack.lines],["packu","Units",s=>s.pack.units],["packm","Time",s=>s.pack.busy_minutes],["packr","Min/line",s=>s.pack.min_per_line],
+  ["recv","Lines",s=>s.receiving.lines+s.receiving.attributed_lines],["put","Put away",s=>s.receiving.putaway_lines]];
+const swStatus={inactive:"left","not current staff":"not in IMS"};
+function renderStaffWork(){
+  const el=document.getElementById("prodTable"); if(!swData) return;
+  const col=SW_COLS.find(c=>c[0]===swSort.k), val=s=>{ const v=col[2](s); return typeof v==="string"?v:(v==null?null:Number(v)); };
+  const rows=(swData.data.staff||[]).slice().sort((a,b)=>{
+    const na=a.key==="(no name)", nb=b.key==="(no name)"; if(na!==nb) return na?1:-1;
+    const x=val(a), y=val(b); if((x==null)!==(y==null)) return x==null?1:-1;   // 값 없는 줄은 늘 아래
+    return (x<y?-1:x>y?1:0)*swSort.dir||a.name.localeCompare(b.name); });
+  const early=swData.from<SW_HOLDS?`<div class="sw-note">Holds were recorded only from Aug 24, 2026. Before that, breaks are inside the time, so minutes per line read longer.</div>`:"";
+  const about=`<details class="sw-about"><summary>How these numbers are counted</summary><ul>${(swData.about||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`;
+  if(!rows.length){ el.innerHTML=early+`<div class="empty">No work completed in this period.</div>`+about; return; }
+  // 막대: 픽 · 팩 배치는 한 자, 입고 줄은 제 자(한 문서가 5 줄일 수도 344 줄일 수도 있어 같은 자면 픽 · 팩이 납작해진다)
+  const bMax=Math.max(1,...rows.map(s=>Math.max(s.pick.batches,s.pack.batches))), rMax=Math.max(1,...rows.map(s=>s.receiving.lines+s.receiving.attributed_lines));
+  const bar=(v,max,c,v2)=>`<div class="sw-bar"><i class="${c}" style="width:${v?Math.max(2,Math.round(v/max*100)):0}%"></i>${v2?`<i class="${c}" style="width:${Math.max(2,Math.round(v2/max*100))}%;opacity:.35"></i>`:""}</div>`;
+  const cells=(k,c)=>k.batches?`<td class="num g">${nf(k.batches)}${bar(k.batches,bMax,c)}</td><td class="num">${nf(k.lines)}</td><td class="num">${nf(k.units)}</td><td class="num"${k.not_timed?` title="${k.not_timed} batch(es) without a usable time are not in it"`:""}>${swMin(k.busy_minutes)}${k.not_timed?"*":""}</td><td class="num">${swRate(k.min_per_line)}</td>`
+    :`<td class="num g sw-0">—</td><td></td><td></td><td></td><td></td>`;
+  const head=SW_COLS.map(([k,l])=>`<th class="${k==="name"?"":"num"}${["pick","pack","recv"].includes(k)?" g":""}" data-swsort="${k}" title="Sort">${l}${swSort.k===k?(swSort.dir<0?" ▾":" ▴"):""}</th>`).join("");
+  el.innerHTML=early+`<table class="sw"><thead><tr class="sw-g"><th></th><th colspan="5" class="g">Pick</th><th colspan="5" class="g">Pack</th><th colspan="2" class="g">Receive</th></tr><tr>${head}</tr></thead><tbody>${
+    rows.map(s=>{ const o=swOpen===s.key, rc=s.receiving, st=swStatus[s.status], can=s.key!=="(no name)";
+      return `<tr class="${can?"sw-r":""}${o?" sw-o":""}"${can?` data-swk="${esc(s.key)}"`:""}><td class="sw-n">${can?(o?"▾ ":"▸ "):""}${esc(s.name)}${st?` <span class="sw-st">${st}</span>`:""}</td>${cells(s.pick,"p")}${cells(s.pack,"k")}
+        <td class="num g${rc.lines||rc.attributed_lines?"":" sw-0"}">${rc.lines?nf(rc.lines):(rc.attributed_lines?"":"—")}${rc.attributed_lines?` <span class="sw-at" title="No person was recorded on these lines — credited to whoever opened the receipt">+${nf(rc.attributed_lines)}?</span>`:""}${rc.lines||rc.attributed_lines?bar(rc.lines,rMax,"r",rc.attributed_lines):""}</td><td class="num${rc.putaway_lines?"":" sw-0"}">${rc.putaway_lines?nf(rc.putaway_lines):"—"}</td></tr>${o?`<tr class="sw-x"><td colspan="13">${swPanel(s)}</td></tr>`:""}`; }).join("")
+    }</tbody></table>${about}`;
+  el.querySelectorAll("[data-swsort]").forEach(h=>h.onclick=()=>{ const k=h.dataset.swsort; swSort={k,dir:swSort.k===k?-swSort.dir:(k==="name"?1:-1)}; renderStaffWork(); });
+  el.querySelectorAll("[data-swk]").forEach(t=>t.onclick=()=>swToggle(t.dataset.swk));
+  el.querySelectorAll("[data-swd]").forEach(t=>t.onclick=()=>swToggleDay(t.dataset.swd));
+}
+function swPanel(s){
+  const line=(lab,k,z)=>{ const v=s[k][z], o=s[k].others&&s[k].others[z]; if(!v) return "";
+    return `<tr><td>${lab}</td><td class="num">${nf(v.batches)}</td><td class="num">${nf(v.lines)}</td><td class="num">${swMin(v.busy_minutes)}</td><td class="num"><b>${swRate(v.min_per_line)}</b></td><td class="num">${o&&o.batches?swRate(o.min_per_line):"—"}</td></tr>`; };
+  const cmp=line("Pick · 10 lines or fewer","pick","small")+line("Pick · 11 or more","pick","large")+line("Pack · 10 lines or fewer","pack","small")+line("Pack · 11 or more","pack","large");
+  const days=swDays===null?`<div class="loading"><div class="spin"></div>Loading…</div>`:swDays.error?`<div class="empty">Failed to load: ${esc(swDays.error)}</div>`
+    :!swDays.length?`<div class="empty">Nothing in this period.</div>`
+    :`<div class="sw-days"><table><thead><tr><th>Day</th><th class="num">Pick batches</th><th class="num">Lines</th><th class="num">Pack batches</th><th class="num">Lines</th><th class="num">Pick + pack time</th><th class="num">Receive lines</th><th class="num">Put away</th></tr></thead><tbody>${
+      swDays.map(d=>{ const o=swDay===d.date, n=v=>v?nf(v):"—", w=d.pick.batches+d.pack.batches;
+        return `<tr class="${w?"sw-r":""}${o?" sw-o":""}"${w?` data-swd="${d.date}"`:""}><td class="sw-n">${w?(o?"▾ ":"▸ "):""}${swDayLabel(d.date)}</td><td class="num">${n(d.pick.batches)}</td><td class="num">${n(d.pick.lines)}</td><td class="num">${n(d.pack.batches)}</td><td class="num">${n(d.pack.lines)}</td><td class="num">${swMin(d.pick_and_pack_busy_minutes)}</td><td class="num">${n(d.receiving.lines+d.receiving.attributed_lines)}</td><td class="num">${n(d.receiving.putaway_lines)}</td></tr>${o?`<tr class="sw-x"><td colspan="8">${swBatchList()}</td></tr>`:""}`; }).join("")}</tbody></table></div>`;
+  return `<div class="sw-p">${cmp?`<div><h4>Same-size batches</h4><table><thead><tr><th></th><th class="num">Batches</th><th class="num">Lines</th><th class="num">Time</th><th class="num">Min / line</th><th class="num">Everyone else</th></tr></thead><tbody>${cmp}</tbody></table></div>`:""}<div><h4>Day by day${swDays&&swDays.cut?` <span>— the last 366 days</span>`:""}</h4>${days}</div></div>`;
+}
+const swDayLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric",year:d.slice(0,4)===swData.today.slice(0,4)?undefined:"numeric"});
+function swBatchList(){
+  if(swBatches===null) return `<div class="loading"><div class="spin"></div>Loading…</div>`;
+  if(swBatches.error) return `<div class="empty">Failed to load: ${esc(swBatches.error)}</div>`;
+  const items=[...swBatches.batches.map(b=>({t:b.started||b.completed,b})), ...swBatches.gaps.map(g=>({t:g.date+" "+g.from,g}))].sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:(a.g?-1:1));   // 같은 분이면 빈 시간이 먼저
+  return `<table><thead><tr><th>Time</th><th></th><th>Batch</th><th class="num">Lines</th><th class="num">Units</th><th class="num">Minutes</th><th class="num">Held</th></tr></thead><tbody>${items.map(({b,g})=>g
+    ?`<tr class="sw-gap"><td>${g.from} – ${g.to}</td><td colspan="4">no pick or pack recorded${Number(g.on_hold_minutes)>=1?` · ${Math.round(g.on_hold_minutes)} min of it on hold`:""}</td><td class="num">${Math.round(g.minutes)}</td><td></td></tr>`
+    :`<tr><td>${b.started?b.started.slice(11):"?"} – ${b.completed.slice(11)}</td><td>${b.kind==="pick"?"Pick":"Pack"}</td><td class="sw-b">${esc(b.batch_label||b.order_number||"—")}${b.wave!=null?` <span class="sw-st" title="Picked together — each order of the wave shows the whole wave's time">wave</span>`:""}</td><td class="num">${nf(b.lines)}</td><td class="num">${nf(b.units)}</td><td class="num">${b.minutes==null?"—":Math.round(b.minutes)}</td><td class="num">${Number(b.held_minutes)>=1?Math.round(b.held_minutes):""}</td></tr>`).join("")}</tbody></table>`;
+}
+async function swToggle(key){
+  if(swOpen===key){ swOpen=null; renderStaffWork(); return; }
+  swOpen=key; swDays=null; swDay=null; swBatches=null; renderStaffWork();
+  const seq=swSeq; let from=swData.from, to=swData.to, cut=false;
+  const min=new Date(new Date(to+"T12:00:00Z")-365*864e5).toISOString().slice(0,10); if(from<min){ from=min; cut=true; }   // 창구 한도 366 일
+  const {data,error}=await swCall("staff_days",{from,to,staff:key});
+  if(seq!==swSeq||swOpen!==key) return;
+  swDays=error?{error:error.message||String(error)}:(data.data.days||[]).slice().reverse(); if(!error) swDays.cut=cut;
+  renderStaffWork();
+}
+async function swToggleDay(d){
+  if(swDay===d){ swDay=null; renderStaffWork(); return; }
+  swDay=d; swBatches=null; renderStaffWork();
+  const seq=swSeq, key=swOpen, {data,error}=await swCall("staff_batches",{from:d,to:d,staff:key});
+  if(seq!==swSeq||swOpen!==key||swDay!==d) return;
+  swBatches=error?{error:error.message||String(error)}:data.data; renderStaffWork();
+}
+
 /* ---------- Quality reports by worker (2026-08-11 — 포상 판단용 데이터) ----------
    ⚠️ 화면은 평가·포상을 표현하지 않는다(사용자 조건): 순위 번호·1위 강조·트로피·색 차등 없음 —
    Mistakes 표와 같은 중립 표 형식. 정렬(total 내림차순)은 표시 순서일 뿐이다.
@@ -2927,7 +2807,7 @@ async function loadRecvStats(r){
     rHoldMap[h.receipt_id]=(rHoldMap[h.receipt_id]||0)+Math.max(0,(new Date(h.resumed_at)-new Date(h.held_at))/60000); });
 
   const T={n:0,lines:0,units:0,rMin:0,rN:0,aMin:0,aN:0,netMin:0,netN:0,counters:{},placers:{}};
-  const byWorker={}, byWh={};
+  const byWh={};
   let confirmed=0, completedNotConfirmed=0, stillReceiving=0;
   let pLines=0,pDone=0,backLines=0,backUnits=0;
   const fromMs=Date.parse(r.fromISO), toMs=Date.parse(r.toISO);
@@ -2951,7 +2831,7 @@ async function loadRecvStats(r){
       else if(rc.status==="draft") stillReceiving++;
     }
     // ── 줄 · 사람 귀속은 작업 줄의 counted_at 기준(수량 축) · 놓기는 putaway_by(놓기 축) ──
-    const lineSet=new Set(); const touched=new Map();
+    const lineSet=new Set();
     (rc.work||[]).forEach(w=>{
       const q=Number(w.qty_ea)||0;
       if(q<=0)return;
@@ -2961,21 +2841,9 @@ async function loadRecvStats(r){
       if(w.putaway_by) T.placers[w.putaway_by]=(T.placers[w.putaway_by]||0)+1;
       pLines++;
       if(w.putaway_done){ pDone++; } else{ backLines++; backUnits+=q; }
-      const key=w.counted_by||rc.created_by||"(unknown)";
-      const tw=touched.get(key)||{lines:new Set(),units:0,pDone:0,maxAt:null};
-      tw.lines.add(w.po_line_id||w.transfer_line_id); tw.units+=q; if(w.putaway_done)tw.pDone++;   // tf-2c
-      if(w.counted_at&&(!tw.maxAt||w.counted_at>tw.maxAt))tw.maxAt=w.counted_at;
-      touched.set(key,tw);
     });
     T.lines+=lineSet.size; wh.lines+=lineSet.size;
-    touched.forEach((tw,key)=>{
-      const nm=nameOf(key)||"(unknown)";
-      const w=byWorker[nm]=byWorker[nm]||{n:0,lines:0,units:0,pDone:0,list:[]};
-      w.n++; w.lines+=tw.lines.size; w.units+=tw.units; w.pDone+=tw.pDone;
-      w.list.push({label:(rc.po_number||"")+" · "+(rc.receipt_number||""), lines:tw.lines.size, units:tw.units, at:tw.maxAt||rc.completed_at||null});
-    });
   });
-  Object.values(byWorker).forEach(w=>w.list.sort((a,b)=>(b.at?new Date(b.at).getTime():Infinity)-(a.at?new Date(a.at).getTime():Infinity)));
 
   document.getElementById("recvStatGrid").innerHTML=[
     ["Receipts started",T.n,""],
@@ -2998,9 +2866,6 @@ async function loadRecvStats(r){
        <tbody><tr><td style="font-weight:600">PO</td>
          <td class="num">${T.n}</td><td class="num">${nf(T.lines)}</td><td class="num">${nf(T.units)}</td>
          <td class="num">${T.rN?fmtWorkDur(T.rMin/T.rN):"—"}</td><td class="num">${T.netN?fmtWorkDur(T.netMin/T.netN):"—"}</td><td class="num">${T.aN?fmtWorkDur(T.aMin/T.aN):"—"}</td>${peopleCell(T.counters)}${peopleCell(T.placers)}</tr></tbody></table>`;
-
-  // per-worker receiving merges into "Throughput by worker" (renderProd) — no separate worker table
-  prodRecv=byWorker; renderProd();
 
   const whRows=Object.entries(byWh).filter(([,v])=>v.n||v.lines).sort((a,b)=>b[1].units-a[1].units);
   document.getElementById("recvByTable").innerHTML=!whRows.length

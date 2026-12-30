@@ -534,7 +534,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.22 -->
 <!-- who: manager -->
 
 **What it is**
@@ -567,7 +567,11 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one. **Missed at pick** means the packer found the items in the picker's planned bin — it shows who missed them and who found them at packing.
 - **Finalized** — reprint a finalized order's packing list: **🖨 Print**, **⬇ PDF**, **⬇ CSV**. The list shows orders still waiting for the office. To reprint the packing list of an order that was already shipped and invoiced, turn on **Include shipped & invoiced** — those orders show a **Fulfilled** or **Shipped** tag.
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
-- **Stats** — batches, times and mistakes for **Today**, **This week**, **This month** or **All**.
+- **Stats** — one row for each worker: pick, pack and receiving in **Today**, **This week**, **This month**, **All** or your own dates. Records start on July 21, 2026 (the old WMS records are included).
+  - Choose a warehouse, or only batches of **10 lines or fewer** or **11 or more**. Small batches always take more minutes per line, so compare the same size.
+  - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded.
+  - Time is from start to completion minus holds. Holds were recorded only from August 24, 2026.
+  - Time without batches is not idle time: receiving, shelving and tidying do not show there.
 - **Trace** — who worked on an order, when and where.
 - **Put back** — items the office took off packed orders, still in the box until put back — see [Put back](#wms-put-back).
 

@@ -534,7 +534,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-19 · wa v1.21 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.22 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -567,7 +567,11 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 - **Discrepancy** — 작업자별 실수(short pick · over-pick …). **✓ Resolved** 로 닫습니다. **Missed at pick** 은 팩커가 픽커의 계획 칸에서 물건을 찾았다는 뜻입니다 — 놓친 사람과 팩에서 찾은 사람이 함께 보입니다.
 - **Finalized** — Finalize 된 오더의 패킹리스트를 다시 냅니다: **🖨 Print** · **⬇ PDF** · **⬇ CSV** · 목록은 오피스를 기다리는 오더만 보입니다. 이미 Ship & invoice 된 오더의 패킹리스트를 다시 내려면 **Include shipped & invoiced** 를 켭니다 — 그 오더에는 **Fulfilled** 또는 **Shipped** 꼬리표가 붙습니다.
 - **Health** — 늘 맞아야 하는 검사. "a red card means the rule broke and needs review" — IMS 관리자에게 알립니다. 같은 검사가 1 시간마다 돌아 **Health** 화면에 뜹니다 — 탭 맨 위 **Health screen →** 이 그 화면으로 갑니다([Health](06-action-centre.md#action-health)).
-- **Stats** — **Today** · **This week** · **This month** · **All** 의 묶음 · 시간 · 실수
+- **Stats** — 직원마다 한 줄: **Today** · **This week** · **This month** · **All** 또는 고른 날짜의 픽 · 팩 · 입고. 기록은 2026 년 7 월 21 일부터입니다(예전 WMS 기록 포함).
+  - 창고를 고르거나 **10 lines or fewer**(10 라인 이하) · **11 or more**(11 라인 이상) 묶음만 볼 수 있습니다. 작은 묶음은 라인당 시간이 늘 더 길게 나오므로 같은 크기끼리 견주세요.
+  - 이름을 누르면 같은 크기끼리의 비교와 날짜별 기록이 나옵니다. 날짜를 누르면 묶음 하나하나와, 픽 · 팩 기록이 30 분 넘게 없는 시간이 보입니다.
+  - 시간은 시작부터 완료까지에서 Hold 를 뺀 값입니다. Hold 는 2026 년 8 월 24 일부터만 기록돼 있습니다.
+  - 기록이 없는 시간이 쉰 시간은 아닙니다. 입고 · 진열 · 정리는 거기에 나오지 않습니다.
 - **Trace** — 누가 언제 어디서 그 오더를 다뤘나
 - **Put back** — 오피스가 팩된 오더에서 뺀 물건 · 돌려놓을 때까지 박스 안 — [Put back](#wms-put-back)
 
