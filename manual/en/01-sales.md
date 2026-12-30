@@ -1270,7 +1270,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-freightcom"></a>
 ## Freightcom — shipment board
-<!-- screen: freightcom.html · BUILD 2026-12-29 · fcb v2a -->
+<!-- screen: freightcom.html · BUILD 2026-12-29 · fcb v2a · dk1 -->
 <!-- who: office, warehouse, accounting -->
 
 **What it is**
@@ -1390,7 +1390,7 @@ Business (B2B) orders — orders placed by a company account with its own catalo
 - "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"
 - "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm" — the sales order stays a draft until you check the prices and press **Confirm**.
 - "Came in while web prices were closed for this customer — kept as a draft; check the line prices, then Confirm" — the line prices are the ones from the website and can be far too high. Correct them on the draft, press **Confirm**, then **Mark checked**.
-- "A line came in with a price that is not a real price — kept as a draft; type the right unit price on that line, then Confirm" — a line on the web order is priced far above our price, for example 9,999. Type the right unit price on that line, press **Confirm**, then **Mark checked**. Until you do, **Confirm** refuses the order. **Reprice** does not fix a web line, and **Mark checked** alone does not release it.
+- "A line came in with a price that is not a real price — kept as a draft; type the right unit price on that line, then Confirm" — a line on the web order is priced well above our price for that customer (a quarter more, or higher), either as paid or before a Shopify discount. Type the right unit price on that line, press **Confirm**, then **Mark checked**. Until you do, **Confirm** refuses the order. **Reprice** does not fix a web line, and **Mark checked** alone does not release it.
 
 **On the sales order**
 A web order's sales order has the tag **Shopify** and a card with the Shopify details, including **Paid in Shopify**. When it says **Not yet**, the reason is written next to it — for example an order still open, an invoice still owing, or a quantity that will not ship but is still on the Shopify order.
