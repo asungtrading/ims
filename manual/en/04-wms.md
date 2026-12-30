@@ -534,7 +534,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.25 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.26 -->
 <!-- who: manager -->
 
 **What it is**
@@ -574,7 +574,8 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
   - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded.
   - Under a name, **Over time** shows each week since the first record: lines or units, hours, and lines per hour for all, small and large batches. A red dot is the number of orders with a mistake recorded that week. It also compares the last 4 full weeks with the 4 before. Point at a week to read its numbers.
   - **Fulfill** shows how many orders the person finalized, and how many boxes and pallets they made. Point at a number to see orders with a packing list and orders finalized directly. Finalizing has no start time, so it has no speed.
-  - Mistakes are counted by order: one order packed short on 60 lines is one order with a mistake. **Lines** beside it shows how many lines were wrong.
+  - Mistakes are counted by order: one order packed short on 60 lines is one order with a mistake. **Wrong lines** shows how many lines were wrong.
+  - **Per 1,000 lines** is the number to compare people by: orders with a mistake for every 1,000 lines they picked and packed. Lower is better. The **Everyone** row is the average, and red means more than twice that. People with fewer than 1,000 lines in the period get no rate.
   - **Compare workers over time** draws up to 6 people on one line chart. Press their names, then choose lines per hour (all, small or large batches), units per hour, or lines or hours for each day worked. Red dots are orders with a mistake. **Receive** shows lines, units and put-away lines a day — receiving has no start time, so it has no speed per hour.
   - **Lines/h** is empty (—) when there are fewer than 3 batches or 20 minutes of work.
   - Time is from start to completion minus holds. Holds were recorded only from August 24, 2026.
