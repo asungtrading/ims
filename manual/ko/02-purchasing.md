@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## 무엇을 주문할지 정하기(Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v8 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v9 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -56,7 +56,7 @@
 모두 IMS 에서 옵니다 — 연결할 것도, 구글 로그인도 없습니다. IMS 의 판매 이력은 2022 년 2 월부터 있습니다(옛 시스템 판매 → IMS 인보이스). 그래서 일판매량 · 작년 같은 철 · 마지막 판매일이 이력 전체를 씁니다.
 
 **어떻게**
-1. 위에서 브랜치를 고릅니다: **TOR** · **EDM** · **합산**(둘 합침)
+1. 위에서 브랜치를 고릅니다: **합산**(둘 합침 · 처음 열면 이것) · **TOR** · **EDM**. 일판매량은 늘 두 창고를 합친 값입니다. 그래서 **TOR** 나 **EDM** 을 고르면 다른 창고의 재고가 빠져 추천이 많게 나올 수 있습니다.
 2. 왼쪽 **Supplier 검색...**(Search supplier)에서 공급처를 찾아 고릅니다.
 3. 왼쪽에서 공급처 설정을 확인합니다: **Lead Time** · **발주주기**(order cycle) · **목표 재고**(target stock · 일 수). IMS 가 다음 번을 위해 기억합니다.
 4. **발주 추천**(Order suggestions) 탭에 제품마다 **일판매량**(daily sales) · **재고일수**(days of stock) · **Available** · **추천발주**(suggested quantity)가 보입니다.

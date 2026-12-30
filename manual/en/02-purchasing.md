@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v8 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v9 -->
 <!-- who: office -->
 
 **What it is**
@@ -56,7 +56,7 @@ Most of its words are in Korean. This manual gives the screen word and its meani
 Everything comes from IMS — there is nothing to connect and no Google sign-in. Sales history in IMS goes back to February 2022 (the older systems' sales, then IMS invoices), so the daily sales, last year's season and the last sale date use the full history.
 
 **How**
-1. Choose the branch at the top: **TOR**, **EDM** or **합산** (both together).
+1. Choose the branch at the top: **합산** (both together — the screen opens with this), **TOR** or **EDM**. Daily sales always count both warehouses, so with **TOR** or **EDM** the suggestion leaves out the other warehouse's stock and can be too high.
 2. On the left, search the supplier in **Supplier 검색...** (Search supplier) and pick it.
 3. Check the supplier's settings on the left: **Lead Time**, **발주주기** (order cycle) and **목표 재고** (target stock, in days). IMS keeps them for the next time.
 4. On the **발주 추천** (Order suggestions) tab, each product shows **일판매량** (daily sales), **재고일수** (days of stock), **Available** and **추천발주** (suggested quantity).
