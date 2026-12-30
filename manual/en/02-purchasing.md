@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-28 · pur v6 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v7 -->
 <!-- who: office -->
 
 **What it is**
@@ -63,6 +63,12 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 5. Tap a suggested quantity to copy it into **실발주량** (order quantity), or type your own. Press **전체 추천 적용** (Apply all suggestions) to copy every suggestion at once.
 6. Press **→ IMS 발주 초안** (Create IMS draft PO). It asks "…개 SKU를 IMS 발주 초안(draft PO)으로 만들까요?" (make a draft PO with these SKUs?). Press OK.
 7. The draft PO is made, for example PO-99001. Open it to check it (see [Start a PO](#purch-new-po)).
+
+**The new calculation (preview)**
+- **지금 계산** (Current calculation) is what the screen uses when you open it. **새 계산 (미리 보기)** (New calculation, preview) switches the suggestions to the new way.
+- The new way counts stock already moving between our warehouses, compares last year's next season with last year's same season, and adds every open backorder.
+- **전 · 후 견줌** (Before and after) lists every supplier with both suggestions. Press a supplier to see the products that change most, or **↓ 품목별 CSV** (CSV by product) for all of them.
+- Switching clears the order quantities you typed — it asks first.
 
 **What goes into the draft**
 - Only products with an order quantity above 0. Clear a quantity to 0 to leave a product out.

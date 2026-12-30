@@ -199,6 +199,19 @@ body.hide-bo6090 [data-col-id="bo6090"]{display:none!important}
 #ov-history-tooltip .ovh-cur{color:var(--accent);font-weight:600}
 #ov-history-tooltip .ovh-empty{color:var(--text3);font-size:10px}
 /* SKU 연결 모달 */
+#cmp-modal{display:none;position:fixed;inset:0;padding-top:64px;background:rgba(16,24,40,.35);z-index:400;align-items:center;justify-content:center}
+#cmp-modal.show{display:flex}
+.cmp-box{background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:12px;width:min(1180px,96vw);max-height:calc(100vh - 90px);display:flex;flex-direction:column;padding:16px 18px}
+.cmp-h,.cmp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
+#cmp-body{display:flex;flex-direction:column;min-height:0}
+.cmp-wrap{overflow:auto;border:1px solid var(--border);border-radius:8px}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+table.cmp th{position:sticky;top:0;background:var(--bg3);font-size:11px;font-weight:600;color:var(--text2);text-align:right;padding:7px 9px;white-space:nowrap}
+table.cmp td{text-align:right;padding:6px 9px;border-top:1px solid var(--border);white-space:nowrap}
+table.cmp th:first-child,table.cmp td:first-child,table.cmp .cmp-nm,.cmp-d table.cmp th:nth-child(2){text-align:left}
+.cmp-r{cursor:pointer}.cmp-r:hover{background:var(--bg3)}.cmp-t td{font-weight:700;background:var(--bg3)}
+.cmp-nm{max-width:320px;overflow:hidden;text-overflow:ellipsis}.cmp-d{background:var(--bg3);padding:8px 12px 12px!important}.cmp-d th{position:static!important}
+.cmp-s{font-size:11px;color:var(--text3);font-weight:400}.cmp-n{font-size:12px;color:var(--text3);margin-top:9px;line-height:1.55}
 #sku-link-modal{display:none;position:fixed;inset:0;background:rgba(16,24,40,.35);z-index:400;align-items:center;justify-content:center}
 #sku-link-modal.show{display:flex}
 .slm-box{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:20px;width:480px;max-height:80vh;display:flex;flex-direction:column;gap:12px}
@@ -434,6 +447,8 @@ body{font-family:var(--sans)}
         <button class="csv-menu-item" onclick="dlCSV('all');closeCsvMenu()">↓ 전체 제품 CSV</button>
       </div>
     </div>
+    <div class="hsep"></div>
+    <span id="calc-bar" style="display:inline-flex;gap:5px;align-items:center"></span>
     <div class="hsep"></div>
     <button class="btn" onclick="openSkuLinkModal()" title="구 SKU → 신 SKU 연결 관리">🔗 SKU 연결</button>
   </div>
@@ -838,6 +853,7 @@ body{font-family:var(--sans)}
   <div class="ovh-title" id="ovh-title"></div>
   <div id="ovh-body"></div>
 </div>
+<div id="cmp-modal" onclick="if(event.target===this)closeCmp()"><div class="cmp-box"><div class="cmp-h"><b>추천 발주 — 지금 계산과 새 계산</b><button class="btn" onclick="closeCmp()">닫기</button></div><div id="cmp-body"></div></div></div>
 <div id="sku-link-modal">
   <div class="slm-box">
     <div class="slm-title"><span>🔗 SKU 연결 관리</span><button class="btn" onclick="closeSkuLinkModal()">✕ 닫기</button></div>
@@ -860,6 +876,7 @@ body{font-family:var(--sans)}
 <script src="ims-config.js"></script>
 <script src="ims-ui.js"></script>
 <script src="ims-auth.js"></script>
+<script src="pur-calc.js?v=1"></script>
 <script>
 // ═══════════════════════════════════════════════════════
 //  EMBEDDED DATA
@@ -876,7 +893,7 @@ const STOCK_DATE = '2026-04-20';
    · 설정 넷 = IMS(pur_settings · pur_*_set · 판정 606) · 발주 초안 = IMS po_create + po_lines_paste
    · 고정 단가 💲 = IMS product_supplier 읽기 · product_update(supplier_set) 쓰기 — 지금 문은 master(판정 607 · pur-3)
    · Supplier 분석 · 입고 검증 = IMS 창구 pur_supplier_analysis · pur_receiving_audit(pur v4 · hist-bq-6 · 판정 1253 · 1273) */
-const PUR_BUILD = '2026-12-28 · pur v6';   // v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
+const PUR_BUILD = '2026-12-30 · pur v7';   // v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
 let sb = null;
 const PUR = {
   boundary: null, defaults: { leadtime:30, target:60, cycle:30, lt_sigma:0, w1:3, w2:2, w3:1 },
@@ -1289,16 +1306,14 @@ async function loadSalesData(){
     if(PUR.headPromise) await imsGate(PUR.headPromise);                    // 설정(리드타임)을 먼저
     const SEA_LT = Math.max(0, Math.min(365, Math.round(Number(getSetting(S.supplier, 'leadtime')) || 30)));
     purSalesStatus('load', '판매 이력 읽는 중...');
-    const [sum, boRows] = await Promise.all([
+    const [sum, boRows, newMat] = await Promise.all([
       purTimed(PUR.salesParts, 'summary', purRpc('pur_sales_summary', { p_sea_lt: SEA_LT })),
       purTimed(PUR.salesParts, 'backorders', purImsBackorders()),
+      purTimed(PUR.salesParts, 'new', Promise.all([purRpc('pur_season_ly', {}), purRpc('pur_backorders_open', {})]).then(([season, bo]) => ({ season, bo }), e => ({ err: e.message }))),   // 새 셈의 재료 — 실패해도 지금 계산은 그대로 선다
     ]);
     PUR.tSales = purSec(t0);
     if(PUR.basePromise) await imsGate(PUR.basePromise);                    // 줄을 셈하려면 마스터 · 재고가 있어야 한다
     const S_ = r => String(r.sku || '');
-    const aduRows = (sum.adu_daily || []).map(r => ({ SKU: S_(r), sale_date: String(r.sale_date).slice(0, 10), qty: r.qty }));
-    const seaRows = (sum.sea || []).map(r => ({ SKU: S_(r), qty_ly: r.qty_ly }));
-    const orderAduRows = (sum.order_adu || []).map(r => ({ SKU: S_(r), adu_p1: r.adu_p1, adu_p2: r.adu_p2, adu_p3: r.adu_p3, adu_p4: r.adu_p4, order_adu: r.order_adu }));
     const deadRows = (sum.dead || []).map(r => ({ SKU: S_(r), last_sale_date: r.last_sale_date ? String(r.last_sale_date).slice(0, 10) : null, qty_90d: r.qty_90d, qty_365d: r.qty_365d }));
     PUR.salesHead = { today: sum.today, boundary: sum.boundary, pre_rows: sum.pre_rows, counts: sum.counts };
     console.log('[pur 판매 · ' + PUR_BUILD + '] ' + PUR.tSales + 's', PUR.salesParts, PUR.salesHead);
@@ -1315,17 +1330,6 @@ async function loadSalesData(){
       };
     });
 
-    // ── ADU 계산 (SKU별 일별 데이터 집계)
-    const dailyMap = {};  // sku -> [qty per day over 90 days]
-    aduRows.forEach(r => {
-      if(!dailyMap[r.SKU]) dailyMap[r.SKU] = [];
-      dailyMap[r.SKU].push(parseFloat(r.qty)||0);
-    });
-
-    // ── 계절성 맵
-    const seaMap = {};
-    seaRows.forEach(r => { seaMap[r.SKU] = parseFloat(r.qty_ly)||0; });
-
     // ── 백오더 맵
     const boMap = {};
     boRows.forEach(r => {
@@ -1337,76 +1341,13 @@ async function loadSalesData(){
       };
     });
 
-    // ── 주문기반 ADU 맵
-    const orderAduMap = {};
-    orderAduRows.forEach(r => {
-      if(r.order_adu !== null && r.order_adu !== undefined) {
-        orderAduMap[r.SKU] = {
-          adu:   parseFloat(r.order_adu)||0,
-          adu_p1: r.adu_p1 !== null && r.adu_p1 !== undefined ? parseFloat(r.adu_p1) : null,
-          adu_p2: r.adu_p2 !== null && r.adu_p2 !== undefined ? parseFloat(r.adu_p2) : null,
-          adu_p3: r.adu_p3 !== null && r.adu_p3 !== undefined ? parseFloat(r.adu_p3) : null,
-          adu_p4: r.adu_p4 !== null && r.adu_p4 !== undefined ? parseFloat(r.adu_p4) : null,
-        };
-      }
-    });
-
-    // ── ADU + 계절성 + 트렌드 계산
-    S.salesData = {};
-    // orderAduMap 먼저 병합 (SKU 범위 확장)
-    Object.keys(orderAduMap).forEach(sku => {
-      if(!S.salesData[sku]) S.salesData[sku] = { adu:0, sea:1, trd:1, adj:1, days:[] };
-      S.salesData[sku].orderAdu = orderAduMap[sku];
-    });
-
-    // SKU 연결 맵 로드 (구 SKU → 신 SKU 판매 합산)
-    const skuLinkMap = getSkuLinkMap(); // { newSku: [oldSku, ...] }
-
-    // 구 SKU 판매 데이터를 신 SKU dailyMap에 합산
-    Object.entries(skuLinkMap).forEach(([newSku, oldSkus]) => {
-      oldSkus.forEach(oldSku => {
-        if(dailyMap[oldSku] && dailyMap[oldSku].length) {
-          if(!dailyMap[newSku]) dailyMap[newSku] = [];
-          // 날짜 기준 합산: 두 배열의 같은 인덱스 더하기
-          const old = dailyMap[oldSku];
-          const cur = dailyMap[newSku];
-          const maxLen = Math.max(old.length, cur.length);
-          const merged = [];
-          for(let i=0; i<maxLen; i++) merged.push((cur[i]||0)+(old[i]||0));
-          dailyMap[newSku] = merged;
-        }
-        // seaMap도 합산 (계절성 계산용)
-        if(seaMap[oldSku]) seaMap[newSku] = (seaMap[newSku]||0) + seaMap[oldSku];
-      });
-    });
-
-    Object.keys(dailyMap).forEach(sku => {
-      const days = dailyMap[sku];
-      if(!days.length) return;
-
-      // 강건 파이프라인: 품절 보정 + 윈저라이징 후 기본 ADU 산정
-      const {values: imputedDays} = imputeStockouts(days);
-      const cleaned = winsorize(imputedDays, 0.95);
-      const adu = calcHuberADU(cleaned);
-
-      // 계절성: 윈저라이징 적용 후 합산 (대형 오더 왜곡 방지)
-      // 올해 90일 판매를 winsorize 후 합산 → 작년 동기와 비교
-      const currWinsorized = winsorize(days, 0.95);
-      const currTotal = currWinsorized.reduce((a,b)=>a+b,0);
-      const lyTotal = seaMap[sku] || 0;
-      // 작년도 동일하게 winsorize 적용 (lyTotal은 집계값이므로 단순 비율만 조정)
-      const sea = lyTotal>0 ? Math.min(2.0, Math.max(0.5, currTotal/lyTotal)) : 1;
-
-      // 트렌드: Huber 회귀 기반 (도매 특성상 변동성 크므로 범위 축소)
-      const {slope} = calcHuberRegression(cleaned, 1.345, 0.1);
-      const trd = Math.min(1.5, Math.max(0.7, 1 + slope * 30 / Math.max(0.01, adu)));
-
-      // SKU 연결 여부 저장 (툴팁 표시용)
-      const linkedFrom = skuLinkMap[sku] || [];
-
-      // ⚠ orderAdu 가 선행 삽입된 경우 보존 (clobber 방지)
-      S.salesData[sku] = { ...(S.salesData[sku]||{}), adu, sea, trd, adj:sea*trd, days, linkedFrom };
-    });
+    // ── 셈 재료 → pur-calc.js(pur v7) : 옛 셈 · 새 셈 두 벌을 세워 두고 화면은 고른 것을 쓴다
+    const orderAdu = {}, n0 = v => v !== null && v !== undefined ? parseFloat(v) : null;
+    (sum.order_adu || []).forEach(r => { if(r.order_adu !== null && r.order_adu !== undefined) orderAdu[S_(r)] = { adu: parseFloat(r.order_adu) || 0, adu_p1: n0(r.adu_p1), adu_p2: n0(r.adu_p2), adu_p3: n0(r.adu_p3), adu_p4: n0(r.adu_p4) }; });
+    PUR.mat = { daily: sum.adu_daily || [], sea: sum.sea || [], season: newMat.season ? newMat.season.rows || [] : null, orderAdu };
+    PUR.boOpen = {}; ((newMat.bo && newMat.bo.rows) || []).forEach(r => { PUR.boOpen[r.sku] = { tor: purNum(r.tor), edm: purNum(r.edm) }; });
+    PUR.newErr = newMat.err || null;
+    purPrepare();
 
     S.backorderData = boMap; // { SKU: { bo0_30, bo30_60, bo60_90, total } }
     purLoadRegDates();                                                     // pur v3a(판정 1257) — 판매 0 SKU 의 등록일(기다리지 않는다 · 오면 데드 스톡을 다시 그림)
@@ -1550,6 +1491,7 @@ function renderGlobalSearch(){
     .filter(([sku,m])=>sku.toLowerCase().includes(q)||m.name.toLowerCase().includes(q)||m.brand.toLowerCase().includes(q))
     .slice(0,100)
     .map(([sku,meta])=>{
+      if(purNew()) return purRow(sku);
       const avail=bv(sku,'avail'),qoh=bv(sku,'qoh');
       const torOO2=STOCK[sku]?.toronto?.oo??0, edmOO2=STOCK[sku]?.edmonton?.oo??0, edmIT2=STOCK[sku]?.edmonton?.it??0;
       const edmSupOO2=Math.max(0,edmOO2-edmIT2);
@@ -1612,256 +1554,25 @@ function bv(sku,field){
 // ═══════════════════════════════════════════════════════
 //  COMPUTE
 // ═══════════════════════════════════════════════════════
-// ══════════════════════════════════════════════════
-// 강건 수요 예측 알고리즘 (Robust ADU)
-// 지침: 윈저라이징 + 품절보정 + Huber 방식
-// ══════════════════════════════════════════════════
-
-// 1. 윈저라이징: 상위 5% 극단값을 95th percentile로 제한 (양 꼬리 모두 처리 가능)
-function winsorize(days, pct=0.95) {
-  if(!days||days.length<4) return days;
-  const sorted = [...days].sort((a,b)=>a-b);
-  const hi = sorted[Math.floor(sorted.length*pct)];
-  const lo = sorted[Math.floor(sorted.length*(1-pct))];
-  return days.map(v => Math.min(Math.max(v, lo), hi));
+// pur v7 — 셈은 pur-calc.js 하나(커넥터와 같은 파일) · 여기서는 화면의 값을 넣어 주기만 한다
+const { winsorize, calcSafetyStock } = PurCalc;
+function purPrepare(){
+  const mat = { ...PUR.mat, links: PUR.skuLinks };
+  PUR.sets = { old: PurCalc.prepare(mat, 'old'), new: PUR.mat.season ? PurCalc.prepare(mat, 'new') : null };
+  purUse(PUR.calc && PUR.sets[PUR.calc] ? PUR.calc : 'old');
 }
-
-// 2. 품절 보정: 0값을 직전 14일 '중앙값'으로 대체 (극단 판매일에 덜 민감)
-// + is_stockout 플래그 동시 반환: 모델이 대체값임을 인지할 수 있게 함
-function imputeStockouts(days) {
-  if(!days||!days.length) return {values:days, flags:[]};
-  const values = [...days];
-  const flags = new Array(days.length).fill(0);
-  for(let i=0; i<values.length; i++){
-    if(values[i] === 0){
-      // 직전 14일 비영 값의 중앙값으로 대체 (평균보다 이상치에 강건)
-      const prev = values.slice(Math.max(0,i-14),i).filter(v=>v>0).sort((a,b)=>a-b);
-      if(prev.length > 0){
-        values[i] = prev[Math.floor(prev.length/2)];
-        flags[i] = 1;  // 품절 보정 발생
-      }
-      // prev가 없으면 0 유지 (진짜 비수요 제품)
-    }
-  }
-  return {values, flags};
+function purUse(mode){ PUR.calc = mode; S.salesData = PUR.sets[mode].data; S._abcThresholds = PUR.sets[mode].thresholds; PUR.all = null; purCalcBar(); }
+function purRow(sku, o){   // o = { mode, branch, cap }
+  const m = MASTER[sku], sup = m.supplier, mode = (o && o.mode) || PUR.calc || 'old', prep = (PUR.sets && PUR.sets[mode]) || { mode, data: {}, thresholds: null }, ov = S.settings[sup] || {};
+  if(!S._workingDays90) S._workingDays90 = PurCalc.workingDays(90, purToday());
+  return { ...m, sku, ...PurCalc.row({ prep, sku, stock: STOCK[sku], branch: (o && o.branch) || S.branch, cap: o && o.cap, wd90: S._workingDays90, ready: S.salesReady,
+    set: { lt: getSetting(sup,'leadtime'), tg: getSetting(sup,'target'), cycle: getSetting(sup,'cycle'), ltSigma: getSetting(sup,'lt_sigma') || 0 },
+    weights: { w1: S.wmaW1, w2: S.wmaW2, w3: S.wmaW3 }, supOv: { sea: ov._seaOv, trd: ov._trdOv }, skuOv: S.skuOverrides?.[sku], bo: S.backorderData[sku], boOpen: PUR.boOpen && PUR.boOpen[sku] }) };
 }
-
-// 3. is_bulk_order 플래그: MAD 기반 강건 이상치 검출 (평균+σ보다 이상치에 덜 민감)
-function detectBulkOrders(days) {
-  if(!days||days.length<4) return new Array(days.length).fill(0);
-  const sorted = [...days].sort((a,b)=>a-b);
-  const median = sorted[Math.floor(sorted.length/2)];
-  const absDev = sorted.map(v=>Math.abs(v-median)).sort((a,b)=>a-b);
-  const mad = absDev[Math.floor(absDev.length/2)] || 0;
-  const sigma = mad * 1.4826;
-  if(sigma <= 0){
-    // 변동이 없으면 단순 max 체크
-    const max = sorted[sorted.length-1];
-    return days.map(v => v > 0 && v === max && v > median*3 ? 1 : 0);
-  }
-  // modified Z-score > 3.5 이면 대량주문으로 플래그
-  return days.map(v => Math.abs(v-median)/sigma > 3.5 ? 1 : 0);
-}
-
-// 4. Huber M-estimator (IRLS 수렴): 이상치에 강건한 평균 추정
-// delta=1.345 (표준 Huber 튜닝 상수; 정규분포에서 95% 효율)
-// maxIter=30 / tol=1e-5 로 수렴 보장
-function calcHuberADU(days, delta=1.345, maxIter=30, tol=1e-5) {
-  if(!days||!days.length) return 0;
-  // 초기값: 중앙값
-  const sorted = [...days].sort((a,b)=>a-b);
-  const n = sorted.length;
-  let mu = n%2 ? sorted[(n-1)/2] : (sorted[n/2-1]+sorted[n/2])/2;
-  // scale: MAD × 1.4826 (정규분포 가정하 sigma의 일관추정량)
-  const absDev = sorted.map(v=>Math.abs(v-mu)).sort((a,b)=>a-b);
-  const mad = absDev[Math.floor(n/2)];
-  const scale = Math.max(mad * 1.4826, 1e-6);
-  // IRLS 반복
-  for(let it=0; it<maxIter; it++){
-    let wSum=0, wTot=0;
-    for(let i=0; i<n; i++){
-      const r = days[i] - mu;
-      const u = Math.abs(r)/scale;
-      // Huber ψ-가중치: |u|<=δ 이면 1, 초과시 δ/|u|
-      const w = u <= delta ? 1 : delta/Math.max(u, 1e-9);
-      wSum += days[i]*w;
-      wTot += w;
-    }
-    const newMu = wTot>0 ? wSum/wTot : mu;
-    if(Math.abs(newMu - mu) < tol){ mu = newMu; break; }
-    mu = newMu;
-  }
-  return Math.max(0, mu);  // ADU 음수 방지
-}
-
-// 5. Huber 회귀 (IRLS + L2 릿지 규제): 트렌드 기울기 강건 추정
-// y = β0 + β1·t; 반환 β1 (일당 증가량)
-// lambda = 릿지 규제 강도 (β1 과적합 방지)
-function calcHuberRegression(days, delta=1.345, lambda=0.1, maxIter=30, tol=1e-5) {
-  const n = days ? days.length : 0;
-  if(n < 4) return {slope:0, intercept:n?days.reduce((a,b)=>a+b,0)/n:0};
-  // OLS 초기값 (L2 릿지 포함)
-  const ts = days.map((_,i)=>i);
-  const tMean = (n-1)/2;
-  const yMean = days.reduce((a,b)=>a+b,0)/n;
-  let sxy=0, sxx=0;
-  for(let i=0;i<n;i++){ sxy += (ts[i]-tMean)*(days[i]-yMean); sxx += (ts[i]-tMean)**2; }
-  // 릿지: β1 = Σ(x-x̄)(y-ȳ) / (Σ(x-x̄)² + λ·n)
-  let slope = sxy / (sxx + lambda * n);
-  let intercept = yMean - slope * tMean;
-  // scale 초기화: OLS 잔차 MAD
-  const res0 = days.map((y,i) => y - (intercept + slope*ts[i])).map(Math.abs).sort((a,b)=>a-b);
-  const scale = Math.max(res0[Math.floor(n/2)] * 1.4826, 1e-6);
-  // IRLS
-  for(let it=0; it<maxIter; it++){
-    let sw=0, swx=0, swy=0, swxx=0, swxy=0;
-    for(let i=0;i<n;i++){
-      const pred = intercept + slope*ts[i];
-      const r = days[i] - pred;
-      const u = Math.abs(r)/scale;
-      const w = u <= delta ? 1 : delta/Math.max(u, 1e-9);
-      sw  += w;
-      swx += w*ts[i];
-      swy += w*days[i];
-      swxx+= w*ts[i]*ts[i];
-      swxy+= w*ts[i]*days[i];
-    }
-    // 가중 릿지 정규방정식: (X'WX + λI)β = X'Wy
-    // 2×2 폐식해: a·b - c² + λ 대각 추가
-    const a = sw + lambda;      // Σw + λ (절편 규제는 약하게 λ)
-    const b = swxx + lambda;    // Σw·t² + λ
-    const c = swx;              // Σw·t
-    const det = a*b - c*c;
-    if(Math.abs(det) < 1e-12) break;
-    const newIntercept = (b*swy - c*swxy)/det;
-    const newSlope     = (a*swxy - c*swy)/det;
-    if(Math.abs(newSlope-slope)<tol && Math.abs(newIntercept-intercept)<tol){
-      slope = newSlope; intercept = newIntercept; break;
-    }
-    slope = newSlope; intercept = newIntercept;
-  }
-  return {slope, intercept};
-}
-
-// 5. 가중 이동평균 ADU (State 가중치 사용)
-function calcWMA(days) {
-  if(!days||!days.length) return 0;
-  const n = days.length;
-  const w1 = S.wmaW1||3, w2 = S.wmaW2||2, w3 = S.wmaW3||1;
-  const seg = Math.floor(n/3)||1;
-  let wSum=0, wTot=0;
-  days.forEach((v,i)=>{
-    const w = i >= n-seg ? w1 : i >= n-seg*2 ? w2 : w3;
-    wSum += v*w; wTot += w;
-  });
-  return wTot>0 ? wSum/wTot : 0;
-}
-
-// 5b. [개선 C 대체] 가중 이동평균 — 명시적 가중치 전달 버전
-// ABC 등급별 자동 조정된 w1/w2/w3를 받아서 계산
-function calcWMAWeighted(days, w1, w2, w3) {
-  if(!days||!days.length) return 0;
-  const n = days.length;
-  const seg = Math.floor(n/3)||1;
-  let wSum=0, wTot=0;
-  days.forEach((v,i)=>{
-    const w = i >= n-seg ? w1 : i >= n-seg*2 ? w2 : w3;
-    wSum += v*w; wTot += w;
-  });
-  return wTot>0 ? wSum/wTot : 0;
-}
-
-// ── Safety Stock (CV 기반 자동 전환 + LT 변동성 반영)
-// 전통 공식: SS = Z × sqrt(LT × σ_d² + ADU² × σ_lt²)
-//   σ_d  = 일별 수요 표준편차
-//   σ_lt = LT 표준편차 (납기 지연 변동성)
-//   Z    = 1.65 (95% 서비스 레벨)
-// 도매 특성상 수요 분포가 정규분포를 따르지 않으므로,
-// 수요 항은 기존 (maxDay-avgDay)×LT 방식을 유지하고
-// LT 변동성 항을 별도로 가산합니다.
-function calcSafetyStock(days, lt, adu, ltSigma=0) {
-  if(!days||days.length<7) return 0;
-  // 극단값 제외: 상위 10% winsorize 후 최댓값/평균 산출
-  const winsorized = winsorize(days, 0.90);
-  const maxDay = Math.max(...winsorized);
-  const avgDay = winsorized.reduce((a,b)=>a+b,0) / winsorized.length;
-  const ss_demand = Math.max(0, (maxDay - avgDay) * lt);
-
-  // CV(변동계수) 계산: 원본 데이터 기준
-  const mean = days.reduce((a,b)=>a+b,0) / days.length;
-  if(mean <= 0) return 0;
-  const sigma = Math.sqrt(days.reduce((a,b)=>a+(b-mean)**2,0) / days.length);
-  const cv = sigma / mean;
-
-  // 들쑥날쑥 제품 (CV > 0.7): ADU × LT × 0.7 으로 상한 캡
-  const effectiveAdu = (adu && adu > 0) ? adu : avgDay;
-  const ss_cap = cv > 0.5 ? effectiveAdu * lt * 0.7 : Infinity;
-  const ss_base = Math.min(ss_demand, ss_cap);
-
-  // LT 변동성 항: Z × ADU × σ_lt  (σ_lt > 0인 경우만 가산)
-  // 수요가 일정해도 납기가 불규칙하면 ADU × σ_lt 만큼 추가 버퍼 필요
-  const Z = 1.65; // 95% 서비스 레벨
-  const ss_lt = (ltSigma > 0 && effectiveAdu > 0)
-    ? Z * effectiveAdu * ltSigma
-    : 0;
-
-  return Math.round(ss_base + ss_lt);
-}
-
-// ── 캐나다 영업일 계산 (주말 + 연방공휴일 AB/ON 제외)
-function calcEaster(y) {
-  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4;
-  const f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
-  const h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4;
-  const l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
-  return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);
-}
-function nthWeekday(y,mo,wd,nth){ // wd: 0=Sun…6=Sat
-  const d=new Date(y,mo-1,1); let n=0;
-  while(n<nth){ if(d.getDay()===wd)n++; if(n<nth)d.setDate(d.getDate()+1); }
-  return d.getDate();
-}
-function isCanadianHoliday(date) {
-  const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate();
-  if(m===1&&d===1) return true;                                    // New Year's Day
-  if(m===2&&d===nthWeekday(y,2,1,3)) return true;                  // Family Day (3rd Mon Feb)
-  const easter=calcEaster(y);
-  const gf=new Date(easter); gf.setDate(gf.getDate()-2);
-  if(m===gf.getMonth()+1&&d===gf.getDate()) return true;           // Good Friday
-  if(m===5){                                                        // Victoria Day (last Mon before May 25)
-    const vm=new Date(y,4,24); while(vm.getDay()!==1)vm.setDate(vm.getDate()-1);
-    if(d===vm.getDate()) return true;
-  }
-  if(m===7&&d===1) return true;                                    // Canada Day
-  if(m===7&&d===2&&new Date(y,6,1).getDay()===0) return true;      // Canada Day observed
-  if(m===9&&d===nthWeekday(y,9,1,1)) return true;                  // Labour Day (1st Mon Sep)
-  if(m===10&&d===nthWeekday(y,10,1,2)) return true;                // Thanksgiving (2nd Mon Oct)
-  if(m===11&&d===11) return true;                                  // Remembrance Day
-  if(m===12&&d===25) return true;                                  // Christmas
-  if(m===12&&d===26) return true;                                  // Boxing Day
-  return false;
-}
-function countWorkingDays(nCalendarDays) {
-  const today=new Date(); today.setHours(0,0,0,0);
-  let count=0;
-  for(let i=1;i<=nCalendarDays;i++){
-    const d=new Date(today); d.setDate(today.getDate()-i);
-    const dow=d.getDay();
-    if(dow!==0&&dow!==6&&!isCanadianHoliday(d)) count++;
-  }
-  return count;
-}
+const purNew = () => PUR.calc === 'new';
 
 // ── ABC 분류 (판매량 기준)
-function calcABC(sku) {
-  const sd = S.salesData[sku];
-  if(!sd||!sd.adu) return 'C';
-  // 전체 SKU 중 상위 20% → A, 50% → B, 나머지 → C
-  if(!S._abcThresholds) return 'C';
-  if(sd.adu >= S._abcThresholds.a) return 'A';
-  if(sd.adu >= S._abcThresholds.b) return 'B';
-  return 'C';
-}
+function calcABC(sku) { return PurCalc.abcOf(S.salesData, S._abcThresholds, sku); }
 
 function sortBy(col){
   if(S.sortCol===col){ S.sortDir*=-1; }
@@ -1875,123 +1586,66 @@ function sortBy(col){
   renderTable();
   if(document.getElementById('fc-view').style.display!=='none') renderForecast();
 }
-function buildABCThresholds() {
-  const adus = Object.values(S.salesData).map(s=>s.adu).filter(v=>v>0).sort((a,b)=>b-a);
-  if(!adus.length) return;
-  S._abcThresholds = {
-    a: adus[Math.floor(adus.length*0.2)] || 0,
-    b: adus[Math.floor(adus.length*0.5)] || 0,
-  };
-}
-
 function recompute(){
+  PUR.all = null;
   if(!S.supplier){ S.computed=[]; updateSummary(); return; }
-  const lt=getSetting(S.supplier,'leadtime'), tg=getSetting(S.supplier,'target'), cycle=getSetting(S.supplier,'cycle');
-  const ltSigma=getSetting(S.supplier,'lt_sigma')||0;  // [개선 B] LT 변동성
-  if(S.salesReady) buildABCThresholds();
-  // 영업일수 캐시 (주말·캐나다 공휴일 제외한 90일 내 실 영업일수)
-  if(!S._workingDays90) S._workingDays90 = countWorkingDays(90);
-
-  S.computed=Object.entries(MASTER)
-    .filter(([,m])=>m.supplier===S.supplier)
-    .map(([sku,meta])=>{
-      const avail=bv(sku,'avail'), qoh=bv(sku,'qoh'), alloc=bv(sku,'alloc');
-      // On Order 계산 헬퍼
-      const torOO = STOCK[sku]?.toronto?.oo ?? 0;
-      const edmOO = STOCK[sku]?.edmonton?.oo ?? 0;
-      const edmIT = STOCK[sku]?.edmonton?.it ?? 0;
-      // Edmonton on_order와 in_transit 분리:
-      // - edmIT > 0 이면 Toronto→Edmonton 이송 중 (in_transit)
-      // - edmOO - edmIT = supplier에게 발주한 순수 발주잔
-      const edmSupOO = Math.max(0, edmOO - edmIT); // Edmonton supplier 발주잔
-      const inTrans  = edmIT;  // In Transit = Toronto→Edmonton 이송 중
-      const onOrder  = torOO + edmSupOO; // 전체 supplier 발주잔 (표시용)
-      // Ordered(extOO): 공급업체 발주잔 (Branch 기준)
-      let extOO = 0;
-      if(S.branch === 'toronto')       extOO = torOO;
-      else if(S.branch === 'edmonton') extOO = edmSupOO;
-      else                             extOO = torOO + edmSupOO;
-      const sd=S.salesData[sku];
-
-      // ── ADU: 도매 기준 수요 예측
-      // [개선 C 대체] ABC 등급별 WMA 가중치 자동 조정
-      // A등급: 최근 트렌드에 민감하게 → w1 높임 / C등급: 노이즈 감소 → 균등 가중치
-      const rawDays = sd?.days || [];
-      const abcForWMA = calcABC(sku); // 이전 사이클 ABC 사용 (닭-달걀 문제 방지)
-      let wmaW1=S.wmaW1||3, wmaW2=S.wmaW2||2, wmaW3=S.wmaW3||1;
-      if(abcForWMA==='A'){
-        wmaW1=Math.min(10,(S.wmaW1||3)*2); wmaW2=S.wmaW2||2; wmaW3=1;
-      } else if(abcForWMA==='C'){
-        wmaW1=S.wmaW1||3; wmaW2=S.wmaW2||2; wmaW3=Math.max(wmaW2, S.wmaW3||1);
-      }
-      let adu = 0;
-      if(rawDays.length > 0){
-        const winsorized = winsorize(rawDays, 0.95);
-        const huberADU = calcHuberADU(winsorized);
-        const wmaADU   = calcWMAWeighted(winsorized, wmaW1, wmaW2, wmaW3);
-        const baseADU = huberADU * 0.7 + wmaADU * 0.3;
-        const activeFraction = Math.min(1, rawDays.length / (S._workingDays90 || 64));
-        adu = baseADU * activeFraction;
-      }
-
-      const sea = sd?.sea??1, trd = sd?.trd??1;
-      // Supplier 전체 override 또는 SKU별 override 적용
-      const supSeaOv = S.settings[S.supplier]?._seaOv;
-      const supTrdOv = S.settings[S.supplier]?._trdOv;
-      const skuSeaOv = S.skuOverrides?.[sku]?.sea;
-      const skuTrdOv = S.skuOverrides?.[sku]?.trd;
-      // SKU별 > Supplier 전체 > BQ 자동계산 순으로 우선순위
-      const finalSea = skuSeaOv ?? supSeaOv ?? sea;
-      const finalTrd = skuTrdOv ?? supTrdOv ?? trd;
-      // 계절×트렌드 합산 상한 1.2배 (도매 특성: 단건 주문으로 과도한 보정 방지)
-      const adj = Math.min(1.2, finalSea * finalTrd);
-
-      // ── Safety Stock [개선 B]: LT 변동성(ltSigma) 포함
-      const ss = S.salesReady ? calcSafetyStock(rawDays, lt, adu, ltSigma) : 0;
-
-      // ── 백오더: Toronto 재고=0인 경우만, 중복 제거됨
-      const torAvail=STOCK[sku]?.toronto?.avail??0;
-      const boData=S.salesReady?(S.backorderData[sku]||{bo0_30:0,bo30_60:0,bo60_90:0,total:0}):{bo0_30:0,bo30_60:0,bo60_90:0,total:0};
-      // 추천발주에는 0~30일 백오더만 반영 (재고 차감 후)
-      const bo=S.salesReady?Math.max(0,(boData.bo0_30||0)-Math.max(0,torAvail)):0;
-
-      // ── ABC 분류
-      const abc = calcABC(sku);
-
-      // ── 추천발주 공식 (최대재고 기반 정기발주)
-      // 커버일수 = max(목표재고일수, 리드타임 + 발주주기)
-      // 최대재고 = ADU × 커버일수 × adj + 안전재고
-      // 발주량   = 최대재고 - 가용재고 - 기발주 + 백오더
-      const coverDays = Math.max(tg, lt + cycle);
-      const maxStock = S.salesReady&&adu>0 ? Math.round(adu*coverDays*adj + ss) : null;
-      const recRaw = maxStock !== null
-        ? maxStock - avail - extOO + bo
-        : null;
-      const rec = recRaw !== null ? Math.max(0, recRaw) : null;
-      // 발주 불필요 여부 (재고 충분)
-      const sufficient = recRaw !== null && recRaw <= 0;
-
-      // ── Reorder Point (발주 시점: 가용재고가 이 이하면 발주 필요)
-      const rop = adu>0 ? Math.round(adu*coverDays + ss) : null;
-
-      // cov: 영업일 기준 avail/adu를 달력일로 환산하여 표시
-      const wdFrac = (S._workingDays90 || 64) / 90;
-      const cov = adu>0 ? Math.round((avail/adu)/wdFrac) : 9999;
-
-      // 주문기반 ADU (참고용)
-      const orderAduData = sd?.orderAdu || null;
-      const orderAdu = orderAduData ? Math.round(orderAduData.adu*100)/100 : null;
-
-      return {...meta,sku,adu:Math.round(adu*100)/100,
-        orderAdu, orderAduData,
-        sea:Math.round(finalSea*100)/100,trd:Math.round(finalTrd*100)/100,adj:Math.round(adj*100)/100,
-        seaAuto:Math.round(sea*100)/100,trdAuto:Math.round(trd*100)/100,
-        seaOv:skuSeaOv??supSeaOv??null, trdOv:skuTrdOv??supTrdOv??null,
-        ss,avail,qoh,alloc,onOrder,inTrans,extOO,bo,boData,rec,rop,cov,lt,tg,cycle,ltSigma,abc,sufficient,
-        wmaWeights:{w1:wmaW1,w2:wmaW2,w3:wmaW3},_ov:null};
-    });
+  S.computed = Object.keys(MASTER).filter(sku => MASTER[sku].supplier === S.supplier).map(sku => purRow(sku));
   updateSummary();
 }
+
+/* ── 새 계산 미리 보기 + 공급처별 전 · 후(pur v7 · 판정 2284 ~ 2286) ── */
+let _cmpBr = null, _cmpOpen = null, _cmpRows = null;
+function purCalcBar(){
+  const el = document.getElementById('calc-bar'); if(!el) return;
+  if(!PUR.sets){ el.innerHTML = ''; return; }
+  const b = (m, l, t) => `<button class="btn${PUR.calc === m ? ' primary' : ''}" onclick="purSwitch('${m}')" title="${t}"${m === 'new' && !PUR.sets.new ? ' disabled' : ''}>${l}</button>`;
+  el.innerHTML = b('old', '지금 계산', '지금까지 쓰던 추천 계산') + b('new', '새 계산 (미리 보기)', '가는 중인 물건을 빼고 · 계절 보정을 바로잡고 · 기다리는 백오더를 모두 더한 계산') +
+    `<button class="btn" onclick="openCmp()"${PUR.sets.new ? '' : ' disabled'}>전 · 후 견줌</button>` + (PUR.newErr ? `<span style="font-size:11px;color:var(--red)" title="${xe(PUR.newErr)}">새 계산의 자료를 읽지 못했습니다</span>` : '');
+}
+function purSwitch(m){
+  if(!PUR.sets || !PUR.sets[m] || PUR.calc === m) return;
+  if(S.computed.some(r => r._ov !== null && r._ov !== undefined) && !confirm('직접 입력한 실발주량이 지워집니다. 계산을 바꿀까요?')) return;
+  purUse(m); recompute(); if(S.search && !S.supplier) renderGlobalSearch(); else renderTable();
+  if(document.getElementById('fc-view').style.display !== 'none') renderForecast();
+}
+const CMP_BR = { toronto: 'Toronto', edmonton: 'Edmonton', all: '합산' };
+function cmpBuild(br){
+  const by = {};
+  Object.keys(MASTER).forEach(sku => {
+    const a = purRow(sku, { mode: 'old', branch: br }), n = purRow(sku, { mode: 'new', branch: br }), x = purRow(sku, { mode: 'new', branch: br, cap: 99 });
+    const ra = a.rec || 0, rn = n.rec || 0, rx = x.rec || 0; if(!ra && !rn && !rx) return;
+    const g = by[a.supplier] = by[a.supplier] || { sup: a.supplier, n: 0, a: 0, b: 0, x: 0, up: 0, dn: 0, va: 0, vb: 0, noCost: 0, list: [] }, c = STOCK[sku] && STOCK[sku].unit_cost;
+    g.n++; g.a += ra; g.b += rn; g.x += rx; if(rn > ra) g.up++; if(rn < ra) g.dn++;
+    if(c){ g.va += ra * c; g.vb += rn * c; } else g.noCost++;
+    g.list.push({ sku, name: a.name, brand: a.brand, a: ra, b: rn, x: rx, sa: a.seaAuto, sn: n.seaAuto, boa: a.bo, bon: n.bo, it: n.inTrans, avail: n.avail, oo: n.extOO, adu: n.adu, sd: PUR.sets.new.data[sku] });
+  });
+  return Object.values(by).sort((p, q) => Math.abs(q.b - q.a) - Math.abs(p.b - p.a));
+}
+function openCmp(){ _cmpBr = S.branch in CMP_BR ? S.branch : 'all'; _cmpOpen = null; _cmpRows = null; document.getElementById('cmp-modal').classList.add('show'); cmpRun(); }
+function closeCmp(){ document.getElementById('cmp-modal').classList.remove('show'); }
+function cmpRun(){ document.getElementById('cmp-body').innerHTML = '<div style="padding:30px;text-align:center;color:var(--text3)">모든 공급처를 계산하는 중…</div>'; setTimeout(() => { _cmpRows = cmpBuild(_cmpBr); cmpRender(); }, 30); }
+function cmpBranch(b){ _cmpBr = b; _cmpOpen = null; cmpRun(); }
+function cmpToggle(i){ _cmpOpen = _cmpOpen === i ? null : i; cmpRender(); }
+function cmpRender(){
+  const f = n => Math.round(n).toLocaleString('en-CA'), d = v => v === 0 ? '<span class="vz">0</span>' : `<span style="color:${v > 0 ? 'var(--accent)' : 'var(--orange, #c2570c)'}">${v > 0 ? '+' : '−'}${f(Math.abs(v))}</span>`, pct = (a, b) => a ? `${b >= a ? '+' : '−'}${Math.abs(Math.round((b / a - 1) * 100))}%` : '';
+  const R = _cmpRows, T = R.reduce((t, g) => { ['n','a','b','x','up','dn','va','vb','noCost'].forEach(k => t[k] = (t[k] || 0) + g[k]); return t; }, {}), cost = PUR.costLoaded;
+  const cells = g => `<td>${f(g.n)}</td><td>${f(g.a)}</td><td><b>${f(g.b)}</b></td><td>${d(g.b - g.a)} <span class="cmp-s">${pct(g.a, g.b)}</span></td><td>${f(g.up)} / ${f(g.dn)}</td>${cost ? `<td>$${f(g.va)}</td><td>$${f(g.vb)}</td>` : ''}<td>${f(g.x)} <span class="cmp-s">${g.x !== g.b ? '+' + f(g.x - g.b) : ''}</span></td>`;
+  document.getElementById('cmp-body').innerHTML = `<div class="cmp-top"><div>${Object.keys(CMP_BR).map(b => `<button class="btn${_cmpBr === b ? ' primary' : ''}" onclick="cmpBranch('${b}')">${CMP_BR[b]}</button>`).join(' ')}</div><button class="btn" onclick="cmpCSV()">↓ 품목별 CSV</button></div>
+    <div class="cmp-wrap"><table class="cmp"><thead><tr><th>공급처</th><th title="지금이나 새 계산에서 추천이 있는 품목">품목</th><th>지금 추천</th><th>새 추천</th><th>차이</th><th>늘어남 / 줄어듦</th>${cost ? '<th>지금 금액</th><th>새 금액</th>' : ''}<th title="계절 × 추세를 20%까지만 올리는 한도를 없앴을 때의 추천">20% 한도를 없애면</th></tr></thead><tbody>
+    <tr class="cmp-t"><td>전체 ${R.length}곳</td>${cells(T)}</tr>${R.map((g, i) => `<tr class="cmp-r" onclick="cmpToggle(${i})"><td>${_cmpOpen === i ? '▾' : '▸'} ${xe(g.sup)}</td>${cells(g)}</tr>${_cmpOpen === i ? `<tr><td colspan="${cost ? 9 : 7}" class="cmp-d">${cmpDetail(g)}</td></tr>` : ''}`).join('')}</tbody></table></div>
+    <div class="cmp-n">추천 수량의 합(낱개)입니다. ${cost ? `금액은 지금 재고의 평균 원가로 어림한 CAD 값이고, 원가가 없는 ${f(T.noCost)}품목은 빠져 있습니다. ` : ''}공급처 이름을 누르면 많이 달라진 품목이 나옵니다. 공급처에 직접 넣은 보정값은 그 공급처를 한 번 연 뒤에 반영됩니다.</div>`;
+}
+function cmpDetail(g){
+  const l = g.list.slice().sort((p, q) => Math.abs(q.b - q.a) - Math.abs(p.b - p.a)).filter(r => r.a !== r.b).slice(0, 20), n = v => Math.round(v).toLocaleString('en-CA');
+  if(!l.length) return '달라진 품목이 없습니다.';
+  return `<table class="cmp"><thead><tr><th>SKU</th><th>상품명</th><th>지금</th><th>새로</th><th title="지금 → 새로">계절보정</th><th title="작년 이맘때 → 작년 다음 철(90일)">작년 판매</th><th title="지금 셈에 든 수 → 새 셈에 든 수">백오더</th><th>가는 중</th><th>가용</th><th>Ordered</th></tr></thead><tbody>${l.map(r => `<tr><td>${xe(r.sku)}</td><td class="cmp-nm">${xe(r.name)}</td><td>${n(r.a)}</td><td><b>${n(r.b)}</b></td><td>${r.sa.toFixed(2)} → ${r.sn.toFixed(2)}</td><td>${r.sd ? n(r.sd.lySame || 0) + ' → ' + n(r.sd.lyNext || 0) : '—'}</td><td>${n(r.boa)} → ${n(r.bon)}</td><td>${n(r.it)}</td><td>${n(r.avail)}</td><td>${n(r.oo)}</td></tr>`).join('')}</tbody></table>${g.list.filter(r => r.a !== r.b).length > 20 ? '<div class="cmp-s">많이 달라진 20품목만 — 나머지는 CSV 에</div>' : ''}`;
+}
+function cmpCSV(){
+  const h = ['Supplier','Brand','SKU','Name','지금 추천','새 추천','차이','한도 없앨 때','일판매량','계절 지금','계절 새로','작년 이맘때 90일','작년 다음 철 90일','백오더 지금','백오더 새로','가는 중','가용','Ordered'], o = [h.join(',')];
+  _cmpRows.forEach(g => g.list.forEach(r => o.push([csvQ(g.sup), csvQ(r.brand), csvQ(r.sku), csvQ(r.name), r.a, r.b, r.b - r.a, r.x, r.adu, r.sa, r.sn, r.sd ? r.sd.lySame || 0 : '', r.sd ? r.sd.lyNext || 0 : '', r.boa, r.bon, r.it, r.avail, r.oo].join(','))));
+  dl(o.join('\n'), `reorder_compare_${_cmpBr}_${purToday()}.csv`);
+}
+
 function updateSummary(){
   const r=S.computed;
   const need=r.filter(x=>x.rec!==null&&x.rec>0).length;
@@ -2404,6 +2058,7 @@ function renderForecast(){
     : Object.entries(MASTER)
         .filter(([sku])=>S.salesData[sku])
         .map(([sku,meta])=>{
+          if(purNew()) return purRow(sku);
           const sd=S.salesData[sku];
           const avail=bv(sku,'avail'),onOrder=bv(sku,'oo'),inTrans=bv(sku,'it'),extOO=Math.max(0,onOrder-inTrans);
           const sup=meta.supplier,lt=getSetting(sup,'leadtime'),tg=getSetting(sup,'target'),cycle=getSetting(sup,'cycle');
@@ -2492,6 +2147,7 @@ function dlForecastCSV(){
   const q=(document.getElementById('fc-srch').value||'').toLowerCase();
   let rows = S.supplier ? S.computed.filter(r=>r.adu>0) :
     Object.entries(MASTER).filter(([sku])=>S.salesData[sku]).map(([sku,meta])=>{
+      if(purNew()) return purRow(sku);
       const sd=S.salesData[sku];
       const avail=bv(sku,'avail'),onOrder=bv(sku,'oo'),inTrans=bv(sku,'it'),extOO=Math.max(0,onOrder-inTrans);
       const sup=meta.supplier,tg=getSetting(sup,'target');
@@ -3789,7 +3445,7 @@ function dlCSV(mode){
         const adu = sd?.adu??0;
         const sea = sd?.sea??1, trd2 = sd?.trd??1;
         const adj = Math.min(1.2, sea*trd2);
-        const bo = (S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]||0):0;
+        const bo = (S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]?.bo0_30||0):0;
         const rawDays = sd?.days||[];
         const ss = S.salesReady&&rawDays.length>=7 ? calcSafetyStock(rawDays,lt,adu) : 0;
         const coverDays = Math.max(tg, lt+cycle);
@@ -3810,6 +3466,7 @@ function dlCSV(mode){
   if(mode==='order'){
     // 발주량 > 0인 것만 (전체 supplier)
     const allRows = Object.entries(MASTER).map(([sku,meta])=>{
+      if(purNew()){ const x=purRow(sku), y=S.computed.find(r=>r.sku===sku); return {...x,ss:Math.round(x.ss),finalQty:y?._ov??x.rec}; }
       const avail=bv(sku,'avail'),qoh=bv(sku,'qoh'),alloc=bv(sku,'alloc');
       const torOO2=STOCK[sku]?.toronto?.oo??0, edmOO2=STOCK[sku]?.edmonton?.oo??0, edmIT2=STOCK[sku]?.edmonton?.it??0;
       const edmSupOO2=Math.max(0,edmOO2-edmIT2);
@@ -3817,7 +3474,7 @@ function dlCSV(mode){
       const extOO=S.branch==='edmonton'?edmSupOO2:S.branch==='toronto'?torOO2:torOO2+edmSupOO2;
       const sd=S.salesData[sku];
       const adu=sd?.adu??0,sea=sd?.sea??1,trd=sd?.trd??1,adj=Math.min(1.2,sea*trd);
-      const bo=(S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]||0):0;
+      const bo=(S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]?.bo0_30||0):0;
       const sup=meta.supplier,lt=getSetting(sup,'leadtime'),tg=getSetting(sup,'target'),cycle=getSetting(sup,'cycle');
       const rawDays=sd?.days||[];
       const ss=S.salesReady?calcSafetyStock(rawDays,lt,adu):0;
@@ -3849,6 +3506,7 @@ function dlCSV(mode){
     rows=getRows();
   } else {
     rows=Object.entries(MASTER).map(([sku,meta])=>{
+      if(purNew()){ const x=purRow(sku), y=S.computed.find(r=>r.sku===sku); return {...x,ss:Math.round(x.ss),_ov:y?._ov??null}; }
       const avail=bv(sku,'avail'),qoh=bv(sku,'qoh'),alloc=bv(sku,'alloc');
       const torOO2=STOCK[sku]?.toronto?.oo??0, edmOO2=STOCK[sku]?.edmonton?.oo??0, edmIT2=STOCK[sku]?.edmonton?.it??0;
       const edmSupOO2=Math.max(0,edmOO2-edmIT2);
@@ -3856,7 +3514,7 @@ function dlCSV(mode){
       const extOO=S.branch==='edmonton'?edmSupOO2:S.branch==='toronto'?torOO2:torOO2+edmSupOO2;
       const sd=S.salesData[sku];
       const adu=sd?.adu??0,sea=sd?.sea??1,trd=sd?.trd??1,adj=sd?.adj??1;
-      const bo=(S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]||0):0;
+      const bo=(S.salesReady&&(STOCK[sku]?.toronto?.avail??0)<=0)?(S.backorderData[sku]?.bo0_30||0):0;
       const sup=meta.supplier,lt=getSetting(sup,'leadtime'),tg=getSetting(sup,'target'),cycle=getSetting(sup,'cycle');
       const rawDays2=sd?.days||[];
       const ss2=S.salesReady?calcSafetyStock(rawDays2,lt,adu):0;
