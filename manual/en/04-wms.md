@@ -534,11 +534,11 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.26 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.27 -->
 <!-- who: manager -->
 
 **What it is**
-**WMS Admin** is the warehouse manager's screen. It has ten tabs: **Status**, **Health**, **Discrepancy**, **Receiving**, **Reports**, **Rollback**, **Finalized**, **Stats**, **Trace** and **Put back**. Managers and above open it.
+**WMS Admin** is the warehouse manager's screen. It has eleven tabs: **Status**, **Health**, **Discrepancy**, **Mistakes**, **Receiving**, **Reports**, **Rollback**, **Finalized**, **Stats**, **Trace** and **Put back**. Managers and above open it.
 
 **Rollback — take an order back one stage**
 "There is no one-click void — undo one stage at a time and check the goods on the shelf at each step."
@@ -567,6 +567,11 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 **The other tabs**
 - **Status** — orders in progress and **Live now**: who holds which batch. **Release** returns a batch whose holder is away to the waiting pool, progress kept.
 - **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one. **Missed at pick** means the packer found the items in the picker's planned bin — it shows who missed them and who found them at packing. Old WMS records from July 20, 2026 are listed under **Recently resolved**.
+- **Mistakes** — the same mistakes gathered to find the cause. Nothing is closed here; that is **Discrepancy**.
+  - Choose a period, a warehouse or a worker, or search by SKU, name or order. The cards at the top show the kind of mistake; press one to see only that kind.
+  - **Not on the shelf** means the picker found none and the packer had none — count that shelf. **Box or pieces** means the difference looks like a box counted as one piece, or a dozen too many or too few.
+  - **By product** puts products that repeat first. When **People** is 2 or more, look at the shelf, the label or the stock number before the person. Press a row to see each order.
+  - An order with more than 20 wrong lines is left out and named at the top, so it does not hide the rest.
 - **Finalized** — reprint a finalized order's packing list: **🖨 Print**, **⬇ PDF**, **⬇ CSV**. The list shows orders still waiting for the office. To reprint the packing list of an order that was already shipped and invoiced, turn on **Include shipped & invoiced** — those orders show a **Fulfilled** or **Shipped** tag.
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
 - **Stats** — one row for each worker: pick, pack, receiving and finalizing in **Today**, **This week**, **This month**, **All** or your own dates. Records start on July 21, 2026 (the old WMS records are included).

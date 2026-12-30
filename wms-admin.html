@@ -118,6 +118,9 @@
   .sw-ctl{margin:4px 0 8px} .sw-read{font-size:12.5px;margin:0 0 10px;min-height:19px} .sw-cmp{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;margin:0 0 8px} .sw-cmp i{font-style:normal;color:var(--mut)}
   .sw-days{max-height:460px;overflow:auto} .sw-b{font-family:var(--mono);font-weight:600} .sw-gap td{color:var(--mut);font-style:italic}
   .sw-note{font-size:12.5px;color:var(--mut);margin:0 0 10px} .sw-about{margin-top:12px;font-size:12.5px;color:var(--mut)} .sw-about summary{cursor:pointer;font-weight:600} .sw-about li{margin:3px 0}
+  .mk-cards{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px} .mk-card{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 14px;font:inherit;cursor:pointer;min-width:112px;color:var(--ink)} .mk-card b{font-size:20px;font-family:var(--mono)} .mk-card span{font-size:12px;color:var(--mut);font-weight:600} .mk-card.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .mk-t{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--mut)} .mk-shelf{color:var(--warn);border-color:currentColor} .mk-box{color:var(--violet);border-color:currentColor} .mk-lost{color:var(--danger);border-color:currentColor} .mk-nm{font-size:12px;color:var(--mut);max-width:380px} .mk td{vertical-align:top} .mk-ck{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;margin:0 0 8px;cursor:pointer} .mk-list{max-height:560px;overflow:auto}
+  #mkQ,#mkWho{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)} #mkQ{min-width:210px}
   .card>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tabs{-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   @media(max-width:700px){
@@ -149,6 +152,7 @@
   <div class="tabs" id="tabs" style="padding:0;margin-bottom:8px">
     <button data-t="overview" class="active">Status</button>
     <button data-t="disc">Discrepancy <span class="badge" id="discBadge" style="display:none">0</span></button>
+    <button data-t="mistakes">Mistakes</button>
     <button data-t="reports">Reports <span class="badge" id="reportBadge" style="display:none">0</span></button>
     <button data-t="stats">Stats</button>
     <button data-t="rollback">Rollback</button>
@@ -188,6 +192,13 @@
       <div class="card"><div id="discOpen"><div class="loading"><div class="spin"></div>Loading…</div></div></div>
       <div class="sect-h">Recently resolved <span style="font-weight:400;color:var(--mut);font-size:12.5px">— old WMS records from Jul 20, 2026 included</span></div>
       <div class="card"><div id="discDone"></div></div>
+    </div>
+
+    <!-- Mistakes (wa v1.27) -->
+    <div class="view" id="v-mistakes">
+      <div class="period" id="mkPeriod"></div>
+      <div class="period"><span id="mkBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></span><input id="mkQ" type="search" placeholder="SKU, name or order" aria-label="Search mistakes" autocomplete="off"></div>
+      <div id="mkBody"></div>
     </div>
 
     <!-- Stats -->
@@ -321,7 +332,7 @@
 /* inv-basis-4 (2026-09-29 · wa v1.14) — 판정 88 ⑧ · 93 · 98 (inv_basis_2 20260929195458): Receiving 탭(배지 · 「waiting for a decision」 · 「Rejected — still on a shelf」) · Review 모달 · Stats 차이 카드가 off_invoice 를 off_po 옆에 본다(글자 「Off-invoice」 · 옛 off_po 행은 옛 이름) ·
    수량 = received − expected(줄 있는 off_invoice = 오피스 확정이 만든 인보이스 초과 · 줄 없는 행 = PO 밖 품목 · expected 0) · Health 151 off_invoice_undecided 는 RPC 반환(title · hint)을 그대로 그린다 — 화면 글자 없음 · 판매 · 트랜스퍼 · PO 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · Health 161 없음 ⇒ 「Rejected — still on a shelf」 · Review 의 rejected 글자 · Stats 의 rejected 카드는 옛 off_po 행에만 */
-const WK_BUILD="2026-12-30 · wa v1.26";   // 대화 Claude — wa v1.26(판정 2289 · Caleb 12-30 12:54 「실수의 비율을 넣어주는게 좋지 않을까?」): 실수 표에 1,000 라인당 실수 오더 · 전체 평균 · 실수 0 인 사람도(1,000 라인 미만이면 비율을 안 낸다 · 크기 거르기 중에도 안 낸다 — 실수에는 크기가 없다) ← 대화 Claude — wa v1.25(staff-work-3): Stats 에 Fulfill(마무리한 오더 · 만든 박스와 팔렛) · 실수는 오더 수로 센다(한 오더의 팩 완료 한 번이 59 줄을 남긴 일 — 줄 수는 가리킬 때) · 목록 위 「shows n of m」 이 거르기를 따른다 ← wa v1.24(staff-work-2 · Caleb 12-30 「리포트와 디스크레판시도 이어줄 수 있어?」 · 「리시빙과 fulfillment는 넣을 수 없나?」): Reports · Discrepancy 가 옛 WMS 기록(2026-07-20 ~ 10-30 · 창구 wms_issue_hist)을 잇는다 — 옛 줄은 끝난 일로만(열린 수 · 배지 무변 · 단추 없음) · Reports 를 어디서 신고했나(픽 · 팩 · 입고)로 거름 · Stats 견줌 그래프에 Receive(하루 라인 · 유닛 · 풋어웨이 — 시작 시각이 없어 시간당은 없음) · 표의 Lines/h 는 배치 3 개 · 20 분이 안 되면 비움(그래프와 같은 규칙) ← wa v1.23: 여럿을 한 선 그래프로 견줌(여섯까지) · 이름을 펼치면 주마다의 흐름(라인 · 유닛 · 시간 · 시간당 라인 · 실수 점 · 최근 4 주 견줌) ← wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
+const WK_BUILD="2026-12-30 · wa v1.27";   // 대화 Claude — wa v1.27(판정 2291 · Caleb 12-30 14:23): 새 탭 Mistakes — 실수를 모양(Not on the shelf · Box or pieces · …) · 제품 · 사람으로 모아 본다(읽기만 · 옛 WMS 기록 포함) ← 대화 Claude — wa v1.26(판정 2289 · Caleb 12-30 12:54 「실수의 비율을 넣어주는게 좋지 않을까?」): 실수 표에 1,000 라인당 실수 오더 · 전체 평균 · 실수 0 인 사람도(1,000 라인 미만이면 비율을 안 낸다 · 크기 거르기 중에도 안 낸다 — 실수에는 크기가 없다) ← 대화 Claude — wa v1.25(staff-work-3): Stats 에 Fulfill(마무리한 오더 · 만든 박스와 팔렛) · 실수는 오더 수로 센다(한 오더의 팩 완료 한 번이 59 줄을 남긴 일 — 줄 수는 가리킬 때) · 목록 위 「shows n of m」 이 거르기를 따른다 ← wa v1.24(staff-work-2 · Caleb 12-30 「리포트와 디스크레판시도 이어줄 수 있어?」 · 「리시빙과 fulfillment는 넣을 수 없나?」): Reports · Discrepancy 가 옛 WMS 기록(2026-07-20 ~ 10-30 · 창구 wms_issue_hist)을 잇는다 — 옛 줄은 끝난 일로만(열린 수 · 배지 무변 · 단추 없음) · Reports 를 어디서 신고했나(픽 · 팩 · 입고)로 거름 · Stats 견줌 그래프에 Receive(하루 라인 · 유닛 · 풋어웨이 — 시작 시각이 없어 시간당은 없음) · 표의 Lines/h 는 배치 3 개 · 20 분이 안 되면 비움(그래프와 같은 규칙) ← wa v1.23: 여럿을 한 선 그래프로 견줌(여섯까지) · 이름을 펼치면 주마다의 흐름(라인 · 유닛 · 시간 · 시간당 라인 · 실수 점 · 최근 4 주 견줌) ← wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
 //   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 let sb=null, me=null, whById={}, staffName={};
@@ -823,6 +834,7 @@ function start(){
     document.getElementById("v-"+t).classList.add("active");
     if(t==="overview")loadOverview();
     if(t==="disc")loadDisc();
+    if(t==="mistakes")loadMistakes();   // wa v1.27
     if(t==="stats")loadStats();
     if(t==="rollback")loadRollback();
     if(t==="reports")loadReports();
@@ -833,6 +845,8 @@ function start(){
     if(t==="putback")loadPutBack();   // wa v1.19
   };
   periodBar("discPeriod",discPeriodKey,discCustom,(k,c)=>{discPeriodKey=k;loadDisc();});
+  periodBar("mkPeriod",mkPeriodKey,mkCustom,(k,c)=>{mkPeriodKey=k;loadMistakes();});
+  document.getElementById("mkQ").oninput=e=>{ clearTimeout(mkTimer); mkTimer=setTimeout(()=>{ mkQ=e.target.value.trim().toLowerCase(); mkOpen=null; mkDraw(); },200); };
   periodBar("repPeriod",repPeriodKey,repCustom,(k,c)=>{repPeriodKey=k;loadReports();});
   periodBar("statsPeriod",statsPeriodKey,statsCustom,(k,c)=>{statsPeriodKey=k;loadStats();});
   periodBar("finPeriod",finPeriodKey,finCustom,(k,c)=>{finPeriodKey=k;finCustom=c;loadPacking();});
@@ -2659,6 +2673,112 @@ async function fixDisc(id){
   const {error}=await sb.from("wms_worker_mistakes").update({manager_resolved:true, resolved_by:me.id, resolved_at:new Date().toISOString()}).eq("id",id);   // 직접 쓰기(판정 6) · 칸 manager_resolved(20260927214447) · 사람 = ims_staff.id
   if(error){ toast("Action failed: "+error.message,true); return; }
   toast("Done"); loadDisc();
+}
+
+/* ---------- Mistakes (wa v1.27 · Caleb 12-30 14:23 「실수들을 모아서 구체적으로 볼 수 있는 화면이 따로」) ----------
+   읽기만 한다. Discrepancy 는 닫을 일의 목록, 여기는 까닭을 찾는 자리: 같은 제품에서 되풀이되는가 · 여러 사람이 틀리는가 · 어떤 모양으로 틀리는가.
+   한 건 = 오더 + SKU 하나(픽 줄과 팩 줄을 합친다) · 무효 · 재고 부족 선언 · 스캔 실수는 뺀다(실적 셈과 같은 규칙)
+   「Not on the shelf」 (판정 2291) = 픽커가 0 으로 끝냈고 팩에서도 0 · 직원의 실수 비율에서 빼는 것은 DB 창구가 한다(staff-work-4)
+   한 오더에서 20 줄이 넘게 적힌 것은 표에서 빼고 한 줄로 알린다(2026-08-04 의 60 줄은 완료 한 번이 쓴 것이다) */
+const MK_WHY=["short_pick","short_after_pack","over_pick","missed_at_pick"], MK_MASS=20;
+const MK_TYPES={
+  shelf:["Not on the shelf","The picker found none and the packer had none. Often the stock number or the bin is wrong."],
+  box:["Box or pieces","The difference looks like a box: 36 needed and 3 recorded, or exactly 12 too many or too few."],
+  lost:["Picked, not packed","The picker recorded it, but the packer had none."],
+  one:["Off by one","One too many or one too few."],
+  missed:["Missed at pick","The packer found the items in the picker's bin."],
+  other:["Other count","Any other wrong quantity."]};
+let mkPeriodKey="q", mkCustom={from:null,to:null}, mkRange=null, mkAll=[], mkRep=new Map(), mkMass=[], mkNote="", mkType="all", mkWh="all", mkWho="", mkQ="", mkRepeat=false, mkOpen=null, mkMore=false, mkTimer=null;
+function mkTypeOf(reason,need,got,pickZero){
+  const d=got-need;
+  if(reason==="missed_at_pick") return "missed";
+  if(got===0&&reason!=="over_pick") return (reason==="short_pick"||pickZero)?"shelf":"lost";
+  if(d<0&&need>=6&&need/got>=5) return "box";
+  if(Math.abs(d)>=12&&d%12===0) return "box";
+  if(d>0&&need>0&&(got/need>=3||(d>=6&&d===need))) return "box";
+  return Math.abs(d)===1?"one":"other";
+}
+function mkBuild(rows){
+  const g=new Map();
+  rows.forEach(x=>{ if(x.voided_at||!MK_WHY.includes(x.reason)) return; const k=(x.order_number||"?")+"|"+(x.sku||""); if(!g.has(k)) g.set(k,[]); g.get(k).push(x); });
+  return [...g.values()].map(l=>{
+    l.sort((a,b)=>(a.reason==="short_pick")-(b.reason==="short_pick")||String(b.created_at).localeCompare(String(a.created_at)));   // 팩의 줄이 먼저 · 없으면 픽의 줄
+    const x=l[0], need=Number(x.ordered_base)||0, got=Number(x.actual_base)||0;
+    return {order:x.order_number||"",sku:x.sku||"",at:x.created_at,reason:x.reason,need,got,who:who(x,"responsible"),wh:x.era?x.warehouse:(x._wh||""),old:!!x.era,
+      type:mkTypeOf(x.reason,need,got,l.some(y=>y.reason==="short_pick"&&Number(y.actual_base)===0))};
+  }).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+}
+async function mkHist(tab,r){   // 옛 기록 전부 — 창구가 한 번에 1,000 줄이라 더 옛것으로 이어 부른다
+  let to=r.toISO, rows=[], err=""; const seen=new Set();
+  if(r.fromISO>=HIST_END) return {rows,err};
+  for(let i=0;i<6;i++){
+    const {data,error}=await sb.rpc("wms_issue_hist",{p_tab:tab,p_from:r.fromISO,p_to:to,p_limit:1000,p_warehouse_id:null});
+    if(error||!data){ err=(error&&error.message)||"no answer"; break; }
+    const got=data.rows||[], add=got.filter(x=>!seen.has(x.old_src+"|"+x.old_id)); add.forEach(x=>seen.add(x.old_src+"|"+x.old_id)); rows.push(...add);
+    if(!add.length||got.length>=(data.total||0)) break;
+    to=got[got.length-1].created_at;   // 같은 시각의 줄이 갈리지 않게 그 시각을 다시 읽고 겹친 줄은 버린다
+  }
+  return {rows,err};
+}
+async function loadMistakes(){
+  const r=rangeFor(mkPeriodKey,mkCustom); mkRange=r; setRangeLabel("mkPeriod",r.label); mkOpen=null; mkMore=false;
+  document.getElementById("mkBody").innerHTML=`<div class="loading"><div class="spin"></div>Loading…</div>`;
+  const [now,rep,h1,h2]=await Promise.all([
+    sbAll(()=>sb.from("wms_worker_mistakes").select("*").is("voided_at",null).gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).order("id",{ascending:false})),   // caps-ok: sbAll
+    sbAll(()=>sb.from("wms_reports").select("id,sku,kind,created_at").gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).order("id",{ascending:false})),   // caps-ok: sbAll
+    mkHist("discrepancies",r), mkHist("reports",r)]);
+  if(mkRange!==r) return;
+  if(now.error){ document.getElementById("mkBody").innerHTML=`<div class="empty" style="color:#c0392b">Couldn't load mistakes: ${esc(now.error.message||now.error)}</div>`; return; }
+  const live=now.data||[], ids=[...new Set(live.map(x=>x.order_id).filter(Boolean))], loc=new Map();
+  for(let i=0;i<ids.length;i+=200){ const {data}=await sb.from("so").select("id,location_id").in("id",ids.slice(i,i+200)); (data||[]).forEach(o=>loc.set(o.id,whOf(o.location_id).key)); }
+  live.forEach(x=>{ x._wh=loc.get(x.order_id)||""; });
+  const inc=mkBuild([...live,...h1.rows]), per=new Map(); inc.forEach(x=>per.set(x.order,(per.get(x.order)||0)+1));
+  mkMass=[...per].filter(([,n])=>n>MK_MASS); const mass=new Set(mkMass.map(([o])=>o));
+  mkAll=inc.filter(x=>!mass.has(x.order));
+  mkRep=new Map(); [...(rep.data||[]),...h2.rows].forEach(x=>{ if(x.voided_at||!x.sku) return; const m=mkRep.get(x.sku)||{n:0,by:{}}; m.n++; m.by[x.kind]=(m.by[x.kind]||0)+1; mkRep.set(x.sku,m); });
+  const skus=[...new Set([...mkAll.map(x=>x.sku),...[...mkRep].filter(([,m])=>m.n>=3).map(([s])=>s)].filter(Boolean))], nm=new Map();
+  for(let i=0;i<skus.length;i+=150){ const {data}=await sb.from("product").select("sku,name").in("sku",skus.slice(i,i+150)); (data||[]).forEach(p=>nm.set(p.sku,p.name)); }
+  if(mkRange!==r) return;
+  mkAll.forEach(x=>{ x.name=nm.get(x.sku)||""; }); mkRep.forEach((m,s)=>{ m.name=nm.get(s)||""; });
+  const bad=[h1.err||h2.err?"Old WMS records could not be loaded — numbers before Nov 2026 are missing or too low.":"", rep.error?"Reports could not be loaded.":""].filter(Boolean);
+  mkNote=bad.length?`<div style="font-size:12.5px;color:#c0392b;margin:0 0 10px">${esc(bad.join(" "))}</div>`:"";
+  mkDraw();
+}
+const mkTag=t=>`<span class="mk-t mk-${t}" title="${esc(MK_TYPES[t][1])}">${MK_TYPES[t][0]}</span>`;
+const mkHit=(x,skipType)=>(mkWh==="all"||x.wh===mkWh)&&(!mkWho||x.who===mkWho)&&(skipType||mkType==="all"||x.type===mkType)&&(!mkQ||(x.sku+" "+x.name+" "+x.order).toLowerCase().includes(mkQ));
+const mkRow=(x,inSku)=>`<tr><td style="white-space:nowrap">${new Date(x.at).toLocaleDateString()}${x.old?` <span style="font-size:10.5px;color:var(--mut-2)">old WMS</span>`:""}</td><td><b style="font-family:var(--mono)">${esc(x.order)}</b></td>${inSku?"":`<td><b style="font-family:var(--mono)">${esc(x.sku)}</b><div class="mk-nm">${esc(x.name)}</div></td>`}<td class="num">${nf(x.need)}</td><td class="num"><b>${nf(x.got)}</b></td><td class="num" style="color:${x.got>x.need?"var(--accent)":"var(--danger)"}">${x.got>x.need?"+":"−"}${nf(Math.abs(x.got-x.need))}</td><td>${mkTag(x.type)}</td><td>${x.who?esc(x.who):`<span style="color:var(--mut-2)">not assigned</span>`}</td></tr>`;
+const mkHead=inSku=>`<thead><tr><th>Date</th><th>Order</th>${inSku?"":"<th>Product</th>"}<th class="num">Needed</th><th class="num">Recorded</th><th class="num">Difference</th><th>Type</th><th>Worker</th></tr></thead>`;
+function mkRepText(m){ return Object.entries(m.by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${REPORT_KIND[k]||k} ${n}`).join(" · "); }
+function mkDraw(){
+  const el=document.getElementById("mkBody"), base=mkAll.filter(x=>mkHit(x,true)), L=base.filter(x=>mkType==="all"||x.type===mkType);
+  const people=[...new Set(mkAll.map(x=>x.who).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  if(mkWho&&!people.includes(mkWho)) people.push(mkWho);
+  document.getElementById("mkBar").innerHTML=`<div class="seg">${[["all","All"],["toronto","Toronto"],["edmonton","Edmonton"]].map(([k,l])=>`<button data-mkwh="${k}" class="${mkWh===k?"active":""}">${l}</button>`).join("")}</div>
+    <select id="mkWho" aria-label="Worker"><option value="">All workers</option>${people.map(n=>`<option ${n===mkWho?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
+  const cnt=t=>base.filter(x=>x.type===t).length;
+  const cards=`<div class="mk-cards">${[["all","All mistakes","One order and one product count once."],...Object.entries(MK_TYPES).map(([k,v])=>[k,...v])].map(([k,l,h])=>`<button class="mk-card ${mkType===k?"sel":""}" data-mkt="${k}" title="${esc(h)}"><b>${nf(k==="all"?base.length:cnt(k))}</b><span>${l}</span></button>`).join("")}</div>
+    ${mkType==="all"?"":`<div class="sw-note">${esc(MK_TYPES[mkType][1])}</div>`}
+    ${mkMass.length?`<div class="sw-note">Left out of this page: ${mkMass.map(([o,n])=>`${esc(o)} (${n} lines written in one order)`).join(", ")}.</div>`:""}`;
+  const by=new Map(); L.forEach(x=>{ if(!by.has(x.sku)) by.set(x.sku,{sku:x.sku,name:x.name,l:[]}); by.get(x.sku).l.push(x); });
+  if(mkType==="all"&&mkWh==="all"&&!mkWho) mkRep.forEach((m,s)=>{ if(m.n>=3&&!by.has(s)&&(!mkQ||(s+" "+m.name).toLowerCase().includes(mkQ))) by.set(s,{sku:s,name:m.name,l:[]}); });   // 신고에는 창고 · 사람을 맞대지 않는다
+  let P=[...by.values()].map(p=>({...p,ppl:new Set(p.l.map(x=>x.who).filter(Boolean)).size,rep:mkRep.get(p.sku)||{n:0,by:{}}})).sort((a,b)=>b.l.length-a.l.length||b.rep.n-a.rep.n||a.sku.localeCompare(b.sku));
+  const nRep=P.filter(p=>p.l.length>1||p.rep.n>=3).length; if(mkRepeat) P=P.filter(p=>p.l.length>1||p.rep.n>=3);
+  const show=P.slice(0,mkMore?1e9:40);
+  const prod=!P.length?`<div class="empty">${mkRepeat?"No product repeats in this period.":"No mistakes recorded in this period. 👍"}</div>`:`<table class="mk"><thead><tr><th>Product</th><th class="num" title="Orders with a mistake on this product">Mistakes</th><th class="num" title="Different workers">People</th><th>Types</th><th title="Wrong location, barcode, image, box barcode and not enough stock reports in this period, both warehouses">Reports by workers</th><th>Last</th></tr></thead><tbody>${show.map(p=>{
+      const t={}; p.l.forEach(x=>t[x.type]=(t[x.type]||0)+1); const o=mkOpen===p.sku&&p.l.length;
+      return `<tr class="${p.l.length?"sw-r":""}${o?" sw-o":""}"${p.l.length?` data-mks="${esc(p.sku)}"`:""}><td>${p.l.length?(o?"▾ ":"▸ "):""}<b style="font-family:var(--mono)">${esc(p.sku)}</b><div class="mk-nm">${esc(p.name)}</div></td><td class="num"><b>${p.l.length||"—"}</b></td><td class="num">${p.ppl>1?`<b style="color:var(--warn)" title="Different people got this one wrong — look at the shelf, the label or the stock number first">${p.ppl}</b>`:p.ppl||"—"}</td><td>${Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,n])=>mkTag(k)+(n>1?` ×${n}`:"")).join(" ")||"—"}</td><td style="font-size:12px;color:var(--mut)">${p.rep.n?esc(mkRepText(p.rep)):"—"}</td><td style="white-space:nowrap">${p.l.length?new Date(p.l[0].at).toLocaleDateString():"—"}</td></tr>${o?`<tr><td colspan="6" style="padding:4px 0 12px 18px"><table>${mkHead(true)}<tbody>${p.l.map(x=>mkRow(x,true)).join("")}</tbody></table></td></tr>`:""}`; }).join("")}</tbody></table>${P.length>show.length?`<button class="btnsm" id="mkMore" style="margin-top:10px">Show all ${nf(P.length)}</button>`:""}`;
+  el.innerHTML=`${mkNote}${cards}
+    <div class="sect-h">By product <span style="font-weight:400;color:var(--mut);font-size:12.5px">— a product that repeats, or that different people get wrong, usually has a cause on the shelf, the label or the stock number · press a row for the orders</span></div>
+    <label class="mk-ck"><input type="checkbox" id="mkRepeat" ${mkRepeat?"checked":""}> Only products that repeat (${nf(nRep)}) — 2 or more mistakes, or 3 or more reports</label>
+    <div class="card" style="padding:12px 14px"><div>${prod}</div></div>
+    <div class="sect-h">Every mistake <span style="font-weight:400;color:var(--mut);font-size:12.5px">— newest first · ${nf(L.length)}</span></div>
+    <div class="card" style="padding:12px 14px"><div class="mk-list">${L.length?`<table class="mk">${mkHead(false)}<tbody>${L.slice(0,500).map(x=>mkRow(x,false)).join("")}</tbody></table>${L.length>500?`<div class="sw-note" style="margin-top:8px">The newest 500 of ${nf(L.length)} — choose a shorter period to see the rest.</div>`:""}`:`<div class="empty">Nothing here.</div>`}</div></div>`;
+  document.querySelectorAll("[data-mkwh]").forEach(b=>b.onclick=()=>{ mkWh=b.dataset.mkwh; mkDraw(); });
+  document.getElementById("mkWho").onchange=e=>{ mkWho=e.target.value; mkDraw(); };
+  el.querySelectorAll("[data-mkt]").forEach(b=>b.onclick=()=>{ mkType=b.dataset.mkt; mkOpen=null; mkDraw(); });
+  el.querySelectorAll("[data-mks]").forEach(t=>t.onclick=()=>{ mkOpen=mkOpen===t.dataset.mks?null:t.dataset.mks; mkDraw(); });
+  document.getElementById("mkRepeat").onchange=e=>{ mkRepeat=e.target.checked; mkDraw(); };
+  const m=document.getElementById("mkMore"); if(m) m.onclick=()=>{ mkMore=true; mkDraw(); };
 }
 
 /* ---------- Stats: work by worker (staff-work-1b · wa v1.22) ----------
