@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v9 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v10 -->
 <!-- who: office -->
 
 **What it is**
@@ -70,6 +70,14 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 - The new way counts stock already moving between our warehouses, compares last year's next season with last year's same season, and adds every open backorder.
 - **전 · 후 견줌** (Before and after) lists every supplier with both suggestions. Press a supplier to see the products that change most, or **↓ 품목별 CSV** (CSV by product) for all of them.
 - Switching clears the order quantities you typed — it asks first.
+
+**품절 전 기준 (Before the stock-out) — a second number, for reference**
+- When a product has been out of stock for a long time, its recent sales drop and **추천발주** can be too small. This column shows how many to order if it still sells as it did before it ran out.
+- It is last year's sales for the coming season × this year's pace (this year's sales before the stock-out against the same days last year, never above 100%), plus the waiting backorders.
+- It is **never added** to the suggestion. **전체 추천 적용** does not use it. Press the number to put it into **실발주량** for that product only.
+- The small text is the pace: **84%** means it was selling at 84% of last year. **100+%** means as much or more. **?** means it may have been out of stock last year too, so the pace can look too high. **새 BO 0** means no new backorder in the last 30 days — demand may have cooled.
+- **판단 필요** (needs your judgement) means there is no fair way to compare. Point at any of these to see why, and when the product ran out.
+- It disappears when stock comes in. The **품절 전 기준** button above the table lists only these products.
 
 **What goes into the draft**
 - Only products with an order quantity above 0. Clear a quantity to 0 to leave a product out.

@@ -9,7 +9,7 @@
    일판매량 식은 고치지 않았다: ORS 74 SKU 실측에서 일판매량 × 90 = 실제 90 일 판매의 0.95(중앙값 0.99). */
 (function (root) {
 'use strict';
-const VERSION = 'pc v1', SEASON_MIN = 30, ADJ_CAP = 1.2;
+const VERSION = 'pc v2', SEASON_MIN = 30, ADJ_CAP = 1.2;
 const num = v => (v === null || v === undefined || v === '') ? 0 : (parseFloat(v) || 0);
 
 function winsorize(days, pct=0.95) {
@@ -276,9 +276,21 @@ function row(c) {
   const r2 = v => Math.round(v * 100) / 100, od = (sd && sd.orderAdu) || null;
   return { adu: r2(adu), orderAdu: od ? r2(od.adu) : null, orderAduData: od, sea: r2(finalSea), trd: r2(finalTrd), adj: r2(adj), seaAuto: r2(sea), trdAuto: r2(trd),
     seaOv: ko.sea ?? so.sea ?? null, trdOv: ko.trd ?? so.trd ?? null, ss, avail, qoh, alloc, onOrder, inTrans, extOO, bo, boData, rec,
-    rop: adu > 0 ? Math.round(adu * coverDays + ss) : null, cov: adu > 0 ? Math.round((avail / adu) / ((c.wd90 || 64) / 90)) : 9999, lt, tg, cycle, ltSigma, abc,
+    rop: adu > 0 ? Math.round(adu * coverDays + ss) : null, cov: adu > 0 ? Math.round(isNew ? avail / adu : (avail / adu) / ((c.wd90 || 64) / 90)) : 9999,   // new: 일판매량은 달력 하루 값(12-30 실측 전체 1.05) — 영업일로 한 번 더 나누면 1.47 배 길다
+     lt, tg, cycle, ltSigma, abc,
     sufficient: recRaw !== null && recRaw <= 0, wmaWeights: { w1, w2, w3 }, _ov: null };
 }
 
-root.PurCalc = { VERSION, SEASON_MIN, ADJ_CAP, winsorize, imputeStockouts, calcHuberADU, calcHuberRegression, calcWMAWeighted, calcSafetyStock, workingDays, abcOf, prepare, row };
+/* 품절 전 수요 기준(판정 2288) — r = row() 의 new 답 · x = pur_stockout_ref 의 한 줄(같은 지점)
+   대상: 가용 ≤ 0 이고 최근 판매(일판매량 × 90)가 작년 이맘때의 절반 아래(또는 최근 판매 없음). 낼 것이 없으면 null
+   수량 = 품절 전 수요 하루(ref_qty ÷ 90) × 채울 일수 + 백오더 − 가용 − 오는 것 · 추천보다 많을 때만 낸다(추천에 더하지 않는다 — 부르는 쪽이 사람에게 보인다) */
+function refRow(r, x) {
+  if (!x || x.out_since_src === 'on_hand' || r.avail > 0) return null;
+  if (r.adu > 0 && !(num(x.ly_same) >= SEASON_MIN && r.adu * 90 < num(x.ly_same) * 0.5)) return null;
+  if (x.judge !== 'ok' || x.ref_qty === null || x.ref_qty === undefined) return { state: 'review', ref: x };
+  const coverDays = Math.max(r.tg, r.lt + r.cycle), perDay = num(x.ref_qty) / 90, coming = r.extOO + r.inTrans, qty = Math.max(0, Math.round(perDay * coverDays + r.bo - r.avail - coming));
+  return qty > (r.rec || 0) ? { state: 'ok', qty, perDay, coverDays, coming, ref: x } : null;
+}
+
+root.PurCalc = { VERSION, SEASON_MIN, ADJ_CAP, winsorize, imputeStockouts, calcHuberADU, calcHuberRegression, calcWMAWeighted, calcSafetyStock, workingDays, abcOf, prepare, row, refRow };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
