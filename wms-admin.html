@@ -186,7 +186,7 @@
       <div id="discFilter" style="margin:0 0 10px"></div>
       <div class="sect-h">Open Discrepancies <span id="discOpenCnt" style="color:var(--danger)"></span></div>
       <div class="card"><div id="discOpen"><div class="loading"><div class="spin"></div>Loading…</div></div></div>
-      <div class="sect-h">Recently resolved</div>
+      <div class="sect-h">Recently resolved <span style="font-weight:400;color:var(--mut);font-size:12.5px">— old WMS records from Jul 20, 2026 included</span></div>
       <div class="card"><div id="discDone"></div></div>
     </div>
 
@@ -222,7 +222,7 @@
     <div class="view" id="v-reports">
       <div class="period" id="repPeriod"></div>
       <div id="repSummary"></div>
-      <div class="sect-h">Worker reports <span style="font-weight:400;color:var(--mut);font-size:12.5px">— wrong location · barcode changed · image differs · not enough stock (from picking/packing)</span></div>
+      <div class="sect-h">Worker reports <span style="font-weight:400;color:var(--mut);font-size:12.5px">— wrong location · barcode changed · image differs · not enough stock (from picking, packing and receiving · old WMS records from Jul 20, 2026 included)</span></div>
       <div class="card"><div id="reportsList"><div class="loading"><div class="spin"></div>Loading…</div></div></div>
     </div>
 
@@ -321,7 +321,7 @@
 /* inv-basis-4 (2026-09-29 · wa v1.14) — 판정 88 ⑧ · 93 · 98 (inv_basis_2 20260929195458): Receiving 탭(배지 · 「waiting for a decision」 · 「Rejected — still on a shelf」) · Review 모달 · Stats 차이 카드가 off_invoice 를 off_po 옆에 본다(글자 「Off-invoice」 · 옛 off_po 행은 옛 이름) ·
    수량 = received − expected(줄 있는 off_invoice = 오피스 확정이 만든 인보이스 초과 · 줄 없는 행 = PO 밖 품목 · expected 0) · Health 151 off_invoice_undecided 는 RPC 반환(title · hint)을 그대로 그린다 — 화면 글자 없음 · 판매 · 트랜스퍼 · PO 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · Health 161 없음 ⇒ 「Rejected — still on a shelf」 · Review 의 rejected 글자 · Stats 의 rejected 카드는 옛 off_po 행에만 */
-const WK_BUILD="2026-12-30 · wa v1.23";   // 대화 Claude — wa v1.23: 여럿을 한 선 그래프로 견줌(여섯까지) · 이름을 펼치면 주마다의 흐름(라인 · 유닛 · 시간 · 시간당 라인 · 실수 점 · 최근 4 주 견줌) ← wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
+const WK_BUILD="2026-12-30 · wa v1.24";   // 대화 Claude — wa v1.24(staff-work-2 · Caleb 12-30 「리포트와 디스크레판시도 이어줄 수 있어?」 · 「리시빙과 fulfillment는 넣을 수 없나?」): Reports · Discrepancy 가 옛 WMS 기록(2026-07-20 ~ 10-30 · 창구 wms_issue_hist)을 잇는다 — 옛 줄은 끝난 일로만(열린 수 · 배지 무변 · 단추 없음) · Reports 를 어디서 신고했나(픽 · 팩 · 입고)로 거름 · Stats 견줌 그래프에 Receive(하루 라인 · 유닛 · 풋어웨이 — 시작 시각이 없어 시간당은 없음) · 표의 Lines/h 는 배치 3 개 · 20 분이 안 되면 비움(그래프와 같은 규칙) ← wa v1.23: 여럿을 한 선 그래프로 견줌(여섯까지) · 이름을 펼치면 주마다의 흐름(라인 · 유닛 · 시간 · 시간당 라인 · 실수 점 · 최근 4 주 견줌) ← wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
 //   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 let sb=null, me=null, whById={}, staffName={};
@@ -538,7 +538,7 @@ function renderIssueSummary(elId, rows, isOpenFn, cats, r, periodKey, caution, t
   const catLine=cats.map(([label,match])=>{
     const s=rows.filter(match);
     return `<span style="margin-right:14px;white-space:nowrap"><b>${label}</b> ${s.length}${openTag(s.filter(isOpenFn).length)}</span>`;
-  }).join("");
+  }).join(" ")+" ";
   const daily=periodKey==="today"||periodKey==="week";
   const dkey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();  // 로컬 날짜 키 (toISOString 은 UTC 시프트)
   const floorB=d=>{const x=new Date(d);x.setHours(0,0,0,0);if(!daily){const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);}return x;};
@@ -2021,6 +2021,21 @@ async function refreshHealthBadge(){
 /* ---------- Reports (data-quality) ---------- */
 // ⑤-5c2: 「Not enough stock」(stock_short · 판정 20 · 픽커·팩커 선언 · qty_expected · qty_found)도 이 표에 있다 — 열린 것 = resolved_at null · 완료 창구가 refresh/resolve 한다
 // ✅ 판정 20 (adj-b 2026-09-28) — 열린 stock_short 줄의 「Adjust stock」 → stock-adjustments.html?report=<id>(같은 창 · 받는 쪽 fromReport 가 같은 신고의 초안을 먼저 연다) · 단추는 canAdjust(ims_can_adjust · 판정 49 · 50)일 때만 · 「Mark resolved」 는 그대로
+/* wa v1.24 — 옛 WMS 의 신고 · 차이(hist_wms_issue)는 창구 wms_issue_hist 로만 읽는다. 옛 줄은 id 가 null(지금 id 와 같은 수가 겹친다) · 이름은 *_name · 열린 일로 세지 않는다.
+   실패해도 지금 줄은 그린다(HIST_ERR 한 줄) — 옛 기록이 안 읽혔다고 오늘 할 일이 가려지면 안 된다. */
+const HIST_END="2026-11-01T05:00:00Z";
+async function loadIssueHist(tab,r){
+  if(r.fromISO>=HIST_END) return {sum:[],rows:[],total:0};
+  const {data,error}=await sb.rpc("wms_issue_hist",{p_tab:tab,p_from:r.fromISO,p_to:r.toISO,p_limit:500,p_warehouse_id:null});
+  if(error||!data) return {sum:[],rows:[],total:0,err:(error&&error.message)||"no answer"};
+  return {sum:(data.sum||[]).map(x=>({...x,old:true})),rows:data.rows||[],total:data.total||0};
+}
+const histNote=h=>h&&h.err?`<div style="font-size:12px;color:#c0392b;margin:0 0 8px">Old WMS records could not be loaded (${esc(h.err)}) — only records since Nov 2026 are shown.</div>`:"";
+const who=(d,k)=>d.era?(d[k+"_name"]||""):(nameOf(d[k])||"");
+const oldTag=d=>d.era?` <span style="font-size:10.5px;color:var(--mut-2);white-space:nowrap">old WMS</span>`:"";
+const tms=l=>l.map(x=>({...x,_t:new Date(x.created_at).getTime()})).sort((a,b)=>b._t-a._t);
+const REPORT_SRC={picker:"Picking",packer:"Packing",receiver:"Receiving"};
+let repSrc="all", repHist=null, discHist=null;
 const REPORT_KIND={wrong_location:"Wrong location", barcode_mismatch:"Barcode changed", image_mismatch:"Image differs", box_barcode:"Box barcode", stock_short:"Not enough stock"};
 let repOpen=[], repDone=[], repKind="all";   // kind filter is client-side over the loaded rows
 let canAdjust=false;   // adj-b: ims_can_adjust() 한 번(init) · 실패하면 false(fail-closed) — 화면 값 · 역할로 가르지 않는다(판정 49 · 50)
@@ -2039,7 +2054,7 @@ async function loadReports(){
   // open = 기간 무관 전량(미해결 큐를 기간으로 숨기면 처리 누락 — Discrepancy 탭과 같은 규칙 · 2026-08-11).
   // done = 기간 + LIMIT 500(안전장치 — 종전 LIMIT 50 건수 자르기를 기간 기준으로 통일).
   // sum = 요약·추세용 경량 쿼리(기간 전체 발생 — resolved 포함, wms_reports 는 voided 컬럼 없음 · 다섯 묶음 2: stock_short 도 voided 칸 없이 resolved_at 하나).
-  const [open,done,sum]=await Promise.all([
+  const [open,done,sum,hist]=await Promise.all([
     // 캡 위험 #8 근본 해결(2026-08-12 3단계): 미해결 큐는 잘리면 곧 처리 누락 — sbAll 페이지 누적으로 전량.
     // 현재 11건(실측)이라 1왕복 그대로지만, 캡 도달 여부와 무관하게 전량이 보장된다. id 보조 정렬 = 동시각 tie 대비.
     sbAll(()=>sb.from("wms_reports").select("*").is("resolved_at",null).order("created_at",{ascending:false}).order("id",{ascending:false})),   // caps-ok: sbAll 페이지 누적 — 미해결 큐 전량(#8)
@@ -2047,12 +2062,14 @@ async function loadReports(){
     // ⚠️ 정렬 필수(2026-08-14): 무정렬이면 1000행 캡 도달 시 어느 1000행이 오는지 미정의라
     //    "trend counts the first N of M" 표기가 전제하는 정렬이 실제로는 없고 추세 바 모양도 미정의로
     //    왜곡된다. [실측 2026-08-14] 188행 — 여유. 모수 count-head 분리는 백로그 #9 유지(truncNote 공지 있음).
-    sb.from("wms_reports").select("kind,created_at,resolved_at",{count:"exact"}).gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).order("id",{ascending:false}),   // caps-ok: 기간 모수·잘리면 truncNote 표기(#9 — 실측 188/1000)
+    sb.from("wms_reports").select("kind,source,created_at,resolved_at,resolved_how",{count:"exact"}).gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).order("id",{ascending:false}),   // caps-ok: 기간 모수·잘리면 truncNote 표기(#9 — 실측 188/1000)
+    loadIssueHist("reports",r),
   ]);
   if(open.error){ el.innerHTML=`<div class="empty" style="font-size:12px">Couldn't load reports: ${esc(open.error.message||"")}</div>`; return; }
-  repOpen=open.data||[]; repDone=done.data||[];
-  repDoneTotal=done.count??repDone.length;
-  repSumRows=sum.data||[]; repSumTotal=sum.count??repSumRows.length;
+  if(repRange!==r) return;   // 그 사이 기간이 바뀌었다 — 새 호출이 그린다
+  repHist=hist; repOpen=open.data||[]; const live=done.data||[]; repDone=tms([...live,...hist.rows]);
+  repDoneTotal=(done.count??live.length)+hist.total;
+  repSumRows=[...(sum.data||[]),...hist.sum]; repSumTotal=(sum.count??(sum.data||[]).length)+hist.sum.length;
   renderReports();
 }
 /* rep-close-2(판정 58 묶음 3) — 닫힌 방법(rep-close-1 · wms_reports.resolved_how · qty · bin · doc) · 옛 행은 비어 있다(「—」 없이 지금처럼) */
@@ -2064,10 +2081,10 @@ function howChip(r){
   if(r.resolved_how==="pack_undone") return `<span style="${st}background:#f2f4f8;color:var(--mut)">Pack undone</span><br>`;   // wa v1.21 — pack-found-1: 팩을 되돌려 닫힘
   return "";
 }
-function stockShortTally(){   // 「Not enough stock」 합계 갈라 보기 — 열린 것 전부 + 이 기간에 닫힌 것(Resolved 목록이 잘렸으면 그만큼)
-  const o=repOpen.filter(r=>r.kind==="stock_short").length, d=repDone.filter(r=>r.kind==="stock_short");
-  const n=k=>d.filter(r=>r.resolved_how===k).length, other=d.filter(r=>!r.resolved_how).length;
-  const parts=[`${o} open`]; if(n("found_at_pack")) parts.push(`${n("found_at_pack")} found at pack`); if(n("adjusted")) parts.push(`${n("adjusted")} adjusted`); if(n("resolved")) parts.push(`${n("resolved")} resolved by hand`); if(other) parts.push(`${other} closed earlier`);
+function stockShortTally(){   // 「Not enough stock」 합계 갈라 보기 — wa v1.24: 잘리는 목록 대신 기간 전체(sum)로 센다 · 열린 것은 기간과 무관하게 전부
+  const src=r=>repSrc==="all"||r.source===repSrc, o=repOpen.filter(r=>r.kind==="stock_short"&&src(r)).length, d=repSumRows.filter(r=>r.kind==="stock_short"&&src(r)&&(r.old||r.resolved_at));
+  const now=d.filter(r=>!r.old), n=k=>now.filter(r=>r.resolved_how===k).length, other=now.filter(r=>!["found_at_pack","adjusted","resolved"].includes(r.resolved_how)).length, old=d.length-now.length;
+  const parts=[`${o} open`]; if(n("found_at_pack")) parts.push(`${n("found_at_pack")} found at pack`); if(n("adjusted")) parts.push(`${n("adjusted")} adjusted`); if(n("resolved")) parts.push(`${n("resolved")} resolved by hand`); if(other) parts.push(`${other} closed another way`); if(old) parts.push(`${old} in the old WMS`);
   return `<div style="font-size:12.5px;margin:0 0 10px"><b>Not enough stock</b> — ${o+d.length} (${parts.join(" · ")})</div>`;
 }
 function renderReports(){
@@ -2077,32 +2094,33 @@ function renderReports(){
     <td style="font-family:var(--mono)">${esc(r.sku||"")}</td>
     <td><span class="tag">${esc(REPORT_KIND[r.kind]||r.kind)}</span></td>
     <td style="font-size:12px;color:var(--mut)">${r.kind==="stock_short"?`expected ${nf(r.qty_expected)} → found ${nf(r.qty_found)}${r.note?" · ":""}`:""}${(r.kind==="wrong_location"&&(r.found_bin||r.pack_task_id))?`<span style="font-family:var(--mono);font-weight:700;color:var(--ink)">${esc(r.planned_bin||"—")} → ${r.found_bin?esc(r.found_bin):'<span style="font-family:var(--sans);font-weight:600;color:var(--mut)">Found: not noted</span>'}${r.bin_qty!=null?` · ${nf(r.bin_qty)}`:""}</span><br>`:""}${esc(r.note||"")}</td>
-    <td>${esc(nameOf(r.reported_by)||"—")}${r.source?` <span style="color:var(--mut-2);font-size:11px">(${esc(r.source)})</span>`:""}${(r.kind==="wrong_location"&&r.pack_task_id)?' <span style="color:var(--mut-2);font-size:11px">· auto · found at packing</span>':""}</td>
-    <td style="color:var(--mut);font-size:12px">${r.created_at?new Date(r.created_at).toLocaleDateString()+(actionable?ageBadge(r.created_at):""):""}</td>
+    <td>${esc(who(r,"reported_by")||"—")}${r.source?` <span style="color:var(--mut-2);font-size:11px">(${esc(r.source)})</span>`:""}${(r.kind==="wrong_location"&&r.pack_task_id)?' <span style="color:var(--mut-2);font-size:11px">· auto · found at packing</span>':""}</td>
+    <td style="color:var(--mut);font-size:12px">${r.created_at?new Date(r.created_at).toLocaleDateString()+oldTag(r)+(actionable?ageBadge(r.created_at):""):""}</td>
     ${actionable
       ? `<td style="white-space:nowrap"><button class="btnsm ok" data-resolve="${r.id}">Mark resolved</button>${(canAdjust&&r.kind==="stock_short")?` <a class="btnsm" href="stock-adjustments.html?report=${encodeURIComponent(r.id)}" title="Open a stock adjustment for this SKU, filled from where it was picked">Adjust stock</a>`:""}</td>`
-      : `<td style="color:var(--mut);font-size:12px">${howChip(r)}${(r.resolved_by&&r.resolved_how!=="found_at_pack")?esc(nameOf(r.resolved_by))+" · ":""}${r.resolved_at?new Date(r.resolved_at).toLocaleDateString():""}${resolvedIn(r.created_at,r.resolved_at)}</td>`}
+      : `<td style="color:var(--mut);font-size:12px">${r.closed_with_old_wms?"Left open when the old WMS closed":""}${howChip(r)}${(who(r,"resolved_by")&&r.resolved_how!=="found_at_pack")?esc(who(r,"resolved_by"))+" · ":""}${r.resolved_at?new Date(r.resolved_at).toLocaleDateString():""}${resolvedIn(r.created_at,r.resolved_at)}</td>`}
   </tr>`;
-  const keep=r=>repKind==="all"||r.kind===repKind;
+  const bySrc=r=>repSrc==="all"||r.source===repSrc, keep=r=>(repKind==="all"||r.kind===repKind)&&bySrc(r), sumR=repSumRows.filter(bySrc);
   const openR=repOpen.filter(keep), doneR=repDone.filter(keep);
   // kind filter — counts are of OPEN reports so a manager sees where the work is
   const kindBtn=(v,l)=>{
-    const n=v==="all"?repOpen.length:repOpen.filter(r=>r.kind===v).length;
+    const n=repOpen.filter(r=>bySrc(r)&&(v==="all"||r.kind===v)).length;
     return `<button data-repkind="${v}" style="border:1px solid var(--line);background:${repKind===v?"#eef4ff":"#fff"};color:${repKind===v?"#2456d6":"var(--mut)"};border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:6px">${l}${n?` (${n})`:""}</button>`;
   };
   const filterBar=`<div style="margin:0 0 10px">${kindBtn("all","All")}${Object.entries(REPORT_KIND).map(([k,l])=>kindBtn(k,l)).join("")}</div>`;
+  const srcBar=`<div class="period" style="margin:0 0 10px"><div class="seg">${[["all","All"],...Object.entries(REPORT_SRC)].map(([k,l])=>`<button data-repsrc="${k}" class="${repSrc===k?"active":""}">${l}</button>`).join("")}</div></div>`;
   // 발생 요약 + 추세 (2026-08-11) — 종류 = REPORT_KIND 4종 그대로
-  renderIssueSummary("repSummary", repSumRows,
-    x=>!x.resolved_at,
+  renderIssueSummary("repSummary", sumR,
+    x=>!x.old&&!x.resolved_at,
     Object.entries(REPORT_KIND).map(([k,l])=>[l, x=>x.kind===k]),
     repRange, repPeriodKey,
     "A drop can mean better data — or that fewer people are reporting.",
     repSumRows.length<repSumTotal?` · trend counts the first ${repSumRows.length} of ${repSumTotal} rows`:"");
   const doneNote=repDoneTotal>repDone.length
-    ? `<div style="font-size:11px;color:var(--mut);margin:2px 0 8px">showing first ${repDone.length} of ${repDoneTotal} resolved in this period</div>`:"";
+    ? `<div style="font-size:11px;color:var(--mut);margin:2px 0 8px">the list shows ${repDone.length} of ${repDoneTotal} resolved in this period (newest first) — the totals and the chart above count them all</div>`:"";
   const head=`<thead><tr><th>Order</th><th>SKU</th><th>Type</th><th>Detail</th><th>Reported by</th><th>Date</th><th></th></tr></thead>`;
   el.innerHTML=`
-    ${filterBar}
+    ${histNote(repHist)}${srcBar}${filterBar}
     ${(repKind==="all"||repKind==="stock_short")?stockShortTally():""}
     <div class="sect-h" style="margin-top:0">Open ${openR.length?`(${openR.length})`:"(0)"}</div>
     <table>${head}<tbody>${openR.length?openR.map(r=>row(r,true)).join(""):`<tr><td colspan="7" style="color:var(--mut);padding:14px">No open reports.</td></tr>`}</tbody></table>
@@ -2110,6 +2128,7 @@ function renderReports(){
     ${doneNote}
     <table>${head}<tbody>${doneR.length?doneR.map(r=>row(r,false)).join(""):`<tr><td colspan="7" style="color:var(--mut);padding:14px">None.</td></tr>`}</tbody></table>`;
   el.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=()=>resolveReport(+b.dataset.resolve));
+  el.querySelectorAll("[data-repsrc]").forEach(b=>b.onclick=()=>{ repSrc=b.dataset.repsrc; renderReports(); });
   el.querySelectorAll("[data-repkind]").forEach(b=>b.onclick=()=>{ repKind=b.dataset.repkind; renderReports(); });
   refreshReportBadge();
 }
@@ -2517,7 +2536,7 @@ async function loadDisc(){
   // 2026-08-11: done 은 기간이 범위를 정하고 LIMIT 500 은 안전장치(잘리면 "showing first N of M" 표기).
   //   요약·추세는 별도 경량 쿼리 — 목록 LIMIT 과 무관하게 기간 전체를 센다. 제외 조건은 voided 뿐
   //   (resolved 포함 — "몇 건이 발생했나"의 질문. 규칙 14 집계와 동일한 voided 제외).
-  const [open, done, sum]=await Promise.all([
+  const [open, done, sum, hist]=await Promise.all([
     // 캡 위험 #8 근본 해결(2026-08-12 3단계): 미해결 큐 전량 — Reports 탭 open 과 같은 처방(sbAll·id 보조 정렬).
     sbAll(()=>sb.from("wms_worker_mistakes").select("*").is("resolved_at",null).eq("manager_resolved",false).is("voided_at",null).order("created_at",{ascending:false}).order("id",{ascending:false})),   // caps-ok: sbAll 페이지 누적 — 미해결 큐 전량(#8)
     sb.from("wms_worker_mistakes").select("*",{count:"exact"}).or("resolved_at.not.is.null,manager_resolved.eq.true,voided_at.not.is.null").gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).limit(500),
@@ -2525,10 +2544,12 @@ async function loadDisc(){
     //    [실측 2026-08-14] 379행(voided 제외) — 여유. 모수 count-head 분리는 백로그 #9 유지.
     sb.from("wms_worker_mistakes").select("reason,source,created_at,resolved_at,manager_resolved",{count:"exact"})
       .is("voided_at",null).gte("created_at",r.fromISO).lte("created_at",r.toISO).order("created_at",{ascending:false}).order("id",{ascending:false}),   // caps-ok: 기간 모수·잘리면 truncNote 표기(#9 — 실측 379/1000)
+    loadIssueHist("discrepancies",r),
   ]);
-  discOpenRows=open.data||[]; discDoneRows=done.data||[];
-  discDoneTotal=done.count??discDoneRows.length;
-  discSumRows=sum.data||[]; discSumTotal=sum.count??discSumRows.length;
+  if(discRange!==r) return;
+  const live=done.data||[]; discHist=hist; discOpenRows=open.data||[]; discDoneRows=tms([...live,...hist.rows]);
+  discDoneTotal=(done.count??live.length)+hist.total;
+  discSumRows=[...(sum.data||[]),...hist.sum]; discSumTotal=(sum.count??(sum.data||[]).length)+hist.sum.length;
   // short_pick 픽커 이름 조회(2026-08-13): responsible 은 설계상 안 채운다(규칙 41 — 실수 귀속 아님, 무접촉).
   // FK 없음(20260805000000 의도 — 롤백 delete 에서 증거 보존)이라 임베드 불가 → _srcGone 패턴의 일괄 .in
   // (N+1 금지). open 전량 + done(≤500) 의 id 를 모아 500개 청크 — 청크당 행 ≤500 이라 1000행 캡 무관.
@@ -2564,14 +2585,14 @@ function renderDisc(){
     return `<button data-disccat="${v}" style="border:1px solid var(--line);background:${discCat===v?"#eef4ff":"#fff"};color:${discCat===v?"#2456d6":"var(--mut)"};border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-right:6px">${l}${n?` (${n})`:""}</button>`;
   };
   document.getElementById("discFilter").innerHTML=
-    catBtn("all","All")+catBtn("mistake","Worker mistakes");
+    histNote(discHist)+catBtn("all","All")+catBtn("mistake","Worker mistakes");
   document.querySelectorAll("[data-disccat]").forEach(b=>b.onclick=()=>{ discCat=b.dataset.disccat; renderDisc(); });
   const keep=d=>discCat==="all"||discCatOf(d)===discCat;
   const openR=discOpenRows.filter(keep);
   document.getElementById("discOpenCnt").textContent=openR.length?`(${openR.length})`:"(0)";
   // 발생 요약 + 추세 (2026-08-11) — 카테고리 = 필터와 같은 discCatOf 구분(규칙 41: stock_short 등은 실수가 아니다)
   renderIssueSummary("discSummary", discSumRows,
-    d=>!d.resolved_at&&!d.manager_resolved,
+    d=>!d.old&&!d.resolved_at&&!d.manager_resolved,
     [["Worker mistakes",d=>discCatOf(d)==="mistake"]],
     discRange, discPeriodKey,
     "A drop can mean better stock accuracy — or fewer declarations.",
@@ -2580,7 +2601,7 @@ function renderDisc(){
   renderDiscTable("discDone", discDoneRows.filter(keep), false);
   if(discDoneTotal>discDoneRows.length){
     document.getElementById("discDone").insertAdjacentHTML("afterbegin",
-      `<div style="font-size:11px;color:var(--mut);margin:2px 0 8px">showing first ${discDoneRows.length} of ${discDoneTotal} resolved in this period</div>`);
+      `<div style="font-size:11px;color:var(--mut);margin:2px 0 8px">the list shows ${discDoneRows.length} of ${discDoneTotal} resolved in this period (newest first) — the totals and the chart above count them all</div>`);
   }
 }
 function discRow(d,actionable){
@@ -2589,27 +2610,27 @@ function discRow(d,actionable){
     ? `<td><button class="btnsm ok" data-fix="${d.id}">✓ Resolved</button></td>`
     : `<td style="color:var(--mut);font-size:12px">${
         d.voided_at
-          ? `<span class="tag r-short_pick" title="${esc(d.voided_reason||"")}">Voided (rollback)</span> ${d.voided_by?esc(nameOf(d.voided_by))+" · ":""}${new Date(d.voided_at).toLocaleDateString()}`
-          : `${d._srcGone?'<span class="tag r-short_pick" title="the batch this row came from was rolled back after it was resolved">⚠ batch rolled back — reverse adjustment?</span> ':""}${d.resolved_by?esc(nameOf(d.resolved_by))+" · ":""}${d.resolved_at?new Date(d.resolved_at).toLocaleDateString():"Resolved"}${resolvedIn(d.created_at,d.resolved_at)}`
+          ? `<span class="tag r-short_pick" title="${esc(d.voided_reason||"")}">Voided (rollback)</span> ${who(d,"voided_by")?esc(who(d,"voided_by"))+" · ":""}${new Date(d.voided_at).toLocaleDateString()}`
+          : `${d._srcGone?'<span class="tag r-short_pick" title="the batch this row came from was rolled back after it was resolved">⚠ batch rolled back — reverse adjustment?</span> ':""}${who(d,"resolved_by")?esc(who(d,"resolved_by"))+" · ":""}${d.resolved_at?new Date(d.resolved_at).toLocaleDateString():d.closed_with_old_wms?"Left open when the old WMS closed":"Resolved"}${resolvedIn(d.created_at,d.resolved_at)}`
       }</td>`;
   // stock_short: no responsible (it is not a mistake) — show who DECLARED it + when (audit)
   // short_pick 등 responsible 없는 행(2026-08-13): pick_task_id 로 픽커 이름을 **회색 참고 표시** —
   // 실수 귀속(responsible)이 아니다(규칙 41 무접촉). 분기 순서 고정: declared_by → responsible → pick_task_id → "—".
   // Map 에 없으면 롤백으로 task 가 delete 된 것(_srcGone 과 같은 판정 원리).
-  let who;
-  if(d.declared_by)
-    who=`<span style="color:#2456d6">${esc(nameOf(d.declared_by))}</span> <span style="color:var(--mut-2);font-size:11px">declared${d.source?" · "+esc(d.source):""}</span>`;
-  else if(d.responsible) who=(d.reason==="missed_at_pick"&&d.resolved_by)   // wa v1.21 — 판정 2140: 피커가 놓침 + 찾은 팩커
-    ? `${esc(nameOf(d.responsible))} <span style="color:var(--mut-2);font-size:11px">missed · found at packing by ${esc(nameOf(d.resolved_by))}</span>`
-    : esc(nameOf(d.responsible));
+  let whoH;
+  if(who(d,"declared_by"))
+    whoH=`<span style="color:#2456d6">${esc(who(d,"declared_by"))}</span> <span style="color:var(--mut-2);font-size:11px">declared${d.source?" · "+esc(d.source):""}</span>`;
+  else if(who(d,"responsible")) whoH=(d.reason==="missed_at_pick"&&d.resolved_by)   // wa v1.21 — 판정 2140: 피커가 놓침 + 찾은 팩커
+    ? `${esc(who(d,"responsible"))} <span style="color:var(--mut-2);font-size:11px">missed · found at packing by ${esc(nameOf(d.resolved_by))}</span>`
+    : esc(who(d,"responsible"));
   else if(d.pick_task_id){
     const pk=discPickerMap.get(d.pick_task_id), nm=pk&&(pk.completed_by||pk.assigned_to);
-    who=pk ? (nm?`<span style="color:var(--mut)">picked by ${esc(nameOf(nm))}</span>`:"—")
+    whoH=pk ? (nm?`<span style="color:var(--mut)">picked by ${esc(nameOf(nm))}</span>`:"—")
            : `<span style="color:var(--mut)">picker unknown — batch removed</span>`;
   }
-  else who="—";
+  else whoH="—";
   const when=d.created_at
-    ? new Date(d.created_at).toLocaleDateString()+(d.declared_by?` <span style="color:var(--mut-2)">${new Date(d.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span>`:"")
+    ? new Date(d.created_at).toLocaleDateString()+oldTag(d)+(d.declared_by?` <span style="color:var(--mut-2)">${new Date(d.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span>`:"")
       +(actionable?ageBadge(d.created_at):"")   // 미해결만 경과 색 강조 — 해소·voided 는 붙이지 않는다 (2026-08-11)
     : "";
   return `<tr>
@@ -2618,7 +2639,7 @@ function discRow(d,actionable){
     <td><span class="tag r-${d.reason}">${rl}</span></td>
     <td class="num">${d.ordered_base??"—"}</td>
     <td class="num">${d.actual_base??"—"}</td>
-    <td>${who}</td>
+    <td>${whoH}</td>
     <td style="color:var(--mut);font-size:12px">${when}</td>
     ${act}
   </tr>`;
@@ -2651,6 +2672,8 @@ function swRange(r){ const f=swYmd(r.fromISO), t=swYmd(r.toISO); return {from:f<
 const swWhId=()=>swWh==="all"?null:((Object.entries(whById).find(([,w])=>w.key===swWh)||[])[0]||null);
 const swMin=m=>{ const n=Number(m)||0; return !n?"—":(n<90?`${Math.round(n)} min`:`${n<6000?(n/60).toFixed(1):nf(n/60)} h`); };
 const swRate=v=>!Number(v)?"—":nf(60/Number(v));   // 시간당 라인 = 60 ÷ 라인당 분(창구는 분으로 준다) · 높을수록 빠르다
+const swOk=k=>!!k&&(k.batches-(k.not_timed||0))>=3&&Number(k.busy_minutes)>=20&&Number(k.min_per_line)>0;   // 배치 3 개 · 20 분이 안 되면 빠르기를 말하지 않는다(그래프의 swSpeed 와 같은 규칙)
+const swRateK=k=>swOk(k)?swRate(k.min_per_line):`<span style="color:var(--mut-2)" title="Fewer than 3 batches or 20 minutes — too little to give a speed">—</span>`;
 const swCall=(report,x)=>sb.rpc("staff_work",{p_report:report,p_from:x.from,p_to:x.to,p_warehouse_id:swWhId(),p_staff:x.staff||null,p_size:x.size===undefined?(swSize||null):x.size});
 async function loadStats(){
   const r=rangeFor(statsPeriodKey,statsCustom); statsRange=r; setRangeLabel("statsPeriod",r.label);
@@ -2679,8 +2702,8 @@ function renderSwBar(){
   el.querySelectorAll("[data-swwh]").forEach(x=>x.onclick=()=>{ swWh=x.dataset.swwh; loadStaffWork(); });
   el.querySelectorAll("[data-swsz]").forEach(x=>x.onclick=()=>{ swSize=x.dataset.swsz; loadStaffWork(); });
 }
-const SW_COLS=[["name","Worker",s=>s.name.toLowerCase()],["pick","Batches",s=>s.pick.batches],["pickl","Lines",s=>s.pick.lines],["picku","Units",s=>s.pick.units],["pickm","Time",s=>s.pick.busy_minutes],["pickr","Lines/h",s=>Number(s.pick.min_per_line)?60/s.pick.min_per_line:null],
-  ["pack","Batches",s=>s.pack.batches],["packl","Lines",s=>s.pack.lines],["packu","Units",s=>s.pack.units],["packm","Time",s=>s.pack.busy_minutes],["packr","Lines/h",s=>Number(s.pack.min_per_line)?60/s.pack.min_per_line:null],
+const SW_COLS=[["name","Worker",s=>s.name.toLowerCase()],["pick","Batches",s=>s.pick.batches],["pickl","Lines",s=>s.pick.lines],["picku","Units",s=>s.pick.units],["pickm","Time",s=>s.pick.busy_minutes],["pickr","Lines/h",s=>swOk(s.pick)?60/s.pick.min_per_line:null],
+  ["pack","Batches",s=>s.pack.batches],["packl","Lines",s=>s.pack.lines],["packu","Units",s=>s.pack.units],["packm","Time",s=>s.pack.busy_minutes],["packr","Lines/h",s=>swOk(s.pack)?60/s.pack.min_per_line:null],
   ["recv","Lines",s=>s.receiving.lines+s.receiving.attributed_lines],["put","Put away",s=>s.receiving.putaway_lines]];
 const swStatus={inactive:"left","not current staff":"not in IMS"};
 function renderStaffWork(){
@@ -2696,7 +2719,7 @@ function renderStaffWork(){
   // 막대: 픽 · 팩 배치는 한 자, 입고 줄은 제 자(한 문서가 5 줄일 수도 344 줄일 수도 있어 같은 자면 픽 · 팩이 납작해진다)
   const bMax=Math.max(1,...rows.map(s=>Math.max(s.pick.batches,s.pack.batches))), rMax=Math.max(1,...rows.map(s=>s.receiving.lines+s.receiving.attributed_lines));
   const bar=(v,max,c,v2)=>`<div class="sw-bar"><i class="${c}" style="width:${v?Math.max(2,Math.round(v/max*100)):0}%"></i>${v2?`<i class="${c}" style="width:${Math.max(2,Math.round(v2/max*100))}%;opacity:.35"></i>`:""}</div>`;
-  const cells=(k,c)=>k.batches?`<td class="num g">${nf(k.batches)}${bar(k.batches,bMax,c)}</td><td class="num">${nf(k.lines)}</td><td class="num">${nf(k.units)}</td><td class="num"${k.not_timed?` title="${k.not_timed} batch(es) without a usable time are not in it"`:""}>${swMin(k.busy_minutes)}${k.not_timed?"*":""}</td><td class="num">${swRate(k.min_per_line)}</td>`
+  const cells=(k,c)=>k.batches?`<td class="num g">${nf(k.batches)}${bar(k.batches,bMax,c)}</td><td class="num">${nf(k.lines)}</td><td class="num">${nf(k.units)}</td><td class="num"${k.not_timed?` title="${k.not_timed} batch(es) without a usable time are not in it"`:""}>${swMin(k.busy_minutes)}${k.not_timed?"*":""}</td><td class="num">${swRateK(k)}</td>`
     :`<td class="num g sw-0">—</td><td></td><td></td><td></td><td></td>`;
   const head=SW_COLS.map(([k,l])=>`<th class="${k==="name"?"":"num"}${["pick","pack","recv"].includes(k)?" g":""}" data-swsort="${k}" title="Sort">${l}${swSort.k===k?(swSort.dir<0?" ▾":" ▴"):""}</th>`).join("");
   el.innerHTML=early+`<table class="sw"><thead><tr class="sw-g"><th></th><th colspan="5" class="g">Pick</th><th colspan="5" class="g">Pack</th><th colspan="2" class="g">Receive</th></tr><tr>${head}</tr></thead><tbody>${
@@ -2713,7 +2736,7 @@ function renderStaffWork(){
 }
 function swPanel(s){
   const line=(lab,k,z)=>{ const v=s[k][z], o=s[k].others&&s[k].others[z]; if(!v) return "";
-    return `<tr><td>${lab}</td><td class="num">${nf(v.batches)}</td><td class="num">${nf(v.lines)}</td><td class="num">${swMin(v.busy_minutes)}</td><td class="num"><b>${swRate(v.min_per_line)}</b></td><td class="num">${o&&o.batches?swRate(o.min_per_line):"—"}</td></tr>`; };
+    return `<tr><td>${lab}</td><td class="num">${nf(v.batches)}</td><td class="num">${nf(v.lines)}</td><td class="num">${swMin(v.busy_minutes)}</td><td class="num"><b>${swRateK(v)}</b></td><td class="num">${o&&o.batches?swRate(o.min_per_line):"—"}</td></tr>`; };
   const cmp=line("Pick · 10 lines or fewer","pick","small")+line("Pick · 11 or more","pick","large")+line("Pack · 10 lines or fewer","pack","small")+line("Pack · 11 or more","pack","large");
   const days=swDays===null?`<div class="loading"><div class="spin"></div>Loading…</div>`:swDays.error?`<div class="empty">Failed to load: ${esc(swDays.error)}</div>`
     :!swDays.length?`<div class="empty">Nothing in this period.</div>`
@@ -2747,7 +2770,7 @@ function swBuckets(k,src,from){   // src · from 은 견줌 그래프가 준다(
   const first=from||days[0].date, last=swData.today, weekly=swAdd(first,35)<last, step=weekly?7:1, m=new Map();
   for(let d=weekly?swMon(first):first; d<=last; d=swAdd(d,step)) m.set(d,{d,n:0,lines:0,units:0,min:0,days:0,all:{n:0,l:0,m:0,u:0},small:{n:0,l:0,m:0},large:{n:0,l:0,m:0},bad:0,why:{}});
   days.forEach(x=>{ const b=m.get(weekly?swMon(x.date):x.date), v=x[k]; if(!b) return;
-    b.n+=v.batches; b.lines+=v.lines; b.units+=Number(v.units); b.min+=Number(v.busy_minutes); b.days++;
+    b.n+=v.batches; b.lines+=v.lines; b.units+=Number(v.units); b.min+=Number(v.busy_minutes); if(k!=="recv"||v.lines) b.days++; if(v.put){ b.put=(b.put||0)+v.put; b.pdays=(b.pdays||0)+1; }
     const tl=v.not_timed?(Number(v.min_per_line)?Number(v.busy_minutes)/v.min_per_line:0):v.lines; if(Number(v.busy_minutes)){ b.all.n+=v.batches; b.all.l+=tl; b.all.m+=Number(v.busy_minutes); b.all.u+=v.lines?Number(v.units)*tl/v.lines:0; }   // 시간을 못 잰 배치의 라인 · 유닛은 빠르기에서 뺀다
     ["small","large"].forEach(z=>{ const w=v[z]; if(!w||!Number(w.busy_minutes)) return; b[z].n+=w.batches; b[z].m+=Number(w.busy_minutes); b[z].l+=w.not_timed?Number(w.busy_minutes)/(Number(w.min_per_line)||1):w.lines; }); });
   (src||swTrend).forEach(x=>{ const b=m.get(weekly?swMon(x.date):x.date); if(!b||!x.mistakes||!x.mistakes.total) return; b.bad+=x.mistakes.total; Object.entries(x.mistakes.by_reason).forEach(([k,n])=>b.why[k]=(b.why[k]||0)+n); });   // 실수는 기록된 날에 · 픽 · 팩을 가르지 않는다(이유로 읽는다)
@@ -2796,7 +2819,9 @@ function swCompare(B){   // 최근 온전한 4 주 ↔ 그 앞 4 주 · 휴가�
    기본은 시간당 라인(Caleb 12-30 「중요한 것은 단위 시간당 퍼포먼스」) · 실수는 선 위 빨간 점(그 주에 기록된 수) · 하루 값은 「일한 날 하루에」 — 주 합계로 견주면 휴가나 파트타임이 느린 것처럼 보인다. 빠르기는 같은 크기 배치끼리만. */
 const SW_C=["#2563eb","#c2570c","#0f8a7d","#7c3aed","#be185d","#8a6d00"];
 const SW_M=[["all","Lines / hour",b=>swSpeed(b.all),0],["small","10 lines or fewer",b=>swSpeed(b.small),0],["large","11 or more",b=>swSpeed(b.large),0],["units","Units / hour",b=>swSpeedU(b),0],["day","Lines a day",b=>b.days?b.lines/b.days:null,0],["hours","Hours a day",b=>b.days?b.min/60/b.days:null,1]];
-let swSel=[], swCache=new Map(), swCK="pick", swCM="all", swBusy=false, swSlots=[null,null,null,null,null,null];
+const SW_RM=[["day","Lines a day",b=>b.days?b.lines/b.days:null,0],["uday","Units a day",b=>b.days?b.units/b.days:null,0],["put","Put away a day",b=>b.pdays?b.put/b.pdays:null,0]];   // 입고에는 시작 시각이 없다 — 시간당은 낼 수 없다
+const swRecvDays=d=>d.map(x=>({date:x.date,mistakes:null,recv:{batches:(x.receiving.lines||x.receiving.putaway_lines)?1:0,lines:x.receiving.lines,units:x.receiving.units,put:x.receiving.putaway_lines,busy_minutes:0,not_timed:0}}));   // 사람이 적힌 줄만(문서를 연 사람 몫으로 돌린 줄은 뺀다)
+let swRM="day", swSel=[], swCache=new Map(), swCK="pick", swCM="all", swBusy=false, swSlots=[null,null,null,null,null,null];
 async function swLoadCmp(){
   if(swBusy) return; swBusy=true;
   try{ let k; while((k=swSel.find(x=>!swCache.has(swWh+"|"+x.key)))){
@@ -2806,18 +2831,18 @@ async function swLoadCmp(){
 }
 function renderSwCmp(){
   const el=document.getElementById("swCmp"); if(!swData){ return; }
-  const seen=new Set(swSel.map(x=>x.key)), ppl=[...swSel,...(swData.data.staff||[]).filter(s=>s.key!=="(no name)"&&(s.pick.batches||s.pack.batches)&&!seen.has(s.key))].map(x=>({key:x.key,name:x.name})).sort((a,b)=>a.name.localeCompare(b.name));
+  const seen=new Set(swSel.map(x=>x.key)), ppl=[...swSel,...(swData.data.staff||[]).filter(s=>s.key!=="(no name)"&&(s.pick.batches||s.pack.batches||s.receiving.lines||s.receiving.putaway_lines)&&!seen.has(s.key))].map(x=>({key:x.key,name:x.name})).sort((a,b)=>a.name.localeCompare(b.name));
   const colorOf=k=>SW_C[swSlots.indexOf(k)], full=swSel.length>=6;
   const chips=ppl.map(p=>{ const on=seen.has(p.key); return `<button class="sw-chip${on?" sel":""}" data-swp="${esc(p.key)}"${!on&&full?" disabled":""} aria-pressed="${on}"${on?` style="border-color:${colorOf(p.key)};color:${colorOf(p.key)}"`:""}>${on?`<i style="background:${colorOf(p.key)}"></i>`:""}${esc(p.name)}</button>`; }).join("");
   const seg=(a,v,l,c)=>`<button data-${a}="${v}" class="${c===v?"active":""}">${l}</button>`;
-  const ctl=`<div class="sw-chips">${chips}${swSel.length?`<button class="sw-chip sw-clr" data-swclr>Clear</button>`:""}</div><div class="period sw-ctl"><div class="seg">${seg("swck","pick","Pick",swCK)+seg("swck","pack","Pack",swCK)}</div><div class="seg">${SW_M.map(m=>seg("swcm",m[0],m[1],swCM)).join("")}</div></div>`;
+  const ctl=`<div class="sw-chips">${chips}${swSel.length?`<button class="sw-chip sw-clr" data-swclr>Clear</button>`:""}</div><div class="period sw-ctl"><div class="seg">${seg("swck","pick","Pick",swCK)+seg("swck","pack","Pack",swCK)+seg("swck","recv","Receive",swCK)}</div><div class="seg">${(swCK==="recv"?SW_RM:SW_M).map(m=>seg("swcm",m[0],m[1],swCK==="recv"?swRM:swCM)).join("")}</div></div>`;
   let body, L=null, P=[];
-  const M=SW_M.find(m=>m[0]===swCM), got=swSel.map(x=>({...x,c:colorOf(x.key),d:swCache.get(swWh+"|"+x.key)}));
+  const rcv=swCK==="recv", M=rcv?SW_RM.find(m=>m[0]===swRM):SW_M.find(m=>m[0]===swCM), got=swSel.map(x=>{ const d=swCache.get(swWh+"|"+x.key); return {...x,c:colorOf(x.key),d:rcv&&Array.isArray(d)?swRecvDays(d):d}; });
   if(!swSel.length) body=`<div class="empty">Press up to 6 names to see them on one chart.</div>`;
   else{
     const ready=got.filter(x=>Array.isArray(x.d)), firsts=ready.map(x=>(x.d.find(d=>d[swCK].batches)||{}).date).filter(Boolean).sort();
     P=ready.map(x=>({...x,B:firsts.length?swBuckets(swCK,x.d,firsts[0]):null})).filter(x=>x.B); L=P.length?P[0].B.list:null;
-    const msg=[got.some(x=>!x.d)?"Loading…":"",...got.filter(x=>x.d&&x.d.error).map(x=>`${esc(x.name)}: failed to load`),...ready.filter(x=>!P.some(q=>q.key===x.key)).map(x=>`${esc(x.name)}: no ${swCK} work`)].filter(Boolean).join(" · ");
+    const msg=[got.some(x=>!x.d)?"Loading…":"",...got.filter(x=>x.d&&x.d.error).map(x=>`${esc(x.name)}: failed to load`),...ready.filter(x=>!P.some(q=>q.key===x.key)).map(x=>`${esc(x.name)}: no ${rcv?"receiving":swCK} work`)].filter(Boolean).join(" · ");
     body=(msg?`<div class="sw-note">${msg}</div>`:"")+(L?swCmpSvg(P,L,M):"");
   }
   el.innerHTML=ctl+body;
@@ -2826,7 +2851,7 @@ function renderSwCmp(){
     renderSwCmp(); swLoadCmp(); });
   const clr=el.querySelector("[data-swclr]"); if(clr) clr.onclick=()=>{ swSel=[]; swSlots.fill(null); renderSwCmp(); };
   el.querySelectorAll("[data-swck]").forEach(b=>b.onclick=()=>{ swCK=b.dataset.swck; renderSwCmp(); });
-  el.querySelectorAll("[data-swcm]").forEach(b=>b.onclick=()=>{ swCM=b.dataset.swcm; renderSwCmp(); });
+  el.querySelectorAll("[data-swcm]").forEach(b=>b.onclick=()=>{ if(swCK==="recv") swRM=b.dataset.swcm; else swCM=b.dataset.swcm; renderSwCmp(); });
   const hot=el.querySelectorAll("[data-swq]"), rd=document.getElementById("swCmpRead");
   hot.forEach(z=>z.onmouseenter=z.onclick=()=>{ hot.forEach(q=>q.setAttribute("fill","transparent")); z.setAttribute("fill","rgba(20,30,50,.06)"); rd.innerHTML=swCmpRead(P,+z.dataset.swq,M); });
 }
@@ -2845,11 +2870,11 @@ function swCmpSvg(P,L,M){
     if(e) ends.push({x,X:e[0],Y:e[1],y:e[1]}); return `<path d="${d}" fill="none" stroke="${x.c}" stroke-width="2.2" stroke-linejoin="round"/>${dots}`; }).join("");
   ends.sort((a,b)=>a.y-b.y); ends.forEach((e,i)=>{ if(i&&e.y<ends[i-1].y+14) e.y=ends[i-1].y+14; }); const over=ends.length?ends[ends.length-1].y-(y+H):0; if(over>0) for(let i=ends.length-1;i>=0;i--){ const lim=i===ends.length-1?y+H:ends[i+1].y-14; if(ends[i].y>lim) ends[i].y=lim; }   // 이름표가 겹치지 않게 벌린다
   const labs=ends.map(e=>`<line x1="${e.X+4}" x2="${x1+8}" y1="${e.Y}" y2="${e.y}" style="stroke:${e.x.c};opacity:.5" stroke-dasharray="2 4"/><text x="${x1+11}" y="${e.y+4}" style="fill:${e.x.c};font-weight:700">${esc(e.x.name.length>20?e.x.name.slice(0,19)+"…":e.x.name)}</text>`).join("");
-  const B=P[0].B, hi=L.findIndex(b=>swAdd(b.d,B.weekly?6:0)>=SW_HOLDS), hx=hi>0&&M[0]!=="day"?x0+cw*hi:null, every=Math.ceil(L.length/12);
+  const B=P[0].B, hi=L.findIndex(b=>swAdd(b.d,B.weekly?6:0)>=SW_HOLDS), hx=hi>0&&swCK!=="recv"&&M[0]!=="day"?x0+cw*hi:null, every=Math.ceil(L.length/12);
   const ticks=L.map((b,i)=>i%every?"":`<text x="${cx(i).toFixed(1)}" y="${y+H+17}" class="m">${new Date(b.d+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}</text>`).join("");
-  const title={all:"Lines per hour, all batches — higher is faster",small:"Lines per hour, batches of 10 lines or fewer — higher is faster",large:"Lines per hour, batches of 11 or more — higher is faster",units:"Units per hour — higher is faster",day:"Lines per day worked",hours:"Hours per day worked (holds taken out)"}[M[0]];
+  let title={all:"Lines per hour, all batches — higher is faster",small:"Lines per hour, batches of 10 lines or fewer — higher is faster",large:"Lines per hour, batches of 11 or more — higher is faster",units:"Units per hour — higher is faster",day:"Lines per day worked",hours:"Hours per day worked (holds taken out)",uday:"Units received per day",put:"Lines put away per day"}[M[0]]; if(swCK==="recv"&&M[0]==="day") title="Lines received per day";
   const bad=P.map((x,j)=>x.B.list.map((b,i)=>b.bad?swBad(cx(i).toFixed(1),(vals[j][i]==null?y+H:y+H-vals[j][i]/max*H).toFixed(1),b.bad,x.c):"").join("")).join("");
-  return `<div class="sw-read" id="swCmpRead">${swCmpRead(P,L.length-1,M)}</div><svg viewBox="0 0 ${W} ${y+H+26}" class="sw-svg" role="img" aria-label="${title}"><text x="0" y="12" class="t">${title} · ${B.weekly?"each week":"each day"}</text>${grid}${hx!=null?`<line x1="${hx}" x2="${hx}" y1="${y}" y2="${y+H}" class="h"/><text x="${hx+4}" y="${y+10}" class="hn">holds recorded from Aug 24</text>`:""}${lines}${bad}${labs}${ticks}${L.map((b,i)=>`<rect data-swq="${i}" x="${(x0+cw*i).toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/>`).join("")}</svg><div class="sw-key">${P.some(x=>x.B.list.some(b=>b.bad))?`<i></i> mistakes that ${B.weekly?"week":"day"} — point at one to read what; the ring is the person's colour. `:""}No dot = under 3 batches or 20 minutes. ${["all","units"].includes(M[0])?"Small batches are always slower per line: check the two same-size views before you compare people.":""}</div>`;
+  return `<div class="sw-read" id="swCmpRead">${swCmpRead(P,L.length-1,M)}</div><svg viewBox="0 0 ${W} ${y+H+26}" class="sw-svg" role="img" aria-label="${title}"><text x="0" y="12" class="t">${title} · ${B.weekly?"each week":"each day"}</text>${grid}${hx!=null?`<line x1="${hx}" x2="${hx}" y1="${y}" y2="${y+H}" class="h"/><text x="${hx+4}" y="${y+10}" class="hn">holds recorded from Aug 24</text>`:""}${lines}${bad}${labs}${ticks}${L.map((b,i)=>`<rect data-swq="${i}" x="${(x0+cw*i).toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/>`).join("")}</svg><div class="sw-key">${P.some(x=>x.B.list.some(b=>b.bad))?`<i></i> mistakes that ${B.weekly?"week":"day"} — point at one to read what; the ring is the person's colour. `:""}${swCK==="recv"?"Averages over the days the person received. Receiving has no start time, so there is no speed per hour; lines with no person recorded (mostly before late Aug 2026) are left out.":"No dot = under 3 batches or 20 minutes."} ${["all","units"].includes(M[0])?"Small batches are always slower per line: check the two same-size views before you compare people.":""}</div>`;
 }
 async function swToggle(key){
   if(swOpen===key){ swOpen=null; renderStaffWork(); return; }

@@ -534,7 +534,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.23 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.24 -->
 <!-- who: manager -->
 
 **What it is**
@@ -551,11 +551,13 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - If your access is limited to some warehouses, you only see and roll back their orders.
 
 **Reports — problems the workers flagged**
-"wrong location · barcode changed · image differs · not enough stock (from picking/packing)"
+"wrong location · barcode changed · image differs · not enough stock (from picking, packing and receiving · old WMS records from Jul 20, 2026 included)"
 1. Open **Reports** and check each one on the shelf.
 2. For not enough stock, **Adjust stock** opens a stock adjustment for that product (for people with the stock adjustment key — see [Stock adjustments](03-inventory.md#stock-adjustments)).
 3. Press **Mark resolved** when it is dealt with.
 - A **Wrong location** report from packing shows **auto · found at packing**: the packer found the items somewhere other than the planned bin. If the packer did not note the bin, it shows **Found: not noted** — check the planned bin and move or count the stock.
+- **Picking**, **Packing** and **Receiving** at the top of the list show only the reports made there.
+- Reports marked **old WMS** are finished history. They are never open and have no buttons.
 - These automatic reports are not counted under **Quality reports by worker** on **Stats**.
 
 **Receiving — receipts waiting for the office**
@@ -564,14 +566,15 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 **The other tabs**
 - **Status** — orders in progress and **Live now**: who holds which batch. **Release** returns a batch whose holder is away to the waiting pool, progress kept.
-- **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one. **Missed at pick** means the packer found the items in the picker's planned bin — it shows who missed them and who found them at packing.
+- **Discrepancy** — mistakes by worker (short pick, over-pick …). **✓ Resolved** closes one. **Missed at pick** means the packer found the items in the picker's planned bin — it shows who missed them and who found them at packing. Old WMS records from July 20, 2026 are listed under **Recently resolved**.
 - **Finalized** — reprint a finalized order's packing list: **🖨 Print**, **⬇ PDF**, **⬇ CSV**. The list shows orders still waiting for the office. To reprint the packing list of an order that was already shipped and invoiced, turn on **Include shipped & invoiced** — those orders show a **Fulfilled** or **Shipped** tag.
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
 - **Stats** — one row for each worker: pick, pack and receiving in **Today**, **This week**, **This month**, **All** or your own dates. Records start on July 21, 2026 (the old WMS records are included).
   - Choose a warehouse, or only batches of **10 lines or fewer** or **11 or more**. Small batches always give fewer lines per hour, so compare the same size.
   - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded.
   - Under a name, **Over time** shows each week since the first record: lines or units, hours, and lines per hour for all, small and large batches. A red dot is a mistake recorded that week. It also compares the last 4 full weeks with the 4 before. Point at a week to read its numbers.
-  - **Compare workers over time** draws up to 6 people on one line chart. Press their names, then choose lines per hour (all, small or large batches), units per hour, or lines or hours for each day worked. Red dots are mistakes.
+  - **Compare workers over time** draws up to 6 people on one line chart. Press their names, then choose lines per hour (all, small or large batches), units per hour, or lines or hours for each day worked. Red dots are mistakes. **Receive** shows lines, units and put-away lines a day — receiving has no start time, so it has no speed per hour.
+  - **Lines/h** is empty (—) when there are fewer than 3 batches or 20 minutes of work.
   - Time is from start to completion minus holds. Holds were recorded only from August 24, 2026.
   - Time without batches is not idle time: receiving, shelving and tidying do not show there.
 - **Trace** — who worked on an order, when and where.
