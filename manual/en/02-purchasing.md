@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v12 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v13 -->
 <!-- who: office -->
 
 **What it is**
@@ -67,8 +67,11 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 **새 계산 (New calculation) and 예전 계산 (Previous calculation)**
 - The screen opens with **새 계산** (since December 30, 2026). Press **예전 계산** only to compare.
 - If red text says the data for the new calculation could not be read, the screen is showing the previous calculation. Refresh the page before you order.
-- The new way counts stock already moving between our warehouses, compares last year's next season with last year's same season, and adds every open backorder.
-- **전 · 후 견줌** (Before and after) lists every supplier with the suggestion now, the one with the corrected daily sales (㉠), and the same without season and trend (㉡). It only compares — the suggestions on the screen do not change. Press a supplier to see the products that change most, or **↓ 품목별 CSV** (CSV by product) for all of them.
+- **추천발주** (suggested quantity) = **일판매량** (daily sales) × days to cover + safety stock + waiting backorders − available − stock on its way. Days to cover is the larger of **목표 재고** (target stock) and **Lead Time + 발주주기** (order cycle).
+- **일판매량** = sales in the last 90 days ÷ the days the product was in stock. Example: 400 sold in 90 days, in stock for 40 days, is 10 a day. Days without stock are not counted as days without sales. It divides by at least 14 days.
+- **있던 날 N일 · 확인** (in stock N days · check) marks a product that was in stock for fewer than 30 days. Before you order, check that one big order did not make the number large.
+- Grey numbers under **계절보정** (season) and **트렌드** (trend) are for reference and do not change the suggestion. For a seasonal product, press the cell and type a value — then it is used (together they raise the suggestion by at most 20%).
+- **전 · 후 견줌** (Before and after) lists every supplier with the suggestion before the change, the suggestion now, and what it would be with the automatic season and trend. Press a supplier to see the products that change most, or **↓ 품목별 CSV** (CSV by product) for all of them.
 - Switching clears the order quantities you typed — it asks first.
 
 **품절 전 기준 (Before the stock-out) — a second number, for reference**
@@ -98,7 +101,7 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
   - Order amounts are in the currency of each order. Amounts in different currencies are not converted.
   - **📋 PO 히스토리** (PO history) shows the status of each order: **ORDERED** (ordered, nothing received yet), **RECEIVING** (part of it received), **RECEIVED** (all received — the invoice or the closing is still open) and **COMPLETED** (finished). Orders from 2022 to October 2025 show **COMPLETED**. An order from before IMS can also show **INVOICED** or **CREDITED**, as it was recorded then. Hold the mouse over a status to see what it means.
 - **📦 입고 검증** (Receiving check) — order lines where what came in differs from what was ordered: received but not ordered, more than ordered, or less than ordered. Pick **전체 기간** (all) or the last 30, 60, 90 or 180 days; **↺** reloads. Orders from November 2025 to the switch to IMS have no received quantities and are left out — the status line says "…개 PO(…)는 받은 수량 기록이 없어 빠짐".
-- **보정 Override** (adjustments) on the left — type your own **계절보정** (season) or **트렌드** (trend) for the supplier. Empty uses the automatic value. **Override 초기화** (Reset overrides) clears them.
+- **보정 Override** (adjustments) on the left — type your own **계절보정** (season) or **트렌드** (trend) for the supplier. Empty means they are not used. **Override 초기화** (Reset overrides) clears them.
 
 **Good to know**
 - A draft has no effect on stock or accounts — the question window says "초안이라 재고 · 회계에 영향 없음". You confirm it on **Purchase Orders**.

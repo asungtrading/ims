@@ -9,10 +9,11 @@
    mode 'rate' = 'new' + 하루 판매량을 바꾼 것(adu-0 · stockdays-1 실측 · 2026-12-30):
      하루 판매량 = 앞 90 일 판매 ÷ 그중 물건이 있던 날(두 창고 가운데 하나라도 · 적어도 STOCK_FLOOR 일로 나눈다 · 날 수를 모르거나 0 이면 90)
      까닭: 'old' · 'new' 의 일판매량은 영업일 하루 값인데 달력 날(coverDays)을 곱해 높게 나왔다. 많이 팔리는 쪽은 큰 판매를 깎는 식과 상쇄돼 가려졌다
-     flat: true 면 계절 · 추세를 곱하지 않는다(사람이 직접 넣은 보정값은 그대로 곱한다) */
+     flat: true 면 계절 · 추세를 곱하지 않는다(사람이 직접 넣은 보정값은 그대로 곱한다 · 자동값은 seaAuto · trdAuto 로 참고만)
+   ⭐ 화면 · 커넥터의 기본 = mode 'rate' + flat(판정 2292 · Caleb 2026-12-30 14:51 「좋아 ㄴ으로 가자」) · fewDays = 물건이 있던 날이 FEW_DAYS 일 미만이라 사람이 확인할 줄 */
 (function (root) {
 'use strict';
-const VERSION = 'pc v4', SEASON_MIN = 30, ADJ_CAP = 1.2, STOCK_FLOOR = 14;
+const VERSION = 'pc v5', SEASON_MIN = 30, ADJ_CAP = 1.2, STOCK_FLOOR = 14, FEW_DAYS = 30;
 const num = v => (v === null || v === undefined || v === '') ? 0 : (parseFloat(v) || 0);
 
 function winsorize(days, pct=0.95) {
@@ -269,8 +270,8 @@ function row(c) {
   let adu = 0;
   if (isRate) adu = (sd && sd.rate) || 0;
   else if (days.length > 0) { const w = winsorize(days, 0.95); adu = (calcHuberADU(w) * 0.7 + calcWMAWeighted(w, w1, w2, w3) * 0.3) * Math.min(1, days.length / (c.wd90 || 64)); }
-  const sea = c.flat ? 1 : sd?.sea ?? 1, trd = c.flat ? 1 : sd?.trd ?? 1, so = c.supOv || {}, ko = c.skuOv || {};
-  const finalSea = ko.sea ?? so.sea ?? sea, finalTrd = ko.trd ?? so.trd ?? trd, adj = Math.min(c.cap || ADJ_CAP, finalSea * finalTrd);
+  const sea = sd?.sea ?? 1, trd = sd?.trd ?? 1, so = c.supOv || {}, ko = c.skuOv || {};
+  const finalSea = ko.sea ?? so.sea ?? (c.flat ? 1 : sea), finalTrd = ko.trd ?? so.trd ?? (c.flat ? 1 : trd), adj = Math.min(c.cap || ADJ_CAP, finalSea * finalTrd);
   const ss = ready ? calcSafetyStock(days, lt, adu, ltSigma) : 0;
   const boData = (ready && c.bo) || { bo0_30: 0, bo30_60: 0, bo60_90: 0, total: 0 };
   let bo = 0;
@@ -284,7 +285,7 @@ function row(c) {
     seaOv: ko.sea ?? so.sea ?? null, trdOv: ko.trd ?? so.trd ?? null, ss, avail, qoh, alloc, onOrder, inTrans, extOO, bo, boData, rec,
     rop: adu > 0 ? Math.round(adu * coverDays + ss) : null, cov: adu > 0 ? Math.round(isNew ? avail / adu : (avail / adu) / ((c.wd90 || 64) / 90)) : 9999,   // rate 의 일판매량은 달력 하루 값이라 그대로 나눈다
      lt, tg, cycle, ltSigma, abc,
-    sold: isRate ? (sd ? sd.sold : 0) || 0 : undefined, inDays: isRate && sd ? sd.inDays : undefined, sufficient: recRaw !== null && recRaw <= 0, wmaWeights: { w1, w2, w3 }, _ov: null };
+    sold: isRate ? (sd ? sd.sold : 0) || 0 : undefined, inDays: isRate && sd ? sd.inDays : undefined, fewDays: !!(isRate && sd && sd.sold > 0 && sd.inDays > 0 && sd.inDays < FEW_DAYS), flat: !!c.flat, sufficient: recRaw !== null && recRaw <= 0, wmaWeights: { w1, w2, w3 }, _ov: null };
 }
 
 /* 품절 전 수요 기준(판정 2288) — r = row() 의 new 답 · x = pur_stockout_ref 의 한 줄(같은 지점)
@@ -309,5 +310,5 @@ function refRow(r, x) {
   return qty > (r.rec || 0) ? { state: 'ok', qty, perDay, coverDays, coming, ref: x } : null;
 }
 
-root.PurCalc = { VERSION, SEASON_MIN, ADJ_CAP, STOCK_FLOOR, winsorize, imputeStockouts, calcHuberADU, calcHuberRegression, calcWMAWeighted, calcSafetyStock, workingDays, abcOf, prepare, row, refPick, refRow };
+root.PurCalc = { VERSION, SEASON_MIN, ADJ_CAP, STOCK_FLOOR, FEW_DAYS, winsorize, imputeStockouts, calcHuberADU, calcHuberRegression, calcWMAWeighted, calcSafetyStock, workingDays, abcOf, prepare, row, refPick, refRow };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
