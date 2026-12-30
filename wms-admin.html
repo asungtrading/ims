@@ -112,6 +112,10 @@
   .sw .sw-n{font-weight:600} .sw-0{color:var(--mut-2)} .sw-st{font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px} .sw-at{color:var(--mut)}
   .sw .sw-x>td{padding:0 0 12px 18px;white-space:normal;background:transparent} .sw-p{display:grid;gap:14px;padding-top:10px} .sw-p h4{margin:0 0 4px;font-size:13px} .sw-p h4 span{font-weight:400;color:var(--mut)} .sw-p table{font-size:12.5px;width:auto;min-width:560px}
   .sw-bar{display:flex;width:72px;height:6px;margin:3px 0 0 auto;background:var(--line-2);border-radius:3px;overflow:hidden} .sw-bar i{display:block;height:100%} .sw-bar .p{background:var(--accent)} .sw-bar .k{background:var(--violet)} .sw-bar .r{background:var(--recv)} .sw .sw-o .sw-bar{background:#fff}
+  .sw-svg{width:100%;max-width:1000px;min-width:640px;height:auto;display:block;font-family:var(--sans)} .sw-svg text{font-size:11px;fill:var(--mut)} .sw-svg .t{font-weight:700;fill:var(--ink)} .sw-svg .r{text-anchor:end} .sw-svg .m{text-anchor:middle} .sw-svg line{stroke:var(--line)} .sw-svg .ax{stroke:var(--mut-2)} .sw-svg .h{stroke:var(--mut-2);stroke-dasharray:3 3} .sw-svg .hn{font-size:10px}
+  .sw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} .sw-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer} .sw-chip.sel{font-weight:700;border-width:2px;padding:4px 10px} .sw-chip:disabled{opacity:.45;cursor:default} .sw-chip i,.sw-read i[style]{display:inline-block;width:9px;height:9px;border-radius:50%} .sw-clr{color:var(--mut)} .sw-read span{margin-left:12px;white-space:nowrap} .sw-read span i{margin-right:4px}
+  .sw-svg .bad{font-size:10px;font-weight:800;fill:#fff;text-anchor:middle} .sw-key{font-size:12px;color:var(--mut);margin-top:4px} .sw-key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c62828;vertical-align:-1px} .sw-read em{font-style:normal;color:#c62828;font-weight:700}
+  .sw-ctl{margin:4px 0 8px} .sw-read{font-size:12.5px;margin:0 0 10px;min-height:19px} .sw-cmp{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;margin:0 0 8px} .sw-cmp i{font-style:normal;color:var(--mut)}
   .sw-days{max-height:460px;overflow:auto} .sw-b{font-family:var(--mono);font-weight:600} .sw-gap td{color:var(--mut);font-style:italic}
   .sw-note{font-size:12.5px;color:var(--mut);margin:0 0 10px} .sw-about{margin-top:12px;font-size:12.5px;color:var(--mut)} .sw-about summary{cursor:pointer;font-weight:600} .sw-about li{margin:3px 0}
   .card>div{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -192,6 +196,8 @@
       <div class="period" id="swBar"></div>
       <div class="sect-h">Work by worker <span style="font-weight:400;color:var(--mut);font-size:12.5px">— completed batches, from Jul 21, 2026 (old WMS records included) · time = start to completion minus holds, overlapping time counted once · press a name for the days and batches</span></div>
       <div class="card" style="padding:14px 8px"><div id="prodTable"></div></div>
+      <div class="sect-h">Compare workers over time <span style="font-weight:400;color:var(--mut);font-size:12.5px">— all records since Jul 21, 2026 · names are the people who worked in the period above · speed is per hour of recorded work, holds taken out</span></div>
+      <div class="card" style="padding:14px 16px"><div id="swCmp"><div class="empty">Loading…</div></div></div>
       <div class="sect-h">Quality reports by worker <span style="font-weight:400;color:var(--mut);font-size:12.5px">— wrong location · barcode · image · box barcode (picking/packing/receiving)</span></div>
       <div class="card" style="padding:14px 16px"><div id="qualityTable"></div></div>
       <div class="sect-h">Mistakes by worker (discrepancy responsibility)</div>
@@ -315,7 +321,7 @@
 /* inv-basis-4 (2026-09-29 · wa v1.14) — 판정 88 ⑧ · 93 · 98 (inv_basis_2 20260929195458): Receiving 탭(배지 · 「waiting for a decision」 · 「Rejected — still on a shelf」) · Review 모달 · Stats 차이 카드가 off_invoice 를 off_po 옆에 본다(글자 「Off-invoice」 · 옛 off_po 행은 옛 이름) ·
    수량 = received − expected(줄 있는 off_invoice = 오피스 확정이 만든 인보이스 초과 · 줄 없는 행 = PO 밖 품목 · expected 0) · Health 151 off_invoice_undecided 는 RPC 반환(title · hint)을 그대로 그린다 — 화면 글자 없음 · 판매 · 트랜스퍼 · PO 옛 행 표시는 그대로
    ⭐ 판정 99(inv-basis-5 · 2026-09-29 밤): off_invoice 결정은 둘(accepted_free · accepted_billed) — 거절 없음 · Health 161 없음 ⇒ 「Rejected — still on a shelf」 · Review 의 rejected 글자 · Stats 의 rejected 카드는 옛 off_po 행에만 */
-const WK_BUILD="2026-12-30 · wa v1.22";   // 대화 Claude — wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
+const WK_BUILD="2026-12-30 · wa v1.23";   // 대화 Claude — wa v1.23: 여럿을 한 선 그래프로 견줌(여섯까지) · 이름을 펼치면 주마다의 흐름(라인 · 유닛 · 시간 · 시간당 라인 · 실수 점 · 최근 4 주 견줌) ← wa v1.22(staff-work-1b 창구 staff_work · 판정 2281): Stats 의 직원 표를 창구 하나로(옛 WMS 2026-07-21 부터 · 창고 · 배치 크기 거르기 · 이름 → 날 → 배치 · 같은 크기끼리 견줌) ← wa v1.21(pack-found-1 화면 계약 28c498a · pack-found-2 e2723a5 · deferred 978 ② · 판정 2140 ~ 2142 · 2167 ~ 2170): missed_at_pick 라벨 「Missed at pick」 · 칩 색 · Discrepancy · Trace 사람 표시 「missed by 피커 · found at packing by 팩커」 · Stats 실수 표에 Missed at pick 칸 · Quality reports by worker 는 팩이 낸 wrong_location(pack_task_id 있음)을 세지 않는다 · Reports 의 wrong_location 「planned → found」(찾은 칸이 비면 「Found: not noted」) · 팩이 낸 신고 꼬리표 「auto · found at packing」 · 닫힌 방법 칩 pack_undone 「Pack undone」 · 되돌리기 안내에 reopened(배치도) · reports_closed · DB 무변
 //   // 대화 Claude — wa v1.20(health-ui-3 · 판정 2124 ③): Health 탭 머리에 「Health screen →」 한 줄(같은 검사가 매시 돌아 Health 화면에 할 일과 함께 뜬다) · 탭 자체는 그대로(표본 자세히) ← 대화 Claude — wa v1.19a(health-0 #19): esc 가 작은따옴표도 바꾼다 · wms-packing.js?v=esc1 ← 2026-11-26 · wa v1.19 · 대화 Claude — wa v1.19(판정 1683 · 1684 · 1691 · asung-wms so-rm-4b): 탭 「Put back」 + 배지(열린 수) — wms_put_back_list(전부 · 열린 것 먼저 · 200) · 닫힌 줄은 어떻게(창고 Done · 오피스 대신 · 오더 되돌림 · 빼기 되돌림) · 누가 · 언제 · 메모 · 열린 줄은 골라 Done(wms_manage · wms_put_back_done) ← Caleb 「finalized에서 ship & invoice로 전진했으니 빠지는 것은 당연하지만 팩킹리스트는 프린트가 막히는게 걸림돌」: Finalized 는 기다리는 오더(packed)만이 기본 · 「Include shipped & invoiced」 를 켤 때만 닫힌 오더를 읽어 꼬리표와 함께(끄면 조회도 안 한다) ← wa v1.18: 동료 요청(Caleb 11-08 「이전처럼 계속 기록이 남아 있었으면」): Finalized 탭이 so status packed 만 읽어 오피스가 Ship & invoice 하면(fulfilled · shipped) 오더가 사라지고 팩킹 리스트를 다시 뽑을 길이 없었다 → 기간 안의 fulfilled · shipped 오더도 함께(packed_at 이 기간 안 · 최근 500 · 총수는 count-head 로 캡션) · 줄에 Fulfilled / Shipped 꼬리표 · 재출력(🖨 · PDF · CSV)은 상태를 안 보던 그대로 · 닫힌 오더는 팩 줄 임베드를 빼서 가볍게(실제 팩 수 괄호는 안 보임) · 트랜스퍼(도착하면 빠짐)는 그대로 · DB 무변 ← wa v1.17: 대화 Claude — Found at packing 칩이 이름을 이미 말하니 아래 줄에서 이름을 뺀다(Caleb 「이름이 두번 나오는 것은 지금 수정하자」) · Adjusted · Resolved by hand 는 아래 줄에 누가 그대로 ← wa v1.16 rep-close-2(판정 58 묶음 3) — Reports: 닫힌 신고에 닫힌 방법 칩(Found at packing — 누가 found N in 칸 · Adjusted — ADJ-… · Resolved by hand) · Not enough stock 합계 갈라 보기 · Mark resolved = 창구 wms_report_resolve(rep-close-1 · 이미 닫힌 것 거부) ← pick-bin(판정 124) — Reports 의 Wrong location 에 계획 칸 → 찾은 칸 · 수량(칸 셋 · ⑪ 앞 절반) · inv-basis-4 — Off-invoice 옆에(위 머리 주석) · tf-2d — Finalized 탭 트랜스퍼 줄의 마무리 기록을 판매와 같은 칸(fulfillment_type · units)까지 읽는다(TRF-00002 「no finalize record」 결함) · tf-2c(판정 87 훑기) — Stats 입고 줄 수를 문서 줄 id 로(트랜스퍼 입고 줄이 null 하나로 접히던 것) · Receiving 탭에 트랜스퍼 입고 번호 · tf-2b(판정 83 · 85-1 · 86) — 트랜스퍼 갈래(Status · Rollback · Trace · Finalized(운송 중 · 재출력) · 재출력 라벨)
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 let sb=null, me=null, whById={}, staffName={};
@@ -2644,7 +2650,7 @@ const swYmd=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",yea
 function swRange(r){ const f=swYmd(r.fromISO), t=swYmd(r.toISO); return {from:f<SW_FIRST?SW_FIRST:f, to:t}; }
 const swWhId=()=>swWh==="all"?null:((Object.entries(whById).find(([,w])=>w.key===swWh)||[])[0]||null);
 const swMin=m=>{ const n=Number(m)||0; return !n?"—":(n<90?`${Math.round(n)} min`:`${n<6000?(n/60).toFixed(1):nf(n/60)} h`); };
-const swRate=v=>v==null?"—":Number(v).toFixed(1);
+const swRate=v=>!Number(v)?"—":nf(60/Number(v));   // 시간당 라인 = 60 ÷ 라인당 분(창구는 분으로 준다) · 높을수록 빠르다
 const swCall=(report,x)=>sb.rpc("staff_work",{p_report:report,p_from:x.from,p_to:x.to,p_warehouse_id:swWhId(),p_staff:x.staff||null,p_size:x.size===undefined?(swSize||null):x.size});
 async function loadStats(){
   const r=rangeFor(statsPeriodKey,statsCustom); statsRange=r; setRangeLabel("statsPeriod",r.label);
@@ -2661,7 +2667,7 @@ async function loadStaffWork(){
   const {data,error}=await swCall("staff",x);
   if(seq!==swSeq) return;   // 그 사이 기간이 바뀌었다 — 새 호출이 그린다
   if(error){ ids.forEach(i=>document.getElementById(i).innerHTML=`<div class="empty">Failed to load: ${esc(error.message||error)}</div>`); return; }
-  swData=data; renderStaffWork();
+  swData=data; renderStaffWork(); renderSwCmp(); swLoadCmp();
   const by=f=>Object.fromEntries((data.data.staff||[]).map(s=>[s.name,f(s)]).filter(([,v])=>v.total));
   renderQuality(by(s=>({wrong_location:0,barcode_mismatch:0,image_mismatch:0,box_barcode:0,stock_short:0,...s.reports.by_kind,total:s.reports.total})));
   renderMistakes(by(s=>({short_after_pack:0,over_pick:0,missed_at_pick:0,...s.mistakes.by_reason,total:s.mistakes.total})));
@@ -2673,8 +2679,8 @@ function renderSwBar(){
   el.querySelectorAll("[data-swwh]").forEach(x=>x.onclick=()=>{ swWh=x.dataset.swwh; loadStaffWork(); });
   el.querySelectorAll("[data-swsz]").forEach(x=>x.onclick=()=>{ swSize=x.dataset.swsz; loadStaffWork(); });
 }
-const SW_COLS=[["name","Worker",s=>s.name.toLowerCase()],["pick","Batches",s=>s.pick.batches],["pickl","Lines",s=>s.pick.lines],["picku","Units",s=>s.pick.units],["pickm","Time",s=>s.pick.busy_minutes],["pickr","Min/line",s=>s.pick.min_per_line],
-  ["pack","Batches",s=>s.pack.batches],["packl","Lines",s=>s.pack.lines],["packu","Units",s=>s.pack.units],["packm","Time",s=>s.pack.busy_minutes],["packr","Min/line",s=>s.pack.min_per_line],
+const SW_COLS=[["name","Worker",s=>s.name.toLowerCase()],["pick","Batches",s=>s.pick.batches],["pickl","Lines",s=>s.pick.lines],["picku","Units",s=>s.pick.units],["pickm","Time",s=>s.pick.busy_minutes],["pickr","Lines/h",s=>Number(s.pick.min_per_line)?60/s.pick.min_per_line:null],
+  ["pack","Batches",s=>s.pack.batches],["packl","Lines",s=>s.pack.lines],["packu","Units",s=>s.pack.units],["packm","Time",s=>s.pack.busy_minutes],["packr","Lines/h",s=>Number(s.pack.min_per_line)?60/s.pack.min_per_line:null],
   ["recv","Lines",s=>s.receiving.lines+s.receiving.attributed_lines],["put","Put away",s=>s.receiving.putaway_lines]];
 const swStatus={inactive:"left","not current staff":"not in IMS"};
 function renderStaffWork(){
@@ -2684,7 +2690,7 @@ function renderStaffWork(){
     const na=a.key==="(no name)", nb=b.key==="(no name)"; if(na!==nb) return na?1:-1;
     const x=val(a), y=val(b); if((x==null)!==(y==null)) return x==null?1:-1;   // 값 없는 줄은 늘 아래
     return (x<y?-1:x>y?1:0)*swSort.dir||a.name.localeCompare(b.name); });
-  const early=swData.from<SW_HOLDS?`<div class="sw-note">Holds were recorded only from Aug 24, 2026. Before that, breaks are inside the time, so minutes per line read longer.</div>`:"";
+  const early=swData.from<SW_HOLDS?`<div class="sw-note">Holds were recorded only from Aug 24, 2026. Before that, breaks are inside the time, so lines per hour read lower.</div>`:"";
   const about=`<details class="sw-about"><summary>How these numbers are counted</summary><ul>${(swData.about||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`;
   if(!rows.length){ el.innerHTML=early+`<div class="empty">No work completed in this period.</div>`+about; return; }
   // 막대: 픽 · 팩 배치는 한 자, 입고 줄은 제 자(한 문서가 5 줄일 수도 344 줄일 수도 있어 같은 자면 픽 · 팩이 납작해진다)
@@ -2700,6 +2706,9 @@ function renderStaffWork(){
     }</tbody></table>${about}`;
   el.querySelectorAll("[data-swsort]").forEach(h=>h.onclick=()=>{ const k=h.dataset.swsort; swSort={k,dir:swSort.k===k?-swSort.dir:(k==="name"?1:-1)}; renderStaffWork(); });
   el.querySelectorAll("[data-swk]").forEach(t=>t.onclick=()=>swToggle(t.dataset.swk));
+  el.querySelectorAll("[data-swtk]").forEach(b=>b.onclick=()=>{ swTK=b.dataset.swtk; renderStaffWork(); });
+  el.querySelectorAll("[data-swtu]").forEach(b=>b.onclick=()=>{ swTU=b.dataset.swtu; renderStaffWork(); });
+  const hot=el.querySelectorAll("[data-swb]"); if(hot.length){ const B=swBuckets(swTK), rd=document.getElementById("swRead"); hot.forEach(z=>z.onmouseenter=z.onclick=()=>{ hot.forEach(q=>q.setAttribute("fill","transparent")); z.setAttribute("fill","rgba(20,30,50,.06)"); rd.innerHTML=swReadout(B.list[+z.dataset.swb],B.weekly); }); }
   el.querySelectorAll("[data-swd]").forEach(t=>t.onclick=()=>swToggleDay(t.dataset.swd));
 }
 function swPanel(s){
@@ -2708,10 +2717,10 @@ function swPanel(s){
   const cmp=line("Pick · 10 lines or fewer","pick","small")+line("Pick · 11 or more","pick","large")+line("Pack · 10 lines or fewer","pack","small")+line("Pack · 11 or more","pack","large");
   const days=swDays===null?`<div class="loading"><div class="spin"></div>Loading…</div>`:swDays.error?`<div class="empty">Failed to load: ${esc(swDays.error)}</div>`
     :!swDays.length?`<div class="empty">Nothing in this period.</div>`
-    :`<div class="sw-days"><table><thead><tr><th>Day</th><th class="num">Pick batches</th><th class="num">Lines</th><th class="num">Pack batches</th><th class="num">Lines</th><th class="num">Pick + pack time</th><th class="num">Receive lines</th><th class="num">Put away</th></tr></thead><tbody>${
+    :`<div class="sw-days"><table><thead><tr><th>Day</th><th class="num">Pick batches</th><th class="num">Lines</th><th class="num">Pack batches</th><th class="num">Lines</th><th class="num">Pick + pack time</th><th class="num">Receive lines</th><th class="num">Put away</th><th class="num">Mistakes</th></tr></thead><tbody>${
       swDays.map(d=>{ const o=swDay===d.date, n=v=>v?nf(v):"—", w=d.pick.batches+d.pack.batches;
-        return `<tr class="${w?"sw-r":""}${o?" sw-o":""}"${w?` data-swd="${d.date}"`:""}><td class="sw-n">${w?(o?"▾ ":"▸ "):""}${swDayLabel(d.date)}</td><td class="num">${n(d.pick.batches)}</td><td class="num">${n(d.pick.lines)}</td><td class="num">${n(d.pack.batches)}</td><td class="num">${n(d.pack.lines)}</td><td class="num">${swMin(d.pick_and_pack_busy_minutes)}</td><td class="num">${n(d.receiving.lines+d.receiving.attributed_lines)}</td><td class="num">${n(d.receiving.putaway_lines)}</td></tr>${o?`<tr class="sw-x"><td colspan="8">${swBatchList()}</td></tr>`:""}`; }).join("")}</tbody></table></div>`;
-  return `<div class="sw-p">${cmp?`<div><h4>Same-size batches</h4><table><thead><tr><th></th><th class="num">Batches</th><th class="num">Lines</th><th class="num">Time</th><th class="num">Min / line</th><th class="num">Everyone else</th></tr></thead><tbody>${cmp}</tbody></table></div>`:""}<div><h4>Day by day${swDays&&swDays.cut?` <span>— the last 366 days</span>`:""}</h4>${days}</div></div>`;
+        return `<tr class="${w?"sw-r":""}${o?" sw-o":""}"${w?` data-swd="${d.date}"`:""}><td class="sw-n">${w?(o?"▾ ":"▸ "):""}${swDayLabel(d.date)}</td><td class="num">${n(d.pick.batches)}</td><td class="num">${n(d.pick.lines)}</td><td class="num">${n(d.pack.batches)}</td><td class="num">${n(d.pack.lines)}</td><td class="num">${swMin(d.pick_and_pack_busy_minutes)}</td><td class="num">${n(d.receiving.lines+d.receiving.attributed_lines)}</td><td class="num">${n(d.receiving.putaway_lines)}</td><td class="num"${d.mistakes.total?` style="color:var(--danger);font-weight:700" title="${esc(swWhy(d.mistakes.by_reason))}"`:""}>${n(d.mistakes.total)}</td></tr>${o?`<tr class="sw-x"><td colspan="9">${swBatchList()}</td></tr>`:""}`; }).join("")}</tbody></table></div>`;
+  return `<div class="sw-p">${cmp?`<div><h4>Same-size batches</h4><table><thead><tr><th></th><th class="num">Batches</th><th class="num">Lines</th><th class="num">Time</th><th class="num">Lines / hour</th><th class="num">Everyone else</th></tr></thead><tbody>${cmp}</tbody></table></div>`:""}<div><h4>Over time <span>— all records since Jul 21, 2026, whatever period is chosen above</span></h4>${swTrendHtml()}</div><div><h4>Day by day${swDays&&swDays.cut?` <span>— the last 366 days</span>`:""}</h4>${days}</div></div>`;
 }
 const swDayLabel=d=>new Date(d+"T12:00:00").toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric",year:d.slice(0,4)===swData.today.slice(0,4)?undefined:"numeric"});
 function swBatchList(){
@@ -2722,9 +2731,129 @@ function swBatchList(){
     ?`<tr class="sw-gap"><td>${g.from} – ${g.to}</td><td colspan="4">no pick or pack recorded${Number(g.on_hold_minutes)>=1?` · ${Math.round(g.on_hold_minutes)} min of it on hold`:""}</td><td class="num">${Math.round(g.minutes)}</td><td></td></tr>`
     :`<tr><td>${b.started?b.started.slice(11):"?"} – ${b.completed.slice(11)}</td><td>${b.kind==="pick"?"Pick":"Pack"}</td><td class="sw-b">${esc(b.batch_label||b.order_number||"—")}${b.wave!=null?` <span class="sw-st" title="Picked together — each order of the wave shows the whole wave's time">wave</span>`:""}</td><td class="num">${nf(b.lines)}</td><td class="num">${nf(b.units)}</td><td class="num">${b.minutes==null?"—":Math.round(b.minutes)}</td><td class="num">${Number(b.held_minutes)>=1?Math.round(b.held_minutes):""}</td></tr>`).join("")}</tbody></table>`;
 }
+/* 한 사람의 흐름(wa v1.23) — 기간 단추와 따로, 처음 기록부터(최대 366 일) 주마다(기록이 35 일 안이면 날마다). 출처 = 같은 창구 staff_days(크기 거르기 없이).
+   빠르기는 같은 크기끼리 두 선 — 작은 배치가 많은 주는 라인당 분이 저절로 길어져, 한 선이면 맡은 일의 변화가 빠르기의 변화로 보인다. 한 칸에 배치 3 개 · 20 분이 안 되면 점을 찍지 않는다(나중에 한꺼번에 입력한 배치가 시간당 수백 라인으로 튄다). */
+let swTrend=null, swTK="pick", swTU="lines";
+const swAdd=(d,n)=>{ const x=new Date(d+"T12:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+const swMon=d=>swAdd(d,-((new Date(d+"T12:00:00Z").getUTCDay()+6)%7));
+async function swLoadTrend(key){
+  const to=swData.today, min=swAdd(to,-365), seq=swSeq;
+  const {data,error}=await swCall("staff_days",{from:min>SW_FIRST?min:SW_FIRST,to,staff:key,size:null});
+  if(seq!==swSeq||swOpen!==key) return;
+  swTrend=error?{error:error.message||String(error)}:(data.data.days||[]); renderStaffWork();
+}
+function swBuckets(k,src,from){   // src · from 은 견줌 그래프가 준다(같은 첫 주에서 시작)
+  const days=(src||swTrend).filter(d=>d[k].batches); if(!days.length) return null;
+  const first=from||days[0].date, last=swData.today, weekly=swAdd(first,35)<last, step=weekly?7:1, m=new Map();
+  for(let d=weekly?swMon(first):first; d<=last; d=swAdd(d,step)) m.set(d,{d,n:0,lines:0,units:0,min:0,days:0,all:{n:0,l:0,m:0,u:0},small:{n:0,l:0,m:0},large:{n:0,l:0,m:0},bad:0,why:{}});
+  days.forEach(x=>{ const b=m.get(weekly?swMon(x.date):x.date), v=x[k]; if(!b) return;
+    b.n+=v.batches; b.lines+=v.lines; b.units+=Number(v.units); b.min+=Number(v.busy_minutes); b.days++;
+    const tl=v.not_timed?(Number(v.min_per_line)?Number(v.busy_minutes)/v.min_per_line:0):v.lines; if(Number(v.busy_minutes)){ b.all.n+=v.batches; b.all.l+=tl; b.all.m+=Number(v.busy_minutes); b.all.u+=v.lines?Number(v.units)*tl/v.lines:0; }   // 시간을 못 잰 배치의 라인 · 유닛은 빠르기에서 뺀다
+    ["small","large"].forEach(z=>{ const w=v[z]; if(!w||!Number(w.busy_minutes)) return; b[z].n+=w.batches; b[z].m+=Number(w.busy_minutes); b[z].l+=w.not_timed?Number(w.busy_minutes)/(Number(w.min_per_line)||1):w.lines; }); });
+  (src||swTrend).forEach(x=>{ const b=m.get(weekly?swMon(x.date):x.date); if(!b||!x.mistakes||!x.mistakes.total) return; b.bad+=x.mistakes.total; Object.entries(x.mistakes.by_reason).forEach(([k,n])=>b.why[k]=(b.why[k]||0)+n); });   // 실수는 기록된 날에 · 픽 · 팩을 가르지 않는다(이유로 읽는다)
+  return {weekly,list:[...m.values()]};
+}
+const swSpeed=z=>z.n>=3&&z.m>=20?z.l/z.m*60:null, swSpeedU=b=>b.all.n>=3&&b.all.m>=20?b.all.u/b.all.m*60:null;   // 시간당 라인 · 유닛
+const swWhy=o=>Object.entries(o||{}).map(([k,n])=>`${REASON_LABEL[k]||k}${n>1?" ×"+n:""}`).join(", ");
+const swBad=(X,Y,n,c)=>`<g><circle cx="${X}" cy="${Y}" r="7.5" fill="#c62828" stroke="${c||"#fff"}" stroke-width="${c?2.5:1.5}"/><text x="${X}" y="${(+Y)+3.5}" class="bad">${n}</text></g>`;
+function swReadout(b,weekly){
+  const lab=new Date(b.d+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"}), a=swSpeed(b.all), s=swSpeed(b.small), l=swSpeed(b.large), u=swSpeedU(b);
+  return `<b>${weekly?"Week of ":""}${lab}</b> · `+(b.n?`${nf(b.n)} batches in ${b.days} day${b.days===1?"":"s"} · ${nf(b.lines)} lines · ${nf(b.units)} units · ${swMin(b.min)}${a!=null?` · <b>${nf(a)} lines/h</b> · ${nf(u)} units/h`:""}${s!=null?` · small ${nf(s)}`:""}${l!=null?` · large ${nf(l)}`:""}`:"nothing recorded")+(b.bad?` · <span style="color:#c62828;font-weight:700;margin:0">${b.bad} mistake${b.bad>1?"s":""}: ${esc(swWhy(b.why))}</span>`:"");
+}
+function swTrendHtml(){
+  if(swTrend===null) return `<div class="loading"><div class="spin"></div>Loading…</div>`;
+  if(swTrend.error) return `<div class="empty">Failed to load: ${esc(swTrend.error)}</div>`;
+  const seg=(a,v,l,c)=>`<button data-${a}="${v}" class="${c===v?"active":""}">${l}</button>`;
+  const ctl=`<div class="period sw-ctl"><div class="seg">${seg("swtk","pick","Pick",swTK)+seg("swtk","pack","Pack",swTK)}</div><div class="seg">${seg("swtu","lines","Lines",swTU)+seg("swtu","units","Units",swTU)}</div></div>`;
+  const B=swBuckets(swTK); if(!B) return ctl+`<div class="empty">No ${swTK} work recorded.</div>`;
+  const L=B.list, W=960, x0=46, x1=W-96, cw=(x1-x0)/L.length, H=92, gap=34, cx=i=>x0+cw*(i+.5), color=swTK==="pick"?"var(--accent)":"var(--violet)";
+  const nice=v=>{ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); return [1,2,2.5,5,10].map(k=>k*p).find(k=>k>=v); };
+  const frame=(y,title,max,f,H=92)=>`<text x="0" y="${y-8}" class="t">${title}</text><line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/><line x1="${x0}" x2="${x1}" y1="${y+H/2}" y2="${y+H/2}"/><line x1="${x0}" x2="${x1}" y1="${y+H}" y2="${y+H}" class="ax"/><text x="${x0-6}" y="${y+4}" class="r">${f(max)}</text><text x="${x0-6}" y="${y+H/2+4}" class="r">${f(max/2)}</text>`;
+  const bars=(y,val,max)=>L.map((b,i)=>{ const h=val(b)/max*H, last=i===L.length-1; return h?`<rect x="${(cx(i)-Math.min(cw*.7,34)/2).toFixed(1)}" y="${(y+H-h).toFixed(1)}" width="${Math.min(cw*.7,34).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${color}"${last?' opacity=".45"':""}/>`:""; }).join("");
+  const HS=150, y3=20, y1=y3+HS+gap, y2=y1+H+gap, m1=nice(Math.max(...L.map(b=>b[swTU]))), m2=nice(Math.max(...L.map(b=>b.min/60))), sp=L.map(b=>[swSpeed(b.small),swSpeed(b.large),swSpeed(b.all)]), m3=nice(Math.max(1,...sp.flat().filter(v=>v!=null)));
+  const lineOf=(z,c,lab,dy)=>{ let d="",pen=false,pts="",lastP=null; sp.forEach((v,i)=>{ if(v[z]==null){ pen=false; return; } const X=cx(i).toFixed(1), Y=(y3+HS-v[z]/m3*HS).toFixed(1); d+=(pen?"L":"M")+X+" "+Y; pen=true; pts+=`${z===2?`<circle cx="${X}" cy="${Y}" r="3.2" fill="${c}"/>`:""}`; lastP=[+X,+Y,v[z]]; });
+    return lastP?{y:lastP[1],svg:`<path d="${d}" fill="none" stroke="${c}" stroke-width="${z===2?2.6:1.4}"${z===2?"":' stroke-dasharray="5 3"'}/>${pts}`,lab:Y=>`<text x="${x1+8}" y="${Y+4}" style="fill:${c};font-weight:700">${lab} ${nf(lastP[2])}</text>`}:null; };
+  const tags=[lineOf(0,"#5b6b85","≤ 10 lines"),lineOf(1,"#c2570c","11 + lines"),lineOf(2,color,"All")].filter(Boolean), byY=tags.slice().sort((a,b)=>a.y-b.y);
+  byY.forEach((t,i)=>{ if(i&&t.y<byY[i-1].y+14) t.y=byY[i-1].y+14; });
+  const bad=L.map((b,i)=>b.bad?swBad(cx(i).toFixed(1),(sp[i][2]==null?y3+HS:y3+HS-sp[i][2]/m3*HS).toFixed(1),b.bad):"").join("");
+  const hi=L.findIndex(b=>swAdd(b.d,B.weekly?6:0)>=SW_HOLDS), hx=hi>0?x0+cw*hi:null;
+  const every=Math.ceil(L.length/12), ticks=L.map((b,i)=>i%every?"":`<text x="${cx(i).toFixed(1)}" y="${y2+H+16}" class="m">${new Date(b.d+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}</text>`).join("");
+  const svg=`<svg viewBox="0 0 ${W} ${y2+H+24}" class="sw-svg" role="img" aria-label="Work over time">${frame(y3,"Lines per hour — higher is faster",m3,v=>v,HS)}${tags.map(t=>t.svg+t.lab(t.y)).join("")}${bad}
+    ${frame(y1,swTU==="lines"?"Lines":"Units",m1,v=>v>=1000?(v/1000)+"k":v)}${bars(y1,b=>b[swTU],m1)}${frame(y2,"Hours (holds taken out)",m2,v=>v)}${bars(y2,b=>b.min/60,m2)}
+    ${hx!=null?`<line x1="${hx}" x2="${hx}" y1="${y3}" y2="${y2+H}" class="h"/><text x="${hx+4}" y="${y3-8}" class="hn">holds recorded from Aug 24</text>`:""}${ticks}
+    ${L.map((b,i)=>`<rect data-swb="${i}" x="${(x0+cw*i).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${y2+H}" fill="transparent"/>`).join("")}</svg>${L.some(b=>b.bad)?`<div class="sw-key"><i></i> mistakes that week, on the day they were recorded — point at one to read what</div>`:""}`;
+  return ctl+swCompare(B)+`<div class="sw-read" id="swRead">${swReadout(L[L.length-1],B.weekly)}${B.weekly?" · <i>this week so far</i>":""}</div>`+svg;
+}
+function swCompare(B){   // 최근 온전한 4 주 ↔ 그 앞 4 주 · 휴가에 흔들리지 않게 「일한 날 하루에」
+  if(!B.weekly) return "";
+  const f=B.list.slice(0,-1), A=f.slice(-4), P=f.slice(-8,-4), sum=(l,g)=>l.reduce((t,b)=>t+g(b),0), da=sum(A,b=>b.days), dp=sum(P,b=>b.days);
+  if(P.length<4||da<3||dp<3) return "";
+  const row=(lab,a,p,d)=>a==null||p==null||!p?"":`<span><i>${lab}</i> ${p.toFixed(d)} → <b>${a.toFixed(d)}</b> (${a>=p?"+":"−"}${Math.abs(Math.round((a/p-1)*100))}%)</span>`;
+  const rate=(l,z)=>{ const n=sum(l,b=>b[z].n), q=sum(l,b=>b[z].l); const m=sum(l,b=>b[z].m); return n>=5&&m?q/m*60:null; };
+  return `<div class="sw-cmp"><i>Last 4 full weeks against the 4 before:</i>${row("Lines per hour",rate(A,"all"),rate(P,"all"),0)}${row("10 lines or fewer",rate(A,"small"),rate(P,"small"),0)}${row("11 or more",rate(A,"large"),rate(P,"large"),0)}${row(swTU==="lines"?"Lines per day worked":"Units per day worked",sum(A,b=>b[swTU])/da,sum(P,b=>b[swTU])/dp,0)}${row("Hours per day worked",sum(A,b=>b.min)/60/da,sum(P,b=>b.min)/60/dp,1)}<span><i>Mistakes</i> ${sum(P,b=>b.bad)} → <b>${sum(A,b=>b.bad)}</b></span></div>`;
+}
+/* 여럿을 한 그림에(wa v1.23 · Caleb 12-30 「같이 빗대어」) — 사람마다 staff_days 한 번(고른 사람만 · 여섯까지 · 차례로) · 처음 기록부터 주마다.
+   기본은 시간당 라인(Caleb 12-30 「중요한 것은 단위 시간당 퍼포먼스」) · 실수는 선 위 빨간 점(그 주에 기록된 수) · 하루 값은 「일한 날 하루에」 — 주 합계로 견주면 휴가나 파트타임이 느린 것처럼 보인다. 빠르기는 같은 크기 배치끼리만. */
+const SW_C=["#2563eb","#c2570c","#0f8a7d","#7c3aed","#be185d","#8a6d00"];
+const SW_M=[["all","Lines / hour",b=>swSpeed(b.all),0],["small","10 lines or fewer",b=>swSpeed(b.small),0],["large","11 or more",b=>swSpeed(b.large),0],["units","Units / hour",b=>swSpeedU(b),0],["day","Lines a day",b=>b.days?b.lines/b.days:null,0],["hours","Hours a day",b=>b.days?b.min/60/b.days:null,1]];
+let swSel=[], swCache=new Map(), swCK="pick", swCM="all", swBusy=false, swSlots=[null,null,null,null,null,null];
+async function swLoadCmp(){
+  if(swBusy) return; swBusy=true;
+  try{ let k; while((k=swSel.find(x=>!swCache.has(swWh+"|"+x.key)))){
+      const id=swWh+"|"+k.key, to=swData.today, min=swAdd(to,-365), {data,error}=await swCall("staff_days",{from:min>SW_FIRST?min:SW_FIRST,to,staff:k.key,size:null});
+      swCache.set(id,error?{error:error.message||String(error)}:(data.data.days||[])); renderSwCmp(); } }
+  finally{ swBusy=false; }
+}
+function renderSwCmp(){
+  const el=document.getElementById("swCmp"); if(!swData){ return; }
+  const seen=new Set(swSel.map(x=>x.key)), ppl=[...swSel,...(swData.data.staff||[]).filter(s=>s.key!=="(no name)"&&(s.pick.batches||s.pack.batches)&&!seen.has(s.key))].map(x=>({key:x.key,name:x.name})).sort((a,b)=>a.name.localeCompare(b.name));
+  const colorOf=k=>SW_C[swSlots.indexOf(k)], full=swSel.length>=6;
+  const chips=ppl.map(p=>{ const on=seen.has(p.key); return `<button class="sw-chip${on?" sel":""}" data-swp="${esc(p.key)}"${!on&&full?" disabled":""} aria-pressed="${on}"${on?` style="border-color:${colorOf(p.key)};color:${colorOf(p.key)}"`:""}>${on?`<i style="background:${colorOf(p.key)}"></i>`:""}${esc(p.name)}</button>`; }).join("");
+  const seg=(a,v,l,c)=>`<button data-${a}="${v}" class="${c===v?"active":""}">${l}</button>`;
+  const ctl=`<div class="sw-chips">${chips}${swSel.length?`<button class="sw-chip sw-clr" data-swclr>Clear</button>`:""}</div><div class="period sw-ctl"><div class="seg">${seg("swck","pick","Pick",swCK)+seg("swck","pack","Pack",swCK)}</div><div class="seg">${SW_M.map(m=>seg("swcm",m[0],m[1],swCM)).join("")}</div></div>`;
+  let body, L=null, P=[];
+  const M=SW_M.find(m=>m[0]===swCM), got=swSel.map(x=>({...x,c:colorOf(x.key),d:swCache.get(swWh+"|"+x.key)}));
+  if(!swSel.length) body=`<div class="empty">Press up to 6 names to see them on one chart.</div>`;
+  else{
+    const ready=got.filter(x=>Array.isArray(x.d)), firsts=ready.map(x=>(x.d.find(d=>d[swCK].batches)||{}).date).filter(Boolean).sort();
+    P=ready.map(x=>({...x,B:firsts.length?swBuckets(swCK,x.d,firsts[0]):null})).filter(x=>x.B); L=P.length?P[0].B.list:null;
+    const msg=[got.some(x=>!x.d)?"Loading…":"",...got.filter(x=>x.d&&x.d.error).map(x=>`${esc(x.name)}: failed to load`),...ready.filter(x=>!P.some(q=>q.key===x.key)).map(x=>`${esc(x.name)}: no ${swCK} work`)].filter(Boolean).join(" · ");
+    body=(msg?`<div class="sw-note">${msg}</div>`:"")+(L?swCmpSvg(P,L,M):"");
+  }
+  el.innerHTML=ctl+body;
+  el.querySelectorAll("[data-swp]").forEach(b=>b.onclick=()=>{ const k=b.dataset.swp, i=swSel.findIndex(x=>x.key===k);
+    if(i>=0){ swSel.splice(i,1); swSlots[swSlots.indexOf(k)]=null; } else if(swSel.length<6){ swSel.push(ppl.find(p=>p.key===k)); swSlots[swSlots.indexOf(null)]=k; }   // 색은 자리에 붙는다 — 한 사람을 빼도 남은 사람의 색이 안 바뀐다
+    renderSwCmp(); swLoadCmp(); });
+  const clr=el.querySelector("[data-swclr]"); if(clr) clr.onclick=()=>{ swSel=[]; swSlots.fill(null); renderSwCmp(); };
+  el.querySelectorAll("[data-swck]").forEach(b=>b.onclick=()=>{ swCK=b.dataset.swck; renderSwCmp(); });
+  el.querySelectorAll("[data-swcm]").forEach(b=>b.onclick=()=>{ swCM=b.dataset.swcm; renderSwCmp(); });
+  const hot=el.querySelectorAll("[data-swq]"), rd=document.getElementById("swCmpRead");
+  hot.forEach(z=>z.onmouseenter=z.onclick=()=>{ hot.forEach(q=>q.setAttribute("fill","transparent")); z.setAttribute("fill","rgba(20,30,50,.06)"); rd.innerHTML=swCmpRead(P,+z.dataset.swq,M); });
+}
+function swCmpRead(P,i,M){
+  const B=P[0].B, d=new Date(B.list[i].d+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"});
+  return `<b>${B.weekly?"Week of ":""}${d}${i===B.list.length-1&&B.weekly?" (so far)":""}</b> `+P.map(x=>({x,b:x.B.list[i],v:M[2](x.B.list[i])})).sort((a,b)=>a.x.name.localeCompare(b.x.name)).map(({x,b,v})=>`<span><i style="background:${x.c}"></i>${esc(x.name)} <b>${v==null?"—":nfd(v,M[3])}</b>${b.bad?` <em>${b.bad} mistake${b.bad>1?"s":""}: ${esc(swWhy(b.why))}</em>`:""}</span>`).join("");
+}
+const nfd=(v,d)=>Number(v).toLocaleString("en-CA",{minimumFractionDigits:d,maximumFractionDigits:d});
+function swCmpSvg(P,L,M){
+  const W=1000, x0=46, x1=W-150, y=26, H=230, cw=(x1-x0)/L.length, cx=i=>x0+cw*(i+.5), vals=P.map(x=>x.B.list.map(M[2])), top=Math.max(...vals.flat().filter(v=>v!=null),0);
+  if(!top) return `<div class="empty">Not enough batches of this size to draw.</div>`;
+  const p=Math.pow(10,Math.floor(Math.log10(top))), max=[1,2,2.5,4,5,10].map(k=>k*p).find(k=>k>=top), f=v=>v>=1000?(v/1000)+"k":(Math.round(v*100)/100);
+  const grid=[0,.25,.5,.75,1].map(q=>`<line x1="${x0}" x2="${x1}" y1="${y+H*(1-q)}" y2="${y+H*(1-q)}"${q?"":' class="ax"'}/><text x="${x0-6}" y="${y+H*(1-q)+4}" class="r">${f(max*q)}</text>`).join("");
+  const ends=[];
+  const lines=P.map((x,j)=>{ let d="",pen=false,dots="",e=null; vals[j].forEach((v,i)=>{ if(v==null){ pen=false; return; } const X=+cx(i).toFixed(1), Y=+(y+H-v/max*H).toFixed(1); d+=(pen?"L":"M")+X+" "+Y; pen=true; dots+=`<circle cx="${X}" cy="${Y}" r="2.6" fill="${x.c}"/>`; e=[X,Y]; });
+    if(e) ends.push({x,X:e[0],Y:e[1],y:e[1]}); return `<path d="${d}" fill="none" stroke="${x.c}" stroke-width="2.2" stroke-linejoin="round"/>${dots}`; }).join("");
+  ends.sort((a,b)=>a.y-b.y); ends.forEach((e,i)=>{ if(i&&e.y<ends[i-1].y+14) e.y=ends[i-1].y+14; }); const over=ends.length?ends[ends.length-1].y-(y+H):0; if(over>0) for(let i=ends.length-1;i>=0;i--){ const lim=i===ends.length-1?y+H:ends[i+1].y-14; if(ends[i].y>lim) ends[i].y=lim; }   // 이름표가 겹치지 않게 벌린다
+  const labs=ends.map(e=>`<line x1="${e.X+4}" x2="${x1+8}" y1="${e.Y}" y2="${e.y}" style="stroke:${e.x.c};opacity:.5" stroke-dasharray="2 4"/><text x="${x1+11}" y="${e.y+4}" style="fill:${e.x.c};font-weight:700">${esc(e.x.name.length>20?e.x.name.slice(0,19)+"…":e.x.name)}</text>`).join("");
+  const B=P[0].B, hi=L.findIndex(b=>swAdd(b.d,B.weekly?6:0)>=SW_HOLDS), hx=hi>0&&M[0]!=="day"?x0+cw*hi:null, every=Math.ceil(L.length/12);
+  const ticks=L.map((b,i)=>i%every?"":`<text x="${cx(i).toFixed(1)}" y="${y+H+17}" class="m">${new Date(b.d+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric"})}</text>`).join("");
+  const title={all:"Lines per hour, all batches — higher is faster",small:"Lines per hour, batches of 10 lines or fewer — higher is faster",large:"Lines per hour, batches of 11 or more — higher is faster",units:"Units per hour — higher is faster",day:"Lines per day worked",hours:"Hours per day worked (holds taken out)"}[M[0]];
+  const bad=P.map((x,j)=>x.B.list.map((b,i)=>b.bad?swBad(cx(i).toFixed(1),(vals[j][i]==null?y+H:y+H-vals[j][i]/max*H).toFixed(1),b.bad,x.c):"").join("")).join("");
+  return `<div class="sw-read" id="swCmpRead">${swCmpRead(P,L.length-1,M)}</div><svg viewBox="0 0 ${W} ${y+H+26}" class="sw-svg" role="img" aria-label="${title}"><text x="0" y="12" class="t">${title} · ${B.weekly?"each week":"each day"}</text>${grid}${hx!=null?`<line x1="${hx}" x2="${hx}" y1="${y}" y2="${y+H}" class="h"/><text x="${hx+4}" y="${y+10}" class="hn">holds recorded from Aug 24</text>`:""}${lines}${bad}${labs}${ticks}${L.map((b,i)=>`<rect data-swq="${i}" x="${(x0+cw*i).toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${H}" fill="transparent"/>`).join("")}</svg><div class="sw-key">${P.some(x=>x.B.list.some(b=>b.bad))?`<i></i> mistakes that ${B.weekly?"week":"day"} — point at one to read what; the ring is the person's colour. `:""}No dot = under 3 batches or 20 minutes. ${["all","units"].includes(M[0])?"Small batches are always slower per line: check the two same-size views before you compare people.":""}</div>`;
+}
 async function swToggle(key){
   if(swOpen===key){ swOpen=null; renderStaffWork(); return; }
-  swOpen=key; swDays=null; swDay=null; swBatches=null; renderStaffWork();
+  swOpen=key; swDays=null; swDay=null; swBatches=null; swTrend=null; if(!swData.data.staff.some(s=>s.key===key&&s[swTK].batches)) swTK=swTK==="pick"?"pack":"pick"; renderStaffWork(); swLoadTrend(key);
   const seq=swSeq; let from=swData.from, to=swData.to, cut=false;
   const min=new Date(new Date(to+"T12:00:00Z")-365*864e5).toISOString().slice(0,10); if(from<min){ from=min; cut=true; }   // 창구 한도 366 일
   const {data,error}=await swCall("staff_days",{from,to,staff:key});

@@ -534,7 +534,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.22 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.23 -->
 <!-- who: manager -->
 
 **What it is**
@@ -568,8 +568,10 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - **Finalized** — reprint a finalized order's packing list: **🖨 Print**, **⬇ PDF**, **⬇ CSV**. The list shows orders still waiting for the office. To reprint the packing list of an order that was already shipped and invoiced, turn on **Include shipped & invoiced** — those orders show a **Fulfilled** or **Shipped** tag.
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
 - **Stats** — one row for each worker: pick, pack and receiving in **Today**, **This week**, **This month**, **All** or your own dates. Records start on July 21, 2026 (the old WMS records are included).
-  - Choose a warehouse, or only batches of **10 lines or fewer** or **11 or more**. Small batches always take more minutes per line, so compare the same size.
+  - Choose a warehouse, or only batches of **10 lines or fewer** or **11 or more**. Small batches always give fewer lines per hour, so compare the same size.
   - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded.
+  - Under a name, **Over time** shows each week since the first record: lines or units, hours, and lines per hour for all, small and large batches. A red dot is a mistake recorded that week. It also compares the last 4 full weeks with the 4 before. Point at a week to read its numbers.
+  - **Compare workers over time** draws up to 6 people on one line chart. Press their names, then choose lines per hour (all, small or large batches), units per hour, or lines or hours for each day worked. Red dots are mistakes.
   - Time is from start to completion minus holds. Holds were recorded only from August 24, 2026.
   - Time without batches is not idle time: receiving, shelving and tidying do not show there.
 - **Trace** — who worked on an order, when and where.
