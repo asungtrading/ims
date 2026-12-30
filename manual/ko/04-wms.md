@@ -538,7 +538,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.28 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.29 -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -573,7 +573,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 - **Discrepancy** — 작업자별 실수(short pick · over-pick …). **✓ Resolved** 로 닫습니다. **Missed at pick** 은 팩커가 픽커의 계획 칸에서 물건을 찾았다는 뜻입니다 — 놓친 사람과 팩에서 찾은 사람이 함께 보입니다. 2026 년 7 월 20 일부터의 예전 WMS 기록은 **Recently resolved** 에 나옵니다.
 - **Mistakes** — 같은 실수를 까닭을 찾기 좋게 모은 화면입니다. 여기서는 닫지 않습니다. 닫는 일은 **Discrepancy** 에서 합니다.
   - 기간 · 창고 · 직원을 고르거나 SKU · 이름 · 오더로 찾습니다. 위의 카드는 실수의 모양이고, 누르면 그 모양만 보입니다.
-  - **Not on the shelf** 는 픽커도 팩커도 하나도 못 찾은 것입니다 — 그 선반을 셉니다. **Box or pieces** 는 박스를 하나로 셌거나 12 개씩 더 · 덜 센 것으로 보이는 차이입니다.
+  - **Not on the shelf** 는 픽커도 팩커도 하나도 못 찾은 것입니다 — 그 선반을 셉니다. 여기에는 보이지만 **Stats** 에서는 실수로 세지 않습니다. **Box or pieces** 는 박스를 하나로 셌거나 12 개씩 더 · 덜 센 것으로 보이는 차이입니다.
   - **By product** 는 되풀이되는 제품부터 보입니다. **People** 이 2 이상이면 사람보다 선반 · 라벨 · 재고 숫자를 먼저 봅니다. 줄을 누르면 오더마다 보입니다.
   - 틀린 라인이 20 이 넘는 오더는 빼고 위에 이름을 적습니다. 다른 실수를 가리지 않게 하기 위해서입니다.
 - **Finalized** — Finalize 된 오더의 패킹리스트를 다시 냅니다: **🖨 Print** · **⬇ PDF** · **⬇ CSV** · 목록은 오피스를 기다리는 오더만 보입니다. 이미 Ship & invoice 된 오더의 패킹리스트를 다시 내려면 **Include shipped & invoiced** 를 켭니다 — 그 오더에는 **Fulfilled** 또는 **Shipped** 꼬리표가 붙습니다.
