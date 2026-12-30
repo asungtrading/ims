@@ -857,7 +857,7 @@ body{font-family:var(--sans)}
   <div class="ovh-title" id="ovh-title"></div>
   <div id="ovh-body"></div>
 </div>
-<div id="cmp-modal" onclick="if(event.target===this)closeCmp()"><div class="cmp-box"><div class="cmp-h"><b>추천 발주 — 예전 계산과 새 계산</b><button class="btn" onclick="closeCmp()">닫기</button></div><div id="cmp-body"></div></div></div>
+<div id="cmp-modal" onclick="if(event.target===this)closeCmp()"><div class="cmp-box"><div class="cmp-h"><b>추천 발주 — 지금 계산과 바로잡은 하루 판매량</b><button class="btn" onclick="closeCmp()">닫기</button></div><div id="cmp-body"></div></div></div>
 <div id="sku-link-modal">
   <div class="slm-box">
     <div class="slm-title"><span>🔗 SKU 연결 관리</span><button class="btn" onclick="closeSkuLinkModal()">✕ 닫기</button></div>
@@ -880,7 +880,7 @@ body{font-family:var(--sans)}
 <script src="ims-config.js"></script>
 <script src="ims-ui.js"></script>
 <script src="ims-auth.js"></script>
-<script src="pur-calc.js?v=2"></script>
+<script src="pur-calc.js?v=4"></script>
 <script>
 // ═══════════════════════════════════════════════════════
 //  EMBEDDED DATA
@@ -897,7 +897,7 @@ const STOCK_DATE = '2026-04-20';
    · 설정 넷 = IMS(pur_settings · pur_*_set · 판정 606) · 발주 초안 = IMS po_create + po_lines_paste
    · 고정 단가 💲 = IMS product_supplier 읽기 · product_update(supplier_set) 쓰기 — 지금 문은 master(판정 607 · pur-3)
    · Supplier 분석 · 입고 검증 = IMS 창구 pur_supplier_analysis · pur_receiving_audit(pur v4 · hist-bq-6 · 판정 1253 · 1273) */
-const PUR_BUILD = '2026-12-30 · pur v10';   // v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
+const PUR_BUILD = '2026-12-30 · pur v12';   // v12 — 대화 Claude: 전 · 후 견줌이 「지금 계산 ↔ 새 하루 판매량(90일 판매 ÷ 물건이 있던 날) ↔ 거기서 계절 · 추세를 뺀 것」 을 견준다 · 추천은 아직 그대로 ← v11 — 대화 Claude: 합산에서 「품절 전 기준」 이 토론토가 품절된 날을 기준으로 흐름을 잰다(두 창고 합이 0 이 된 날로 재면 이미 무너진 판매를 재어 5% 로 나오던 것) ← v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
 let sb = null;
 const PUR = {
   boundary: null, defaults: { leadtime:30, target:60, cycle:30, lt_sigma:0, w1:3, w2:2, w3:1 },
@@ -1313,7 +1313,7 @@ async function loadSalesData(){
     const [sum, boRows, newMat] = await Promise.all([
       purTimed(PUR.salesParts, 'summary', purRpc('pur_sales_summary', { p_sea_lt: SEA_LT })),
       purTimed(PUR.salesParts, 'backorders', purImsBackorders()),
-      purTimed(PUR.salesParts, 'new', Promise.all([purRpc('pur_season_ly', {}), purRpc('pur_backorders_open', {})]).then(([season, bo]) => ({ season, bo }), e => ({ err: e.message }))),   // 새 셈의 재료 — 실패하면 예전 계산으로 서고 화면에 알린다
+      purTimed(PUR.salesParts, 'new', Promise.all([purRpc('pur_season_ly', {}), purRpc('pur_backorders_open', {}), purRpc('pur_instock_days', {}).catch(e => ({ err: e.message || String(e) }))]).then(([season, bo, inst]) => ({ season, bo, inst }), e => ({ err: e.message }))),   // 새 셈의 재료 — 실패하면 예전 계산으로 서고 화면에 알린다
     ]);
     PUR.tSales = purSec(t0);
     if(PUR.basePromise) await imsGate(PUR.basePromise);                    // 줄을 셈하려면 마스터 · 재고가 있어야 한다
@@ -1348,7 +1348,8 @@ async function loadSalesData(){
     // ── 셈 재료 → pur-calc.js(pur v7) : 옛 셈 · 새 셈 두 벌을 세워 두고 화면은 고른 것을 쓴다
     const orderAdu = {}, n0 = v => v !== null && v !== undefined ? parseFloat(v) : null;
     (sum.order_adu || []).forEach(r => { if(r.order_adu !== null && r.order_adu !== undefined) orderAdu[S_(r)] = { adu: parseFloat(r.order_adu) || 0, adu_p1: n0(r.adu_p1), adu_p2: n0(r.adu_p2), adu_p3: n0(r.adu_p3), adu_p4: n0(r.adu_p4) }; });
-    PUR.mat = { daily: sum.adu_daily || [], sea: sum.sea || [], season: newMat.season ? newMat.season.rows || [] : null, orderAdu };
+    PUR.mat = { daily: sum.adu_daily || [], sea: sum.sea || [], season: newMat.season ? newMat.season.rows || [] : null, orderAdu, instock: newMat.inst && newMat.inst.rows ? newMat.inst.rows.reduce((o, r) => { o[r.sku] = Number(r.days); return o; }, {}) : null };
+    PUR.instErr = PUR.mat.instock ? null : (newMat.inst && newMat.inst.err) || 'no answer';
     PUR.boOpen = {}; ((newMat.bo && newMat.bo.rows) || []).forEach(r => { PUR.boOpen[r.sku] = { tor: purNum(r.tor), edm: purNum(r.edm) }; });
     PUR.newErr = newMat.err || null;
     purPrepare();
@@ -1563,18 +1564,18 @@ function bv(sku,field){
 const { winsorize, calcSafetyStock } = PurCalc;
 function purPrepare(){
   const mat = { ...PUR.mat, links: PUR.skuLinks };
-  PUR.sets = { old: PurCalc.prepare(mat, 'old'), new: PUR.mat.season ? PurCalc.prepare(mat, 'new') : null };
+  PUR.sets = { old: PurCalc.prepare(mat, 'old'), new: PUR.mat.season ? PurCalc.prepare(mat, 'new') : null, rate: PUR.mat.season && PUR.mat.instock ? PurCalc.prepare(mat, 'rate') : null };
   purUse(PUR.sets.new && PUR.pick !== 'old' ? 'new' : 'old');   // 기본은 새 계산 · 사람이 예전을 고르면 이 화면을 연 동안 지킨다
 }
 function purUse(mode){ PUR.calc = mode; S.salesData = PUR.sets[mode].data; S._abcThresholds = PUR.sets[mode].thresholds; PUR.all = null; purCalcBar(); }
 function purRow(sku, o){   // o = { mode, branch, cap }
   const m = MASTER[sku], sup = m.supplier, mode = (o && o.mode) || PUR.calc || 'old', prep = (PUR.sets && PUR.sets[mode]) || { mode, data: {}, thresholds: null }, ov = S.settings[sup] || {};
   if(!S._workingDays90) S._workingDays90 = PurCalc.workingDays(90, purToday());
-  return { ...m, sku, ...PurCalc.row({ prep, sku, stock: STOCK[sku], branch: (o && o.branch) || S.branch, cap: o && o.cap, wd90: S._workingDays90, ready: S.salesReady,
+  return { ...m, sku, ...PurCalc.row({ prep, sku, stock: STOCK[sku], branch: (o && o.branch) || S.branch, cap: o && o.cap, flat: !!(o && o.flat), wd90: S._workingDays90, ready: S.salesReady,
     set: { lt: getSetting(sup,'leadtime'), tg: getSetting(sup,'target'), cycle: getSetting(sup,'cycle'), ltSigma: getSetting(sup,'lt_sigma') || 0 },
     weights: { w1: S.wmaW1, w2: S.wmaW2, w3: S.wmaW3 }, supOv: { sea: ov._seaOv, trd: ov._trdOv }, skuOv: S.skuOverrides?.[sku], bo: S.backorderData[sku], boOpen: PUR.boOpen && PUR.boOpen[sku] }) };
 }
-const purNew = () => PUR.calc === 'new';
+const purNew = () => PUR.calc !== 'old';
 
 /* ── 품절 전 수요 기준(pur v10 · 판정 2288) — 참고 칸 · 셈은 pur-calc.js refRow ── */
 const REF_WHY = { no_start_date: '언제 품절됐는지 기록으로 알 수 없습니다', last_year_under_30: '작년 같은 때 판매가 30개보다 적어 견줄 수 없습니다' };
@@ -1590,16 +1591,16 @@ function purFillRef(){   // 표를 다시 그리지 않는다 — 입력 중인 
   const by = {}; S.computed.forEach(r => { by[r.sku] = r; });
   document.querySelectorAll('[data-ref]').forEach(td => { const r = by[td.dataset.ref]; if(r) td.innerHTML = purRefCell(r); });
 }
-function purRefOf(r, br){ const m = PUR.ref && PUR.ref[br || S.branch], x = m && m[r.sku]; return x && purNew() ? PurCalc.refRow(r, x) : null; }
+function purRefOf(r, br){ const x = PurCalc.refPick(PUR.ref, r.sku, br || S.branch); return x && purNew() ? PurCalc.refRow(r, x) : null; }
 function purRefCell(r){
   if(!purNew()) return '<span class="vz">—</span>';
   if(PUR.refErr) return `<span class="ref-r" title="${xe(PUR.refErr)}">못 읽음</span>`;
   if(!PUR.ref) return '<span class="vz">…</span>';
   const x = purRefOf(r); if(!x) return '<span class="vz">—</span>';
   const d = x.ref, n = v => Math.round(v || 0).toLocaleString('en-CA'), src = d.out_since_src === 'sales' ? ' (판매 기록으로 어림)' : '';
-  const base = `품절 시작: ${d.out_since || '모름'}${src}\n작년 다음 철 90일 판매: ${n(d.ly_next)}\n최근 30일에 새로 들어온 백오더: ${n(d.new_bo_30)}`;
+  const base = `품절 시작: ${d.out_since || '모름'}${src}${S.branch === 'all' && d.out_since ? (d.branch === 'toronto' ? ' (토론토)' : ' (두 창고 모두)') : ''}\n작년 다음 철 90일 판매: ${n(d.ly_next)}\n최근 30일에 새로 들어온 백오더: ${n(d.new_bo_30)}`;
   if(x.state === 'review') return `<span class="ref-r" title="${xe((REF_WHY[d.judge_reason] || '') + '\n' + base)}">판단 필요</span>`;
-  const pct = Math.round(d.flow * 100), tip = `${base}\n품절 전 올해 판매: 작년의 ${pct}%${pct > 100 ? ' (100%까지만 봄)' : ''} — 올해 ${n(d.ty_qty)} · 작년 ${n(d.ly_qty)}${d.ly_suspect_out ? '\n⚠ 작년에도 품절이었을 수 있어 비율이 높게 나왔을 수 있습니다' : ''}\n이 기준의 수요 하루 ${(x.perDay).toFixed(1)}개 × ${x.coverDays}일 + 백오더 ${n(r.bo)} − 오는 것 ${n(x.coming)}\n누르면 이 줄의 실발주량에 들어갑니다`;
+  const pct = Math.round(d.flow * 100), tip = `${base}\n품절 전 올해 판매: 작년의 ${pct}%${pct > 100 ? ' (100%까지만 봄)' : ''} — 올해 ${n(d.ty_qty)} · 작년 ${n(d.ly_qty)}${d.ly_suspect_out ? '\n⚠ 작년에도 품절이었을 수 있어 비율이 높게 나왔을 수 있습니다' : ''}\n이 기준의 수요 하루 ${(x.perDay).toFixed(1)}개 × ${x.coverDays}일 + 백오더 ${n(r.bo)} − 가용 ${n(r.avail)} − 오는 것 ${n(x.coming)}\n누르면 이 줄의 실발주량에 들어갑니다`;
   return `<span class="ref-n" title="${xe(tip)}" onclick="applyRec('${jse(r.sku)}',${x.qty})">${n(x.qty)}</span><span class="ref-s" title="${xe(tip)}">${pct > 100 ? '100+' : pct}%${d.ly_suspect_out ? '?' : ''}${Number(d.new_bo_30) > 0 ? '' : ' · 새 BO 0'}</span>`;
 }
 
@@ -1633,7 +1634,7 @@ function purCalcBar(){
   if(!PUR.sets){ el.innerHTML = ''; return; }
   const b = (m, l, t) => `<button class="btn${PUR.calc === m ? ' primary' : ''}" onclick="purSwitch('${m}')" title="${t}"${m === 'new' && !PUR.sets.new ? ' disabled' : ''}>${l}</button>`;
   el.innerHTML = b('new', '새 계산', '가는 중인 물건을 빼고 · 계절 보정을 바로잡고 · 기다리는 백오더를 모두 더한 계산') + b('old', '예전 계산', '2026-12-30 까지 쓰던 추천 계산 — 견주어 볼 때만') +
-    `<button class="btn" onclick="openCmp()"${PUR.sets.new ? '' : ' disabled'}>전 · 후 견줌</button>` + (PUR.newErr ? `<span style="font-size:12px;font-weight:600;color:var(--red)" title="${xe(PUR.newErr)}">새 계산의 자료를 읽지 못해 예전 계산으로 보입니다 — 새로 고침 하세요</span>` : '');
+    `<button class="btn" onclick="openCmp()"${PUR.sets.rate ? '' : ` disabled title="${xe('물건이 있던 날의 자료를 읽지 못했습니다: ' + (PUR.instErr || ''))}"`}>전 · 후 견줌</button>` + (PUR.newErr ? `<span style="font-size:12px;font-weight:600;color:var(--red)" title="${xe(PUR.newErr)}">새 계산의 자료를 읽지 못해 예전 계산으로 보입니다 — 새로 고침 하세요</span>` : '');
 }
 function purSwitch(m){
   if(!PUR.sets || !PUR.sets[m] || PUR.calc === m) return;
@@ -1645,13 +1646,13 @@ const CMP_BR = { toronto: 'Toronto', edmonton: 'Edmonton', all: '합산' };
 function cmpBuild(br){
   const by = {};
   Object.keys(MASTER).forEach(sku => {
-    const a = purRow(sku, { mode: 'old', branch: br }), n = purRow(sku, { mode: 'new', branch: br }), x = purRow(sku, { mode: 'new', branch: br, cap: 99 });
+    const a = purRow(sku, { mode: 'new', branch: br }), n = purRow(sku, { mode: 'rate', branch: br }), x = purRow(sku, { mode: 'rate', branch: br, flat: true });
     const ra = a.rec || 0, rn = n.rec || 0, rx = x.rec || 0; if(!ra && !rn && !rx) return;
-    const g = by[a.supplier] = by[a.supplier] || { sup: a.supplier, n: 0, a: 0, b: 0, x: 0, up: 0, dn: 0, va: 0, vb: 0, noCost: 0, rn: 0, rq: 0, list: [] }, c = STOCK[sku] && STOCK[sku].unit_cost;
-    const rf = PUR.ref && PUR.ref[br] && PUR.ref[br][sku] ? PurCalc.refRow(n, PUR.ref[br][sku]) : null, rq = rf && rf.state === 'ok' ? rf.qty : null; if(rq !== null){ g.rn++; g.rq += rq - rn; }
+    const g = by[a.supplier] = by[a.supplier] || { sup: a.supplier, n: 0, a: 0, b: 0, x: 0, up: 0, dn: 0, va: 0, vb: 0, vx: 0, noCost: 0, rn: 0, rq: 0, list: [] }, c = STOCK[sku] && STOCK[sku].unit_cost;
+    const rp = PurCalc.refPick(PUR.ref, sku, br), rf = rp ? PurCalc.refRow(n, rp) : null, rq = rf && rf.state === 'ok' ? rf.qty : null; if(rq !== null){ g.rn++; g.rq += rq - rn; }
     g.n++; g.a += ra; g.b += rn; g.x += rx; if(rn > ra) g.up++; if(rn < ra) g.dn++;
-    if(c){ g.va += ra * c; g.vb += rn * c; } else g.noCost++;
-    g.list.push({ sku, name: a.name, brand: a.brand, a: ra, b: rn, x: rx, sa: a.seaAuto, sn: n.seaAuto, boa: a.bo, bon: n.bo, it: n.inTrans, avail: n.avail, oo: n.extOO, adu: n.adu, sd: PUR.sets.new.data[sku], rq, rs: rf ? (rf.state === 'ok' ? Math.round(rf.ref.flow * 100) + '%' : 'review') : '', ro: rf ? rf.ref.out_since || '' : '', nb: rf ? rf.ref.new_bo_30 : '' });
+    if(c){ g.va += ra * c; g.vb += rn * c; g.vx += rx * c; } else g.noCost++;
+    g.list.push({ sku, name: a.name, brand: a.brand, a: ra, b: rn, x: rx, adj: n.adj, bo: n.bo, it: n.inTrans, avail: n.avail, oo: n.extOO, ada: a.adu, adn: n.adu, sold: n.sold, days: n.inDays, abc: n.abc, sd: PUR.sets.rate.data[sku], rq, rs: rf ? (rf.state === 'ok' ? Math.round(rf.ref.flow * 100) + '%' : 'review') : '', ro: rf ? rf.ref.out_since || '' : '', nb: rf ? rf.ref.new_bo_30 : '' });
   });
   return Object.values(by).sort((p, q) => Math.abs(q.b - q.a) - Math.abs(p.b - p.a));
 }
@@ -1662,22 +1663,22 @@ function cmpBranch(b){ _cmpBr = b; _cmpOpen = null; cmpRun(); }
 function cmpToggle(i){ _cmpOpen = _cmpOpen === i ? null : i; cmpRender(); }
 function cmpRender(){
   const f = n => Math.round(n).toLocaleString('en-CA'), d = v => v === 0 ? '<span class="vz">0</span>' : `<span style="color:${v > 0 ? 'var(--accent)' : 'var(--orange, #c2570c)'}">${v > 0 ? '+' : '−'}${f(Math.abs(v))}</span>`, pct = (a, b) => a ? `${b >= a ? '+' : '−'}${Math.abs(Math.round((b / a - 1) * 100))}%` : '';
-  const R = _cmpRows, T = R.reduce((t, g) => { ['n','a','b','x','up','dn','va','vb','noCost','rn','rq'].forEach(k => t[k] = (t[k] || 0) + g[k]); return t; }, {}), cost = PUR.costLoaded;
-  const cells = g => `<td>${f(g.n)}</td><td>${f(g.a)}</td><td><b>${f(g.b)}</b></td><td>${d(g.b - g.a)} <span class="cmp-s">${pct(g.a, g.b)}</span></td><td>${f(g.up)} / ${f(g.dn)}</td>${cost ? `<td>$${f(g.va)}</td><td>$${f(g.vb)}</td>` : ''}<td>${f(g.x)} <span class="cmp-s">${g.x !== g.b ? '+' + f(g.x - g.b) : ''}</span></td><td>${!PUR.ref ? '<span class="cmp-s">읽는 중</span>' : g.rn ? `+${f(g.rq)} <span class="cmp-s">${f(g.rn)}품목</span>` : '<span class="vz">—</span>'}</td>`;
+  const R = _cmpRows, T = R.reduce((t, g) => { ['n','a','b','x','up','dn','va','vb','vx','noCost','rn','rq'].forEach(k => t[k] = (t[k] || 0) + g[k]); return t; }, {}), cost = PUR.costLoaded;
+  const cells = g => `<td>${f(g.n)}</td><td>${f(g.a)}</td><td><b>${f(g.b)}</b></td><td>${d(g.b - g.a)} <span class="cmp-s">${pct(g.a, g.b)}</span></td><td>${f(g.up)} / ${f(g.dn)}</td>${cost ? `<td>$${f(g.va)}</td><td>$${f(g.vb)}</td>` : ''}<td><b>${f(g.x)}</b></td><td>${d(g.x - g.a)} <span class="cmp-s">${pct(g.a, g.x)}</span></td>${cost ? `<td>$${f(g.vx)}</td>` : ''}<td>${!PUR.ref ? '<span class="cmp-s">읽는 중</span>' : g.rn ? `+${f(g.rq)} <span class="cmp-s">${f(g.rn)}품목</span>` : '<span class="vz">—</span>'}</td>`;
   document.getElementById('cmp-body').innerHTML = `<div class="cmp-top"><div>${Object.keys(CMP_BR).map(b => `<button class="btn${_cmpBr === b ? ' primary' : ''}" onclick="cmpBranch('${b}')">${CMP_BR[b]}</button>`).join(' ')}</div><button class="btn" onclick="cmpCSV()">↓ 품목별 CSV</button></div>
-    <div class="cmp-wrap"><table class="cmp"><thead><tr><th>공급처</th><th title="예전이나 새 계산에서 추천이 있는 품목">품목</th><th>예전 추천</th><th>새 추천</th><th>차이</th><th>늘어남 / 줄어듦</th>${cost ? '<th>예전 금액</th><th>새 금액</th>' : ''}<th title="계절 × 추세를 20%까지만 올리는 한도를 없앴을 때의 추천">20% 한도를 없애면</th><th title="품절이 길어 추천이 적게 나온 제품에, 품절 전 수요로 사면 더해질 수량(새 추천보다 더 사는 만큼)">품절 전 기준이면</th></tr></thead><tbody>
-    <tr class="cmp-t"><td>전체 ${R.length}곳</td>${cells(T)}</tr>${R.map((g, i) => `<tr class="cmp-r" onclick="cmpToggle(${i})"><td>${_cmpOpen === i ? '▾' : '▸'} ${xe(g.sup)}</td>${cells(g)}</tr>${_cmpOpen === i ? `<tr><td colspan="${cost ? 10 : 8}" class="cmp-d">${cmpDetail(g)}</td></tr>` : ''}`).join('')}</tbody></table></div>
+    <div class="cmp-wrap"><table class="cmp"><thead><tr><th>공급처</th><th title="어느 쪽이든 추천이 있는 품목">품목</th><th title="지금 화면이 쓰는 새 계산">지금 추천</th><th title="하루 판매량만 바꾼 것 — 90일 판매 ÷ 그중 물건이 있던 날. 계절 · 추세는 지금처럼 20%까지 곱함">㉠ 새 판매량</th><th>차이</th><th>늘어남 / 줄어듦</th>${cost ? '<th>지금 금액</th><th>㉠ 금액</th>' : ''}<th title="㉠ 에서 계절 · 추세를 곱하지 않은 것(직접 넣은 보정값은 곱함)">㉡ 계절 · 추세 없이</th><th>지금과 차이</th>${cost ? '<th>㉡ 금액</th>' : ''}<th title="품절이 길어 추천이 적게 나온 제품에, 품절 전 수요로 사면 더해질 수량(㉠ 보다 더 사는 만큼)">품절 전 기준이면</th></tr></thead><tbody>
+    <tr class="cmp-t"><td>전체 ${R.length}곳</td>${cells(T)}</tr>${R.map((g, i) => `<tr class="cmp-r" onclick="cmpToggle(${i})"><td>${_cmpOpen === i ? '▾' : '▸'} ${xe(g.sup)}</td>${cells(g)}</tr>${_cmpOpen === i ? `<tr><td colspan="${cost ? 12 : 9}" class="cmp-d">${cmpDetail(g)}</td></tr>` : ''}`).join('')}</tbody></table></div>
     <div class="cmp-n">추천 수량의 합(낱개)입니다. ${cost ? `금액은 지금 재고의 평균 원가로 어림한 CAD 값이고, 원가가 없는 ${f(T.noCost)}품목은 빠져 있습니다. ` : ''}공급처 이름을 누르면 많이 달라진 품목이 나옵니다. 공급처에 직접 넣은 보정값은 그 공급처를 한 번 연 뒤에 반영됩니다.</div>`;
 }
 function cmpDetail(g){
-  const l = g.list.slice().sort((p, q) => Math.abs(q.b - q.a) - Math.abs(p.b - p.a)).filter(r => r.a !== r.b).slice(0, 20), n = v => Math.round(v).toLocaleString('en-CA');
+  const chg = r => Math.max(Math.abs(r.b - r.a), Math.abs(r.x - r.a)), l = g.list.filter(r => chg(r)).sort((p, q) => chg(q) - chg(p)), n = v => Math.round(v || 0).toLocaleString('en-CA');
   if(!l.length) return '달라진 품목이 없습니다.';
-  return `<table class="cmp"><thead><tr><th>SKU</th><th>상품명</th><th>예전</th><th>새로</th><th title="예전 → 새로">계절보정</th><th title="작년 이맘때 → 작년 다음 철(90일)">작년 판매</th><th title="예전 셈에 든 수 → 새 셈에 든 수">백오더</th><th>가는 중</th><th>가용</th><th>Ordered</th></tr></thead><tbody>${l.map(r => `<tr><td>${xe(r.sku)}</td><td class="cmp-nm">${xe(r.name)}</td><td>${n(r.a)}</td><td><b>${n(r.b)}</b></td><td>${r.sa.toFixed(2)} → ${r.sn.toFixed(2)}</td><td>${r.sd ? n(r.sd.lySame || 0) + ' → ' + n(r.sd.lyNext || 0) : '—'}</td><td>${n(r.boa)} → ${n(r.bon)}</td><td>${n(r.it)}</td><td>${n(r.avail)}</td><td>${n(r.oo)}</td></tr>`).join('')}</tbody></table>${g.list.filter(r => r.a !== r.b).length > 20 ? '<div class="cmp-s">많이 달라진 20품목만 — 나머지는 CSV 에</div>' : ''}`;
+  return `<table class="cmp"><thead><tr><th>SKU</th><th>상품명</th><th>지금</th><th>㉠</th><th>㉡</th><th title="지금 → 새 계산">하루 판매량</th><th>90일 판매</th><th title="90일 가운데 두 창고 중 하나라도 물건이 있던 날">있던 날</th><th title="20%까지만 올림">계절 × 추세</th><th>백오더</th><th>가는 중</th><th>가용</th><th>Ordered</th></tr></thead><tbody>${l.slice(0, 20).map(r => `<tr><td>${xe(r.sku)}</td><td class="cmp-nm">${xe(r.name)}</td><td>${n(r.a)}</td><td><b>${n(r.b)}</b></td><td><b>${n(r.x)}</b></td><td>${r.ada.toFixed(2)} → ${r.adn.toFixed(2)}</td><td>${n(r.sold)}</td><td>${r.days ?? '—'}</td><td>${r.adj.toFixed(2)}</td><td>${n(r.bo)}</td><td>${n(r.it)}</td><td>${n(r.avail)}</td><td>${n(r.oo)}</td></tr>`).join('')}</tbody></table>${l.length > 20 ? '<div class="cmp-s">많이 달라진 20품목만 — 나머지는 CSV 에</div>' : ''}`;
 }
 function cmpCSV(){
-  const h = ['Supplier','Brand','SKU','Name','예전 추천','새 추천','차이','한도 없앨 때','일판매량','계절 예전','계절 새로','작년 이맘때 90일','작년 다음 철 90일','백오더 예전','백오더 새로','가는 중','가용','Ordered','품절 전 기준','올해의 흐름','품절 시작','새 백오더 30일'], o = [h.join(',')];
-  _cmpRows.forEach(g => g.list.forEach(r => o.push([csvQ(g.sup), csvQ(r.brand), csvQ(r.sku), csvQ(r.name), r.a, r.b, r.b - r.a, r.x, r.adu, r.sa, r.sn, r.sd ? r.sd.lySame || 0 : '', r.sd ? r.sd.lyNext || 0 : '', r.boa, r.bon, r.it, r.avail, r.oo, r.rq ?? '', r.rs, r.ro, r.nb].join(','))));
-  dl(o.join('\n'), `reorder_compare_${_cmpBr}_${purToday()}.csv`);
+  const h = ['Supplier','Brand','SKU','Name','등급','지금 추천','㉠ 새 판매량','㉡ 계절 · 추세 없이','하루 판매량 지금','하루 판매량 새로','90일 판매','있던 날','계절 × 추세','작년 이맘때 90일','작년 다음 철 90일','백오더','가는 중','가용','Ordered','원가','품절 전 기준','올해의 흐름','품절 시작','새 백오더 30일'], o = [h.join(',')];
+  _cmpRows.forEach(g => g.list.forEach(r => o.push([csvQ(g.sup), csvQ(r.brand), csvQ(r.sku), csvQ(r.name), r.abc, r.a, r.b, r.x, r.ada, r.adn, r.sold || 0, r.days ?? '', r.adj, r.sd ? r.sd.lySame || 0 : '', r.sd ? r.sd.lyNext || 0 : '', r.bo, r.it, r.avail, r.oo, (PUR.costLoaded && STOCK[r.sku] && STOCK[r.sku].unit_cost) || '', r.rq ?? '', r.rs, r.ro, r.nb].join(','))));
+  dl(o.join('\n'), `reorder_rate_${_cmpBr}_${purToday()}.csv`);
 }
 
 function updateSummary(){
