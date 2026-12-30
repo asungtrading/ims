@@ -214,6 +214,9 @@
     .qtybig{font-size:34px}
     .reportrow .rep{font-size:11px}
   }
+  .csh{position:fixed;inset:0;z-index:80;background:rgba(16,22,30,.62);display:grid;place-items:center;padding:16px} .csh .box{max-width:520px;width:100%;max-height:92vh;overflow:auto;background:var(--card,#fff);border-radius:16px;padding:20px;color:var(--ink)}
+  .csh h3{margin:0 0 4px;font-size:17px} .csh .r+h3{margin-top:18px} .csh .m{font-size:12.5px;color:var(--mut);margin:0;font-weight:400} .csh p.m{margin:0 0 8px} .csh .r{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0} .csh .r button{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:12px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer} .csh .r button.on{background:#d9820a;border-color:#d9820a;color:#fff}
+  .csh .f{display:flex;gap:10px;margin-top:16px} .csh .f button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:11px;padding:15px 16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer} .csh .f .keep{flex:1;background:var(--ink);color:var(--card,#fff);border-color:var(--ink);font-weight:800} .csh button:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -324,7 +327,7 @@
    클레임 · 이어받기 · 세션 · 스캔 저장 · Back · 리포트는 표에 직접(운영 그대로 · auth_all) — 칸만 uuid(ims_staff.id) · ⭐ 소유권 비교는 전부 me.id(me.name 은 표시용만).
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · sku-bin 표 · 스냅샷 표 · 불일치 표 · Cin7 보류 안내 · Cin7 void 배너 — 대신 「오더가 Working 이 아니다」 배너(판정 21 · so.status) ·
    「Not enough stock」(판정 20) = wms_reports kind stock_short(qty_expected · qty_found) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1 · 화면이 product_image_primary 를 부른다) · 글자 표(판정 17) · 창고 id · 존은 창구가 준다 · 동선 순서 열쇠 warehouse_id|zone. */
-const WP_BUILD="2026-12-19 · pk v1.9";   // 대화 Claude — pk v1.9(combo-disp-1 · asung-wms 2ab2ce7 · 판정 2195 ~ 2197 · Caleb 「디스플레이 세트 … 피커들이 헷갈린다」): wms_pick_lines combo_display — 디스플레이 콤보의 구성품을 동선상 첫 구성품 자리에 한 덩이로 모은다(다른 줄 순서 · 계획 · 칸 무변) · 싱글 뷰 맨 위 보라 상자 「📦 DISPLAY SET · CB × n — take the display box · scan the box barcode」 + 구성품 · 칸 · 진행 + 「No display box? pick the items loose」 · 박스 바코드 없는 세트는 「scan each item」 · 리스트 뷰 덩이 머리 줄 + 보라 왼쪽 띠 · 꼬리표 「in display set」 ← 대화 Claude — pk v1.8b   // 대화 Claude — pk v1.8b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pk v1.8a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute) ← pk v1.8 · 대화 Claude — pk v1.8(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 픽 줄 순서 = 동선 순번 — wms_pick_lines 줄의 route_seq(계획 칸 중 가장 앞) 오름차순 · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU → 토트) · 같은 칸 안은 그대로 SKU → 토트 · 스캔 지도(bcMap)는 이 순서로 토트를 채운다 · 칸 고르기 · 저장 · Different bin 목록 무변 ← 2026-11-23 · pk v1.7 · 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
+const WP_BUILD="2026-12-30 · pk v1.10";   // 대화 Claude — pk v1.10(판정 2291 · 실수 기록 207 건을 보고): 모자란 채 끝내기 전에 묻는다 — 하나도 못 뽑은 줄은 「선반에 없나」(고르면 Not enough stock 선언) · 36 중 3 처럼 박스를 센 것 같은 줄은 「낱개로 셌나」 ← 대화 Claude — pk v1.9(combo-disp-1 · asung-wms 2ab2ce7 · 판정 2195 ~ 2197 · Caleb 「디스플레이 세트 … 피커들이 헷갈린다」): wms_pick_lines combo_display — 디스플레이 콤보의 구성품을 동선상 첫 구성품 자리에 한 덩이로 모은다(다른 줄 순서 · 계획 · 칸 무변) · 싱글 뷰 맨 위 보라 상자 「📦 DISPLAY SET · CB × n — take the display box · scan the box barcode」 + 구성품 · 칸 · 진행 + 「No display box? pick the items loose」 · 박스 바코드 없는 세트는 「scan each item」 · 리스트 뷰 덩이 머리 줄 + 보라 왼쪽 띠 · 꼬리표 「in display set」 ← 대화 Claude — pk v1.8b   // 대화 Claude — pk v1.8b(health-0 #19): esc 가 작은따옴표도 바꾼다(ims-ui.js window.esc 와 같게) · 공통 wms js ?v=esc1 ← 대화 Claude — pk v1.8a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute) ← pk v1.8 · 대화 Claude — pk v1.8(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 픽 줄 순서 = 동선 순번 — wms_pick_lines 줄의 route_seq(계획 칸 중 가장 앞) 오름차순 · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU → 토트) · 같은 칸 안은 그대로 SKU → 토트 · 스캔 지도(bcMap)는 이 순서로 토트를 채운다 · 칸 고르기 · 저장 · Different bin 목록 무변 ← 2026-11-23 · pk v1.7 · 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17 — 저장 값은 그대로 · 글자만
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, zoneSeq={}, whById={}, staffName={};
@@ -1662,6 +1665,45 @@ async function loadStockFlags(){
     renderPick();
   }catch(e){ /* pressed state is cosmetic — never block the pick view */ }
 }
+const stockRow=(l,o)=>({
+  ...repDoc(o.id), order_number:o.num, sku:l.order_sku,   // tf-2a — 판매 order_id · 트랜스퍼 transfer_id(CHECK 많아야 하나)
+  kind:"stock_short", note:"Not enough stock on the shelf (declared while picking · "+(wave?("tote "+(l._tote||"?")):(task?task.batch_label:""))+")",
+  qty_expected:l.assigned, qty_found:l.picked,
+  reported_by:me.id, source:"picker"
+});
+/* pk v1.10 — 모자란 채 끝내기 앞의 한 번 더. 막지 않는다: 아무것도 고르지 않고 Continue 하면 예전 길 그대로(부족은 선언되지 않은 채 남는다).
+   반환 "go" = 이어 간다 · "back" = 픽으로 돌아간다(고칠 줄을 연다) */
+const boxLike=l=>l.picked>0&&l.assigned>=6&&l.assigned/l.picked>=5;   // Mistakes 탭의 「Box or pieces」 와 같은 규칙
+function checkShorts(none,box){
+  return new Promise(res=>{
+    const pick=new Set(), ov=document.createElement("div"); ov.className="csh"; ov.id="cshDlg";
+    const tote=l=>l._tote?` <span class="m">Tote ${esc(l._tote)}</span>`:"", nm=l=>`<b>${esc(l.order_sku)}</b>${tote(l)}<div class="m">${esc(l.product_name||"")}</div>`;
+    ov.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="Check before you finish">
+      ${none.length?`<h3>None picked — is it really not on the shelf?</h3><p class="m">Look at the whole bin first. Mark the ones that are not there: the manager gets them to count, and they are not your mistake.</p>
+        ${none.map((l,i)=>`<div class="r"><div>${nm(l)}<div class="m">Needed ${l.assigned} · bin ${esc(l.bins||l.bin||"—")}</div></div><button type="button" data-n="${i}" aria-pressed="false">Not on the shelf</button></div>`).join("")}`:""}
+      ${box.length?`<h3>Did you count boxes?</h3><p class="m">Count single pieces. A box of 12 is 12, not 1.</p>
+        ${box.map((l,i)=>`<div class="r"><div>${nm(l)}<div class="m">Needed ${l.assigned} pieces · you entered <b>${l.picked}</b></div></div><button type="button" data-b="${i}">Fix the count</button></div>`).join("")}`:""}
+      <div class="f"><button type="button" data-go>Continue</button><button type="button" class="keep" data-back>Go back and check</button></div></div>`;
+    const done=v=>{ document.removeEventListener("keydown",key,true); ov.remove(); res(v); };
+    const key=e=>{ if(e.key==="Enter"){ e.preventDefault(); e.stopPropagation(); } else if(e.key==="Escape"){ e.preventDefault(); done("back"); } };   // 스캐너의 Enter 가 단추를 누르지 않게
+    document.addEventListener("keydown",key,true);
+    ov.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ const l=none[+b.dataset.n], on=!pick.has(l); on?pick.add(l):pick.delete(l); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.textContent=on?"✓ Not on the shelf":"Not on the shelf"; });
+    ov.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ curIdx=lines.indexOf(box[+b.dataset.b]); renderPick(); done("back"); });
+    ov.querySelector("[data-back]").onclick=()=>{ const l=none.find(x=>!pick.has(x))||box[0]; if(l){ curIdx=lines.indexOf(l); renderPick(); } done("back"); };
+    ov.querySelector("[data-go]").onclick=async()=>{
+      if(!pick.size){ done("go"); return; }
+      const bs=ov.querySelectorAll("button"); bs.forEach(b=>b.disabled=true);
+      try{
+        if(!await ensureMine()){ done("back"); return; }   // 규칙 28 — 선언도 쓰기다
+        const seen=new Set(), rows=[];   // 웨이브에서 같은 오더 · SKU 의 줄이 둘이면 선언은 하나(stockKey 와 같은 열쇠)
+        for(const l of pick){ const o=lineOrder(l), k=o.id+"|"+(l.order_sku||""); if(!o.id) throw new Error("order unknown"); if(!seen.has(k)&&!stockFlags.has(k)){ seen.add(k); rows.push(stockRow(l,o)); } }
+        if(rows.length){ const {error}=await sb.from("wms_reports").insert(rows); if(error) throw error; }
+        seen.forEach(k=>stockFlags.add(k)); renderPick(); done("go");
+      }catch(e){ toast("Declaration failed — nothing was sent: "+(e.message||e),true); bs.forEach(b=>b.disabled=false); }
+    };
+    document.body.appendChild(ov);
+  });
+}
 async function toggleStockShort(idx){
   const l=lines[idx]; if(!l||stockBusy) return;
   if(!await ensureMine()) return;   // 규칙 28 — 선언도 쓰기다
@@ -1678,12 +1720,7 @@ async function toggleStockShort(idx){
       stockFlags.delete(key); toast("Stock-short declaration cancelled");
     }else{
       if(!confirm(`${l.order_sku}\n\nDeclare NOT ENOUGH STOCK on the shelf?\nNeeded ${l.assigned}, you could only find ${l.picked}.\n\nThis is NOT counted as a picker mistake — it goes to the\nmanager's report list as a stock mismatch to check and adjust.\nOnly declare it if the shelf is really empty.`)){ stockBusy=false; renderPick(); focusScan(); return; }
-      const {error}=await sb.from("wms_reports").insert({
-        ...repDoc(o.id), order_number:o.num, sku:l.order_sku,   // tf-2a — 판매 order_id · 트랜스퍼 transfer_id(CHECK 많아야 하나)
-        kind:"stock_short", note:"Not enough stock on the shelf (declared while picking · "+(wave?("tote "+(l._tote||"?")):(task?task.batch_label:""))+")",
-        qty_expected:l.assigned, qty_found:l.picked,
-        reported_by:me.id, source:"picker"
-      });
+      const {error}=await sb.from("wms_reports").insert(stockRow(l,o));
       if(error) throw error;
       stockFlags.add(key); toast("Stock shortage declared");
     }
@@ -1754,6 +1791,11 @@ async function finish(allowShort){
     // 미선언 short 는 공용 마찰 모달(wms-confirm-modal.js) — native confirm 은 footer 완료 버튼
     // 오탭 → OK 오탭, 물리 탭 2회로 통과됐다(SO-14129 확정 원인, packer 와 같은 결함).
     // stock_short 선언 라인은 부족 계산에서 제외(규칙 41) — 선언만 남으면 모달 없이 가벼운 확인.
+    const ask=shorts.filter(l=>!stockFlagged(l)), none=ask.filter(l=>!(l.picked>0)), box=ask.filter(boxLike);
+    if(none.length||box.length){   // pk v1.10
+      scanBusy=true; const v=await checkShorts(none,box); scanBusy=false; scanEl.value="";
+      if(v!=="go"||frozen){ if(!frozen) focusScan(); return; }
+    }
     const plainShorts=shorts.filter(l=>!stockFlagged(l));
     if(plainShorts.length){
       const shortQty=plainShorts.reduce((s,l)=>s+(l.assigned-l.picked),0);

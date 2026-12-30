@@ -90,7 +90,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-picking"></a>
 ## 오더 픽하기
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -135,7 +135,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-pick-short"></a>
 ## 물건이 모자랄 때
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-confirm-modal.js -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -161,7 +161,11 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 **어떻게 — 모자란 채 끝내기**
 1. **Complete as incomplete** 를 누릅니다.
-2. 선언하지 않은 부족 라인이 있으면 창이 모자란 수량을 직접 적게 합니다: "Type the short quantity to enable End". 그 뒤 **End** 단추를 누릅니다.
+2. 하나도 픽하지 않은 라인이 있거나, 박스를 센 것처럼 보이면(36 이 필요한데 3) 창이 하나 열립니다.
+   - **Not on the shelf** — 정말 못 찾은 라인에 누릅니다. **Not enough stock** 으로 선언되어 매니저에게 갑니다.
+   - **Fix the count** — 그 라인으로 돌아갑니다. 낱개로 셉니다: 12 개 박스는 1 이 아니라 12 입니다.
+   - 그 뒤 **Continue** 를 누르거나 **Go back and check** 로 돌아갑니다.
+3. 선언하지 않은 부족 라인이 아직 있으면 창이 모자란 수량을 직접 적게 합니다: "Type the short quantity to enable End". 그 뒤 **End** 단추를 누릅니다.
 
 **예**
 SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다. 18 을 픽하고 **⚠ Not enough stock** 을 누른 뒤 **Complete as incomplete** 를 누릅니다. **Ship & invoice** 때 12 는 백오더 오더가 되고, 고객은 받았던 가격을 그대로 유지합니다.
@@ -592,7 +596,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-statuses"></a>
 ## 상태의 뜻(창고)
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **판매 오더**

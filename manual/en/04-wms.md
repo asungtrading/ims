@@ -90,7 +90,7 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 
 <a id="wms-picking"></a>
 ## Pick an order
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -135,7 +135,7 @@ Each one goes to [WMS Admin](#wms-admin). You keep picking.
 
 <a id="wms-pick-short"></a>
 ## When an item is short
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-confirm-modal.js -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -161,7 +161,11 @@ Sometimes the shelf does not have enough. What you do depends on why.
 
 **How — finish short**
 1. Press **Complete as incomplete**.
-2. If a short line was not declared, a window asks you to type the short quantity: "Type the short quantity to enable End". Then press the **End** button.
+2. A window opens when a line has nothing picked, or when the count looks like boxes (36 needed, 3 entered).
+   - **Not on the shelf** — mark a line you really could not find. It is declared as **Not enough stock** and goes to the manager.
+   - **Fix the count** — goes back to that line. Count single pieces: a box of 12 is 12, not 1.
+   - Then press **Continue**, or **Go back and check**.
+3. If a short line is still not declared, a window asks you to type the short quantity: "Type the short quantity to enable End". Then press the **End** button.
 
 **Example**
 SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not enough stock**, then **Complete as incomplete**. At **Ship & invoice** the 12 become a backorder order, and the customer keeps the price they were quoted.
@@ -592,7 +596,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-statuses"></a>
 ## Warehouse statuses
-<!-- screen: wms-picker.html · BUILD 2026-12-16 · pk v1.8b ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-30 · pk v1.10 ; wms-packer.html · BUILD 2026-12-19 · pa v1.11 ; wms-admin.html · BUILD 2026-12-19 · wa v1.21 ; so.html · BUILD 2026-12-17 · so list v1 · dk2 -->
 <!-- who: all -->
 
 **Sales orders**
