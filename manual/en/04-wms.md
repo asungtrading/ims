@@ -538,7 +538,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 
 <a id="wms-admin"></a>
 ## WMS Admin
-<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.31 -->
+<!-- screen: wms-admin.html · BUILD 2026-12-30 · wa v1.32 -->
 <!-- who: manager -->
 
 **What it is**
@@ -580,7 +580,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - **Health** — checks that must always hold. "a red card means the rule broke and needs review" — tell the IMS administrator. The same checks run every hour and show on the **Health** screen; **Health screen →** at the top of the tab goes there (see [Health](06-action-centre.md#action-health)).
 - **Stats** — one row for each worker: pick, pack, receiving and finalizing in **Today**, **This week**, **This month**, **All** or your own dates. Records start on July 21, 2026 (the old WMS records are included).
   - Choose a warehouse, or only batches of **10 lines or fewer** or **11 or more**. Small batches always give fewer lines per hour, so compare the same size.
-  - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded.
+  - Press a name to see the same-size comparison and each day. Press a day to see each batch and the times over 30 minutes with no pick or pack recorded. Press a batch to see its SKUs: how many were asked for and how many were picked or packed. A red number means the two differ. This works for the old WMS too (from Jul 21, 2026). The person on each line was recorded only from Aug 21, 2026.
   - Under a name, **Over time** shows each week since the first record: lines or units, hours, and lines per hour for all, small and large batches. A red dot is the number of orders with a mistake recorded that week. It also compares the last 4 full weeks with the 4 before. Point at a week to read its numbers.
   - **Fulfill** shows how many orders the person finalized, and how many boxes and pallets they made. Point at a number to see orders with a packing list and orders finalized directly. Finalizing has no start time, so it has no speed.
   - Mistakes are counted by order: one order packed short on 60 lines is one order with a mistake. **Wrong lines** shows how many lines were wrong. **Not on the shelf** is counted apart and is not in the rate: the picker found none and the packer had none, so the stock number or the bin may be wrong. If one person has many more than the others, check how they look for items.
