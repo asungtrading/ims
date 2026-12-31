@@ -70,7 +70,7 @@
      ⭐ 순서 = 가격 저장 → 카탈로그를 Regular 로 → 켜기(들어올 손님 0 에서) → 다 찼나 → Shopify 에서 Active(손) → 시험 손님
      ⭐ 저장은 미리 보기의 token 으로 · blocked · stale_preview 는 ok:false 로 온다(예외 아님)
    ───────────────────────────────────────────────────────────── */
-const RG_BUILD = "2026-12-29 · rg v2a";   // 대화 Claude — rg v2a(base-price-1 · 판정 2276): Undo 글 — 웹에 나가 있는 제품의 Regular 가격은 지우지 않으므로 남는 까닭이 둘 ← rg v2(2026-12-29 · Caleb 「4번은 체크마크가 안되었는데, 상관없지?」): 켜는 순서 = Shopify Active 를 IMS 켜기보다 먼저(들어갈 손님이 있어도 맞다 · rt-2 2-2) · 손으로 하는 단계는 켜진 뒤 번호 대신 「by hand」 ← 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
+const RG_BUILD = "2026-12-31 · rg v2a · csv0"/* csv0(대화 Claude · Caleb 12-31 「리딩 제로가 사라지지 않게」 · 판정 628): CSV 칸의 글자가 엑셀이 바꿀 꼴이면(앞 0 · 12 자리 넘는 번호 · 1E5 · 10-24) ="…" 로 */;   // 대화 Claude — rg v2a(base-price-1 · 판정 2276): Undo 글 — 웹에 나가 있는 제품의 Regular 가격은 지우지 않으므로 남는 까닭이 둘 ← rg v2(2026-12-29 · Caleb 「4번은 체크마크가 안되었는데, 상관없지?」): 켜는 순서 = Shopify Active 를 IMS 켜기보다 먼저(들어갈 손님이 있어도 맞다 · rt-2 2-2) · 손으로 하는 단계는 켜진 뒤 번호 대신 「by hand」 ← 대화 Claude — rg v1(rt-1 · rt-2 화면 계약): 새 화면
 console.log("regular-price.html build:", RG_BUILD);
 
 const CAT = "base3", TIER_CODE = 4, PAGE = 50;
@@ -217,7 +217,7 @@ async function csv(){
   $("csvBtn").disabled = true;
   try{
     const d = await rpc("price_regular_preview", { ...pvArgs, p_bucket: bucket, p_q: q || null, p_limit: null, p_offset: 0 });
-    const c = v => { let s = v === null || v === undefined ? "" : String(v); if(/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const c = v => { let s = v === null || v === undefined ? "" : String(v); if(/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; if(typeof v === "string" && /^(0\d+|\d{12,}|\d+(\.\d+)?[eE][+-]?\d+|\d{1,2}[-\/]\d{1,2}([-\/]\d{2,4})?)$/.test(v)) s = '="' + v + '"'; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const cols = ["sku","name","brand","on_web","wholesale","regular_now","regular_new","will_write","diff","pct","source","wholesale_changed_at","regular_changed_at","hold_reason"];
     const url = URL.createObjectURL(new Blob(["\ufeff" + [cols.join(",")].concat(d.rows.map(r => cols.map(k => c(r[k])).join(","))).join("\r\n")], { type: "text/csv" }));
     const a = document.createElement("a"); a.href = url; a.download = `regular-price-${bucket}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
