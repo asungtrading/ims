@@ -249,6 +249,7 @@ table.cmp th:first-child,table.cmp td:first-child,table.cmp .cmp-nm,.cmp-d table
 /* loading overlay */
 #loading{display:none;position:fixed;inset:0;background:var(--pur-veil);z-index:300;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #loading.show{display:flex}
+.pur-hold{opacity:.45}
 .spinner{width:28px;height:28px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ltxt{font-family:var(--mono);font-size:11.5px;color:var(--text2);letter-spacing:.07em}
@@ -898,12 +899,12 @@ const STOCK_DATE = '2026-04-20';
    · 설정 넷 = IMS(pur_settings · pur_*_set · 판정 606) · 발주 초안 = IMS po_create + po_lines_paste
    · 고정 단가 💲 = IMS product_supplier 읽기 · product_update(supplier_set) 쓰기 — 지금 문은 master(판정 607 · pur-3)
    · Supplier 분석 · 입고 검증 = IMS 창구 pur_supplier_analysis · pur_receiving_audit(pur v4 · hist-bq-6 · 판정 1253 · 1273) */
-const PUR_BUILD = '2026-12-30 · pur v14';   // v14 — 대화 Claude(Caleb 16:02 「처음 열때 좀 느린 것 같아」): 두 번에 나눠 읽는다 — 추천에 필요한 것 먼저 · 데드 스톡과 예전 계산의 자료는 뒤에(셈 무변) ← v13 — 대화 Claude(판정 2292 · Caleb 14:51 「좋아 ㄴ으로 가자」): 추천 = 90일 판매 ÷ 물건이 있던 날 × 채울 날 + 안전 재고 + 백오더 − 가용 − 오는 것 · 계절과 추세는 참고로만(직접 넣은 값은 곱함) · 물건이 있던 날이 30일 미만이면 확인 표시 ← v12 — 대화 Claude: 전 · 후 견줌이 「지금 계산 ↔ 새 하루 판매량(90일 판매 ÷ 물건이 있던 날) ↔ 거기서 계절 · 추세를 뺀 것」 을 견준다 · 추천은 아직 그대로 ← v11 — 대화 Claude: 합산에서 「품절 전 기준」 이 토론토가 품절된 날을 기준으로 흐름을 잰다(두 창고 합이 0 이 된 날로 재면 이미 무너진 판매를 재어 5% 로 나오던 것) ← v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
+const PUR_BUILD = '2026-12-30 · pur v15';   // v15 — 대화 Claude(Caleb 16:46 체감 그대로 · 20:44 실측: 공급처 목록의 재료는 0.65 초에 오는데 화면은 3 초쯤까지 덮여 있었다): 제품이 오면 덮개를 걷고 공급처를 고르게 한다 · 추천은 판매까지 오면 그린다 · 그 사이 다른 단추는 잠근다(셈 무변) ← v14 — 대화 Claude(Caleb 16:02 「처음 열때 좀 느린 것 같아」): 두 번에 나눠 읽는다 — 추천에 필요한 것 먼저 · 데드 스톡과 예전 계산의 자료는 뒤에(셈 무변) ← v13 — 대화 Claude(판정 2292 · Caleb 14:51 「좋아 ㄴ으로 가자」): 추천 = 90일 판매 ÷ 물건이 있던 날 × 채울 날 + 안전 재고 + 백오더 − 가용 − 오는 것 · 계절과 추세는 참고로만(직접 넣은 값은 곱함) · 물건이 있던 날이 30일 미만이면 확인 표시 ← v12 — 대화 Claude: 전 · 후 견줌이 「지금 계산 ↔ 새 하루 판매량(90일 판매 ÷ 물건이 있던 날) ↔ 거기서 계절 · 추세를 뺀 것」 을 견준다 · 추천은 아직 그대로 ← v11 — 대화 Claude: 합산에서 「품절 전 기준」 이 토론토가 품절된 날을 기준으로 흐름을 잰다(두 창고 합이 0 이 된 날로 재면 이미 무너진 판매를 재어 5% 로 나오던 것) ← v10 — 대화 Claude(판정 2288): 참고 칸 「품절 전 기준」 — 품절이 길어 최근 판매가 줄어든 제품에 작년 다음 철 판매 × 올해의 흐름(품절 전 · 100% 상한)으로 낸 발주량 · 추천에 더하지 않는다 · 누르면 그 줄만 들어간다 · 창구 pur_stockout_ref(3초 안팎)는 화면이 선 뒤 따로 · 견줌표 · CSV 에도 / 재고일수를 달력 날로(1.47 배 길던 것) / 새 계산의 백오더 칸 이름 / 추천을 누르면 입력 칸에 바로 보이게 ← v9 — 대화 Claude(판정 2290 · Caleb 12-30 13:15 「가」): 처음 열 때 합산 — 하루 판매량은 두 창고를 합친 값이라 재고도 합쳐 보아야 맞는다 · 창고 단추에 그 뜻 ← v8 — 대화 Claude(판정 2287): 새 계산이 기본(Caleb 12-30 12:44) · 단추 「새 계산」 · 「예전 계산」 · 자료를 못 읽으면 예전 계산으로 서고 빨간 글로 알린다 ← v7 — 대화 Claude(mcp-purch-2b · 판정 2284 · 2285 · 2286): 추천 셈을 pur-calc.js 로 떼었다(커넥터와 함께 쓴다 · 옛 셈과 4,788 줄 무작위 대조 차이 0) · 「새 계산」 을 미리 보는 단추와 공급처별 전 · 후 견줌(기본은 아직 지금 계산 — Caleb 이 표를 본 뒤 켠다) · 「전체 발주 목록」 · 「전체 제품」 CSV 가 재고 0 이고 백오더가 있는 SKU 를 빠뜨리던 것 고침(백오더 묶음을 수로 더해 NaN) ← v6 — 대화 Claude(판정 2240): Supplier 분석 PO 히스토리의 상태를 원래 상태로(Ordered · Receiving · Received · Completed) — 옛 화면은 「끝났나」 만 봐서 나머지를 모두 PENDING 이라 했다 · 창구 pur_supplier_analysis 의 po 에 status · received_qty 가 있어야 하고, 없으면 옛 두 말로 그린다 ← v5 — 대화 Claude(판정 1278 · ims-ui.css ui v2 · ims-auth.js nav v21): 다크 모드 — 이 화면은 ims-ui.css 를 layer(ims) 로 불러 자기 :root 가 공통 다크 값을 이긴다 ⇒ 화면 안에 다크 블록(자기 이름 15 + 연한 띠 색 pur- 이름) · 고정 색을 자기 이름 · 공통 변수(--ims-surface · --ims-hover …)로 · 그림 글씨 · 축 선 · 데드 스톡 숫자 색을 변수로 · 눌린 필터 단추 글씨 #fff → var(--bg2)(다크에서 밝은 바탕 위 흰 글씨) · 반투명 그림 색 · 파랑 선은 그대로(어두운 바탕에서도 보인다) · 라이트 값 무변 · 동작 · 글 · 계산 무변 ← v4 — 대화 Claude(hist-bq-6 · asung-wms 20261116030000 · 판정 1253 · 1269 · 1270 · 1273): Supplier 분석 · 입고 검증 탭을 다시 보이고 IMS 창구로 — 입고 검증 = pur_receiving_audit(p_days)(판매 이력을 기다리지 않음 · 상태 줄에 「받은 수량 기록이 없는 Core PO」) · Supplier 분석 = pur_supplier_analysis(공급처 id · BigQuery 쿼리 다섯을 한 번에 · 렌더 코드 무변) · 평균 리드타임은 IMS 발주만 · 총 발주 금액에 ≈(옛 금액) · 상태 줄 안내(≈ 옛 금액 · Core 주문 수량 기준 · 발주 이력 공백 · 미충족 수요 구간) · BigQuery 상수 · runBQQuery 멈춤 함수 · 쿼리 다섯 걷음 · 낡은 주석(마지막 판매일 표) 고침 ← v3a — 판정 1257(Caleb 화면 시험: New 447 이 모두 2025-11 뒤 등록 · 52 는 IMS 에서 만든 제품 — 1 년 가까이 안 팔린 것도 New 로 묻힘): 데드 스톡 — 판매 0 은 등록(Cin7 등록일 · 없으면 IMS 에서 만든 날) 90 일 안이면 New · 지났으면 Dead(판매 이력 없음 · 마지막 판매 칸 「판매 없음」 · 무판매 일수 = 등록 뒤 날수) · 등록일은 판매 0 SKU 만 product 에서 200 개씩 · 못 읽으면 옛 규칙(New) · 단추 글 ← v3 — 대화 Claude(판정 616 B · 1249 ~ 1256 · pur-bq-1 asung-wms 03e5f51): 판매 이력을 IMS 창구 pur_sales_summary 하나로(경계 전 hist_so_line + 경계부터 IMS 인보이스 + 2025-11-01 앞 마지막 판매일 · 낱개로 접혀 옴 · 열쇠 소문자 sku → SKU) — 구글 로그인 · BigQuery 를 걷었다(머리 토큰 거두기 스크립트 · 판매 BQ 표시 · 노란 막대 · connectBQ · 토큰 만료 배너 · runBQQuery 는 숨긴 탭용 멈춤 글만) · Supplier 분석 · 입고 검증 탭 숨김(1253 · 코드는 deferred 626 까지 남김) · 옛 코드 걷음(1256 — 재고 지연 배너 · 「IMS 로 옮기기」 막대(deferred 298) · BigQuery 재고 덮어쓰기 · 마스터 보강 · BigQuery 백오더 · purFold · purSumBy · purImsSales · pur_set_map 읽기) · 계산 코드(ADU · 계절성 · 트렌드 · 데드 스톡) 무변 ← v2a — Caleb 화면 시험: 머리 줄 이름이 안 보였다(imsHeader 를 안 불렀다) → 부름 · 노트북 폭에서 표가 넘쳐 옆으로 밀렸다 → 표 칸 여백 · 글자를 IMS 표 수준으로(10 → 6px · 12 → 11.5px) · 상품명 칸 최대 폭 200 → 160 · 왼쪽 목록 200 → 184px ← v2 — 대화 Claude(판정 619 · deferred 619 · 298 · Caleb 11-15 「IMS 포맷에 맞추기 · 이것만 dark mode」): 모양만 IMS 라이트 꼴로 — 색 변수 값을 ims-ui.css 값으로(이름 그대로) · IBM Plex 웹글꼴 뺌(IMS 글꼴) · 「* 초기화」 를 #pur-root 안으로 좁혀 IMS 머리 줄 단추 납작 고침 · 「아성 / 발주관리」 머리를 「Reorder Planner」 제목 줄로 · 단추 · 칩 · 배너 · 표 머리 · 카드 IMS 꼴 · 그림(스파크라인 · 막대)과 데드 스톡 표지 글자색을 밝은 바탕용으로 · 동작 · 글(한국어) 무변 · 616 B(Google 연결 걷어내기)는 다음 차수 ← v1d — cost-1(판정 759 · 764 · asung-wms cost-1a 20261026173000): 상품명 옆 💲(고정 단가 보기 · 고치기)는 원가 열쇠가 있을 때만 그리고, 값은 product_supplier 에서 직접 읽지 않고 product_supplier_costs 창구로(cost-1b 뒤 직접 읽기는 42501) · ← v1c: v1c — 재고를 pur_stock() 한 번으로(pur-1c eb0d186 · 0.86 s · stk_availability 16 쪽 자리) · ← v1b — 재고 쪽을 4 개씩으로 되돌림(8 개씩이 stk_availability statement timeout · Caleb 10-22) · 시간 초과 문구 · ← v1a 속도 — IMS 읽기와 BigQuery 를 동시에(BigQuery 는 pur_settings · pur_set_map 만 기다린다) · 재고 첫 쪽 뒤 8 개씩 · 배너에 걸린 시간 · ← v1: 대화 Claude — pur-2 첫 판(tools/purchasing.html md5 4857281d… 를 통째로 옮김)
 let sb = null;
 const PUR = {
   boundary: null, defaults: { leadtime:30, target:60, cycle:30, lt_sigma:0, w1:3, w2:2, w3:1 },
   supId: {}, whs: [], canCost: false, costLoaded: false, skuLinks: [], ovHist: {}, ovLoaded: {}, basePromise: null,
-  headPromise: null, t0: 0, tIms: null, tSales: null, imsParts: {}, salesParts: {}, salesPending: false,
+  headPromise: null, ready: false, waitErr: null, tFirst: null, t0: 0, tIms: null, tSales: null, imsParts: {}, salesParts: {}, salesPending: false,
 };
 const purNum = v => (v === null || v === undefined || v === '') ? 0 : (parseFloat(v) || 0);
 function purToday(){ return new Intl.DateTimeFormat('en-CA', { timeZone:'America/Toronto', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date()); }
@@ -943,22 +944,28 @@ function purLoadHead(){
 }
 async function purLoadBase(){
   PUR.headPromise = purLoadHead();                                       // ⚠️ 첫 await 앞 — 부른 자리에서 곧바로 선다(판매 이력 읽기가 이것을 기다린다)
-  const [master, wh, , canCost] = await Promise.all([
-    purTimed(PUR.imsParts, 'master', purRpc('pur_supplier_skus', {})),
+  const first = Promise.all([purTimed(PUR.imsParts, 'master', purRpc('pur_supplier_skus', {})), PUR.headPromise]).then(([m]) => { purSetMaster(m); purFirstView(); });   // pur v15 — 재고를 기다리지 않는다
+  const [, wh, , canCost] = await Promise.all([
+    first,
     purTimed(PUR.imsParts, 'warehouse', sb.from('ref_warehouse').select('id,name').eq('is_active', true).order('name')),
     purTimed(PUR.imsParts, 'stock', purLoadStock()),
     purRpc('ims_can_view_cost', {}).then(v => !!v, () => false),
-    PUR.headPromise,                                                     // 설정의 supId 를 먼저 · 마스터의 supId 가 그 위에(v1 순서)
   ]);
   if(wh.error) throw new Error('ref_warehouse: ' + wh.error.message);
   PUR.whs = wh.data || [];
+  PUR.canCost = canCost;
+}
+function purSetMaster(master){                                           // 설정의 supId 를 먼저 · 마스터의 supId 가 그 위에(v1 순서 — 부르는 쪽이 headPromise 를 함께 기다린다)
   MASTER = {};
   (master.rows || []).forEach(r => {
     MASTER[r.sku] = { name: r.product_name || '', brand: r.brand || '—', supplier: r.supplier_name || '—', supplier_id: r.supplier_id, product_id: r.product_id };
     if(r.supplier_name) PUR.supId[r.supplier_name] = r.supplier_id;
   });
-  PUR.canCost = canCost;
 }
+/* pur v15 — 첫 화면(공급처 고르기)은 제품만 있으면 선다. 재고 · 판매가 올 때까지 숫자가 필요한 단추는 잠근다(0 을 진짜 숫자로 읽지 않게) */
+function purFirstView(){ PUR.tFirst = purSec(PUR.t0); hideLoading(); buildNav(); renderTable(); }
+function purHold(on){ document.querySelectorAll('#header .hright, #tab-bar, #toolbar').forEach(el => { el.inert = on; el.classList.toggle('pur-hold', on); }); }
+function purReady(){ PUR.ready = true; purHold(false); }
 async function purLoadStock(){
   // v1c — pur-1c pur_stock() 한 번(쪽 없음) · 접기(창고 이름에 edmonton → edm · 그 밖 → tor · alloc = 판매 할당 + 트랜스퍼 예약)는 DB 가 한다
   //        stk_availability 를 쪽마다 부르면 쪽마다 전체를 다시 세어 16 쪽 = 55 ~ 134 s · 8 쪽 동시 = statement timeout(v1a)
@@ -1332,6 +1339,7 @@ async function loadSalesData(){
     purPrepare();
     S.salesReady = true;
     purSalesStatus('ok');
+    purReady();
     hideLoading();
     recompute();
     renderTable();
@@ -1343,6 +1351,7 @@ async function loadSalesData(){
     if(err.message === 'IMS_FAIL') return;                                 // IMS 실패는 시작 자리가 이미 알렸다
     console.error('[pur 판매] ', err);
     purSalesStatus('warn', '판매 이력을 읽지 못했습니다: ' + err.message);
+    purReady(); recompute(); renderTable();                                // 재고만으로 선다(전과 같다)
   } finally {
     PUR.salesPending = false;
   }
@@ -1435,10 +1444,11 @@ function renderSupplierList(sups,cnt){
   if(!cnt){ const c={};Object.values(MASTER).forEach(m=>{c[m.supplier]=(c[m.supplier]||0)+1;});cnt=c; }
   const list=document.getElementById('sup-list');
   let h='';
+  const zc={}, hasStock=Object.keys(STOCK).length>0;                      // pur v15 — 한 번만 훑는다(공급처마다 전체를 다시 훑어 0.24 초) · 재고가 오기 전엔 점을 칠하지 않는다
+  if(hasStock) for(const sku in MASTER){ if((STOCK[sku]?.toronto?.avail??0)+(STOCK[sku]?.edmonton?.avail??0)<=0) zc[MASTER[sku].supplier]=(zc[MASTER[sku].supplier]||0)+1; }
   sups.forEach(sup=>{
     const isActive = S.supplier===sup;
-    const zeros=Object.entries(MASTER).filter(([,m])=>m.supplier===sup)
-      .filter(([sku])=>(STOCK[sku]?.toronto?.avail??0)+(STOCK[sku]?.edmonton?.avail??0)<=0).length;
+    const zeros=zc[sup]||0;
     const alertCls=zeros>(cnt[sup]||1)*0.3?'r':zeros>0?'y':'';
     h+=`<div class="sup-item ${isActive?'active':''}" data-supplier="${xe(sup)}" onclick="selectSupplier('${jse(sup)}')">
       <div class="sup-alert ${alertCls}"></div>
@@ -1638,7 +1648,7 @@ function sortBy(col){
 }
 function recompute(){
   PUR.all = null;
-  if(!S.supplier){ S.computed=[]; updateSummary(); return; }
+  if(!S.supplier || !PUR.ready){ S.computed=[]; updateSummary(); return; }
   S.computed = Object.keys(MASTER).filter(sku => MASTER[sku].supplier === S.supplier).map(sku => purRow(sku));
   updateSummary();
 }
@@ -1751,6 +1761,10 @@ function renderTable(){
       <div class="sp-sub">좌측 목록에서 Supplier를 선택하면<br>재고 현황과 발주 추천이 표시됩니다.</div>
       <div class="sup-chips">${top.map(s=>`<div class="sup-chip" onclick="selectSupplier('${jse(s)}')">${xe(s)} <span style="color:var(--text3)">${cnt[s]}</span></div>`).join('')}</div>
     </div>`;
+    return;
+  }
+  if(!PUR.ready){
+    body.innerHTML = `<div class="select-prompt">${PUR.waitErr ? '<div class="sp-icon">⚠</div>' : '<div class="spinner"></div>'}<div class="sp-title">${xe(S.supplier)}</div><div class="sp-sub">${PUR.waitErr ? xe(PUR.waitErr) : '재고와 판매를 읽는 중입니다 — 곧 추천이 나옵니다'}</div></div>`;
     return;
   }
   const rows=getRows();
@@ -3624,6 +3638,7 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   document.getElementById('pur-root').hidden = false;
   purFitHeader();
   showLoading('IMS 데이터 읽는 중...');
+  purHold(true);
   PUR.t0 = performance.now();
   PUR.basePromise = purLoadBase();
   PUR.salesPromise = loadSalesData();                                   // pur v3 — 판매 이력(IMS 창구 pur_sales_summary)도 동시에 · 판정 616 B
@@ -3632,17 +3647,13 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
     PUR.tIms = purSec(PUR.t0);
   } catch(e) {
     hideLoading();
+    PUR.waitErr = 'IMS 데이터를 읽지 못했습니다: ' + (e.message || String(e)) + ' — 화면을 새로 여세요'; renderTable();
     console.error('IMS 데이터 로드 실패:', e);
     alert('IMS 데이터 로드 실패: ' + e.message + '\n\n' + (/timeout/i.test(e.message || '') ? '(DB 가 시간 안에 답하지 못했습니다 — 권한 문제가 아닙니다 · 잠시 뒤 다시 열어 보세요)' : '(구매 권한(purchasing)이 있어야 열립니다)'));
     return;
   }
-  if(PUR.salesPending) showLoading('판매 이력 읽는 중...'); else hideLoading();
   loadWMASettings();
-  buildNav();
-  renderTable();
-  document.getElementById('order-view').style.display='flex';
-  document.getElementById('fc-view').style.display='none';
-  document.getElementById('ds-view').style.display='none';
+  filterSupplierList();                                                   // 재고가 왔다 — 목록의 점만 다시(찾는 글은 그대로)
   // 재고는 IMS 실시간 — 오늘 날짜로
   const today = purToday();
   document.getElementById('sv-date').textContent = today;

@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## 무엇을 주문할지 정하기(Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v14 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -57,7 +57,7 @@
 
 **어떻게**
 1. 위에서 브랜치를 고릅니다: **합산**(둘 합침 · 처음 열면 이것) · **TOR** · **EDM**. 일판매량은 늘 두 창고를 합친 값입니다. 그래서 **TOR** 나 **EDM** 을 고르면 다른 창고의 재고가 빠져 추천이 많게 나올 수 있습니다.
-2. 왼쪽 **Supplier 검색...**(Search supplier)에서 공급처를 찾아 고릅니다.
+2. 왼쪽 **Supplier 검색...**(Search supplier)에서 공급처를 찾아 고릅니다. 목록은 화면을 열면 곧 뜹니다. 추천과 위쪽 단추는 재고와 판매를 다 읽는 몇 초 뒤에 켜지니, 그 사이 공급처를 먼저 골라 두어도 됩니다.
 3. 왼쪽에서 공급처 설정을 확인합니다: **Lead Time** · **발주주기**(order cycle) · **목표 재고**(target stock · 일 수). IMS 가 다음 번을 위해 기억합니다.
 4. **발주 추천**(Order suggestions) 탭에 제품마다 **일판매량**(daily sales) · **재고일수**(days of stock) · **Available** · **추천발주**(suggested quantity)가 보입니다.
 5. 추천 수량을 누르면 **실발주량**(order quantity)에 들어갑니다. 직접 적어도 됩니다. **전체 추천 적용**(Apply all suggestions)은 모든 추천을 한 번에 넣습니다.

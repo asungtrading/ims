@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v14 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15 -->
 <!-- who: office -->
 
 **What it is**
@@ -57,7 +57,7 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 
 **How**
 1. Choose the branch at the top: **합산** (both together — the screen opens with this), **TOR** or **EDM**. Daily sales always count both warehouses, so with **TOR** or **EDM** the suggestion leaves out the other warehouse's stock and can be too high.
-2. On the left, search the supplier in **Supplier 검색...** (Search supplier) and pick it.
+2. On the left, search the supplier in **Supplier 검색...** (Search supplier) and pick it. The list appears almost at once. The suggestions and the buttons at the top turn on a few seconds later, when stock and sales are in — you can pick the supplier while you wait.
 3. Check the supplier's settings on the left: **Lead Time**, **발주주기** (order cycle) and **목표 재고** (target stock, in days). IMS keeps them for the next time.
 4. On the **발주 추천** (Order suggestions) tab, each product shows **일판매량** (daily sales), **재고일수** (days of stock), **Available** and **추천발주** (suggested quantity).
 5. Tap a suggested quantity to copy it into **실발주량** (order quantity), or type your own. Press **전체 추천 적용** (Apply all suggestions) to copy every suggestion at once.
