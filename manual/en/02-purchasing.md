@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15a -->
 <!-- who: office -->
 
 **What it is**

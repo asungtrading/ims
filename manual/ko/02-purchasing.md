@@ -45,7 +45,7 @@
 
 <a id="purch-reorder"></a>
 ## 무엇을 주문할지 정하기(Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15 -->
+<!-- screen: purchasing.html · BUILD 2026-12-30 · pur v15a -->
 <!-- who: office -->
 
 **무엇인가**
