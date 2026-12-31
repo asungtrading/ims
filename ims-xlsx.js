@@ -1,6 +1,7 @@
-/* ims-xlsx.js — 엑셀(.xlsx) 파일 만들기 · 바깥 라이브러리 없음 (xl v1 · 2026-12-31 · 대화 Claude · 판정 2299 ~ 2301)
+/* ims-xlsx.js — 엑셀(.xlsx) 파일 만들기 · 바깥 라이브러리 없음 (xl v2 · 2026-12-31 · 대화 Claude · 판정 2299 ~ 2301 · 2304)
    쓰기: const blob = await imsXlsx([{ name, cols: [{ title, type, width }], rows: [[…], …], head: true }, …]);  → imsXlsxSave(blob, "이름.xlsx")
      type: text · bool · int · qty · money · pct(32.2 = 32.2 % 로 받는다) — 그 밖은 text
+     rows 는 줄의 배열 또는 { length, at(i) }(xl v2 — 백만 줄을 한꺼번에 펼치지 않게)
      head: false 면 제목 줄 · 필터 · 틀 고정이 없다(안내 시트) · 안내 시트의 칸은 값의 꼴대로(숫자 = 숫자 · 글 = 글자)
    ⭐ 글자 칸은 늘 글자다(inlineStr + 서식 @) — 앞자리 0 · 긴 번호 · 10-24 · 1E5 가 바뀌지 않는다 · UTF-8 이라 é · ç · 한글이 깨지지 않는다
    ⭐ 엑셀 한 시트는 1,048,576 줄 — 넘으면 자르지 않고 「이름 (2)」 시트로 잇는다
@@ -8,9 +9,11 @@
 (function(){
   const MAX_ROWS = 1048576, MAX_TEXT = 32767, CHUNK = 2000;
   const enc = new TextEncoder();
-  const x = v => String(v).slice(0, MAX_TEXT).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+  const x0 = v => String(v).slice(0, MAX_TEXT).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
     .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "").replace(/(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  let memo = new Map();                                // 손님 · 제품 이름은 줄마다 되풀이된다 — 바꾼 글을 기억한다(xl v2)
+  const x = v => { let r = memo.get(v); if(r === undefined){ r = x0(v); if(memo.size > 200000) memo = new Map(); memo.set(v, r); } return r; };
   const col = i => { let s = ""; for(i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
   /* 서식 번호 = styles.xml 의 cellXfs 차례 */
   const ST = { gen: 0, head: 1, text: 2, int: 3, dec: 4, pct: 5, title: 6, wrap: 7 };
@@ -42,7 +45,7 @@
     return tcell(ref, v, type === "title" ? ST.title : type === "wrap" ? ST.wrap : ST.text);
   }
   function* sheetXml(sh, from, to){
-    const n = sh.cols.length, L = sh.cols.map((_, i) => col(i)), head = sh.head !== false, last = to - from + (head ? 1 : 0);
+    const at = Array.isArray(sh.rows) ? i => sh.rows[i] : sh.rows.at, n = sh.cols.length, L = sh.cols.map((_, i) => col(i)), head = sh.head !== false, last = to - from + (head ? 1 : 0);
     yield '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
       + `<dimension ref="A1:${L[n - 1]}${Math.max(last, 1)}"/>`
       + '<sheetViews><sheetView workbookViewId="0"' + (head ? '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView>' : ' showGridLines="0"/>') + '</sheetViews>'
@@ -51,7 +54,7 @@
     for(let a = from; a < to; a += CHUNK){
       let s = "";
       for(let i = a; i < Math.min(to, a + CHUNK); i++){
-        const r = i - from + (head ? 2 : 1), row = sh.rows[i];
+        const r = i - from + (head ? 2 : 1), row = at(i);
         s += `<row r="${r}">`;
         for(let c = 0; c < n; c++){ const v = row[c]; s += v && typeof v === "object" ? cell(L[c] + r, v.v, v.t) : cell(L[c] + r, v, sh.cols[c].type); }
         s += "</row>";
