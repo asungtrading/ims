@@ -23,6 +23,10 @@ This chapter is for everyone who uses IMS mode. The **Calendar** is the first IM
 - [About these numbers](#an-gaps)
 - [CSV, Print and PDF](#an-export)
 - [The Operations tab](#an-operations)
+- [The Reports tab](#an-reports)
+- [Pick, preview and download a report](#an-reports-download)
+- [Save and share a report](#an-reports-save)
+- [Get a report by email on a schedule](#an-reports-schedule)
 
 <a id="cal-start"></a>
 ## The Calendar
@@ -233,11 +237,11 @@ If their email address is not a company address, the email has only the link —
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c ; ims-auth.js · BUILD nav v36 -->
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 ; ims-auth.js · BUILD nav v39 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
-**Analytics** shows company-wide sales: by month, by day, year against year, by branch, by brand and by customer. It has six tabs: **Sales overview**, **Customers**, **Products**, **Channels**, **Website** and **Operations**. It reads all sales history from 2022. **Operations** counts from Nov 1, 2026 (see [The Operations tab](#an-operations)).
+**Analytics** shows company-wide sales: by month, by day, year against year, by branch, by brand and by customer. It has seven tabs: **Sales overview**, **Customers**, **Products**, **Channels**, **Website**, **Operations** and **Reports**. It reads all sales history from 2022. **Operations** counts from Nov 1, 2026 (see [The Operations tab](#an-operations)). **Reports** makes Excel and CSV files (see [The Reports tab](#an-reports)).
 
 **Who**
 People with the `analytics` key. The key is switched on person by person — admins and supervisors need it switched on too. **GP %** and cost show only to people who also have the `cost` key.
@@ -251,6 +255,8 @@ Without the key, the screen says "Analytics is not switched on for you".
    - **Branch** — **All branches** or one branch. **Website** has no branch filter.
    - **Brand** — type the brand's exact name, or leave **All brands**. **Website** and **Operations** have no brand filter.
 4. Press **Show**.
+
+**Reports** works differently: the boxes at the top are not there. It has its own period, filters and columns, and you press **Preview** instead of **Show** (see [Pick, preview and download a report](#an-reports-download)).
 
 **Good to know**
 - The branch filter covers all branches for everyone — it does not follow the branches you work in.
@@ -535,7 +541,7 @@ The last card lists what is missing or different in the data for the period you 
 
 <a id="an-export"></a>
 ## CSV, Print and PDF
-<!-- screen: analytics.html · BUILD 2026-12-18 · an v14c -->
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 -->
 <!-- who: manager, admin, accounting -->
 
 **How**
@@ -544,6 +550,9 @@ The last card lists what is missing or different in the data for the period you 
 
 **Good to know**
 - Printing is always on white, also in the dark theme.
+- **Reports** has no **Print / PDF** button. Download the file and print it from Excel.
+- Codes that start with 0 and long numbers such as barcodes stay as they are when you open the CSV in Excel. This is so for every CSV you download from IMS.
+- For a long list, or to choose the columns yourself, use [The Reports tab](#an-reports).
 
 <a id="an-operations"></a>
 ## The Operations tab
@@ -622,4 +631,159 @@ Click a row name to chart it: a bar per day and the period total. If the row is 
 - A changed quantity on a line is not recorded yet, so it does not show under **Changes after confirm**.
 - **CSV** at the top downloads the whole table, one row per item column.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613, 2233, 2234, 2241 -->
+<a id="an-reports"></a>
+## The Reports tab
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 -->
+<!-- who: manager, admin, accounting -->
+
+**What it is**
+**Reports** makes a file for you: pick the columns you need and download them to Excel or CSV. The other tabs are for looking; **Reports** is for taking a list away.
+
+**Who**
+People with the `analytics` key. Some parts need one more key. Without it, they are not on the screen at all:
+
+| Key | What it opens |
+|---|---|
+| `cost` | Cost columns: **COGS**, **Gross profit**, **GP %**, and in **Purchases** the unit cost, **Amount** and **Currency** |
+| `purchasing` | The **Purchases** button, and the columns **Received in period (each)** and **Last received** in **Products** |
+| `sales` | The backorder columns in **Products** |
+
+**Which report do I need?**
+
+| Button | One line is | Use it when you ask |
+|---|---|---|
+| **Sales by invoice** | One product on one invoice, with the invoice number, order number and date. A credit is a minus line | When was it bought, and on which invoice? |
+| **Sales by customer** | One customer and one product — all invoices in the period added together. Tick **Month** for one line per month | What does this customer buy, and how much? |
+| **Products** | One product — what sold in the period, and stock and backorders now | How much does it sell, and how much is left? |
+| **Purchases** | One product on one PO (**One line per**: **PO line**), or one product with all its POs together (**Product**) | What did we buy, at what price, and what has not come yet? |
+
+<!-- SCREENSHOT: an-reports-1 · Reports tab: the four report buttons, the filters and the Columns box -->
+
+**Good to know**
+- **Net sales** is the same in **Sales by invoice** and **Sales by customer** when you pick the same period and filters and leave **Credits** on **Included as minus lines**. The quantities can differ: **Quantity** takes returned units off, **Qty sold (each)** does not.
+- **Quantity** is as on the invoice — a pack stays a pack. Tick **Units (each)** to count single units.
+- **Invoice date** is the date of the invoice. On a credit line it is the credit date. **Order date** and **Customer PO** are there too, but not ticked at first. **Customer PO** is empty for sales before November 2025.
+- Sales in USD are never added to the CAD numbers. The Excel file lists them on their own sheet, **USD sales**. The CSV file does not have them. In **Purchases**, each currency has its own total line.
+- **Received (each)** is blank on POs made between November 2025 and the move to IMS. What arrived on them was not recorded — blank does not mean zero. **known only** beside a total means it adds only what was recorded.
+- A line of the type **Cost only** is a cost with no invoice or credit line to sit on, for example stock put back for a credit that was cancelled later. It has no sales. You see it only when a cost column is ticked.
+- Sales go back to February 2022. POs from before IMS have no warehouse on record, so picking a warehouse leaves them out.
+
+<a id="an-reports-download"></a>
+## Pick, preview and download a report
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 -->
+<!-- who: manager, admin, accounting -->
+
+**How**
+1. In **Analytics**, press **Reports**, then the button of the report you need.
+2. Choose what goes in it:
+   - **Period** — a named period, or **Pick dates…** for your own dates. In **Purchases** this box is called **Order date**: it looks at the day the PO was made.
+   - **Warehouse**, **Brand** and **Supplier** — leave them as they are for everything.
+   - **Customer** (the two sales reports) — type two letters or more and pick from the list. A head account brings all its stores; a store brings only that store.
+   - **SKUs** — paste a list, one SKU per line, up to 2,000.
+   - **Credits** (**Sales by invoice**) — **Included as minus lines**, **Left out** or **Only credits**.
+   - **Only products sold in this period** (**Products**) — untick it to add products that only have stock or backorders.
+   - **Only what is still to come** (**Purchases**) — ticking it changes a named period to all dates. Pick another period if you want fewer.
+3. Under **Columns**, tick what you need. **All** ticks everything; **Usual ones** goes back to the start. Rest the pointer on a column name to read what it counts.
+4. Press **Preview**. You see the first 50 lines, and the totals of the whole report above them.
+5. Press **Download Excel**. Press **CSV** only when another program needs a CSV file.
+
+**A long period**
+**Sales by invoice** and **Sales by customer** read a long period in parts and make one file from them.
+- The screen counts along: "Reading part 2 of 6 — …". Keep the tab open until the file is saved.
+- **Stop** ends it. No file is made.
+- **Preview** then shows only the newest part and says so. The download has the whole period.
+- If the file has more lines than one Excel sheet can hold (1,048,576), it goes on in a second sheet. A CSV that long does not open completely in Excel — use **Download Excel**.
+
+**When it does not work**
+
+| The screen says | What to do |
+|---|---|
+| "Another report is running — waiting for it…" | Wait. One report runs at a time for the whole company, and IMS tries again by itself |
+| "Another report is running right now. Try again in a few seconds." | Press the button again a little later |
+| "It took too long, so nothing was read. …" | Try again in a minute, or pick a shorter period |
+| "This report has … rows and the limit is …" | Pick a shorter period, a brand or a supplier |
+| "… SKUs not found: …" | The other SKUs are in the report. Check the ones listed — the full list is in the Excel file |
+| "Reports are switched off for now. Try again later." | Try again later |
+
+**Good to know**
+- When you change something after a preview, press **Preview** again to see it. A download always uses what is picked now.
+- Stock and backorder numbers are the numbers now, not at the end of the period, and can be a few minutes old. The line under the preview says when they were counted: "stock counted …", "backorders counted …".
+- The Excel file has a last sheet, **About this report**: the period, the filters, the totals, when it was counted and what each column means.
+- Codes that start with 0, long barcodes and French letters stay as they are. In a CSV file such a code is written as `="00123"` so that Excel does not change it. If another program shows it that way, use the Excel file.
+- The period and filters stay when you press another report button.
+
+<a id="an-reports-save"></a>
+## Save and share a report
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 -->
+<!-- who: manager, admin, accounting -->
+
+**What it is**
+Save the choices you use often, and open them again with one click. Only the choices are saved — the report, period, filters and columns. The numbers are counted again each time.
+
+**How**
+1. Pick the report, period, filters and columns.
+2. Press **Save this report…**, type a **Name**, and tick **Share with everyone** if your colleagues should see it too.
+3. Press **Save report**.
+4. To open it later, choose it in **Saved reports**. Yours are under **Mine**; the others are under **Shared by colleagues**.
+
+<!-- SCREENSHOT: an-reports-save-1 · the Saved reports bar with one of your own reports open -->
+
+**Change it**
+- **Changed** appears when what is picked no longer matches the saved report. Press **Save changes** to keep it, or **Save as new…** to keep both.
+- **Rename / share** changes the name, or switches sharing on or off.
+- **Delete** removes it. IMS asks first.
+- **Close** closes the saved report. What you picked stays.
+
+**Good to know**
+- A named period such as **Last month** always means the day you open it: in March it is February. Dates you picked yourself stay the same.
+- A new report is only for you until you tick **Share with everyone**. Shared means everyone who can open **Reports**; **Purchases** reports show only to people with the `purchasing` key.
+- Only the person who made a report can change or delete it. To use a colleague's report your own way, open it and press **Save as my own…**.
+- If you may not see some of its columns, they are left out: "Some columns are left out because you do not have permission to see them."
+- If a customer, supplier, brand or warehouse it filters on was deleted, IMS tells you. Pick it again, or press **Clear this filter**. Until then you cannot preview or download.
+- You can keep up to 50 saved reports.
+
+<a id="an-reports-schedule"></a>
+## Get a report by email on a schedule
+<!-- screen: analytics.html · BUILD 2026-12-31 · an v28 -->
+<!-- who: manager, admin, accounting -->
+
+**What it is**
+IMS can email you and your colleagues when it is time to look at a saved report. **The email has the report's name, its dates and a link — never the numbers.** Press the link and the report opens in IMS (you must be signed in).
+
+**How**
+1. Open one of your own saved reports and press **Schedule**. For a colleague's report, press **Save as my own…** first.
+2. **Send** — **every day**, **on days of the week** or **once a month**. Then the time, in steps of 30 minutes. It is **Toronto time**.
+3. **To** — **Me**, and the colleagues you tick. Only people who can open the report are in the list.
+4. Press **Send me one now** to see the email first. It goes only to you.
+5. Press **Save schedule**. The screen says when the next email goes out.
+
+<!-- SCREENSHOT: an-reports-schedule-1 · the Schedule box with Send, To, Schedule is on and the buttons -->
+
+**What the reader sees**
+- The email comes a few minutes after the time you picked.
+- The dates are fixed on the day the email goes out. A **Last month** email sent in March always opens February, even if it is opened in April.
+- The numbers are counted when the link is opened. If someone opens it late, credits and other changes since then are in it.
+- Everyone sees the report with their own keys. **no cost columns** beside a name means that person opens it without the cost columns.
+- Do not put anything private in the report's name — it is in the email. An address that is not @asung.ca gets only the link, without the name and dates.
+
+**Stop it**
+
+| You want to | Do this |
+|---|---|
+| Stop getting a report | **Reports** → **Schedules** → **Stop sending to me**, and press it again to confirm |
+| Pause your own schedule | **Schedule** → untick **Schedule is on** → **Save schedule** |
+| Remove your own schedule | **Schedule** → **Delete schedule**. The saved report stays |
+| Delete the saved report | **Delete**. If it has a schedule, IMS asks again — **Delete both** removes the two together |
+
+**When a schedule is paused**
+"Paused" at the top of the **Schedule** box means no email goes out until you fix it.
+- "Paused: something this report filters on was deleted. …" — IMS also emails you. Open the report, pick the filter again, press **Save changes**, then open **Schedule**, tick **Schedule is on** and press **Save schedule**.
+- "Paused: nobody is left to send it to." — tick **Me** or a colleague, tick **Schedule is on** and press **Save schedule**.
+
+**Good to know**
+- One schedule sends at most one email a day. If you change the time after today's email went out, the new time starts the next day.
+- **once a month** on day 29, 30 or 31 goes out on the last day of a shorter month.
+- A saved report has one schedule. For a second time, save the report under another name. One person can keep 20 schedules, and one schedule can go to 20 people.
+- If IMS could not send on time, it still sends within 6 hours. After that it skips that email — **Last** in the **Schedule** box says so.
+
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933, 1522, 1523, 1524, 1561, 1564, 1567, 1613, 2233, 2234, 2241, 2297, 2299, 2300, 2301, 2303, 2304, 2305, 2306, 2307, 2308, 2309, 2310, 2312 -->

@@ -178,6 +178,10 @@
 ### 운임
 - Freightcom 쉽먼트와 청구 금액 보기 → [Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)
 
+### 분석(Analytics)
+- 판매 · 제품 · 구매 목록을 Excel 로 받기(`analytics` 권한) → [Reports 탭](11-calendar-analytics.md#an-reports)
+- 저장한 리포트를 정한 때에 메일로 받기 → [정한 때에 메일로 받기](11-calendar-analytics.md#an-reports-schedule)
+
 **권한**: `sales` · `purchasing` 권한, QuickBooks 권한(`qbo`), 일일 대사 권한(`recon`)([역할과 권한](00-getting-started.md#start-roles-keys))
 
 돈 자료는 그 일을 하는 권한으로 열립니다: 고객 인보이스 · 결제 · 크레딧 노트는 `sales`, 발주 단가 · 공급처 인보이스 · 비용 · 결제 · 선급금은 `purchasing`. 그 권한이 없으면 금액이 보이지 않거나 **—** 로 보입니다. 입고 화면은 수량을 보여 주고, 청구로 받아들인 덤만 단가가 보입니다.
@@ -277,6 +281,10 @@
 - Shopify 가게 연결 확인 · 제품 잇기 · 보내기 → [Shopify 가게](07-settings.md#set-shopify)
 - Daily Reconciliation 에서 하루 마감 — `recon` 권한을 켜야 합니다(매니저도) → [일일 대사](12-reconciliation.md#recon-start)
 
+### 분석(Analytics)
+- 판매 · 제품 · 구매 목록을 Excel 로 받기(`analytics` 권한) → [Reports 탭](11-calendar-analytics.md#an-reports)
+- 저장한 리포트를 정한 때에 메일로 받기 → [정한 때에 메일로 받기](11-calendar-analytics.md#an-reports-schedule)
+
 **권한**: 매니저 이상 역할과 영역마다 권한([역할과 권한](00-getting-started.md#start-roles-keys))
 
 <a id="role-admin"></a>
@@ -300,4 +308,4 @@ admin 은 매니저의 일도 합니다 — [매니저](#role-manager)를 봅니
 
 **권한**: admin 역할([역할과 권한](00-getting-started.md#start-roles-keys))
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056, 2299, 2306, 2308 -->

@@ -254,6 +254,11 @@ Claude reads the IMS for you. It cannot change anything. The numbers are the sam
 - [Health](06-action-centre.md#action-health): what needs attention in the IMS right now.
 - QuickBooks: what has or has not been sent, and the [Daily Reconciliation](12-reconciliation.md#recon-start).
 
+You can ask about many at once: stock or backorders for up to 100 SKUs, or up to 20 order numbers (up to 100 if you only need a summary of each). Paste the list into your question.
+
+### Can Claude give me an Excel file?
+For a big list, use **Analytics** → **Reports**, not Claude. You pick the columns and download the whole list to Excel or CSV — sales by invoice, sales by customer, products or purchases (see [The Reports tab](11-calendar-analytics.md#an-reports)). It needs the `analytics` key. Claude is for questions and short lists.
+
 ### How fresh are the numbers?
 - Sales totals can be up to 5 minutes old. `as_of` in the answer is the time they were counted — ask Claude for it if it matters. In a very long sales answer, the later pages can be up to 15 minutes old.
 - Stock and backorder answers can be up to 5 minutes old (at night, up to 30 minutes). `as_of` is the time they were counted. If you need the number this minute, look at the screen ([Stock Availability](03-inventory.md#stock-availability), [Backorders](01-sales.md#sales-backorders)).
@@ -285,4 +290,4 @@ To February 2022. One question can cover at most 3 years — ask for a shorter r
 - Sales before November 2025 come from the older systems: counted by document date, every line counted as a product line, and orders whose customer could not be matched are under **(no customer)**. Sales lines the old reports kept without a product are under **Product not recorded (old system)** — their sales and cost are exact, the product and brand are not known.
 - Gross profit needs cost. Cost is known for all sales from February 2022 on, with no gap. A sales line with no known cost stays out of gross profit — Claude's answer says where the cost comes from for each period.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030, 2226 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030, 2226, 2299, 2302 -->

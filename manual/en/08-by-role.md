@@ -178,6 +178,10 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 ### Freight
 - Check Freightcom shipments and their charges → [Freightcom — shipment board](01-sales.md#sales-freightcom)
 
+### Analytics
+- Download sales, product or purchase lists to Excel (needs the `analytics` key) → [The Reports tab](11-calendar-analytics.md#an-reports)
+- Get a saved report by email on a schedule → [Get a report by email on a schedule](11-calendar-analytics.md#an-reports-schedule)
+
 **Keys**: the `sales` and `purchasing` keys, the QuickBooks key (`qbo`), and the `recon` key for Daily Reconciliation (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
 Money records open with the key of the work: customer invoices, payments and credit notes with `sales`, supplier prices, invoices, charges, payments and deposits with `purchasing`. Without that key IMS shows no amounts, or **—**. The receiving screens show quantities; only an extra item accepted as billed shows its price.
@@ -277,6 +281,10 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Check a Shopify store, link and push products → [Shopify stores](07-settings.md#set-shopify)
 - Close the day on Daily Reconciliation — the `recon` key must be switched on, for managers too → [Daily Reconciliation](12-reconciliation.md#recon-start)
 
+### Analytics
+- Download sales, product or purchase lists to Excel (needs the `analytics` key) → [The Reports tab](11-calendar-analytics.md#an-reports)
+- Get a saved report by email on a schedule → [Get a report by email on a schedule](11-calendar-analytics.md#an-reports-schedule)
+
 **Keys**: a manager role or higher, and the keys for each area (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
 <a id="role-admin"></a>
@@ -300,4 +308,4 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 **Keys**: the admin role (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027, 2055, 2056, 2299, 2306, 2308 -->
