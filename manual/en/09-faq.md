@@ -242,6 +242,11 @@ Void it and issue a new one (see [Coupons](07-settings.md#set-coupons)).
 ### What can I ask Claude?
 Claude reads the IMS for you. It cannot change anything. The numbers are the same as on the screens.
 - One order, one PO, one customer, stock, backorders, and why an order cannot ship.
+- Lists of orders — by status, how many days they have waited, or payment — and shipments.
+- One product: stock, bins, sales, prices, and why its stock changed.
+- Purchasing: what we bought before, what is on the way and when it may arrive, and what to buy ([Reorder Planner](02-purchasing.md#purch-reorder)).
+- Who owes us, and what we owe suppliers. This covers only what is in the IMS — for anything older, check QuickBooks.
+- One worker's picking, packing and receiving (managers and above only).
 - Sales as a table — by brand, customer, month, SKU or supplier.
 - [Analytics](11-calendar-analytics.md#an-start): this month against last month or last year, new, lost and at-risk customers, products that stopped selling, channels.
 - [Operations](11-calendar-analytics.md#an-operations): how much work was done each day.
@@ -260,8 +265,10 @@ Claude sees only what your own keys open. Analytics, Operations and Website need
 - Card numbers, QuickBooks internal ids and visitor internal ids are not shown either.
 - Website visitors who did not log in cannot be looked up one by one.
 - Claude cannot send or resend anything to QuickBooks, or mark a day closed. Do that on the screens.
+- Without `cost`, purchase prices, amounts we owe suppliers and the freight we paid are left out. You still see quantities, dates and status. A missing amount does not mean zero.
 
 ### Claude does not have a tool I was told about.
+When we add new tools, you need to connect again once.
 In Claude, open **Settings** → **Connectors**, disconnect **Asung IMS** and connect it again. Then start a **new chat**.
 If a tool still asks for approval every time after you reconnect, open the connector's **Permissions**. Change a tool that stays on **Needs approval** to **Always allow**.
 

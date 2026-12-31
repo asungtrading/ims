@@ -291,7 +291,7 @@ The keys, with the words the **Staff** screen shows:
 | `picking` · `packing` · `fulfillment` · `wms_receiving` · `stock_move` | The warehouse screens of the same names |
 | `freight_booking` | Freight booking — book, cancel and re-book Freightcom shipments (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)) |
 | `qbo` | QuickBooks — matching, list refresh, send queue (see [QuickBooks matching](07-settings.md#set-qbo-matching)) |
-| `claude` | Claude connector — ask Claude about orders, stock, customers, POs and backorders (read only) |
+| `claude` | Claude connector — ask Claude about orders, stock, products, customers, purchasing and more (read only) |
 | `photo` | Photo candidates — approve or reject photos from the photo app (see [Photo candidates](03-inventory.md#stock-photo-candidates)) |
 | `analytics` | Analytics — company-wide sales, GP and trends (read only · see [Analytics](11-calendar-analytics.md#an-start)) |
 | `recon` | Daily Reconciliation — the day's sales, money received and the TD card terminal file; with write, also upload TD files, match lines and mark days reconciled (see [Daily Reconciliation](12-reconciliation.md#recon-start)) |

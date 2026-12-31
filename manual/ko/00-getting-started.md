@@ -293,7 +293,7 @@ IMS 에서 무엇을 보고 할 수 있는지는 둘이 정합니다: **역할**
 | `picking` · `packing` · `fulfillment` · `wms_receiving` · `stock_move` | 같은 이름의 창고 화면 |
 | `freight_booking` | Freight booking — Freightcom 운송 예약 · 취소 · 다시 예약([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)) |
 | `qbo` | QuickBooks — 짝짓기 · 목록 새로 읽기 · 보내기 줄([QuickBooks matching](07-settings.md#set-qbo-matching)) |
-| `claude` | Claude 커넥터 — Claude 에게 오더 · 재고 · 손님 · PO · 백오더를 묻는다(읽기만) |
+| `claude` | Claude 커넥터 — Claude 에게 오더 · 재고 · 제품 · 손님 · 구매 등을 묻는다(읽기만) |
 | `photo` | Photo candidates — 사진 앱이 올린 사진을 승인하거나 거절([사진 후보](03-inventory.md#stock-photo-candidates)) |
 | `analytics` | Analytics — 회사 전체 매출 · GP · 추세(읽기만 · [Analytics](11-calendar-analytics.md#an-start)) |
 | `recon` | Daily Reconciliation — 그날 매출 · 받은 돈 · TD 카드 단말기 파일. 쓰기면 TD 파일 올리기 · 짝 짓기 · 대사 완료 표시도([일일 대사](12-reconciliation.md#recon-start)) |
