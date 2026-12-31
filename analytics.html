@@ -205,10 +205,11 @@
   .repk{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px} .repk .cur{background:var(--ink);color:var(--ims-surface);border-color:var(--ink);opacity:1}
   #repOut{width:max-content;min-width:100%;max-width:max(100%,var(--repw,100%));position:relative;left:50%;transform:translateX(-50%)}
   #repOut>.pwarn,#repOut .opsnotes,#repOut .pnote,#repOut .ahead{width:0;min-width:100%;box-sizing:border-box}
+  .repl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;border-bottom:1px solid var(--line)} .repl label{cursor:pointer} .repl input{margin:0 4px 0 0;vertical-align:-2px} .rept tr.rcur td{font-weight:600}
   .repsc{overflow:auto!important;max-height:72vh;padding:0!important} .repsc .rept thead th{position:sticky;top:0;z-index:2;background:var(--ims-surface)} .repsc .rept td:first-child,.repsc .rept th:first-child{padding-left:14px}
   @media (max-width:760px){ .repf .reps{grid-column:1/-1} .repc legend{float:none;width:100%} }
   @media print{
-    header,.antop .noprint,.repk,.repf,.repc,.repb,.antabs,.csvb,#tip,.pbar,#wsModal,#opsModal,.opsbar .noprint{display:none!important}
+    header,.antop .noprint,.repk,.repl,.repf,.repc,.repb,.antabs,.csvb,#tip,.pbar,#wsModal,#opsModal,.opsbar .noprint{display:none!important}
     .opswrap{overflow:visible} .opst .nm,.opst .pt,.opst th{position:static} .opsside{position:static}
     .anwrap{max-width:none;padding:0}
     .ancard,.kpi{break-inside:avoid}
@@ -271,7 +272,7 @@
 <script src="ims-config.js"></script>
 <script src="ims-ui.js"></script>
 <script src="ims-auth.js"></script>
-<script src="ims-xlsx.js?v=2"></script>
+<script src="ims-xlsx.js?v=3"></script>
 <script>
 /* ─────────────────────────────────────────────────────────────
    analytics.html — 분석 화면 (an v1 · 2026-11-16 · 대화 Claude)
@@ -285,7 +286,7 @@
    창구(an v11): an_web_overview(+ 새벽 저장본 an_web_overview_saved · an-web-pre-1 · 20261223230000) · an_web_visitors · an_web_visit_log · an_web_pages · an_web_products(+ 두 목록의 새벽 저장본 an_web_list_saved · an-web-pre-2 · 20261224008000) · an_web_viewers · an_web_searches · an_web_where · an_web_not_ordering · an_web_away — va-4c · 20261123230000 · 인자 · 응답은 계약서 an-web-0(asung-wms 밖 · Claude Code 가 운영 DB 표본으로 만든 것)
    ⚠️ year_by_month 의 null = 「자료 없음」(0 으로 그리지 마라) · Not recorded 줄의 GP % 는 감춘다(대부분 크레딧 · an-1c 이견 8)
    ───────────────────────────────────────────────────────────── */
-const AN_BUILD = "2026-12-31 · an v23"/* an v23(대화 Claude · 판정 2304 · rep-1b 20261231130000): Reports 에 둘째 리포트 「Customers × products」 — 손님 거르기 · Month 칸 · 긴 기간은 조각으로 받아 한 파일로(repMerge) · Stop · USD 시트 · 표를 창 폭만큼 ← an v22(대화 Claude · 판정 2299 ~ 2301): Reports 탭(#reports) — 제품마다 한 줄 · 기간(이름 또는 날짜) · 창고 · 브랜드 · 공급처 · SKU 목록 · 칸 고르기 → Preview → Excel(ims-xlsx.js) · CSV · 창구 rep_columns · rep_run(rep-1a) ← csv0(대화 Claude · Caleb 12-31 「리딩 제로가 사라지지 않게」 · 판정 628): CSV 칸의 글자가 엑셀이 바꿀 꼴이면(앞 0 · 12 자리 넘는 번호 · 1E5 · 10-24) ="…" 로 */;   // an v21a(2026-12-28 · 화면만): Total sales 표에 CSV 단추 ← an v21(2026-12-28 · 판정 2241 · 동료 요청 · 화면만): 개요 맨 위 = Total sales(CAD 순매출 + USD 판매 + 운임 · 서비스) · 세 단계 사다리(1 CAD 순매출 → 2 USD 포함 → 3 Total sales) · GP % 고침(여러 달 합에서 원가 모르는 판매가 분모에 들어 있었다 — 32.0 → 32.2) · 올해를 볼 때 같은 숫자인 YTD 줄을 감춤 ← an v20(2026-12-26 · 판정 2233 · 2234 · an-ops-snap-1): Open at end of day 의 지난 날 금액이 어림인 날(amt_approx — 그날 밤에 저장되지 않은 날)은 금액만 기울임 · 흐린 막대 · 목록 창에도 글 · 건수는 그대로 ← an v19(2026-12-24 · 판정 2228 · an-ops-st-1): Operations 의 Open at end of day 가 Sales Orders 의 상태 이름 여섯 줄 + 금액(줄 · 글 · 금액은 DB 의 an_ops_items 가 준다 — 이 화면은 고르개 도움말과, 폰에서 길어진 줄 이름이 잘리지 않고 두 줄로 접히는 것만) ← an v18(2026-12-24 · 판정 2227 · an-pre-1): Sales overview 를 This month · 전 지점 · 브랜드 없음으로 열면 30 분마다 미리 세어 둔 묶음(an_pre_overview)을 먼저 그리고, 동시에 지금처럼 셋을 불러 답이 오면 바꿔 끼운다(같으면 다시 그리지 않는다) · 그 사이 다른 기간 · 탭으로 옮기면 버린다 · 새 셈이 실패하면 먼저 그린 것을 두고 그 시각을 말한다 · Show 는 묶음을 묻지 않는다 ← an v17a(12-23): 막대 표 셋(Page groups · By province · Where buyers are)의 비율 글자가 막대 아래 줄로 밀리던 것 — 막대 폭에서 글자 자리 62px 을 뺀다 · 숫자 무변 ← an v17(2026-12-23 · 판정 2211 · 2218 · an-web-pre-2): Website → Pages & products 의 긴 기간 여섯도 새벽 저장본(어제까지)부터 · 브랜드를 고르면 제품만 같은 끝 날로 바로 센다 · Show = 오늘까지 · Operations 의 Value on backorder 를 주황 · Value ordered 를 초록으로 ← an v16(2026-12-23 · 판정 2219 · 2220 · an-ops-amt-1): Operations 의 Orders in · Confirmed · Shipped 에 금액을 건수와 같은 칸에(건수 위 · 금액 아래 초록) · Orders / Amount / Both 단추(처음 Both) · 그래프 둘 · 건수 목록에도 오더마다 금액 ← an v15(2026-12-23 · 판정 2218 · va-one-1): Website → Overview · Pages & products 의 큰 숫자 · 그래프 · 순위에서 한두 페이지만 보고 끝난 익명 방문(one-look)을 뺀다 · 빼낸 수는 옆에 회색 · 「One-look visits: left out / counted in」 로 되돌려 볼 수 있다(Pages) · 아직 안 센 기간이면 옛 숫자 + 안내 ← an v14f(2026-12-23 · 판정 2211 · an-web-pre-1): Website → Overview 의 긴 기간 여섯은 새벽에 세어 둔 답(an_web_overview_saved · 어제까지)을 먼저 보인다 · 없으면 · 오류면 지금처럼 바로 센다 · Show = 오늘까지 다시 센다 ← an v14e(2026-12-23 · an-web-sum-0): Website → Pages & products 가 두 창구를 함께 불러 긴 기간에 8 초 제한을 넘었다 → an_web_pages 를 먼저 읽어 그리고 an_web_products 는 그 뒤에 · 제품 쪽만 실패하면 페이지 표는 남는다 · 창구 · 숫자 무변 ← an v14d(2026-12-21 · Caleb 폰 캡처 「analytics operation이 모바일에서 짤리는 현상」): 폰 폭(≤ 760px) CSS 한 덩이 — Operations 이름 칸 250 → 128 ~ 150px · 보조 이름 숨김 · Period 84 → 56px · 탭 줄 옆으로 밀기 · 그래프 카드 아래로 · 화면만 ← 2026-12-18 · an v14c · an v14c(2026-12-18 · Caleb 「operation에 open at end of day에도 표시」): Open at end of day 목록에 Open for (days) 칸 · 오래된 것이 위 · 화면만 ← an v14b
+const AN_BUILD = "2026-12-31 · an v24"/* an v24(대화 Claude · 판정 2303 · 2305 · rep-2a 20261231150000): Reports 에 Purchases(One line per: PO line / Product · Only what is still to come · 통화마다 합계) · 날짜 칸은 엑셀의 진짜 날짜 · 구매 권한이 없으면 단추가 없다 ← an v23(대화 Claude · 판정 2304 · rep-1b 20261231130000): Reports 에 둘째 리포트 「Customers × products」 — 손님 거르기 · Month 칸 · 긴 기간은 조각으로 받아 한 파일로(repMerge) · Stop · USD 시트 · 표를 창 폭만큼 ← an v22(대화 Claude · 판정 2299 ~ 2301): Reports 탭(#reports) — 제품마다 한 줄 · 기간(이름 또는 날짜) · 창고 · 브랜드 · 공급처 · SKU 목록 · 칸 고르기 → Preview → Excel(ims-xlsx.js) · CSV · 창구 rep_columns · rep_run(rep-1a) ← csv0(대화 Claude · Caleb 12-31 「리딩 제로가 사라지지 않게」 · 판정 628): CSV 칸의 글자가 엑셀이 바꿀 꼴이면(앞 0 · 12 자리 넘는 번호 · 1E5 · 10-24) ="…" 로 */;   // an v21a(2026-12-28 · 화면만): Total sales 표에 CSV 단추 ← an v21(2026-12-28 · 판정 2241 · 동료 요청 · 화면만): 개요 맨 위 = Total sales(CAD 순매출 + USD 판매 + 운임 · 서비스) · 세 단계 사다리(1 CAD 순매출 → 2 USD 포함 → 3 Total sales) · GP % 고침(여러 달 합에서 원가 모르는 판매가 분모에 들어 있었다 — 32.0 → 32.2) · 올해를 볼 때 같은 숫자인 YTD 줄을 감춤 ← an v20(2026-12-26 · 판정 2233 · 2234 · an-ops-snap-1): Open at end of day 의 지난 날 금액이 어림인 날(amt_approx — 그날 밤에 저장되지 않은 날)은 금액만 기울임 · 흐린 막대 · 목록 창에도 글 · 건수는 그대로 ← an v19(2026-12-24 · 판정 2228 · an-ops-st-1): Operations 의 Open at end of day 가 Sales Orders 의 상태 이름 여섯 줄 + 금액(줄 · 글 · 금액은 DB 의 an_ops_items 가 준다 — 이 화면은 고르개 도움말과, 폰에서 길어진 줄 이름이 잘리지 않고 두 줄로 접히는 것만) ← an v18(2026-12-24 · 판정 2227 · an-pre-1): Sales overview 를 This month · 전 지점 · 브랜드 없음으로 열면 30 분마다 미리 세어 둔 묶음(an_pre_overview)을 먼저 그리고, 동시에 지금처럼 셋을 불러 답이 오면 바꿔 끼운다(같으면 다시 그리지 않는다) · 그 사이 다른 기간 · 탭으로 옮기면 버린다 · 새 셈이 실패하면 먼저 그린 것을 두고 그 시각을 말한다 · Show 는 묶음을 묻지 않는다 ← an v17a(12-23): 막대 표 셋(Page groups · By province · Where buyers are)의 비율 글자가 막대 아래 줄로 밀리던 것 — 막대 폭에서 글자 자리 62px 을 뺀다 · 숫자 무변 ← an v17(2026-12-23 · 판정 2211 · 2218 · an-web-pre-2): Website → Pages & products 의 긴 기간 여섯도 새벽 저장본(어제까지)부터 · 브랜드를 고르면 제품만 같은 끝 날로 바로 센다 · Show = 오늘까지 · Operations 의 Value on backorder 를 주황 · Value ordered 를 초록으로 ← an v16(2026-12-23 · 판정 2219 · 2220 · an-ops-amt-1): Operations 의 Orders in · Confirmed · Shipped 에 금액을 건수와 같은 칸에(건수 위 · 금액 아래 초록) · Orders / Amount / Both 단추(처음 Both) · 그래프 둘 · 건수 목록에도 오더마다 금액 ← an v15(2026-12-23 · 판정 2218 · va-one-1): Website → Overview · Pages & products 의 큰 숫자 · 그래프 · 순위에서 한두 페이지만 보고 끝난 익명 방문(one-look)을 뺀다 · 빼낸 수는 옆에 회색 · 「One-look visits: left out / counted in」 로 되돌려 볼 수 있다(Pages) · 아직 안 센 기간이면 옛 숫자 + 안내 ← an v14f(2026-12-23 · 판정 2211 · an-web-pre-1): Website → Overview 의 긴 기간 여섯은 새벽에 세어 둔 답(an_web_overview_saved · 어제까지)을 먼저 보인다 · 없으면 · 오류면 지금처럼 바로 센다 · Show = 오늘까지 다시 센다 ← an v14e(2026-12-23 · an-web-sum-0): Website → Pages & products 가 두 창구를 함께 불러 긴 기간에 8 초 제한을 넘었다 → an_web_pages 를 먼저 읽어 그리고 an_web_products 는 그 뒤에 · 제품 쪽만 실패하면 페이지 표는 남는다 · 창구 · 숫자 무변 ← an v14d(2026-12-21 · Caleb 폰 캡처 「analytics operation이 모바일에서 짤리는 현상」): 폰 폭(≤ 760px) CSS 한 덩이 — Operations 이름 칸 250 → 128 ~ 150px · 보조 이름 숨김 · Period 84 → 56px · 탭 줄 옆으로 밀기 · 그래프 카드 아래로 · 화면만 ← 2026-12-18 · an v14c · an v14c(2026-12-18 · Caleb 「operation에 open at end of day에도 표시」): Open at end of day 목록에 Open for (days) 칸 · 오래된 것이 위 · 화면만 ← an v14b
 //   // an v14b(2026-12-07 · Caleb 「오른쪽 빈 곳에 그래프」 = 고른 줄 그래프 · 판정 1913 「그림 없음」 을 바꿈 · DB 무변): 표 오른쪽 카드에 고른 항목 하나 — 막대 = 첫 칸 날마다 · 펼친 항목이면 나머지 칸(같은 단위 · 여섯까지)을 선으로 · 큰 숫자 = Period 합 · 말풍선 · 줄 이름을 누르면 바뀜(처음엔 첫 항목) · 좁으면 표 아래로 · 줄 이름이 길면 말줄임(… · 마우스를 올리면 전부 — 「Shipped as first confirmed %」 가 숫자를 덮던 것) ← an v14a · an v14a(2026-12-07 · Caleb 「보여 줬던 B 안 모양으로」 · DB 무변): Operations 표를 화면 폭으로 늘이지 않는다(카드 = 표 폭) · 날짜 머리 보통 글자 · 묶음 줄 작게 · 누르는 숫자는 보통 글자색(마우스를 올리면 파랑 · 밑줄) · 처음엔 모두 접힘 ←  an v14(2026-12-07 · 판정 1887 ~ 1913 · asung-wms an-ops-1a-1 20261207143000 · 1a-2 20261207160000 · 1b-1 20261207180000 · 1b-2 20261207190000 · 계약서 an-ops-1a · 1a2 · 1b): Operations 탭(#operations) — 창구 an_ops 한 번 · 항목이 줄 · 날짜가 칸(1912 = B · 묶음 여섯이 한 페이지 위아래 · 왼쪽 이름 · 오른쪽 Period 붙박이 · 최신 날짜가 오른쪽) · 항목 줄 = 첫 칸 값 · ▸ 로 나머지 칸 펼침(I1 · W3 은 펼친 채로) · 기간은 2026-11-01 부터 · 93 일까지(넘으면 끝 날에서 93 일로 · 처음 열 때 기본 지난 7 일 — 기간을 고른 적 없을 때만) · 날짜 칸 숫자(0 · 빈칸 · pending 제외)를 누르면 an_ops_day 창(건 목록 · 링크 = 그 화면 새 탭 · 합계 줄 · CSV) · 근사 날(W3 · 11-20 앞)은 기울임 · notes · 표 CSV · 브랜드 칸 감춤 · 1913 그림 없음 · DB 무변 ← an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
 console.log("analytics.html build:", AN_BUILD);
 
@@ -2320,15 +2321,22 @@ function opsDayCsv(){
    busy · off · too_many_rows · refused 는 오류가 아니라 답({ok:false, code, text}) · busy 면 3 초 쉬고 다섯 번까지 다시
    합계는 창구의 totals 를 쓴다(줄을 더하지 마라 — Orders 는 겹치고 크레딧만 있는 제품의 GP 는 빈칸이다) */
 const REP_KEEP = 5 * 60 * 1000;
-const REPS = { products: { label: "Products", title: "Products report", sub: "one line per product", file: "products", noun: ["product", "products"], sheet: "Products" },
-  customer_products: { label: "Customers × products", title: "Customers × products report", sub: "one line per customer account and product — tick Month for one line per month", file: "customers-products", noun: ["line", "lines"], sheet: "Customers x products" } };
+const REPS = { products: { title: "Products report", sub: "one line per product", file: "products", noun: ["product", "products"], sheet: "Products" },
+  customer_products: { title: "Customers × products report", sub: "one line per customer account and product — tick Month for one line per month", file: "customers-products", noun: ["line", "lines"], sheet: "Customers x products" },
+  purchases: { title: "Purchases report", sub: "one line per product on each purchase order", file: "purchases", noun: ["order line", "order lines"], sheet: "Purchases" },
+  purchases_by_product: { title: "Purchases report", sub: "one line per product, all its purchase orders together", file: "purchases-by-product", noun: ["line", "lines"], sheet: "Purchases by product" } };
+/* 위의 단추 — 한 단추에 종류가 둘이면 「One line per」 로 고른다 · need = 그 보기 권한이 있을 때만(DB 도 막는다) */
+const REP_TABS = [{ label: "Products", kinds: [["products"]] }, { label: "Customers × products", kinds: [["customer_products"]] },
+  { label: "Purchases", need: "purchasing", kinds: [["purchases", "PO line"], ["purchases_by_product", "Product"]] }];
+const repTabs = () => REP_TABS.filter(t => !t.need || imsAuth.canView(t.need)), repTab = k => REP_TABS.find(t => t.kinds.some(x => x[0] === k)), repIsPur = k => /^purchases/.test(k);
+const repLast = {};                                // 단추마다 마지막에 고른 종류
 let repMeta = null, repLists = null, repAns = null, repFull = null, repBusy = false, repMsg = null, repStale = false, repStop = false, repCust = [];
-const rep = { kind: "products", period: "this_month", from: "", to: "", wh: "", brand: "", supplier: "", customer: "", skus: "", only: true, cols: null };
+const rep = { kind: "products", period: "this_month", from: "", to: "", wh: "", brand: "", supplier: "", customer: "", skus: "", only: true, open: false, cols: null };
 const repOf = {};                                  // 리포트마다 칸 목록 · 고른 칸 · 본 답(고르기 — 기간 · 거르기 — 는 함께 쓴다)
 function repSwitch(kind){
   if(repBusy || kind === rep.kind || !REPS[kind]) return;
   repOf[rep.kind] = { meta: repMeta, cols: rep.cols, ans: repAns, stale: repStale };
-  const o = repOf[kind] || {}; rep.kind = kind; repMeta = o.meta || null; rep.cols = o.cols || null; repAns = o.ans || null; repStale = !!o.ans; repMsg = null; repFull = null;
+  const o = repOf[kind] || {}; rep.kind = kind; repLast[repTab(kind).label] = kind; repMeta = o.meta || null; rep.cols = o.cols || null; repAns = o.ans || null; repStale = !!o.ans; repMsg = null; repFull = null;
   loadReports();
 }
 const repSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -2376,6 +2384,7 @@ function repArgs(preview){
   }
   if(sk.length) f.skus = sk;
   if(rep.kind === "products"){ if(rep.only) f.only_sold = true; }
+  else if(repIsPur(rep.kind)){ if(rep.open) f.open_only = true; }
   else if(rep.customer.trim()){
     const t = rep.customer.trim(), hit = repCust.filter(c => c.name.toLowerCase() === t.toLowerCase());
     f.customer = hit.length === 1 ? hit[0].id : t;
@@ -2486,7 +2495,7 @@ function repHalve(from, to){
 function repSay(t){ if(tab === "reports" && $("repState")) $("repState").textContent = t; }
 async function repGo(what){
   if(repBusy) return;
-  const cp = rep.kind === "customer_products", bad = !rep.cols.size ? "Tick at least one column." : cp && !(rep.cols.has("customer") && (rep.cols.has("sku") || rep.cols.has("name"))) ? "Tick Customer, and SKU or Product — every line is one customer and one product." : rep.period === "dates" && (!rep.from || !rep.to) ? "Pick a start date and an end date." : null;
+  const cp = rep.kind === "customer_products", bad = !rep.cols.size ? "Tick at least one column." : cp && !(rep.cols.has("customer") && (rep.cols.has("sku") || rep.cols.has("name"))) ? "Tick Customer, and SKU or Product — every line is one customer and one product." : rep.kind === "purchases_by_product" && !(rep.cols.has("sku") || rep.cols.has("name")) ? "Tick SKU or Product — every line is one product." : rep.period === "dates" && (!rep.from || !rep.to) ? "Pick a start date and an end date." : null;
   if(bad){ repMsg = bad; repPaint(); return; }
   repBusy = true; repStop = false; repMsg = null; repPaint();
   repSay(what === "preview" ? "Counting…" : "Making the file…");
@@ -2503,22 +2512,26 @@ async function repGo(what){
 /* ── 파일 ── */
 const repWhShort = d => d.filters.warehouse ? (/Edmonton/i.test(d.filters.warehouse.name) ? "Edmonton" : "Toronto") : "";
 const repFile = d => ["asung-" + REPS[d.kind].file + "-report-" + d.period.from + "_" + d.period.to, repWhShort(d), (d.filters.brand || "").replace(/[^\p{L}\p{N}]+/gu, "_"), d.filters.supplier ? d.filters.supplier.name.replace(/[^\p{L}\p{N}]+/gu, "_") : "", d.filters.customer ? d.filters.customer.name.replace(/[^\p{L}\p{N}]+/gu, "_").slice(0, 60) : ""].filter(Boolean).join("-");
-const REP_W = { customer: 34, head: 34, barcode: 17, month: 10, sku: 15, name: 52, brand: 20, supplier: 30, category: 20, unit: 10, active: 9 };
-const REP_USD = { date: ["Date", "text", 12], customer: ["Customer", "text", 34], head: ["Head account", "text", 34], sku: ["SKU", "text", 15], product: ["Product", "text", 52], qty: ["Qty (each)", "qty", 11], usd: ["US$", "money", 12], cad: ["C$", "money", 12],
+const REP_W = { po_number: 15, order_date: 12, status: 12, ship_to: 22, received_on: 12, received_last: 12, required_by: 12, est_arrival: 12, last_received: 12, first_order: 12, last_order: 12, suppliers: 46, currency: 10, customer: 34, head: 34, barcode: 17, month: 10, sku: 15, name: 52, brand: 20, supplier: 30, category: 20, unit: 10, active: 9 };
+const REP_USD = { date: ["Date", "date", 12], customer: ["Customer", "text", 34], head: ["Head account", "text", 34], sku: ["SKU", "text", 15], product: ["Product", "text", 52], qty: ["Qty (each)", "qty", 11], usd: ["US$", "money", 12], cad: ["C$", "money", 12],
   usd_estimated: ["US$ is estimated", "bool", 12], cad_estimated: ["C$ is estimated", "bool", 12], kind: ["Kind", "text", 10], cost: ["Cost (C$)", "money", 12] };
+const repByCur = d => d.summary && d.summary.by_currency || [];      // 통화마다의 합계(구매 · 원가 권한자만) — 섞어 더하지 않는다
 function repAbout(d){
   const R = [], h = t => R.push([{ v: t, t: "title" }]), l = (a, b, t) => R.push([a, { v: b, t: t || "wrap" }]);
   h(REPS[d.kind].title + " — Asung IMS"); R.push([]);
   l("Period", (d.period.name || "Custom dates") + ": " + d.period.from + " to " + d.period.to);
   l("Warehouse", d.filters.warehouse ? repWhShort(d) : "Both"); l("Brand", d.filters.brand || "All"); l("Supplier", d.filters.supplier ? d.filters.supplier.name : "All");
   if(d.kind === "customer_products") l("Customer", d.filters.customer ? d.filters.customer.name + " (" + d.filters.customer.scope + ")" : "All");
-  l("SKU list", d.filters.skus ? d.filters.skus + " SKUs asked for" : "All"); if(d.kind === "products") l("Only products sold", d.filters.only_sold ? "Yes" : "No");
+  l("SKU list", d.filters.skus ? d.filters.skus + " SKUs asked for" : "All"); if(d.kind === "products") l("Only products sold", d.filters.only_sold ? "Yes" : "No"); if(repIsPur(d.kind)) l("Only what is still to come", d.filters.open_only ? "Yes" : "No");
   l(d.kind === "products" ? "Products" : "Lines", d.total_rows, "auto");
-  l("Sales read at", d.as_of.sales + " (Toronto)");
+  if(d.as_of.sales) l("Sales read at", d.as_of.sales + " (Toronto)");
+  if(d.as_of.purchases) l("Purchase orders read at", d.as_of.purchases + " (Toronto)");
   if(d.as_of.stock) l("Stock counted at", d.as_of.stock + " (Toronto)");
   if(d.as_of.backorders) l("Backorders counted at", d.as_of.backorders + " (Toronto)");
   R.push([]); h("Totals");
   for(const c of d.columns) if(d.totals[c.key] !== undefined && d.totals[c.key] !== null) l(c.title, d.totals[c.key], c.type);
+  const bc = repByCur(d);
+  if(bc.length > 1){ R.push([]); h("Totals by currency (never added together)"); bc.forEach(c => { for(const k of d.columns) if(c[k.key] !== undefined && c[k.key] !== null && k.key !== "currency") l(c.currency + " — " + k.title, c[k.key], k.type); }); }
   if(d.usd){ l("USD sales, not in the table (US$)", d.usd.amount_usd, "money"); l("USD sales, about (C$)", d.usd.amount_cad, "money"); }
   if(d.notes.length){ R.push([]); h("Good to know"); d.notes.forEach(n => l("", n.text)); }
   const help = repMeta.columns.filter(c => c.help && d.columns.some(k => k.key === c.key));
@@ -2542,28 +2555,31 @@ function repCsv(d){
 function repVal(v, t){
   if(v === null || v === undefined || v === "") return `<span class="dim">—</span>`;
   if(t === "money") return money2(v);
+  if(t === "price") return "$" + Number(v).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
   if(t === "pct") return Number(v).toFixed(1) + "%";
   if(t === "int" || t === "qty") return (Number(v) < 0 ? "−" : "") + Math.abs(Number(v)).toLocaleString("en-CA", { maximumFractionDigits: 2 });
   if(t === "bool") return v ? "Yes" : "No";
   return esc(v);
 }
-const repIsNum = t => t === "money" || t === "pct" || t === "int" || t === "qty";
+const repIsNum = t => t === "money" || t === "price" || t === "pct" || t === "int" || t === "qty";
 function renderReports(){
   const m = repMeta, groups = [];
   m.columns.forEach(c => { let g = groups.find(x => x.n === c.group); if(!g) groups.push(g = { n: c.group, c: [] }); g.c.push(c); });
   const pr = m.periods.map(p => `<option value="${esc(p.key)}">${esc(p.name)} (${esc(fmtR(p.from, p.to))})</option>`).join("");
-  const cp = rep.kind === "customer_products";
-  $("box").innerHTML = `<div class="repk" role="group" aria-label="Report">${Object.keys(REPS).map(k => `<button class="pobtn${k === rep.kind ? " cur" : ""}" data-repkind="${k}" aria-pressed="${k === rep.kind}">${esc(REPS[k].label)}</button>`).join("")}</div>
+  const cp = rep.kind === "customer_products", pu = repIsPur(rep.kind), tb = repTab(rep.kind);
+  $("box").innerHTML = `<div class="repk" role="group" aria-label="Report">${repTabs().map(t => `<button class="pobtn${t === tb ? " cur" : ""}" data-repkind="${t === tb ? rep.kind : repLast[t.label] || t.kinds[0][0]}" aria-pressed="${t === tb}">${esc(t.label)}</button>`).join("")}</div>
   <div class="card ancard">${ahead(REPS[rep.kind].title, REPS[rep.kind].sub + " · pick what you need, look at the first lines, then download", null)}
+    ${tb.kinds.length > 1 ? `<div class="body repl" role="radiogroup" aria-label="One line per"><b>One line per</b>${tb.kinds.map(k => `<label><input type="radio" name="repline" value="${k[0]}"${k[0] === rep.kind ? " checked" : ""}> ${esc(k[1])}</label>`).join("")}</div>` : ""}
     <div class="body repf">
-      <label>Period<select data-rep="period">${pr}<option value="dates">Pick dates…</option></select></label>
+      <label>${pu ? "Order date" : "Period"}<select data-rep="period">${pr}<option value="dates">Pick dates…</option></select></label>
       <label id="repDates">From – to<span class="repd"><input type="date" data-rep="from" min="${esc(m.first_date)}" max="${esc(m.today)}" title="From date"> <input type="date" data-rep="to" min="${esc(m.first_date)}" max="${esc(m.today)}" title="To date"></span></label>
       <label>Warehouse<select data-rep="wh"><option value="">Both</option>${WH.map(w => `<option value="${esc(w.id)}">${/Edmonton/i.test(w.name) ? "Edmonton" : "Toronto"}</option>`).join("")}</select></label>
       <label>Brand<input type="text" data-rep="brand" list="repBrands" placeholder="All brands"></label>
       <label>Supplier<input type="text" data-rep="supplier" list="repSups" placeholder="All suppliers"></label>
       ${cp ? `<label>Customer<input type="text" data-rep="customer" list="repCusts" placeholder="All customers" autocomplete="off" title="A head account brings all its stores. A store brings that store only."></label>` : ""}
       <label class="reps">SKUs <span class="dim" id="repN"></span><textarea data-rep="skus" rows="2" placeholder="All products — or paste a list, one SKU per line (up to ${num(m.sku_limit)})"></textarea></label>
-      ${cp ? "" : `<label class="repo"><input type="checkbox" data-rep="only"> Only products sold in this period <span class="dim">— untick to add products that only have stock or backorders</span></label>`}
+      ${pu ? `<label class="repo"><input type="checkbox" data-rep="open"> Only what is still to come <span class="dim">— ticking this looks at orders of every date; pick another period above to narrow it</span></label>` : ""}
+      ${cp || pu ? "" : `<label class="repo"><input type="checkbox" data-rep="only"> Only products sold in this period <span class="dim">— untick to add products that only have stock or backorders</span></label>`}
       <datalist id="repCusts"></datalist><datalist id="repBrands"></datalist><datalist id="repSups"></datalist>
     </div>
     <div class="body repc"><div class="reph"><b>Columns</b> <a class="lnk" href="#" data-repact="all">All</a> <a class="lnk" href="#" data-repact="usual">Usual ones</a> <span class="dim" id="repCn"></span></div>
@@ -2585,11 +2601,13 @@ function renderReports(){
   B.onchange = B.oninput = e => {
     if(tab !== "reports") return;
     const t = e.target, k = t.dataset.rep, c = t.dataset.repcol;
+    if(t.name === "repline"){ if(e.type === "change") repSwitch(t.value); return; }
     if(c){ if(t.checked) rep.cols.add(c); else rep.cols.delete(c); }
     else if(k){
       rep[k] = t.type === "checkbox" ? t.checked : t.value;
       if(k === "period" && rep.period === "dates" && !rep.from){ rep.from = repMeta.today.slice(0, 8) + "01"; rep.to = repMeta.today; B.querySelector('[data-rep="from"]').value = rep.from; B.querySelector('[data-rep="to"]').value = rep.to; }
     } else return;
+    if(k === "open" && rep.open && rep.period !== "dates"){ rep.period = "all_history"; B.querySelector('[data-rep="period"]').value = rep.period; }   // 열린 발주는 오래전 것도 있다
     if(k === "customer" && e.type === "input") repFindCust();
     repStale = true; repPaint();
   };
@@ -2614,13 +2632,13 @@ function repPaint(){                               // 고르기 칸은 다시 �
   $("repCn").textContent = rep.cols.size + " of " + repMeta.columns.length;
   $("box").querySelectorAll("[data-repcol]").forEach(e => { e.checked = rep.cols.has(e.dataset.repcol); });
   $("box").querySelectorAll("button[data-repact]").forEach(b => { b.disabled = repBusy || off; });
-  $("box").querySelectorAll("[data-repkind]").forEach(b => { b.disabled = repBusy; });
+  $("box").querySelectorAll("[data-repkind],[name=repline]").forEach(b => { b.disabled = repBusy; });
   $("repStopB").hidden = !(repBusy && rep.kind === "customer_products");
   if(!repBusy) $("repState").textContent = off ? "Reports are switched off for now. Try again later." : "";
   let h = repMsg ? `<div class="card pwarn" role="alert">${esc(repMsg)}</div>` : "";
   if(d){
     const at = repAt(d), rows = d.rows.slice(0, repMeta.preview_rows).map((_, i) => at(i)), pp = d.preview_part, nn = REPS[d.kind].noun, th = d.columns.map(c => `<th class="${repIsNum(c.type) ? "r" : ""}">${esc(c.title)}</th>`).join("");
-    const f = d.filters, sub = [d.period.name && d.period.preset ? d.period.name : null, fmtR(d.period.from, d.period.to), f.warehouse ? repWhShort(d) : "both warehouses", f.brand, f.supplier && f.supplier.name, f.customer && f.customer.name + (/stores/.test(f.customer.scope) ? " and its stores" : ""), f.skus ? num(f.skus) + " SKUs" : null, f.only_sold ? "only products sold" : null].filter(Boolean).join(" · ");
+    const f = d.filters, sub = [d.period.name && d.period.preset ? d.period.name : null, fmtR(d.period.from, d.period.to), f.warehouse ? repWhShort(d) : "both warehouses", f.brand, f.supplier && f.supplier.name, f.customer && f.customer.name + (/stores/.test(f.customer.scope) ? " and its stores" : ""), f.skus ? num(f.skus) + " SKUs" : null, f.only_sold ? "only products sold" : null, f.open_only ? "only what is still to come" : null].filter(Boolean).join(" · ");
     const nf = d.sku_not_found, notes = d.notes.filter(x => x.code !== "preview_part").map(x => x.text);
     if(d.usd && d.usd.rows && d.usd.rows.length && !d.preview) notes.push("The Excel file lists the USD sales on their own sheet.");
     if(d.parts_read) notes.push(`Read in ${num(d.parts_read)} parts and put together.`);
@@ -2630,9 +2648,10 @@ function repPaint(){                               // 고르기 칸은 다시 �
       (repStale ? `<div class="pnote">You changed something above — press Preview to see it. Downloads always use what is picked now.</div>` : "") +
       (d.total_rows ? `<div class="body repsc"><table class="rept"><thead><tr>${th}</tr></thead><tbody>` +
         `<tr class="rtot">${d.columns.map((c, i) => `<td class="${repIsNum(c.type) ? "r" : ""}">${d.totals[c.key] !== undefined ? repVal(d.totals[c.key], c.type) : i === 0 ? "All " + num(d.total_rows) + (pp ? " in this part" : "") : ""}</td>`).join("")}</tr>` +
-        rows.map(r => `<tr>${r.map((v, i) => `<td class="${repIsNum(d.columns[i].type) ? "r" : ""}${d.columns[i].key === "sku" ? " nw" : ["name", "customer", "head"].includes(d.columns[i].key) ? " nm" : ""}">${repVal(v, d.columns[i].type)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`
+        (repByCur(d).length > 1 ? repByCur(d).map(c => `<tr class="rtot rcur">${d.columns.map((k, i) => `<td class="${repIsNum(k.type) ? "r" : ""}">${i === 0 ? esc(c.currency) + " orders" : c[k.key] !== undefined ? repVal(c[k.key], k.type) : ""}</td>`).join("")}</tr>`).join("") : "") +
+        rows.map(r => `<tr>${r.map((v, i) => `<td class="${repIsNum(d.columns[i].type) ? "r" : ""}${(d.columns[i].key === "sku" || d.columns[i].key === "po_number" || d.columns[i].type === "date") ? " nw" : ["name", "customer", "head", "suppliers"].includes(d.columns[i].key) ? " nm" : ""}">${repVal(v, d.columns[i].type)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`
         : `<div class="anmsg"><b>Nothing matches</b>${d.kind === "products" ? "Try another period, or untick “Only products sold in this period”." : pp ? "There is nothing in the newest part. The download reads the whole period." : "Try another period or fewer filters."}</div>`) +
-      `<div class="pnote">Sales read ${esc(d.as_of.sales)}${d.as_of.stock ? " · stock counted " + esc(d.as_of.stock) : ""}${d.as_of.backorders ? " · backorders counted " + esc(d.as_of.backorders) : ""} (Toronto)</div>` +
+      `<div class="pnote">${d.as_of.purchases ? "Purchase orders read " + esc(d.as_of.purchases) : "Sales read " + esc(d.as_of.sales)}${d.as_of.stock ? " · stock counted " + esc(d.as_of.stock) : ""}${d.as_of.backorders ? " · backorders counted " + esc(d.as_of.backorders) : ""} (Toronto)</div>` +
       (notes.length ? `<ul class="opsnotes">${notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") + `</div>`;
   }
   repWide();

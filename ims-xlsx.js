@@ -1,6 +1,6 @@
-/* ims-xlsx.js — 엑셀(.xlsx) 파일 만들기 · 바깥 라이브러리 없음 (xl v2 · 2026-12-31 · 대화 Claude · 판정 2299 ~ 2301 · 2304)
+/* ims-xlsx.js — 엑셀(.xlsx) 파일 만들기 · 바깥 라이브러리 없음 (xl v3 · 2026-12-31 · 대화 Claude · 판정 2299 ~ 2301 · 2303 · 2304)
    쓰기: const blob = await imsXlsx([{ name, cols: [{ title, type, width }], rows: [[…], …], head: true }, …]);  → imsXlsxSave(blob, "이름.xlsx")
-     type: text · bool · int · qty · money · pct(32.2 = 32.2 % 로 받는다) — 그 밖은 text
+     type: text · bool · int · qty · money · price(소수 넷째 자리까지) · pct(32.2 = 32.2 % 로 받는다) · date("YYYY-MM-DD" 를 받아 엑셀의 진짜 날짜로 · 그 꼴이 아니면 글자) — 그 밖은 text
      rows 는 줄의 배열 또는 { length, at(i) }(xl v2 — 백만 줄을 한꺼번에 펼치지 않게)
      head: false 면 제목 줄 · 필터 · 틀 고정이 없다(안내 시트) · 안내 시트의 칸은 값의 꼴대로(숫자 = 숫자 · 글 = 글자)
    ⭐ 글자 칸은 늘 글자다(inlineStr + 서식 @) — 앞자리 0 · 긴 번호 · 10-24 · 1E5 가 바뀌지 않는다 · UTF-8 이라 é · ç · 한글이 깨지지 않는다
@@ -16,13 +16,13 @@
   const x = v => { let r = memo.get(v); if(r === undefined){ r = x0(v); if(memo.size > 200000) memo = new Map(); memo.set(v, r); } return r; };
   const col = i => { let s = ""; for(i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
   /* 서식 번호 = styles.xml 의 cellXfs 차례 */
-  const ST = { gen: 0, head: 1, text: 2, int: 3, dec: 4, pct: 5, title: 6, wrap: 7 };
+  const ST = { gen: 0, head: 1, text: 2, int: 3, dec: 4, pct: 5, title: 6, wrap: 7, date: 8, price: 9 };
   const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-    + '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts>'
+    + '<numFmts count="3"><numFmt numFmtId="164" formatCode="0.0%"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="166" formatCode="#,##0.00##"/></numFmts>'
     + '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>'
     + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE9EDF5"/><bgColor indexed="64"/></patternFill></fill></fills>'
     + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
-    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'
+    + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">'
     + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
     + '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
     + '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
@@ -31,15 +31,19 @@
     + '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
     + '<xf numFmtId="49" fontId="2" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>'
     + '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    + '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+    + '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
     + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const tcell = (r, v, s) => `<c r="${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
   function cell(ref, v, type){
     if(v === null || v === undefined || v === "") return "";
     if(type === "bool") return tcell(ref, v === true ? "Yes" : v === false ? "No" : v, ST.text);
-    if(type === "int" || type === "qty" || type === "money" || type === "pct" || type === "auto"){
+    if(type === "date" && /^\d{4}-\d\d-\d\d$/.test(v)){ const n = Date.UTC(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8)) / 864e5 + 25569; if(n > 60) return `<c r="${ref}" s="${ST.date}"><v>${n}</v></c>`; }
+    if(type === "int" || type === "qty" || type === "money" || type === "price" || type === "pct" || type === "auto"){
       const n = typeof v === "number" ? v : NaN;      // 글자로 온 숫자는 글자로 둔다(짐작하지 않는다)
       if(!Number.isFinite(n)) return tcell(ref, v, ST.text);
       if(type === "pct") return `<c r="${ref}" s="${ST.pct}"><v>${Number((n / 100).toFixed(8))}</v></c>`;
+      if(type === "price") return `<c r="${ref}" s="${ST.price}"><v>${n}</v></c>`;
       return `<c r="${ref}" s="${type === "money" || !Number.isInteger(n) ? ST.dec : ST.int}"><v>${n}</v></c>`;
     }
     return tcell(ref, v, type === "title" ? ST.title : type === "wrap" ? ST.wrap : ST.text);
@@ -61,7 +65,7 @@
       }
       yield s;
     }
-    const texts = sh.cols.map((c, i) => i).filter(i => !["int", "qty", "money", "pct"].includes(sh.cols[i].type));
+    const texts = sh.cols.map((c, i) => i).filter(i => !["int", "qty", "money", "price", "pct", "date"].includes(sh.cols[i].type));
     yield "</sheetData>" + (head && to > from ? `<autoFilter ref="A1:${L[n - 1]}${last}"/>` : "")
       + '<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/>'
       + (texts.length && last > 0 ? `<ignoredErrors><ignoredError sqref="${texts.map(i => `${L[i]}1:${L[i]}${last}`).join(" ")}" numberStoredAsText="1"/></ignoredErrors>` : "") + "</worksheet>";
