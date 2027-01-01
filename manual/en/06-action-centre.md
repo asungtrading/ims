@@ -5,26 +5,27 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
+<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
 <!-- who: manager, sales -->
 
 **What it is**
-The **Action Centre** collects things a manager should look at: sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers, Freightcom pickups that are not scheduled, orders from the customer portal and Shopify accounts to sort. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
+The **Action Centre** collects things to look at: Finalized orders that have not left, sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers, Freightcom pickups that are not scheduled, orders from the customer portal and Shopify accounts to sort. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
 
 **Who**
 Everyone who works on sales orders can open it. Managers and above: **Mark checked…** on **Sold without stock**.
 
 **When**
-Managers open it once a day.
+Once a day. Sales staff start with **Order follow-up**.
 
 **How**
 1. In IMS mode, press **Action Centre** on the menu (after **Inventory ▾**).
 2. Press a tab. The red number on a tab is how many are waiting.
-   The **Action Centre** item on the menu also shows a red number: everything waiting in all branches. It is hidden when nothing waits and refreshes every 2 minutes.
+   The **Action Centre** item on the menu also shows a red number: everything waiting in all branches, except **Order follow-up**. It is hidden when nothing waits and refreshes every 2 minutes.
 3. **All branches** chooses one branch.
 4. Click an order, invoice or customer to open it on its own screen.
 
 **The tabs**
+- [Order follow-up](#action-follow-up)
 - [Sold without stock](#action-sold-short)
 - [Unpaid at hand-over](#action-unpaid)
 - [POS not finished](#action-pos)
@@ -36,6 +37,43 @@ Managers open it once a day.
 - [Shopify accounts to sort](#action-shopify-accounts)
 
 <!-- SCREENSHOT: action-start-1 · Action Centre with the tabs and their badges -->
+
+<a id="action-follow-up"></a>
+## Order follow-up
+<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- who: sales, manager -->
+
+**What shows here**
+Orders that are **Finalized** but have not left, with the reason and whose turn it is. This tab opens first.
+
+- **To follow up** — what needs a look now. The tab's red number counts these. An order that needs something from us shows after 1 business day; one waiting for the customer shows after 3. Weekends and holidays are not counted.
+- **All Finalized** — every Finalized order.
+- **Put off** — orders with a later date to look again.
+- **Mine only** — only the orders assigned to you.
+
+| Group | What it means |
+|---|---|
+| **The date to look again has come** | Someone set this date. Look at it again |
+| **Our turn** | We have something to do: send the pro forma, ship a paid order, ship an order on terms, or ask the customer about a counter sale of the same items |
+| **IMS cannot tell** | IMS could not work it out. Open the order and check |
+| **Waiting for the customer** | The pro forma was sent and the payment is not complete |
+
+**When**
+Open it every morning.
+
+**How**
+1. Start with **Our turn**. Read **Why it has not left**, then press the order number to open the order and do the work.
+2. Press **Follow up…** (or **Change…**) to record what you did.
+3. Choose **Who looks after it**, pick **Look again on**, and write a **Note**. You do not need all three.
+4. Press **Save**. With a later date, the order moves to **Put off** and comes back on that day — or sooner if it becomes our turn.
+
+**Good to know**
+- IMS does not read customer emails or Google Chat yet. An order can say "no payment yet" when the customer has already written to us. Check the mailbox before you contact them.
+- Payments are only what has been entered in IMS. An e-transfer nobody has entered does not show.
+- When one customer has several Finalized orders, the money is compared with all of them together ("2 orders together"). A payment made for one order that covers it in full counts for that order only.
+- Follow-up notes are for staff. They do not email the customer and do not make a task.
+- "… changed this while you had it open" — someone else saved first. Your text stays in the window; press **Save** again to put yours in its place.
+- Who can save: everyone who can change sales orders. With view only, there is no **Follow up…** button.
 
 <a id="action-sold-short"></a>
 ## Sold without stock

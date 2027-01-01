@@ -5,26 +5,27 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2026-12-28 · ml v1.14 -->
+<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
-**Action Centre** 는 매니저가 볼 것을 모읍니다: 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업, 고객 포털 주문, 정리할 Shopify 계정. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
+**Action Centre** 는 챙겨 볼 것을 모읍니다: Finalized 됐는데 안 나간 오더, 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업, 고객 포털 주문, 정리할 Shopify 계정. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
 
 **누가**
 판매 오더를 다루는 사람은 모두 엽니다. 매니저 이상: **Sold without stock** 의 **Mark checked…**
 
 **언제**
-매니저는 하루에 한 번 엽니다.
+하루에 한 번 엽니다. 판매 직원은 **Order follow-up** 부터 봅니다.
 
 **어떻게**
 1. IMS 모드의 메뉴에서 **Action Centre** 를 누릅니다(**Inventory ▾** 다음).
 2. 탭을 누릅니다. 탭의 빨간 숫자가 기다리는 건수입니다.
-   메뉴의 **Action Centre** 에도 빨간 숫자가 붙습니다: 모든 브랜치에서 기다리는 것의 합입니다. 기다리는 것이 없으면 숨고, 2 분마다 새로 셉니다.
+   메뉴의 **Action Centre** 에도 빨간 숫자가 붙습니다: 모든 브랜치에서 기다리는 것의 합입니다(**Order follow-up** 은 빼고). 기다리는 것이 없으면 숨고, 2 분마다 새로 셉니다.
 3. **All branches** 에서 브랜치 하나를 고릅니다.
 4. 오더 · 인보이스 · 고객을 누르면 원래 화면에서 열립니다.
 
 **탭**
+- [Order follow-up](#action-follow-up)(안 나간 오더 챙기기)
 - [Sold without stock](#action-sold-short)(재고 없이 나감)
 - [Unpaid at hand-over](#action-unpaid)(건넸는데 덜 받음)
 - [POS not finished](#action-pos)(끝내지 않은 POS)
@@ -36,6 +37,43 @@
 - [Shopify accounts to sort](#action-shopify-accounts)(정리할 Shopify 계정)
 
 <!-- SCREENSHOT: action-start-1 · 탭과 배지가 있는 Action Centre -->
+
+<a id="action-follow-up"></a>
+## Order follow-up(안 나간 오더 챙기기)
+<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- who: sales, manager -->
+
+**여기 뜨는 것**
+**Finalized** 됐는데 아직 안 나간 오더입니다. 까닭과 누구 차례인지가 함께 보입니다. Action Centre 를 열면 이 탭이 먼저 열립니다.
+
+- **To follow up**(챙길 것) — 지금 볼 것입니다. 탭의 빨간 숫자가 이것을 셉니다. 우리가 할 일이 있는 오더는 영업일 1 일 뒤, 고객을 기다리는 오더는 영업일 3 일 뒤에 뜹니다. 주말과 휴일은 세지 않습니다.
+- **All Finalized**(전부) — Finalized 오더 전부입니다.
+- **Put off**(미룬 것) — 다시 볼 날이 아직 안 된 오더입니다.
+- **Mine only**(내 것만) — 나에게 맡겨진 오더만 봅니다.
+
+| 묶음 | 뜻 |
+|---|---|
+| **The date to look again has come**(다시 볼 날이 됨) | 누군가 이 날짜를 적어 두었습니다. 다시 봅니다 |
+| **Our turn**(우리 차례) | 우리가 할 일이 있습니다: 프로포마 보내기 · 입금된 오더 내보내기 · 외상 조건 오더 내보내기 · 같은 물건을 계산대에서 산 고객에게 물어보기 |
+| **IMS cannot tell**(IMS 가 모름) | IMS 가 가려내지 못했습니다. 오더를 열어 확인합니다 |
+| **Waiting for the customer**(고객을 기다림) | 프로포마는 갔고 입금이 다 안 됐습니다 |
+
+**언제**
+매일 아침 엽니다.
+
+**어떻게**
+1. **Our turn** 부터 봅니다. **Why it has not left**(안 나간 까닭)를 읽고, 오더 번호를 눌러 오더를 열어 일을 합니다.
+2. 한 일을 남기려면 **Follow up…**(이미 적은 것이 있으면 **Change…**)를 누릅니다.
+3. **Who looks after it**(담당)을 고르고, **Look again on**(다시 볼 날)을 정하고, **Note**(메모)를 적습니다. 셋을 다 채우지 않아도 됩니다.
+4. **Save** 를 누릅니다. 뒤 날짜를 정하면 **Put off** 로 갔다가 그날 돌아옵니다. 그 전에 우리 차례가 되면 더 일찍 돌아옵니다.
+
+**알아 둘 것**
+- IMS 는 아직 고객 이메일과 구글 챗을 읽지 않습니다. 고객이 이미 답장을 보냈어도 "no payment yet"(아직 입금 없음)으로 나올 수 있습니다. 고객에게 연락하기 전에 메일함을 먼저 봅니다.
+- 입금은 IMS 에 적힌 것만 보입니다. 아무도 적지 않은 e-transfer 는 안 보입니다.
+- 한 고객에게 Finalized 오더가 여럿이면 돈을 모두 합쳐 견줍니다("2 orders together"). 오더 하나를 지정해 다 낸 돈은 그 오더에만 셉니다.
+- 여기 적는 것은 직원끼리 보는 것입니다. 고객에게 이메일이 가지 않고, 할 일(task)도 만들지 않습니다.
+- "… changed this while you had it open"(여는 동안 다른 사람이 바꿈) — 다른 사람이 먼저 저장했습니다. 내가 쓴 글은 창에 그대로 있습니다. 내 것으로 바꾸려면 **Save** 를 다시 누릅니다.
+- 저장할 수 있는 사람: 판매 오더를 바꿀 수 있는 사람 모두. 보기 권한만 있으면 **Follow up…** 단추가 없습니다.
 
 <a id="action-sold-short"></a>
 ## Sold without stock(재고 없이 나감)

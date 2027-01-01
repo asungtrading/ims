@@ -67,6 +67,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 ### Action Centre
 - Open the Action Centre → [What the Action Centre is](06-action-centre.md#action-start)
+- See why a Finalized order has not left, and follow it up → [Order follow-up](06-action-centre.md#action-follow-up)
 - Find POS sales not finished → [POS not finished](06-action-centre.md#action-pos)
 - Find Freightcom pickups not scheduled yet → [Pickups not scheduled](06-action-centre.md#action-pickups)
 - Check orders customers placed on the portal → [Portal orders](06-action-centre.md#action-portal-orders)
@@ -259,6 +260,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 ### Action Centre
 - Open the Action Centre → [What the Action Centre is](06-action-centre.md#action-start)
+- See why a Finalized order has not left, and follow it up → [Order follow-up](06-action-centre.md#action-follow-up)
 - Check sales that went out without stock → [Sold without stock](06-action-centre.md#action-sold-short)
 - Find unpaid pay-now invoices → [Unpaid at hand-over](06-action-centre.md#action-unpaid)
 - Find POS sales not finished → [POS not finished](06-action-centre.md#action-pos)

@@ -67,6 +67,7 @@
 
 ### Action Centre
 - Action Centre 열기 → [Action Centre 란](06-action-centre.md#action-start)
+- Finalized 됐는데 안 나간 오더의 까닭을 보고 챙기기 → [Order follow-up](06-action-centre.md#action-follow-up)
 - 끝내지 않은 POS 판매 찾기 → [POS not finished(끝내지 않은 POS)](06-action-centre.md#action-pos)
 - 아직 잡히지 않은 Freightcom 픽업 찾기 → [Pickups not scheduled(잡히지 않은 픽업)](06-action-centre.md#action-pickups)
 - 손님이 포털에서 낸 주문 보기 → [Portal orders(포털 주문)](06-action-centre.md#action-portal-orders)
@@ -259,6 +260,7 @@
 
 ### Action Centre
 - Action Centre 열기 → [Action Centre 란](06-action-centre.md#action-start)
+- Finalized 됐는데 안 나간 오더의 까닭을 보고 챙기기 → [Order follow-up](06-action-centre.md#action-follow-up)
 - 재고 없이 나간 판매 확인 → [Sold without stock(재고 없이 나감)](06-action-centre.md#action-sold-short)
 - 덜 받은 즉시 결제 인보이스 찾기 → [Unpaid at hand-over(건넸는데 덜 받음)](06-action-centre.md#action-unpaid)
 - 끝내지 않은 POS 판매 찾기 → [POS not finished(끝내지 않은 POS)](06-action-centre.md#action-pos)
