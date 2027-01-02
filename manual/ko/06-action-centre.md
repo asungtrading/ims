@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
@@ -20,7 +20,7 @@
 **어떻게**
 1. IMS 모드의 메뉴에서 **Action Centre** 를 누릅니다(**Inventory ▾** 다음).
 2. 탭을 누릅니다. 탭의 빨간 숫자가 기다리는 건수입니다.
-   기다리는 것이 있는 탭만 줄에 보이고, **Order follow-up** 은 늘 있습니다. 나머지 탭과 **Counter orders** 는 **More ▾** 안에 있습니다. 새로 생기면 그 탭이 저절로 줄로 나옵니다. 숫자 대신 **?** 가 보이면 수를 읽지 못한 것입니다. 탭을 눌러 직접 봅니다.
+   기다리는 것이 있는 탭만 줄에 보이고, **Order follow-up** 은 늘 있습니다. 나머지 탭과 **Counter orders** 는 **More ▾** 안에 있습니다. 새로 생기면 그 탭이 저절로 줄로 나옵니다. 숫자는 2 분마다, 그리고 이 창으로 돌아올 때 다시 셉니다. 숫자 대신 **?** 가 보이면 수를 읽지 못한 것입니다. 탭을 눌러 직접 봅니다.
    메뉴의 **Action Centre** 에도 빨간 숫자가 붙습니다: 모든 브랜치에서 기다리는 것의 합입니다(**Order follow-up** 은 빼고). 기다리는 것이 없으면 숨고, 2 분마다 새로 셉니다.
 3. **All branches** 에서 브랜치 하나를 고릅니다.
 4. 오더 · 인보이스 · 고객을 누르면 원래 화면에서 열립니다.
@@ -42,7 +42,7 @@
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -107,7 +107,7 @@
 
 <a id="action-customer-emails"></a>
 ## Reply to customers(고객에게 답하기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -126,18 +126,25 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 3. 전화로 답했거나 info@ 를 참조에 넣지 않고 답했으면 **I replied** 를 누릅니다.
 4. 답할 필요가 없으면 **No reply needed** 를 누릅니다. 잘못 눌렀으면 **Undo** 를 누릅니다.
 5. 오더가 안 보이면 **Pick order…** 를 눌러 오더를 고릅니다.
+6. 고객 연락처에 없는 주소라는 노란 상자가 보이면 확인합니다. 그 고객의 사람이 맞으면 **Add to contacts…**(연락처에 더하기)를 눌러 이름을 확인하고 **Save** 를 누릅니다. 아니면 그대로 두고 메일에 답합니다.
+
+**연락처에 더하기**
+- 더하면 다음부터 이 주소로 온 메일은 오더 번호가 없어도 어느 고객인지 알아봅니다.
+- **Also send invoices and pro formas to this address**(인보이스와 프로포마도 이 주소로 보내기)는 꺼져 있습니다. 문서를 받아야 하는 사람일 때만 체크합니다. 그 아래 글을 읽습니다: 아직 아무도 체크되지 않았으면 문서는 기본 연락처로 갑니다. 새 주소만 체크하면 기본 연락처로는 더 이상 가지 않습니다.
+- 오더에 **Guessed**(짐작)가 붙어 있으면 먼저 **Yes, this order** 나 **Not this order** 를 누릅니다. 그러면 단추가 보입니다.
+- 누구인지 확실하지 않으면 메일에 적힌 번호가 아니라 IMS 에 있는 고객 전화번호로 전화합니다.
 
 **알아 둘 것**
 - **May be a change request**(바꿔 달라는 글일 수 있음)와 **Says payment was sent**(돈을 보냈다고 함)는 낱말로 짐작한 것입니다. IMS 는 오더를 바꾸거나 입금을 적지 않습니다. 직원이 합니다.
 - **Guessed**(짐작) — 보낸 사람을 보고 오더를 골랐습니다. **Yes, this order** 나 **Not this order** 를 누릅니다.
-- 고객 연락처에 있는 주소에서 왔거나 아는 오더와 이어지는 메일만 뜹니다. 처음 보는 주소는 이 목록에 없습니다 — 메일함도 보고, 그 주소를 고객 연락처에 더합니다.
+- 고객 연락처에 있는 주소에서 왔거나 아는 오더와 이어지는 메일만 뜹니다. 처음 보는 주소에서 오더 번호 없이 온 메일은 이 목록에 없습니다 — 메일함도 봅니다.
 - 고객이 다시 쓰면 목록에 돌아옵니다.
 - "IMS is not reading the shared mailboxes right now"(지금 메일함을 못 읽음) — 새 메일이 빠져 있습니다. 메일함에서 직접 봅니다.
 - **Ship & invoice** 도 그 오더에 기다리는 메일이 있으면 알려 줍니다([Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 <a id="action-deposits"></a>
 ## Enter deposits(입금 적기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **여기 뜨는 것**

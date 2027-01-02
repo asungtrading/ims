@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -20,7 +20,7 @@ Once a day. Sales staff start with **Order follow-up**.
 **How**
 1. In IMS mode, press **Action Centre** on the menu (after **Inventory ▾**).
 2. Press a tab. The red number on a tab is how many are waiting.
-   Only tabs with something waiting show in the row, and **Order follow-up** is always there. The others are under **More ▾**, with **Counter orders**. When something comes in, the tab moves out to the row by itself. A **?** means the number could not be read: press the tab to look.
+   Only tabs with something waiting show in the row, and **Order follow-up** is always there. The others are under **More ▾**, with **Counter orders**. When something comes in, the tab moves out to the row by itself. The numbers are counted again every 2 minutes and when you come back to the window. A **?** means the number could not be read: press the tab to look.
    The **Action Centre** item on the menu also shows a red number: everything waiting in all branches, except **Order follow-up**. It is hidden when nothing waits and refreshes every 2 minutes.
 3. **All branches** chooses one branch.
 4. Click an order, invoice or customer to open it on its own screen.
@@ -42,7 +42,7 @@ Once a day. Sales staff start with **Order follow-up**.
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -107,7 +107,7 @@ Press an order number to open the order, or **Open the list**. When there is not
 
 <a id="action-customer-emails"></a>
 ## Reply to customers
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -126,18 +126,25 @@ Every morning, before you ship anything.
 3. If you called, or replied without info@ in Cc, press **I replied**.
 4. If it needs no answer, press **No reply needed**. Pressed by mistake? Press **Undo**.
 5. If no order is shown, press **Pick order…** and choose the order.
+6. A yellow box says the address is not in the customer's contacts? If the person is from this customer, press **Add to contacts…**, check the name and press **Save**. If not, leave it and answer the email.
+
+**Add to contacts**
+- IMS then knows the customer in the next email from this address, even when the email has no order number.
+- **Also send invoices and pro formas to this address** is off. Tick it only when this person must get documents. Read the line below it: when nobody is ticked yet, the documents go to the default contact, and ticking only the new address stops that.
+- When the order is marked **Guessed**, press **Yes, this order** or **Not this order** first. Then the button shows.
+- Not sure who the person is? Call the customer at the phone number in IMS, not the number in the email.
 
 **Good to know**
 - **May be a change request** and **Says payment was sent** are only a guess from the words. IMS does not change the order and does not enter the payment. You do that.
 - **Guessed** — IMS chose the order from the sender. Press **Yes, this order** or **Not this order**.
-- An email shows only when it comes from an address on a customer's contacts, or from someone at a known order. A new address is not on this list — look in the mailbox too, and add the address to the customer.
+- An email shows only when it comes from an address on a customer's contacts, or from someone at a known order. An email from a new address with no order number is not on this list — look in the mailbox too.
 - When the customer writes again, the email comes back to the list.
 - "IMS is not reading the shared mailboxes right now" — newer emails are missing. Look in the mailbox.
 - **Ship & invoice** also warns you when an email about the order is waiting (see [Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 <a id="action-deposits"></a>
 ## Enter deposits
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **What shows here**
