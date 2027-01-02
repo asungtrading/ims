@@ -922,7 +922,7 @@ When a customer's **Final invoice emails** is **automatic** (see [Find or add a 
 - A document sent as two emails shows both in the **Emails** section, marked **email 1 of 2** and **email 2 of 2** with the name it was addressed to.
 - Automatic invoice emails follow the same rules: every contact with **Include in email**, and two emails for a store billed to another customer.
 - Every document email is also listed on **Sales ▾** › **Emails** — see [Sent document emails](#sales-emails).
-- On **Sales Orders**, next to the order number (in the list and on the order), a tag shows the last PROFORMA and invoice email: **proforma sent** · **invoice sent**, or **sending**, **failed**, **unknown** ("unknown — check the mail log"). Point at it to see when, to whom and by whom.
+- On **Sales Orders**, next to the order number (in the list and on the order), a tag shows the last PROFORMA and invoice email: **proforma sent** · **invoice sent**, or **sending**, **failed**, **unknown** ("unknown — check the mail log"). **×2** means it was sent two times. Point at it to see when, to whom and by whom.
 - The order's **Email** line shows the customer's main email (and the bill-to's, when it is another one). "— no email on file —" means there is none — add a contact in [Customers](#sales-customers).
 - The delivery receipt is for local deliveries — the driver gets it signed. It is not emailed.
 - An item line that came from breaking a combo prints with a small line under its description — "from combo CB-99001 · (combo name)" — on the sales order, the Ship Ready and the invoice. The broken combo line itself does not print (see [Break a combo into items](#sales-break-combo)).

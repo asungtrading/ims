@@ -922,7 +922,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 - 두 통으로 나간 문서는 **Emails** 칸에 둘 다 보이고, **email 1 of 2** · **email 2 of 2** 와 받는 이름이 붙습니다.
 - 자동 인보이스 메일도 같은 규칙입니다: **Include in email** 이 켜진 연락처 모두 · 다른 고객에게 청구되는 매장이면 두 통.
 - 모든 문서 메일은 **Sales ▾** › **Emails** 에도 보입니다 — [보낸 문서 메일](#sales-emails)
-- **Sales Orders** 의 오더 번호 옆(목록과 오더 상세)에 마지막 PROFORMA · 인보이스 메일 꼬리표가 붙습니다: **proforma sent** · **invoice sent**, 또는 **sending** · **failed** · **unknown**("unknown — check the mail log" · 메일 기록을 확인). 마우스를 올리면 언제 · 누구에게 · 누가 보냈는지 보입니다.
+- **Sales Orders** 의 오더 번호 옆(목록과 오더 상세)에 마지막 PROFORMA · 인보이스 메일 꼬리표가 붙습니다: **proforma sent** · **invoice sent**, 또는 **sending** · **failed** · **unknown**("unknown — check the mail log" · 메일 기록을 확인). **×2** 는 두 번 보냈다는 뜻입니다. 마우스를 올리면 언제 · 누구에게 · 누가 보냈는지 보입니다.
 - 오더의 **Email** 줄에 고객의 대표 이메일이 보입니다(청구처가 다르면 그 이메일도). "— no email on file —" 는 이메일이 없다는 뜻입니다 — [고객](#sales-customers)에서 연락처를 더합니다.
 - 팩킹 리스트가 붙어야 하는데 없이 나간 인보이스 메일은 기록에 까닭이 남습니다: "packing list not attached — no layout in use" 또는 "packing list failed — …"(위 **인보이스 메일의 팩킹 리스트**)
 - 배송 영수증은 지역 배송용입니다 — 기사가 서명을 받습니다. 메일로 보내지 않습니다.
