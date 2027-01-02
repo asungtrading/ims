@@ -709,7 +709,7 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 - A product with no bin in this branch comes off **UNASSIGNED** (yellow box, From "no shelf yet"). Count it later in [Action Centre › Sold without stock](06-action-centre.md#action-sold-short).
 
 **Good to know**
-- "Customer email — check before you ship": a customer email about this order, or an order you ticked, has no reply yet. It may ask for a change or a cancellation. Open **Order follow-up** and read it. The warning does not stop you from shipping. See [Customer emails waiting](06-action-centre.md#action-customer-emails).
+- "Customer email — check before you ship": a customer email about this order, or an order you ticked, has no reply yet. It may ask for a change or a cancellation. Open **Order follow-up** and read it. The warning does not stop you from shipping. See [Reply to customers](06-action-centre.md#action-customer-emails).
 - Packed less than ordered: "the rest goes to a backorder order" (see [When an item is short](04-wms.md#wms-pick-short)).
 - **Put back to the shelf**: a combo ships whole or not at all. If a combo cannot go complete, the list shows the extra components to put back in their bins.
 - Items taken off with **Take off…** must be out of the box first — **Ship & invoice** waits until the warehouse marks their put back done.
@@ -1018,7 +1018,7 @@ A payment is money the customer gave us. IMS keeps where it went: to an invoice,
 
 **How — an e-transfer that came in**
 1. When an order shows "A deposit of … is not entered in IMS", check the bank, then press **Enter this payment…**. The window is filled from the Interac notice.
-2. Keep the reference number and press **Record payment**. See [Deposits not entered in IMS](06-action-centre.md#action-deposits).
+2. Keep the reference number and press **Record payment**. See [Enter deposits](06-action-centre.md#action-deposits).
 
 **How — money on account**
 1. On **Sales ▾** › **Customer Payments**, press **+ Money on account**, pick the customer and fill the payment.

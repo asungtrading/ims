@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -26,8 +26,8 @@ Once a day. Sales staff start with **Order follow-up**.
 
 **The tabs**
 - [Order follow-up](#action-follow-up)
-- [Customer emails waiting](#action-customer-emails)
-- [Deposits not entered in IMS](#action-deposits)
+- [Reply to customers](#action-customer-emails)
+- [Enter deposits](#action-deposits)
 - [Sold without stock](#action-sold-short)
 - [Unpaid at hand-over](#action-unpaid)
 - [POS not finished](#action-pos)
@@ -42,40 +42,57 @@ Once a day. Sales staff start with **Order follow-up**.
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
 Orders that are **Finalized** but have not left, with the reason and whose turn it is. This tab opens first.
 
-- **To follow up** — what needs a look now. The tab's red number counts these, the customer emails that are waiting and the deposits not entered. An order that needs something from us shows after 1 business day; one waiting for the customer shows after 3. Weekends and holidays are not counted.
-- **All Finalized** — every Finalized order.
+At the top are four boxes. Press a box to see its list below.
+
+| Box | What is in it |
+|---|---|
+| **Reply to customers** | Customer emails with no reply seen — see [Reply to customers](#action-customer-emails) |
+| **Enter deposits** | Money that came in but is not in IMS — see [Enter deposits](#action-deposits) |
+| **Move orders along** | Orders where the next step is ours: ship a paid order, arrange the shipping of an order on terms, send the pro forma, or check an order IMS could not work out |
+| **No payment yet** | Orders waiting for the customer's payment |
+
+The first three are **For us to do**. The last one is **Waiting for the customer**.
+
+**Late and Very late**
+Late ones come first in each list. Days are business days: weekends and holidays are not counted.
+
+| | Late | Very late |
+|---|---|---|
+| A customer email | 1 day | 2 days |
+| A deposit, or an order where the next step is ours | 2 days | 4 days |
+| A customer's payment | 5 days | 10 days |
+
+An order shows in **Move orders along** after 1 day and in **No payment yet** after 3 days. Before that, it is only under **All Finalized**.
+
+- **All Finalized** — every Finalized order that has not left.
 - **Put off** — orders with a later date to look again.
 - **Mine only** — only the orders assigned to you.
-
-| Group | What it means |
-|---|---|
-| **The customer wrote — no reply seen** | A customer email about the order has no reply yet. Read it first |
-| **The date to look again has come** | Someone set this date. Look at it again |
-| **Our turn** | We have something to do: send the pro forma, ship a paid order, ship an order on terms, enter a deposit that came in, or ask the customer about a counter sale of the same items |
-| **IMS cannot tell** | IMS could not work it out. Open the order and check |
-| **Waiting for the customer** | The pro forma was sent and the payment is not complete |
+- The tab's red number counts the orders to look at, the customer emails that are waiting and the deposits not entered.
 
 **When**
 Open it every morning.
 
 **How**
-1. Start with **Our turn**. Read **Why it has not left**, then press the order number to open the order and do the work.
-2. Press **Follow up…** (or **Change…**) to record what you did.
-3. Choose **Who looks after it**, pick **Look again on**, and write a **Note**. You do not need all three.
-4. Press **Save**. With a later date, the order moves to **Put off** and comes back on that day — or sooner if it becomes our turn.
+1. Press **Reply to customers**, then **Enter deposits**, and clear those lists.
+2. Press **Move orders along**. The bold line under **What to do** is the next step, and the line below it is the reason. Press **Open order** and do it.
+3. Press **No payment yet** and contact the late ones first.
+4. Press **Follow up…** (or **Change…**) to record what you did.
+5. Choose **Who looks after it**, pick **Look again on**, and write a **Note**. You do not need all three.
+6. Press **Save**. With a later date, the order moves to **Put off** and comes back on that day — or sooner if it becomes our turn.
 
 **Good to know**
-- At the top of the tab are the customer emails nobody has answered — see [Customer emails waiting](#action-customer-emails).
+- **Customer wrote — reply first** — the order has a customer email with no reply. Answer it before you do the next step.
+- **The day to look again has come** — someone set this date. Look at the order again.
 - **Chat** under the reason is the latest Google Chat message about the order. Press **Read chat** to read the whole conversation (see [Google Chat about an order](01-sales.md#sales-order-chat)). Talking about an order in chat does not take it off this list.
-- **Last touched** — who last worked on the order, by chat or email. Inside each group, orders someone worked on today or on the last business day are lower.
+- **Last touched** — who last worked on the order, by chat or email. Orders someone worked on today or on the last business day are lower among equally late ones.
 - "IMS is not reading Google Chat right now" — newer messages are missing. Look in Google Chat.
-- Payments are only what has been entered in IMS. An e-transfer that came in but is not entered shows under [Deposits not entered in IMS](#action-deposits).
+- Payments are only what has been entered in IMS. An e-transfer that came in but is not entered shows in [Enter deposits](#action-deposits). Once the payment is entered, the order moves to **Move orders along**.
 - When one customer has several Finalized orders, the money is compared with all of them together ("2 orders together"). A payment made for one order that covers it in full counts for that order only.
 - Follow-up notes are for staff. They do not email the customer and do not make a task.
 - "… changed this while you had it open" — someone else saved first. Your text stays in the window; press **Save** again to put yours in its place.
@@ -83,18 +100,18 @@ Open it every morning.
 
 **The morning post in Google Chat**
 On business days at 8:30 a.m. branch time, IMS posts a short list in two kinds of rooms:
-- **Branch: Toronto** and **Branch: Edmonton** — that branch's orders to follow up and the number of customer emails with no reply. These are the same numbers as **To follow up** and **Customer emails waiting** when you choose the branch.
+- **Branch: Toronto** and **Branch: Edmonton** — that branch's orders to follow up and the number of customer emails with no reply. You see the same orders and emails on this tab when you choose the branch.
 - **Accounting: E-Transfer Payment** — deposits that are not entered in IMS.
 
 Press an order number to open the order, or **Open the list**. When there is nothing to follow up, there is no post that day. If you reply under the post, write the order number: IMS keeps your reply on that order. A reply with no number is not kept on any order.
 
 <a id="action-customer-emails"></a>
-## Customer emails waiting
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 -->
+## Reply to customers
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 -->
 <!-- who: sales, manager -->
 
 **What shows here**
-Customer emails with no reply seen, at the top of the **Order follow-up** tab. Possible changes and cancellations come first, then emails that say a payment was sent, then the rest. The oldest is first in each.
+Customer emails with no reply seen. They are in the first box on the **Order follow-up** tab. Late ones come first. Among equally late ones, possible changes and cancellations come first, then emails that say a payment was sent, then the rest. The oldest is first in each.
 
 IMS reads the mail sent to **info@asung.ca**, **info@aonebeauty.com** and **payment@asung.ca**. It does not read your own mailbox.
 
@@ -119,12 +136,12 @@ Every morning, before you ship anything.
 - **Ship & invoice** also warns you when an email about the order is waiting (see [Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 <a id="action-deposits"></a>
-## Deposits not entered in IMS
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+## Enter deposits
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **What shows here**
-Interac e-transfers that came in but have no payment in IMS. They are on the **Order follow-up** tab, under the customer emails. Without a payment in IMS, a paid order keeps waiting.
+Interac e-transfers that came in but have no payment in IMS. They are in the second box on the **Order follow-up** tab. Without a payment in IMS, a paid order keeps waiting.
 
 IMS reads the Interac notice sent to **payment@asung.ca**. It shows the amount, the sender, the date and the reference number. It never enters the payment for you.
 
@@ -149,7 +166,7 @@ On the first order, type only that order's part of the amount. Then open the sec
 - "named in Google Chat" — staff wrote the order number under the deposit notice in chat. "written in the transfer" — the customer wrote it in the e-transfer.
 - "This name has paid before for …" — the same sender paid for that customer before. IMS does not choose the order.
 - **Claim it in the bank** — the money is not in the account yet. Someone must accept it before the date shown.
-- In the order list, the reason changes to "A deposit of … came in … and is not entered in IMS" and the order moves to **Our turn**.
+- While the deposit is on this list, its order is not in **No payment yet**. Do not ask the customer to pay again.
 - Pressed by mistake? Press **Undo**, or open **Taken off** and press **Put back**.
 - If the payment is voided later, the deposit comes back to the list.
 - Only Interac e-transfers show here. Cheques, cash, cards and wires do not.

@@ -709,7 +709,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 이 브랜치에 bin 이 없는 제품은 **UNASSIGNED** 에서 나갑니다(노란 테두리 · From "no shelf yet"). 나중에 [Action Centre › Sold without stock](06-action-centre.md#action-sold-short) 에서 셉니다.
 
 **알아 둘 것**
-- "Customer email — check before you ship"(고객 메일 — 내보내기 전에 확인): 이 오더나 함께 체크한 오더에 대한 고객 메일에 아직 답이 없습니다. 바꾸거나 취소해 달라는 글일 수 있습니다. **Order follow-up** 을 열어 읽습니다. 알림이 출고를 막지는 않습니다. [답을 기다리는 고객 메일](06-action-centre.md#action-customer-emails)을 보세요.
+- "Customer email — check before you ship"(고객 메일 — 내보내기 전에 확인): 이 오더나 함께 체크한 오더에 대한 고객 메일에 아직 답이 없습니다. 바꾸거나 취소해 달라는 글일 수 있습니다. **Order follow-up** 을 열어 읽습니다. 알림이 출고를 막지는 않습니다. [고객에게 답하기](06-action-centre.md#action-customer-emails)를 보세요.
 - 주문보다 덜 팩됐으면: "the rest goes to a backorder order"(나머지는 백오더 오더로 · [물건이 모자랄 때](04-wms.md#wms-pick-short))
 - **Put back to the shelf**(선반에 돌려놓기): 콤보는 통째로 나가거나 안 나갑니다. 콤보가 다 갖춰지지 않으면 남는 구성품을 bin 에 돌려놓으라는 목록이 나옵니다.
 - **Take off…** 로 뺀 물건은 먼저 박스에서 나와야 합니다 — 창고가 Put back 을 Done 할 때까지 **Ship & invoice** 는 기다립니다.
@@ -1018,7 +1018,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 **어떻게 — 들어온 e-transfer 적기**
 1. 오더에 "A deposit of … is not entered in IMS"(들어온 입금이 안 적혀 있음)가 보이면, 은행을 확인하고 **Enter this payment…**(이 결제 적기)를 누릅니다. 창이 Interac 알림의 내용으로 채워집니다.
-2. 참조 번호는 그대로 두고 **Record payment** 를 누릅니다. [IMS 에 안 적힌 입금](06-action-centre.md#action-deposits)을 봅니다.
+2. 참조 번호는 그대로 두고 **Record payment** 를 누릅니다. [입금 적기](06-action-centre.md#action-deposits)를 봅니다.
 
 **어떻게 — 고객 계정에 넣기**
 1. **Sales ▾** › **Customer Payments** 에서 **+ Money on account** 를 누르고, 고객을 골라 결제를 적습니다.
