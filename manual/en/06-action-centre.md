@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -42,7 +42,7 @@ Once a day. Sales staff start with **Order follow-up**.
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -81,15 +81,24 @@ Open it every morning.
 - "… changed this while you had it open" — someone else saved first. Your text stays in the window; press **Save** again to put yours in its place.
 - Who can save: everyone who can change sales orders. With view only, there is no **Follow up…** button.
 
+**The morning post in Google Chat**
+On business days at 8:30 a.m. branch time, IMS posts a short list in two kinds of rooms:
+- **Branch: Toronto** and **Branch: Edmonton** — that branch's orders to follow up and the number of customer emails with no reply. These are the same numbers as **To follow up** and **Customer emails waiting** when you choose the branch.
+- **Accounting: E-Transfer Payment** — deposits that are not entered in IMS.
+
+Press an order number to open the order, or **Open the list**. When there is nothing to follow up, there is no post that day. If you reply under the post, write the order number: IMS keeps your reply on that order. A reply with no number is not kept on any order.
+
 <a id="action-customer-emails"></a>
 ## Customer emails waiting
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 -->
 <!-- who: sales, manager -->
 
 **What shows here**
 Customer emails with no reply seen, at the top of the **Order follow-up** tab. Possible changes and cancellations come first, then emails that say a payment was sent, then the rest. The oldest is first in each.
 
 IMS reads the mail sent to **info@asung.ca**, **info@aonebeauty.com** and **payment@asung.ca**. It does not read your own mailbox.
+
+An email from a customer's saved address shows here even when Gmail put it in Spam. An email from an address that is not saved on any customer and names no order does not show. Look in the Spam folder now and then.
 
 **When**
 Every morning, before you ship anything.
@@ -111,7 +120,7 @@ Every morning, before you ship anything.
 
 <a id="action-deposits"></a>
 ## Deposits not entered in IMS
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **What shows here**

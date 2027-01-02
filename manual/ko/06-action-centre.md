@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
@@ -42,7 +42,7 @@
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -81,15 +81,24 @@
 - "… changed this while you had it open"(여는 동안 다른 사람이 바꿈) — 다른 사람이 먼저 저장했습니다. 내가 쓴 글은 창에 그대로 있습니다. 내 것으로 바꾸려면 **Save** 를 다시 누릅니다.
 - 저장할 수 있는 사람: 판매 오더를 바꿀 수 있는 사람 모두. 보기 권한만 있으면 **Follow up…** 단추가 없습니다.
 
+**아침에 구글 챗에 올라오는 글**
+영업일마다 그 지점 시각 오전 8:30 에 IMS 가 짧은 목록을 올립니다.
+- **Branch: Toronto** · **Branch: Edmonton** — 그 지점에서 챙길 오더와 답이 안 보이는 고객 메일의 수입니다. 화면에서 그 브랜치를 골랐을 때의 **To follow up** · **Customer emails waiting** 과 같은 수입니다.
+- **Accounting: E-Transfer Payment** — IMS 에 안 적힌 입금입니다.
+
+오더 번호를 누르면 그 오더가, **Open the list**(목록 열기)를 누르면 목록이 열립니다. 챙길 것이 없는 날에는 글이 올라오지 않습니다. 그 글에 답글을 달 때는 오더 번호를 적습니다. 그러면 IMS 가 그 오더에 답글을 남깁니다. 번호가 없는 답글은 어느 오더에도 남지 않습니다.
+
 <a id="action-customer-emails"></a>
 ## Customer emails waiting(답을 기다리는 고객 메일)
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
 답이 보이지 않는 고객 메일입니다. **Order follow-up** 탭 맨 위에 있습니다. 바꾸거나 취소해 달라는 것 같은 메일이 먼저, 돈을 보냈다는 메일이 다음, 나머지가 그다음입니다. 각각 오래된 것부터입니다.
 
 IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로 온 메일을 읽습니다. 직원 개인 메일함은 읽지 않습니다.
+
+고객에 저장된 주소에서 온 메일은 Gmail 이 스팸함에 넣었어도 여기에 뜹니다. 어느 고객에도 저장되지 않은 주소에서 왔고 오더 번호도 없는 메일은 뜨지 않습니다. 스팸함을 가끔 직접 봅니다.
 
 **언제**
 매일 아침, 물건을 내보내기 전에 봅니다.
@@ -111,7 +120,7 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 
 <a id="action-deposits"></a>
 ## Deposits not entered in IMS(IMS 에 안 적힌 입금)
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.21 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **여기 뜨는 것**
