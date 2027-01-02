@@ -26,6 +26,7 @@ Once a day. Sales staff start with **Order follow-up**.
 
 **The tabs**
 - [Order follow-up](#action-follow-up)
+- [Customer emails waiting](#action-customer-emails)
 - [Sold without stock](#action-sold-short)
 - [Unpaid at hand-over](#action-unpaid)
 - [POS not finished](#action-pos)
@@ -46,13 +47,14 @@ Once a day. Sales staff start with **Order follow-up**.
 **What shows here**
 Orders that are **Finalized** but have not left, with the reason and whose turn it is. This tab opens first.
 
-- **To follow up** — what needs a look now. The tab's red number counts these. An order that needs something from us shows after 1 business day; one waiting for the customer shows after 3. Weekends and holidays are not counted.
+- **To follow up** — what needs a look now. The tab's red number counts these and the customer emails that are waiting. An order that needs something from us shows after 1 business day; one waiting for the customer shows after 3. Weekends and holidays are not counted.
 - **All Finalized** — every Finalized order.
 - **Put off** — orders with a later date to look again.
 - **Mine only** — only the orders assigned to you.
 
 | Group | What it means |
 |---|---|
+| **The customer wrote — no reply seen** | A customer email about the order has no reply yet. Read it first |
 | **The date to look again has come** | Someone set this date. Look at it again |
 | **Our turn** | We have something to do: send the pro forma, ship a paid order, ship an order on terms, or ask the customer about a counter sale of the same items |
 | **IMS cannot tell** | IMS could not work it out. Open the order and check |
@@ -68,7 +70,7 @@ Open it every morning.
 4. Press **Save**. With a later date, the order moves to **Put off** and comes back on that day — or sooner if it becomes our turn.
 
 **Good to know**
-- IMS does not read customer emails yet. An order can say "no payment yet" when the customer has already written to us. Check the mailbox before you contact them.
+- At the top of the tab are the customer emails nobody has answered — see [Customer emails waiting](#action-customer-emails).
 - **Chat** under the reason is the latest Google Chat message about the order. Press **Read chat** to read the whole conversation (see [Google Chat about an order](01-sales.md#sales-order-chat)). Talking about an order in chat does not take it off this list.
 - **Last touched** — who last worked on the order, by chat or email. Inside each group, orders someone worked on today or on the last business day are lower.
 - "IMS is not reading Google Chat right now" — newer messages are missing. Look in Google Chat.
@@ -77,6 +79,34 @@ Open it every morning.
 - Follow-up notes are for staff. They do not email the customer and do not make a task.
 - "… changed this while you had it open" — someone else saved first. Your text stays in the window; press **Save** again to put yours in its place.
 - Who can save: everyone who can change sales orders. With view only, there is no **Follow up…** button.
+
+<a id="action-customer-emails"></a>
+## Customer emails waiting
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 -->
+<!-- who: sales, manager -->
+
+**What shows here**
+Customer emails with no reply seen, at the top of the **Order follow-up** tab. Possible changes and cancellations come first, then emails that say a payment was sent, then the rest. The oldest is first in each.
+
+IMS reads the mail sent to **info@asung.ca**, **info@aonebeauty.com** and **payment@asung.ca**. It does not read your own mailbox.
+
+**When**
+Every morning, before you ship anything.
+
+**How**
+1. Press **Read** to see the start of the email. **Open in Gmail** opens the whole email.
+2. Answer in Gmail. **Keep info@asung.ca (or info@aonebeauty.com) in Cc**, so IMS sees your reply. The email then leaves the list by itself in a few minutes.
+3. If you called, or replied without info@ in Cc, press **I replied**.
+4. If it needs no answer, press **No reply needed**. Pressed by mistake? Press **Undo**.
+5. If no order is shown, press **Pick order…** and choose the order.
+
+**Good to know**
+- **May be a change request** and **Says payment was sent** are only a guess from the words. IMS does not change the order and does not enter the payment. You do that.
+- **Guessed** — IMS chose the order from the sender. Press **Yes, this order** or **Not this order**.
+- An email shows only when it comes from an address on a customer's contacts, or from someone at a known order. A new address is not on this list — look in the mailbox too, and add the address to the customer.
+- When the customer writes again, the email comes back to the list.
+- "IMS is not reading the shared mailboxes right now" — newer emails are missing. Look in the mailbox.
+- **Ship & invoice** also warns you when an email about the order is waiting (see [Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 <a id="action-sold-short"></a>
 ## Sold without stock

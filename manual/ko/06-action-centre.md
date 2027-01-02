@@ -26,6 +26,7 @@
 
 **탭**
 - [Order follow-up](#action-follow-up)(안 나간 오더 챙기기)
+- [Customer emails waiting](#action-customer-emails)(답을 기다리는 고객 메일)
 - [Sold without stock](#action-sold-short)(재고 없이 나감)
 - [Unpaid at hand-over](#action-unpaid)(건넸는데 덜 받음)
 - [POS not finished](#action-pos)(끝내지 않은 POS)
@@ -46,13 +47,14 @@
 **여기 뜨는 것**
 **Finalized** 됐는데 아직 안 나간 오더입니다. 까닭과 누구 차례인지가 함께 보입니다. Action Centre 를 열면 이 탭이 먼저 열립니다.
 
-- **To follow up**(챙길 것) — 지금 볼 것입니다. 탭의 빨간 숫자가 이것을 셉니다. 우리가 할 일이 있는 오더는 영업일 1 일 뒤, 고객을 기다리는 오더는 영업일 3 일 뒤에 뜹니다. 주말과 휴일은 세지 않습니다.
+- **To follow up**(챙길 것) — 지금 볼 것입니다. 탭의 빨간 숫자는 이것과 답을 기다리는 고객 메일을 함께 셉니다. 우리가 할 일이 있는 오더는 영업일 1 일 뒤, 고객을 기다리는 오더는 영업일 3 일 뒤에 뜹니다. 주말과 휴일은 세지 않습니다.
 - **All Finalized**(전부) — Finalized 오더 전부입니다.
 - **Put off**(미룬 것) — 다시 볼 날이 아직 안 된 오더입니다.
 - **Mine only**(내 것만) — 나에게 맡겨진 오더만 봅니다.
 
 | 묶음 | 뜻 |
 |---|---|
+| **The customer wrote — no reply seen**(고객이 썼는데 답이 안 보임) | 이 오더에 대한 고객 메일에 아직 답이 없습니다. 먼저 읽습니다 |
 | **The date to look again has come**(다시 볼 날이 됨) | 누군가 이 날짜를 적어 두었습니다. 다시 봅니다 |
 | **Our turn**(우리 차례) | 우리가 할 일이 있습니다: 프로포마 보내기 · 입금된 오더 내보내기 · 외상 조건 오더 내보내기 · 같은 물건을 계산대에서 산 고객에게 물어보기 |
 | **IMS cannot tell**(IMS 가 모름) | IMS 가 가려내지 못했습니다. 오더를 열어 확인합니다 |
@@ -68,7 +70,7 @@
 4. **Save** 를 누릅니다. 뒤 날짜를 정하면 **Put off** 로 갔다가 그날 돌아옵니다. 그 전에 우리 차례가 되면 더 일찍 돌아옵니다.
 
 **알아 둘 것**
-- IMS 는 아직 고객 이메일을 읽지 않습니다. 고객이 이미 답장을 보냈어도 "no payment yet"(아직 입금 없음)으로 나올 수 있습니다. 고객에게 연락하기 전에 메일함을 먼저 봅니다.
+- 탭 맨 위에는 아무도 답하지 않은 고객 메일이 있습니다 — [답을 기다리는 고객 메일](#action-customer-emails).
 - 까닭 아래의 **Chat** 은 그 오더에 대해 구글 챗에 올라온 마지막 글입니다. **Read chat** 을 누르면 대화 전체를 봅니다([오더의 구글 챗](01-sales.md#sales-order-chat)). 챗에서 이야기했다고 오더가 목록에서 빠지지는 않습니다.
 - **Last touched**(마지막으로 손댐) — 챗이나 이메일로 그 오더를 마지막에 챙긴 사람입니다. 같은 묶음 안에서는 오늘이나 지난 영업일에 누가 챙긴 오더가 아래에 있습니다.
 - "IMS is not reading Google Chat right now"(지금 챗을 못 읽음) — 새 글이 빠져 있습니다. 구글 챗에서 직접 봅니다.
@@ -77,6 +79,34 @@
 - 여기 적는 것은 직원끼리 보는 것입니다. 고객에게 이메일이 가지 않고, 할 일(task)도 만들지 않습니다.
 - "… changed this while you had it open"(여는 동안 다른 사람이 바꿈) — 다른 사람이 먼저 저장했습니다. 내가 쓴 글은 창에 그대로 있습니다. 내 것으로 바꾸려면 **Save** 를 다시 누릅니다.
 - 저장할 수 있는 사람: 판매 오더를 바꿀 수 있는 사람 모두. 보기 권한만 있으면 **Follow up…** 단추가 없습니다.
+
+<a id="action-customer-emails"></a>
+## Customer emails waiting(답을 기다리는 고객 메일)
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 -->
+<!-- who: sales, manager -->
+
+**여기 뜨는 것**
+답이 보이지 않는 고객 메일입니다. **Order follow-up** 탭 맨 위에 있습니다. 바꾸거나 취소해 달라는 것 같은 메일이 먼저, 돈을 보냈다는 메일이 다음, 나머지가 그다음입니다. 각각 오래된 것부터입니다.
+
+IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로 온 메일을 읽습니다. 직원 개인 메일함은 읽지 않습니다.
+
+**언제**
+매일 아침, 물건을 내보내기 전에 봅니다.
+
+**어떻게**
+1. **Read** 를 누르면 메일 앞부분이 보입니다. **Open in Gmail** 은 메일 전체를 엽니다.
+2. Gmail 에서 답합니다. **참조(Cc)에 info@asung.ca(또는 info@aonebeauty.com)를 그대로 둡니다.** 그래야 IMS 가 답장을 봅니다. 몇 분 뒤 목록에서 저절로 사라집니다.
+3. 전화로 답했거나 info@ 를 참조에 넣지 않고 답했으면 **I replied** 를 누릅니다.
+4. 답할 필요가 없으면 **No reply needed** 를 누릅니다. 잘못 눌렀으면 **Undo** 를 누릅니다.
+5. 오더가 안 보이면 **Pick order…** 를 눌러 오더를 고릅니다.
+
+**알아 둘 것**
+- **May be a change request**(바꿔 달라는 글일 수 있음)와 **Says payment was sent**(돈을 보냈다고 함)는 낱말로 짐작한 것입니다. IMS 는 오더를 바꾸거나 입금을 적지 않습니다. 직원이 합니다.
+- **Guessed**(짐작) — 보낸 사람을 보고 오더를 골랐습니다. **Yes, this order** 나 **Not this order** 를 누릅니다.
+- 고객 연락처에 있는 주소에서 왔거나 아는 오더와 이어지는 메일만 뜹니다. 처음 보는 주소는 이 목록에 없습니다 — 메일함도 보고, 그 주소를 고객 연락처에 더합니다.
+- 고객이 다시 쓰면 목록에 돌아옵니다.
+- "IMS is not reading the shared mailboxes right now"(지금 메일함을 못 읽음) — 새 메일이 빠져 있습니다. 메일함에서 직접 봅니다.
+- **Ship & invoice** 도 그 오더에 기다리는 메일이 있으면 알려 줍니다([Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 <a id="action-sold-short"></a>
 ## Sold without stock(재고 없이 나감)

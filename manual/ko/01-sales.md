@@ -659,7 +659,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -709,6 +709,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 이 브랜치에 bin 이 없는 제품은 **UNASSIGNED** 에서 나갑니다(노란 테두리 · From "no shelf yet"). 나중에 [Action Centre › Sold without stock](06-action-centre.md#action-sold-short) 에서 셉니다.
 
 **알아 둘 것**
+- "Customer email — check before you ship"(고객 메일 — 내보내기 전에 확인): 이 오더나 함께 체크한 오더에 대한 고객 메일에 아직 답이 없습니다. 바꾸거나 취소해 달라는 글일 수 있습니다. **Order follow-up** 을 열어 읽습니다. 알림이 출고를 막지는 않습니다. [답을 기다리는 고객 메일](06-action-centre.md#action-customer-emails)을 보세요.
 - 주문보다 덜 팩됐으면: "the rest goes to a backorder order"(나머지는 백오더 오더로 · [물건이 모자랄 때](04-wms.md#wms-pick-short))
 - **Put back to the shelf**(선반에 돌려놓기): 콤보는 통째로 나가거나 안 나갑니다. 콤보가 다 갖춰지지 않으면 남는 구성품을 bin 에 돌려놓으라는 목록이 나옵니다.
 - **Take off…** 로 뺀 물건은 먼저 박스에서 나와야 합니다 — 창고가 Put back 을 Done 할 때까지 **Ship & invoice** 는 기다립니다.

@@ -659,7 +659,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -709,6 +709,7 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 - A product with no bin in this branch comes off **UNASSIGNED** (yellow box, From "no shelf yet"). Count it later in [Action Centre › Sold without stock](06-action-centre.md#action-sold-short).
 
 **Good to know**
+- "Customer email — check before you ship": a customer email about this order, or an order you ticked, has no reply yet. It may ask for a change or a cancellation. Open **Order follow-up** and read it. The warning does not stop you from shipping. See [Customer emails waiting](06-action-centre.md#action-customer-emails).
 - Packed less than ordered: "the rest goes to a backorder order" (see [When an item is short](04-wms.md#wms-pick-short)).
 - **Put back to the shelf**: a combo ships whole or not at all. If a combo cannot go complete, the list shows the extra components to put back in their bins.
 - Items taken off with **Take off…** must be out of the box first — **Ship & invoice** waits until the warehouse marks their put back done.
