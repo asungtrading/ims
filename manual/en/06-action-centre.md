@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -42,7 +42,7 @@ Once a day. Sales staff start with **Order follow-up**.
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -69,6 +69,8 @@ Late ones come first in each list. Days are business days: weekends and holidays
 | A customer's payment | 5 days | 10 days |
 
 An order shows in **Move orders along** after 1 day and in **No payment yet** after 3 days. Before that, it is only under **All Finalized**.
+
+The days count from the day the wait began. For **No payment yet**, that is the day the pro forma was last sent to the customer. For a paid order, it is the day the payment was entered. So when you send the pro forma again, the order leaves **No payment yet** and comes back after 3 days if nothing is paid.
 
 - **All Finalized** — every Finalized order that has not left.
 - **Put off** — orders with a later date to look again.
@@ -107,7 +109,7 @@ Press an order number to open the order, or **Open the list**. When there is not
 
 <a id="action-customer-emails"></a>
 ## Reply to customers
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -131,12 +133,12 @@ Every morning, before you ship anything.
 **Add to contacts**
 - IMS then knows the customer in the next email from this address, even when the email has no order number.
 - **Also send invoices and pro formas to this address** is off. Tick it only when this person must get documents. Read the line below it: when nobody is ticked yet, the documents go to the default contact, and ticking only the new address stops that.
-- When the order is marked **Guessed**, press **Yes, this order** or **Not this order** first. Then the button shows.
+- When the order is marked **Guessed**, the customer is a guess too. Check that the person is from that customer. **Save** also marks the order as right. If the order is wrong, press **Not this order** first.
 - Not sure who the person is? Call the customer at the phone number in IMS, not the number in the email.
 
 **Good to know**
 - **May be a change request** and **Says payment was sent** are only a guess from the words. IMS does not change the order and does not enter the payment. You do that.
-- **Guessed** — IMS chose the order from the sender. Press **Yes, this order** or **Not this order**.
+- **Guessed** — IMS chose the order from the sender or a nearby number. Press **Yes, this order** or **Not this order**.
 - An email shows only when it comes from an address on a customer's contacts, or from someone at a known order. An email from a new address with no order number is not on this list — look in the mailbox too.
 - When the customer writes again, the email comes back to the list.
 - "IMS is not reading the shared mailboxes right now" — newer emails are missing. Look in the mailbox.
@@ -144,7 +146,7 @@ Every morning, before you ship anything.
 
 <a id="action-deposits"></a>
 ## Enter deposits
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **What shows here**

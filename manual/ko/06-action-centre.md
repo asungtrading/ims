@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
@@ -42,7 +42,7 @@
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -69,6 +69,8 @@
 | 고객의 입금 | 5 일 | 10 일 |
 
 오더는 **Move orders along** 에 1 일 뒤, **No payment yet** 에 3 일 뒤에 뜹니다. 그 전에는 **All Finalized** 에만 있습니다.
+
+날수는 기다림이 시작된 날부터 셉니다. **No payment yet** 은 프로포마를 고객에게 마지막으로 보낸 날부터, 입금된 오더는 결제를 적은 날부터입니다. 그래서 프로포마를 다시 보내면 **No payment yet** 에서 빠졌다가, 3 일이 지나도 입금이 없으면 다시 뜹니다.
 
 - **All Finalized**(전부) — 아직 안 나간 Finalized 오더 전부입니다.
 - **Put off**(미룬 것) — 다시 볼 날이 아직 안 된 오더입니다.
@@ -107,7 +109,7 @@
 
 <a id="action-customer-emails"></a>
 ## Reply to customers(고객에게 답하기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -131,12 +133,12 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 **연락처에 더하기**
 - 더하면 다음부터 이 주소로 온 메일은 오더 번호가 없어도 어느 고객인지 알아봅니다.
 - **Also send invoices and pro formas to this address**(인보이스와 프로포마도 이 주소로 보내기)는 꺼져 있습니다. 문서를 받아야 하는 사람일 때만 체크합니다. 그 아래 글을 읽습니다: 아직 아무도 체크되지 않았으면 문서는 기본 연락처로 갑니다. 새 주소만 체크하면 기본 연락처로는 더 이상 가지 않습니다.
-- 오더에 **Guessed**(짐작)가 붙어 있으면 먼저 **Yes, this order** 나 **Not this order** 를 누릅니다. 그러면 단추가 보입니다.
+- 오더에 **Guessed**(짐작)가 붙어 있으면 고객도 짐작한 것입니다. 그 고객의 사람이 맞는지 확인합니다. **Save** 를 누르면 그 오더도 맞다고 함께 적힙니다. 오더가 틀리면 먼저 **Not this order** 를 누릅니다.
 - 누구인지 확실하지 않으면 메일에 적힌 번호가 아니라 IMS 에 있는 고객 전화번호로 전화합니다.
 
 **알아 둘 것**
 - **May be a change request**(바꿔 달라는 글일 수 있음)와 **Says payment was sent**(돈을 보냈다고 함)는 낱말로 짐작한 것입니다. IMS 는 오더를 바꾸거나 입금을 적지 않습니다. 직원이 합니다.
-- **Guessed**(짐작) — 보낸 사람을 보고 오더를 골랐습니다. **Yes, this order** 나 **Not this order** 를 누릅니다.
+- **Guessed**(짐작) — 보낸 사람이나 비슷한 번호를 보고 오더를 골랐습니다. **Yes, this order** 나 **Not this order** 를 누릅니다.
 - 고객 연락처에 있는 주소에서 왔거나 아는 오더와 이어지는 메일만 뜹니다. 처음 보는 주소에서 오더 번호 없이 온 메일은 이 목록에 없습니다 — 메일함도 봅니다.
 - 고객이 다시 쓰면 목록에 돌아옵니다.
 - "IMS is not reading the shared mailboxes right now"(지금 메일함을 못 읽음) — 새 메일이 빠져 있습니다. 메일함에서 직접 봅니다.
@@ -144,7 +146,7 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 
 <a id="action-deposits"></a>
 ## Enter deposits(입금 적기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.24 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.25 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **여기 뜨는 것**
