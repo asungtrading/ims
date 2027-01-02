@@ -5,11 +5,11 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
-The **Action Centre** collects things to look at: Finalized orders that have not left, sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers, Freightcom pickups that are not scheduled, orders from the customer portal and Shopify accounts to sort. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
+The **Action Centre** collects things to look at: Finalized orders that have not left, sales that went out without stock in the books, unpaid pay-now invoices, POS sales not finished, counter orders, new customers, Freightcom pickups that are not scheduled and orders from the customer portal. It also lists the tasks assigned to you (**My tasks**). It shows them; the work is done on the usual screens.
 
 **Who**
 Everyone who works on sales orders can open it. Managers and above: **Mark checked…** on **Sold without stock**.
@@ -20,6 +20,7 @@ Once a day. Sales staff start with **Order follow-up**.
 **How**
 1. In IMS mode, press **Action Centre** on the menu (after **Inventory ▾**).
 2. Press a tab. The red number on a tab is how many are waiting.
+   Only tabs with something waiting show in the row, and **Order follow-up** is always there. The others are under **More ▾**, with **Counter orders**. When something comes in, the tab moves out to the row by itself. A **?** means the number could not be read: press the tab to look.
    The **Action Centre** item on the menu also shows a red number: everything waiting in all branches, except **Order follow-up**. It is hidden when nothing waits and refreshes every 2 minutes.
 3. **All branches** chooses one branch.
 4. Click an order, invoice or customer to open it on its own screen.
@@ -36,13 +37,12 @@ Once a day. Sales staff start with **Order follow-up**.
 - [Pickups not scheduled](#action-pickups)
 - [My tasks](#action-my-tasks)
 - [Portal orders](#action-portal-orders)
-- [Shopify accounts to sort](#action-shopify-accounts)
 
 <!-- SCREENSHOT: action-start-1 · Action Centre with the tabs and their badges -->
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -107,7 +107,7 @@ Press an order number to open the order, or **Open the list**. When there is not
 
 <a id="action-customer-emails"></a>
 ## Reply to customers
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -137,7 +137,7 @@ Every morning, before you ship anything.
 
 <a id="action-deposits"></a>
 ## Enter deposits
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **What shows here**
@@ -349,21 +349,6 @@ Orders customers placed on the customer portal that are still waiting for staff.
 - The red number on the tab counts the portal orders waiting. The branch you choose narrows the list to that branch's orders.
 - **Emails** shows **sent**, or a red tag when an email could not be sent — contact the customer. Under the list, **Emails that could not be sent — last 7 days** lists those problems even for orders that are no longer waiting.
 - "No portal orders waiting." means there is nothing to do.
-
-<a id="action-shopify-accounts"></a>
-## Shopify accounts to sort
-<!-- screen: manager-list.html · BUILD 2026-12-29 · ml v1.14a ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
-<!-- who: manager, sales -->
-
-**What shows here**
-How many Shopify accounts and customers the company sync skipped, by reason — **To sort**, **Set aside** and **Left out by rule**. The red number on the tab is how many are still to sort. The tab shows only to people who can see this count.
-
-**How**
-The sorting itself is done on **Sales ▾** › **Shopify Accounts** — press the link at the bottom of the tab (see [Shopify Accounts](01-sales.md#sales-shopify-accounts)).
-
-**Good to know**
-- The count is for every branch — Shopify accounts have no branch.
-- "Nothing skipped." means there is nothing to sort.
 
 <a id="action-health"></a>
 ## Health

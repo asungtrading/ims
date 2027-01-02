@@ -268,7 +268,7 @@
 - 새 고객 확인 → [New customers to review(확인할 새 고객)](06-action-centre.md#action-new-customers)
 - 아직 잡히지 않은 Freightcom 픽업 찾기 → [Pickups not scheduled(잡히지 않은 픽업)](06-action-centre.md#action-pickups)
 - 손님이 포털에서 낸 주문 보기 → [Portal orders(포털 주문)](06-action-centre.md#action-portal-orders)
-- 회사 동기화가 건너뛴 Shopify 계정 정리 → [Shopify accounts to sort(정리할 Shopify 계정)](06-action-centre.md#action-shopify-accounts)
+- 회사 동기화가 건너뛴 Shopify 계정 정리 → [Shopify Accounts](01-sales.md#sales-shopify-accounts)
 
 ### 설정
 - Settings 에서 누가 무엇을 바꾸나 보기 → [Settings 에 있는 것](07-settings.md#set-start)

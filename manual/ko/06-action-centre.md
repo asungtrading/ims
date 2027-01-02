@@ -5,11 +5,11 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
-**Action Centre** 는 챙겨 볼 것을 모읍니다: Finalized 됐는데 안 나간 오더, 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업, 고객 포털 주문, 정리할 Shopify 계정. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
+**Action Centre** 는 챙겨 볼 것을 모읍니다: Finalized 됐는데 안 나간 오더, 장부에 재고 없이 나간 판매, 덜 받은 즉시 결제 인보이스, 끝내지 않은 POS 판매, counter 오더, 새 고객, 잡히지 않은 Freightcom 픽업, 고객 포털 주문. 나에게 맡겨진 할 일(**My tasks**)도 보입니다. 보여 주기만 하고, 일은 원래 화면에서 합니다.
 
 **누가**
 판매 오더를 다루는 사람은 모두 엽니다. 매니저 이상: **Sold without stock** 의 **Mark checked…**
@@ -20,6 +20,7 @@
 **어떻게**
 1. IMS 모드의 메뉴에서 **Action Centre** 를 누릅니다(**Inventory ▾** 다음).
 2. 탭을 누릅니다. 탭의 빨간 숫자가 기다리는 건수입니다.
+   기다리는 것이 있는 탭만 줄에 보이고, **Order follow-up** 은 늘 있습니다. 나머지 탭과 **Counter orders** 는 **More ▾** 안에 있습니다. 새로 생기면 그 탭이 저절로 줄로 나옵니다. 숫자 대신 **?** 가 보이면 수를 읽지 못한 것입니다. 탭을 눌러 직접 봅니다.
    메뉴의 **Action Centre** 에도 빨간 숫자가 붙습니다: 모든 브랜치에서 기다리는 것의 합입니다(**Order follow-up** 은 빼고). 기다리는 것이 없으면 숨고, 2 분마다 새로 셉니다.
 3. **All branches** 에서 브랜치 하나를 고릅니다.
 4. 오더 · 인보이스 · 고객을 누르면 원래 화면에서 열립니다.
@@ -36,13 +37,12 @@
 - [Pickups not scheduled](#action-pickups)(잡히지 않은 픽업)
 - [My tasks](#action-my-tasks)(내 할 일)
 - [Portal orders](#action-portal-orders)(포털 주문)
-- [Shopify accounts to sort](#action-shopify-accounts)(정리할 Shopify 계정)
 
 <!-- SCREENSHOT: action-start-1 · 탭과 배지가 있는 Action Centre -->
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -107,7 +107,7 @@
 
 <a id="action-customer-emails"></a>
 ## Reply to customers(고객에게 답하기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -137,7 +137,7 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 
 <a id="action-deposits"></a>
 ## Enter deposits(입금 적기)
-<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.22 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- screen: manager-list.html · BUILD 2027-01-02 · ml v1.23 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: sales, accounting, manager -->
 
 **여기 뜨는 것**
@@ -349,21 +349,6 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 - 탭의 빨간 숫자는 기다리는 포털 주문 수입니다. 브랜치를 고르면 그 브랜치 오더만 보입니다.
 - **Emails** 는 **sent**(보냄) 또는 메일이 나가지 못했을 때 빨간 꼬리표입니다 — 손님에게 연락합니다. 목록 아래 **Emails that could not be sent — last 7 days** 에는 이미 기다림에서 빠진 오더의 메일 문제도 나옵니다.
 - "No portal orders waiting." 은 할 일이 없다는 뜻입니다.
-
-<a id="action-shopify-accounts"></a>
-## Shopify accounts to sort(정리할 Shopify 계정)
-<!-- screen: manager-list.html · BUILD 2026-12-29 · ml v1.14a ; shopify-accounts.html · BUILD 2026-12-15 · sa v7 -->
-<!-- who: manager, sales -->
-
-**여기 나오는 것**
-Shopify 회사 동기화가 건너뛴 계정 · 손님 수를 까닭별로 — **To sort**(정리할 것) · **Set aside**(제쳐 둠) · **Left out by rule**(규칙으로 뺌). 탭의 빨간 숫자는 아직 정리할 수입니다. 이 수를 볼 수 있는 사람에게만 탭이 보입니다.
-
-**어떻게**
-정리는 **Sales ▾** › **Shopify Accounts** 에서 합니다 — 탭 아래쪽 링크를 누릅니다([Shopify Accounts](01-sales.md#sales-shopify-accounts)).
-
-**알아 둘 것**
-- 숫자는 모든 브랜치의 합입니다 — Shopify 계정에는 브랜치가 없습니다.
-- "Nothing skipped." 는 정리할 것이 없다는 뜻입니다.
 
 <a id="action-health"></a>
 ## Health(상태 점검)

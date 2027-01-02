@@ -268,7 +268,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Review new customers → [New customers to review](06-action-centre.md#action-new-customers)
 - Find Freightcom pickups not scheduled yet → [Pickups not scheduled](06-action-centre.md#action-pickups)
 - Check orders customers placed on the portal → [Portal orders](06-action-centre.md#action-portal-orders)
-- Sort Shopify accounts the company sync skipped → [Shopify accounts to sort](06-action-centre.md#action-shopify-accounts)
+- Sort Shopify accounts the company sync skipped → [Shopify Accounts](01-sales.md#sales-shopify-accounts)
 
 ### Settings
 - See who can change what in Settings → [What is in Settings](07-settings.md#set-start)

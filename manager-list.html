@@ -20,6 +20,12 @@
   .mltabs .badge{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:9px;background:#e03131;color:#fff;font-size:11px;font-weight:700;text-align:center}
   .mltabs .badge.zero{background:var(--ml-zero-bg);color:var(--ml-zero)}
   .mltabs .sp{flex:1}
+  /* ml v1.23 — More ▾ */
+  .mltabs.wait [data-t]:not(.on),.mltabs.wait .mlmore{visibility:hidden}
+  .mlmore{position:relative;display:inline-block}
+  .mlmenu{position:absolute;left:0;top:calc(100% + 5px);z-index:20;min-width:250px;background:var(--ims-surface);border:1px solid var(--line);border-radius:11px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+  .mltabs .mlmenu button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;color:var(--ink);text-align:left}
+  .mltabs .mlmenu button:hover,.mltabs .mlmenu button:focus-visible{background:var(--ims-surface-2)}
   .mltabs select,.mltabs input{border:1px solid var(--line);border-radius:9px;padding:6px 9px;font:inherit;font-size:12.5px}
   .sosub{padding:8px 12px;font-size:12px;color:var(--muted);background:var(--ims-surface-2);border-top:1px solid var(--line)}
   h4.sec{margin:14px 14px 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
@@ -106,17 +112,17 @@
 
 <div class="mlwrap">
   <div class="card">
-    <div class="mltabs" id="tabs">
+    <div class="mltabs wait" id="tabs">
       <button data-t="followup" class="on">Order follow-up<span class="badge zero" id="bFollow">0</span></button>
-      <button data-t="short">Sold without stock<span class="badge zero" id="bShort">0</span></button>
-      <button data-t="unpaid">Unpaid at hand-over<span class="badge zero" id="bUnpaid">0</span></button>
-      <button data-t="pos">POS not finished<span class="badge zero" id="bPos">0</span></button>
+      <button data-t="short">Sold without stock<span class="badge zero" id="bShort">?</span></button>
+      <button data-t="unpaid">Unpaid at hand-over<span class="badge zero" id="bUnpaid">?</span></button>
+      <button data-t="pos">POS not finished<span class="badge zero" id="bPos">?</span></button>
+      <button data-t="newcust">New customers to review<span class="badge zero" id="bNewCust">?</span></button>
+      <button data-t="pickup">Pickups not scheduled<span class="badge zero" id="bPickup">?</span></button>
+      <button data-t="tasks">My tasks<span class="badge zero" id="bTasks">?</span></button>
+      <button data-t="portal">Portal orders<span class="badge zero" id="bPortal">?</span></button>
       <button data-t="counter">Counter orders</button>
-      <button data-t="newcust">New customers to review<span class="badge zero" id="bNewCust">0</span></button>
-      <button data-t="pickup">Pickups not scheduled<span class="badge zero" id="bPickup">0</span></button>
-<button data-t="tasks">My tasks<span class="badge zero" id="bTasks">0</span></button>
-      <button data-t="portal">Portal orders<span class="badge zero" id="bPortal">0</span></button>
-      <button data-t="shopacc" id="tShopAcc" hidden>Shopify accounts to sort<span class="badge zero" id="bShopAcc">0</span></button>
+      <span class="mlmore" id="moreWrap"><button id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreBox" title="Lists with nothing waiting">More ▾</button><span class="mlmenu" id="moreBox" hidden></span></span>
       <span class="sp"></span>
       <select id="wh" title="Branch"><option value="">All branches</option></select>
     </div>
@@ -143,7 +149,7 @@
      Counter orders         WMS 를 거치지 않고 나간 두 번째 길(6-b ③) — 최근 30일 · 누가 내보냈나
    ⚠️ 남은 금액 · 부족분 · stale 판정은 DB 가 준다 — 화면이 다시 계산하지 마라
    ───────────────────────────────────────────────────────────── */
-const ML_BUILD = "2027-01-02 · ml v1.22";   // ml v1.22: Order follow-up 를 요약 네 칸(답할 메일 · 적을 입금 · 우리가 할 오더 / 손님을 기다리는 오더) + 누른 칸의 목록만 · 늦음 두 색(FU_LATE) · 오더는 늘 all 로 받아 화면이 나눈다 ← ml v1.21: 오더를 못 찾은 입금의 orders 가 [null] 로 온다(fu-5 이견 6) — 그 줄에서 탭 전체가 안 그려지던 것 ← ml v1.20: 손님 메일 머리 글이 접힌 줄을 이어 보인다 · 입금 0 줄의 글(아직 2 영업일 안 된 것이 있으면) ← ml v1.19(fu-4b · 판정 2327 · 2328): 「Deposits not entered in IMS」 묶음(fu_deposit_list · fu_deposit_act) · 오더 줄의 입금 → Enter payment ← ml v1.18: 손님 메일의 줄 머리 글이 인사 줄을 지나 첫 내용 줄 ← ml v1.17(fu-3c · 판정 2313 · 2317): Order follow-up 줄에 챗의 마지막 글(chat) · Read chat 창(ims-chat.js) · 마지막으로 손댄 사람(touch) · 챗을 읽는지 글을 「아직」 과 「멈춤」 으로 가름 ← ml v1.16(fu-2c · 판정 2318 · 2321): Order follow-up 탭 맨 위에 손님 메일 목록(fu_mail_waiting) — I replied · No reply needed · 오더 고르기 / 떼기(fu_mail_act) · 처음 10 건 · 메일을 읽기 시작하기 전에는 보이지 않는다 ← ml v1.15(fu-1b · 판정 2315 ~ 2320): 첫 탭 「Order follow-up」 — Finalized 에 머문 오더의 까닭 · 차례 · 표시(담당 · 다시 볼 날 · 메모) · 셈은 전부 fu_list(화면은 다시 셈하지 않는다) · 저장 fu_mark_save · 처음 열리는 탭도 이것 ← ml v1.14a(rt-2): 등급 까닭 글 「Price tier has no web catalog」 ← ml v1.14: Shopify accounts 묶음에 web_closed 이름 · 대화 Claude — ml v1.13(health-0 #8): My tasks 날짜 창을 토론토 날짜로 — 전에는 toISOString(UTC)이라 토론토 19 시 뒤 하루 밀렸다 · DB 무변 ← 2026-12-10 · ml v1.12 · 대화 Claude — ml v1.12(포털 벌크 오더 화면 ① · port-order-1c · 판정 1977 · 1995): 탭 「Portal orders」 — 배지 = ims_action_counts.portal_orders(옛 길은 portal_order_list.count) · 목록 = portal_order_list(submitted · 창고 거르기) · 낸 시각 · 계정 · 손님 · 청구처 · SO 링크 · merged · 줄 수 · Short · Your PO number · 메모 · 메일 실패 붉게 · 최근 7 일 메일 실패 표 · 확정 · Decline 은 SO 화면에서 · DB 무변 ← ml v1.11(b2b-4s-2 · 판정 1822): 탭 「Shopify accounts to sort」 — 배지 = shop_company_skip_counts(null).to_sort(창고와 무관 · 회사 동기화가 건너뛴 줄 중 직원이 볼 줄) · 탭 = 이유별 숫자 + Shopify Accounts 화면으로 가는 링크 · 창구가 없거나 실패하면 탭을 숨긴다 · 바깥 메뉴 배지(ims_action_counts)에는 안 들어간다 ← 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
+const ML_BUILD = "2027-01-02 · ml v1.23";   // ml v1.23: 탭 정리(Caleb 2027-01-02 「좋아」) — 할 일이 있는 탭만 밖에 · 0 인 탭과 Counter orders 는 More ▾ 안 · Shopify accounts to sort 는 뺌(Sales › Shopify Accounts 에 같은 숫자) ← ml v1.22: Order follow-up 를 요약 네 칸(답할 메일 · 적을 입금 · 우리가 할 오더 / 손님을 기다리는 오더) + 누른 칸의 목록만 · 늦음 두 색(FU_LATE) · 오더는 늘 all 로 받아 화면이 나눈다 ← ml v1.21: 오더를 못 찾은 입금의 orders 가 [null] 로 온다(fu-5 이견 6) — 그 줄에서 탭 전체가 안 그려지던 것 ← ml v1.20: 손님 메일 머리 글이 접힌 줄을 이어 보인다 · 입금 0 줄의 글(아직 2 영업일 안 된 것이 있으면) ← ml v1.19(fu-4b · 판정 2327 · 2328): 「Deposits not entered in IMS」 묶음(fu_deposit_list · fu_deposit_act) · 오더 줄의 입금 → Enter payment ← ml v1.18: 손님 메일의 줄 머리 글이 인사 줄을 지나 첫 내용 줄 ← ml v1.17(fu-3c · 판정 2313 · 2317): Order follow-up 줄에 챗의 마지막 글(chat) · Read chat 창(ims-chat.js) · 마지막으로 손댄 사람(touch) · 챗을 읽는지 글을 「아직」 과 「멈춤」 으로 가름 ← ml v1.16(fu-2c · 판정 2318 · 2321): Order follow-up 탭 맨 위에 손님 메일 목록(fu_mail_waiting) — I replied · No reply needed · 오더 고르기 / 떼기(fu_mail_act) · 처음 10 건 · 메일을 읽기 시작하기 전에는 보이지 않는다 ← ml v1.15(fu-1b · 판정 2315 ~ 2320): 첫 탭 「Order follow-up」 — Finalized 에 머문 오더의 까닭 · 차례 · 표시(담당 · 다시 볼 날 · 메모) · 셈은 전부 fu_list(화면은 다시 셈하지 않는다) · 저장 fu_mark_save · 처음 열리는 탭도 이것 ← ml v1.14a(rt-2): 등급 까닭 글 「Price tier has no web catalog」 ← ml v1.14: Shopify accounts 묶음에 web_closed 이름 · 대화 Claude — ml v1.13(health-0 #8): My tasks 날짜 창을 토론토 날짜로 — 전에는 toISOString(UTC)이라 토론토 19 시 뒤 하루 밀렸다 · DB 무변 ← 2026-12-10 · ml v1.12 · 대화 Claude — ml v1.12(포털 벌크 오더 화면 ① · port-order-1c · 판정 1977 · 1995): 탭 「Portal orders」 — 배지 = ims_action_counts.portal_orders(옛 길은 portal_order_list.count) · 목록 = portal_order_list(submitted · 창고 거르기) · 낸 시각 · 계정 · 손님 · 청구처 · SO 링크 · merged · 줄 수 · Short · Your PO number · 메모 · 메일 실패 붉게 · 최근 7 일 메일 실패 표 · 확정 · Decline 은 SO 화면에서 · DB 무변 ← ml v1.11(b2b-4s-2 · 판정 1822): 탭 「Shopify accounts to sort」 — 배지 = shop_company_skip_counts(null).to_sort(창고와 무관 · 회사 동기화가 건너뛴 줄 중 직원이 볼 줄) · 탭 = 이유별 숫자 + Shopify Accounts 화면으로 가는 링크 · 창구가 없거나 실패하면 탭을 숨긴다 · 바깥 메뉴 배지(ims_action_counts)에는 안 들어간다 ← 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
 console.log("manager-list.html build:", ML_BUILD);
 
 let sb = null, me = null, rank = 0, tab = "followup", whId = "", whName = "", WHS = [], IMMEDIATE = [];
@@ -153,7 +159,18 @@ const money = (v) => (v === null || v === undefined || v === "")
   ? '<span class="dim">—</span>'
   : esc(Number(v).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const qty = (v) => esc(Number(v || 0).toLocaleString("en-CA", { maximumFractionDigits: 4 }));
-const badge = (id, n) => { const b = document.getElementById(id); b.textContent = n; b.className = "badge" + (Number(n) ? "" : " zero"); };
+const badge = (id, n) => { const b = document.getElementById(id); b.textContent = n; b.className = "badge" + (Number(n) ? "" : " zero"); b.dataset.known = "1"; tabLayout(); };
+/* ml v1.23 — 탭 자리: 할 일이 있는 탭 · 지금 보는 탭 · 숫자를 못 읽은 탭(?)은 밖 · 0 인 탭과 Counter orders(훑어보는 목록)는 More 안
+   ⚠️ 숫자를 못 읽은 탭을 More 에 넣지 마라 — 「할 일 없음」 으로 읽힌다 · 차례는 늘 처음 적힌 그대로 */
+let TABS = null;
+function tabLayout(){
+  const bar = document.getElementById("tabs"), wrap = document.getElementById("moreWrap"), box = document.getElementById("moreBox");
+  if(!TABS) TABS = Array.from(bar.querySelectorAll("[data-t]"));
+  const out = b => { const g = b.querySelector(".badge"); return b.dataset.t === "followup" || b.dataset.t === tab || (g ? !g.dataset.known || Number(g.textContent) > 0 : false); };
+  TABS.forEach(b => { const o = out(b); if(o) bar.insertBefore(b, wrap); else box.appendChild(b); });
+  wrap.style.display = box.children.length ? "" : "none";
+}
+function moreOpen(v){ const b = document.getElementById("moreBtn"), m = document.getElementById("moreBox"); m.hidden = !v; b.setAttribute("aria-expanded", String(!!v)); }
 function daysAgo(d){
   if(!d) return "";
   const t = new Date(d + "T00:00:00"), now = new Date();
@@ -170,11 +187,9 @@ async function loadBadges(){
   badge("bNewCust", data.new_customers || 0); badge("bPickup", data.pickups || 0);
   badge("bTasks", data.my_tasks || 0);   // ml v1.8 — 창고와 무관
   badge("bPortal", data.portal_orders || 0);   // ml v1.12 — port-order-1c 열쇠 portal_orders(창고 문은 창구가 본다)
-  loadShopAcc();   // ml v1.11
   if(!whId && typeof window.imsActionBadgeSet === "function") window.imsActionBadgeSet(data.total || 0);   // 바깥 메뉴도 같은 숫자(All branches)
 }
 async function loadBadgesOld(){
-  loadShopAcc();   // ml v1.11
   const pl = await sb.rpc("portal_order_list", { p_warehouse_id: whId || null });   // ml v1.12
   if(!pl.error && pl.data) badge("bPortal", pl.data.count || 0);
   const pk = await sb.rpc("fc_pickup_attention_list", { p_warehouse_id: whId || null });
@@ -203,7 +218,8 @@ function unpaidQuery(countOnly){
 }
 
 async function show(){
-  document.querySelectorAll("#tabs [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  tabLayout(); moreOpen(false);
+  TABS.forEach(b => b.classList.toggle("on", b.dataset.t === tab));
   const box = document.getElementById("body");
   box.innerHTML = '<div class="msg">Loading…</div>';
   if(tab === "followup") return showFollow(box);
@@ -214,7 +230,6 @@ async function show(){
   if(tab === "newcust") return showNewCust(box);
   if(tab === "pickup")  return showPickup(box);
   if(tab === "tasks")   return showTasks(box);
-  if(tab === "shopacc") return showShopAcc(box);
   if(tab === "portal")  return showPortal(box);
 }
 
@@ -562,37 +577,6 @@ async function showPortal(box){
       ${prob.map(p => `<tr><td>${esc(p.customer_name || "")}</td><td>${p.so_number ? `<a class="lnk mono" href="so.html?so=${encodeURIComponent(p.so_number)}">${esc(p.so_number)}</a>` : '<span class="dim">—</span>'}</td>
         <td>${esc(p.status || "")}</td><td>${errTags(p.mail_error)}</td><td>${imsTs(p.mail_error_at)}</td></tr>`).join("")}</tbody></table>` : "")
     + `<div class="sosub">Orders customers placed on the portal. Each one is a draft sales order — open it, check lines, prices and stock (short lines are flagged as they were when placed), agree any change with the customer, then Confirm (manager) or Decline. Confirm emails the customer automatically. A red email tag means the customer or staff email was not queued — contact the customer.</div>`;
-}
-
-/* ⑧ Shopify accounts to sort(ml v1.11 · b2b-4s-2 · 판정 1822) — 숫자는 shop_company_skip_counts 한 곳 · 정리는 Shopify Accounts 화면에서
-   ⚠️ 0.5 초 남짓 드는 창구라 배지는 다른 것을 그린 뒤 따로 부른다 · 실패(권한 · 함수 없음)면 탭을 숨긴다 */
-let SHOPACC = null;
-const SA_LBL = { not_wholesale_tier: "Price tier has no web catalog", email_multiple: "Email on several customers", inactive_customer_email: "Email on an inactive customer",
-  no_email: "Account has no email", address_incomplete: "Address incomplete", no_address: "No address", zone_unknown: "Province not recognised",
-  country_unknown: "Country not recognised", terms_unmapped: "Payment term not matched", no_catalog: "No catalog for the tier", no_market: "No market for the tier",
-  customer_inactive: "Customer inactive", web_closed: "Web prices closed by staff", no_account: "No Shopify account", possible_duplicate: "Looks like an existing customer", no_name: "Account has no name",
-  create_blocked: "Customer could not be made", staff_account: "Staff account" };
-async function loadShopAcc(){
-  const t = document.getElementById("tShopAcc");
-  try{
-    const { data, error } = await sb.rpc("shop_company_skip_counts", { p_store: null });
-    if(error || !data){ t.hidden = true; SHOPACC = null; return; }
-    SHOPACC = data; t.hidden = false; badge("bShopAcc", data.to_sort || 0);
-  }catch(e){ t.hidden = true; SHOPACC = null; }
-}
-async function showShopAcc(box){
-  if(!SHOPACC) await loadShopAcc();
-  const d = SHOPACC;
-  if(!d){ box.innerHTML = '<div class="msg">Not available.</div>'; return; }
-  const st = (d.stores || []);
-  box.innerHTML = (st.length ? st.map(s => `<h4 class="sec">${esc(String(s.code || "").toUpperCase())} — ${esc(String(s.to_sort || 0))} to sort${Number(s.dismissed) ? ` · ${esc(String(s.dismissed))} set aside` : ""}${Number(s.auto_hidden) ? ` · ${esc(String(s.auto_hidden))} left out by rule` : ""}</h4>
-      ${(s.reasons || []).length ? `<table><thead><tr><th>Reason</th><th class="num">To sort</th><th class="num">Set aside</th><th class="num">Left out by rule</th><th></th></tr></thead><tbody>
-      ${(s.reasons || []).map(r => `<tr><td>${esc(SA_LBL[r.reason] || r.reason)}</td><td class="num">${Number(r.shown) ? `<b>${esc(String(r.shown))}</b>` : '<span class="dim">0</span>'}</td>
-        <td class="num">${esc(String(r.dismissed || 0))}</td><td class="num">${esc(String(r.auto_hidden || 0))}</td>
-        <td>${Number(r.shown) ? `<a class="lnk" href="shopify-accounts.html?reason=${encodeURIComponent(r.reason)}">Open</a>` : ""}</td></tr>`).join("")}</tbody></table>` : '<div class="msg">Nothing skipped.</div>'}`).join("")
-    : '<div class="msg">No store syncs companies.</div>')
-    + `<div class="sosub">Accounts and customers the Shopify company sync skipped. Sort them on <a class="lnk" href="shopify-accounts.html">Shopify Accounts</a> before the B2B switch-over — link the account to the right customer, let it become a new customer, fix the customer, or set the row aside.
-      Rows left out by rule (accounts without the wholesale tag, staff accounts) are only counted.</div>`;
 }
 
 /* ⑨ Order follow-up(ml v1.15 · fu-1b · 판정 2313 ~ 2320) — Finalized 에 머문 오더마다 「왜 · 누구 차례」
@@ -1065,8 +1049,13 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   document.getElementById("wh").insertAdjacentHTML("beforeend", WHS.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join(""));
   document.getElementById("wh").onchange = (e) => { whId = e.target.value; whName = (WHS.find(w => w.id === whId) || {}).name || ""; loadBadges(); show(); };
   document.querySelectorAll("#tabs [data-t]").forEach(b => { b.onclick = () => { tab = b.dataset.t; show(); }; });
-  const want = imsParam("tab"); if(want) tab = want;
-  loadBadges(); show();
+  document.getElementById("moreBtn").onclick = () => { const v = document.getElementById("moreBox").hidden; moreOpen(v); if(v){ const f = document.querySelector("#moreBox button"); if(f) f.focus(); } };
+  document.addEventListener("click", e => { if(!e.target.closest("#moreWrap")) moreOpen(false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !document.getElementById("moreBox").hidden){ moreOpen(false); document.getElementById("moreBtn").focus(); } });
+  const want = imsParam("tab"); if(want === "shopacc"){ location.replace("shopify-accounts.html"); return; }   // ml v1.23 — 옛 링크
+  if(want && document.querySelector(`#tabs [data-t="${CSS.escape(want)}"]`)) tab = want;
+  loadBadges().catch(e => console.warn("badges:", e)).finally(() => { tabLayout(); document.getElementById("tabs").classList.remove("wait"); });
+  show();
 });
 </script>
 </body>
