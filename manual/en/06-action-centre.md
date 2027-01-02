@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## What the Action Centre is
-<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **What it is**
@@ -40,7 +40,7 @@ Once a day. Sales staff start with **Order follow-up**.
 
 <a id="action-follow-up"></a>
 ## Order follow-up
-<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What shows here**
@@ -68,7 +68,10 @@ Open it every morning.
 4. Press **Save**. With a later date, the order moves to **Put off** and comes back on that day — or sooner if it becomes our turn.
 
 **Good to know**
-- IMS does not read customer emails or Google Chat yet. An order can say "no payment yet" when the customer has already written to us. Check the mailbox before you contact them.
+- IMS does not read customer emails yet. An order can say "no payment yet" when the customer has already written to us. Check the mailbox before you contact them.
+- **Chat** under the reason is the latest Google Chat message about the order. Press **Read chat** to read the whole conversation (see [Google Chat about an order](01-sales.md#sales-order-chat)). Talking about an order in chat does not take it off this list.
+- **Last touched** — who last worked on the order, by chat or email. Inside each group, orders someone worked on today or on the last business day are lower.
+- "IMS is not reading Google Chat right now" — newer messages are missing. Look in Google Chat.
 - Payments are only what has been entered in IMS. An e-transfer nobody has entered does not show.
 - When one customer has several Finalized orders, the money is compared with all of them together ("2 orders together"). A payment made for one order that covers it in full counts for that order only.
 - Follow-up notes are for staff. They do not email the customer and do not make a task.

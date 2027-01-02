@@ -1632,6 +1632,28 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 - 창고에 간 오더는 취소할 수 없습니다. 먼저 Recall 하거나 창고에 돌려 달라고 합니다([오더 되돌리기](#sales-undo)).
 - 매니저가 아닌 직원에게는 **Cancel order…** 가 보이지 않습니다. 매니저에게 부탁합니다.
 
+<a id="sales-order-chat"></a>
+## 오더의 구글 챗
+<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- who: sales, manager -->
+
+**무엇인가**
+직원들이 구글 챗에 그 오더에 대해 쓴 글이 오더 화면에 보입니다. 챗 방을 뒤지지 않아도 됩니다.
+
+**어떻게**
+1. **Sales Orders** 에서 오더를 엽니다. 위쪽 **Chat** 칸에 마지막 글이 보입니다. 줄표(—)면 찾은 글이 없는 것입니다.
+2. **Read chat** 을 누르면 아래쪽 **Google Chat** 칸으로 갑니다.
+3. 답하려면 글의 시각이나 **Open in Google Chat** 을 누릅니다. 글은 IMS 가 아니라 구글 챗에서 씁니다.
+
+**알아 둘 것**
+- IMS 가 읽는 방은 다섯입니다: **Branch: Toronto** · **Branch: Edmonton** · **Accounting: E-Transfer Payment** · **Accounting: Sales-A/R** · **CS: Request-Inquiry-Feedback**. 개인 대화와 다른 방은 읽지 않습니다.
+- 글에 SO-99001 같은 오더 번호를 적습니다. 인보이스 번호나 웹 오더 번호도 됩니다. 번호가 없으면 어느 오더의 글인지 IMS 가 알 수 없습니다.
+- 새 글은 5 분쯤 뒤에 보입니다.
+- "Order number noted"(번호만 적음) — 답글에 번호만 있었습니다. e-transfer 알림에 달린 것이면 그 돈이 어느 오더 것인지 알려 줍니다. 입금은 평소처럼 IMS 에 적습니다. 챗이 대신 적어 주지 않습니다.
+- 대화 안의 흐린 글은 다른 오더의 이야기입니다.
+- **Guessed**(짐작) — 번호가 온전히 적히지 않았습니다. 맞는 오더인지 확인합니다.
+- 오더를 볼 수 있는 사람은 회계 방의 글까지 여기서 다 읽습니다. 구글 챗으로 가는 링크는 그 방에 들어 있는 사람만 열립니다.
+
 <a id="sales-statuses"></a>
 ## 상태의 뜻
 <!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->

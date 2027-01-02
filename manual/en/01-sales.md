@@ -1632,6 +1632,28 @@ Cancelling sends the customer nothing. To tell them:
 - An order at the warehouse cannot be cancelled. Recall it first, or ask the warehouse to send it back (see [Take an order back](#sales-undo)).
 - Staff without the manager role do not see **Cancel order…**. Ask your manager.
 
+<a id="sales-order-chat"></a>
+## Google Chat about an order
+<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- who: sales, manager -->
+
+**What this is**
+An order shows what staff wrote about it in Google Chat, so you do not have to search the chat spaces.
+
+**How**
+1. Open the order on **Sales Orders**. **Chat** near the top shows the latest message. A dash means IMS found none.
+2. Press **Read chat** to go to the **Google Chat** box lower on the page.
+3. Press the time of a message, or **Open in Google Chat**, to answer. You write in Google Chat, not in IMS.
+
+**Good to know**
+- IMS reads five spaces: **Branch: Toronto**, **Branch: Edmonton**, **Accounting: E-Transfer Payment**, **Accounting: Sales-A/R** and **CS: Request-Inquiry-Feedback**. It does not read private messages or other spaces.
+- Write the order number, such as SO-99001, in the message. An invoice number or a web order number also works. Without a number, IMS cannot put the message on an order.
+- New messages appear after about 5 minutes.
+- "Order number noted" — the reply was only the number. On an e-transfer notice, this tells you which order the money is for. Enter the payment in IMS as usual; chat does not enter it.
+- Grey messages in a conversation are about another order.
+- **Guessed** — the number was not written in full. Check that it is the right order.
+- Everyone who can see the order can read its chat here, also from the accounting spaces. The link to Google Chat opens only if you are in that space.
+
 <a id="sales-statuses"></a>
 ## What each status means
 <!-- screen: so.html · BUILD 2026-12-18 · so age v1 · dk2 -->

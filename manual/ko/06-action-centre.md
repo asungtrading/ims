@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
@@ -40,7 +40,7 @@
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2026-12-31 · ml v1.15 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -68,7 +68,10 @@
 4. **Save** 를 누릅니다. 뒤 날짜를 정하면 **Put off** 로 갔다가 그날 돌아옵니다. 그 전에 우리 차례가 되면 더 일찍 돌아옵니다.
 
 **알아 둘 것**
-- IMS 는 아직 고객 이메일과 구글 챗을 읽지 않습니다. 고객이 이미 답장을 보냈어도 "no payment yet"(아직 입금 없음)으로 나올 수 있습니다. 고객에게 연락하기 전에 메일함을 먼저 봅니다.
+- IMS 는 아직 고객 이메일을 읽지 않습니다. 고객이 이미 답장을 보냈어도 "no payment yet"(아직 입금 없음)으로 나올 수 있습니다. 고객에게 연락하기 전에 메일함을 먼저 봅니다.
+- 까닭 아래의 **Chat** 은 그 오더에 대해 구글 챗에 올라온 마지막 글입니다. **Read chat** 을 누르면 대화 전체를 봅니다([오더의 구글 챗](01-sales.md#sales-order-chat)). 챗에서 이야기했다고 오더가 목록에서 빠지지는 않습니다.
+- **Last touched**(마지막으로 손댐) — 챗이나 이메일로 그 오더를 마지막에 챙긴 사람입니다. 같은 묶음 안에서는 오늘이나 지난 영업일에 누가 챙긴 오더가 아래에 있습니다.
+- "IMS is not reading Google Chat right now"(지금 챗을 못 읽음) — 새 글이 빠져 있습니다. 구글 챗에서 직접 봅니다.
 - 입금은 IMS 에 적힌 것만 보입니다. 아무도 적지 않은 e-transfer 는 안 보입니다.
 - 한 고객에게 Finalized 오더가 여럿이면 돈을 모두 합쳐 견줍니다("2 orders together"). 오더 하나를 지정해 다 낸 돈은 그 오더에만 셉니다.
 - 여기 적는 것은 직원끼리 보는 것입니다. 고객에게 이메일이 가지 않고, 할 일(task)도 만들지 않습니다.
