@@ -2155,7 +2155,7 @@ const depLeft = (d) => d.state === "part" ? Number(d.left) : Number(d.amount);
 const depDay = (v) => v ? new Date(String(v).slice(0, 10) + "T12:00:00").toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : "";
 const depCur = (d) => d.currency && d.currency !== "CAD" ? " " + d.currency : "";
 function payFill(d, owed){
-  const el = (i) => document.getElementById(i), same = (d.currency || "CAD") === (cur.so.currency_code || "CAD"), left = depLeft(d), many = (d.orders || []).length + Number(d.orders_hidden || 0) > 1;
+  const el = (i) => document.getElementById(i), same = (d.currency || "CAD") === (cur.so.currency_code || "CAD"), left = depLeft(d), many = (d.orders || []).filter(Boolean).length + Number(d.orders_hidden || 0) > 1;
   el("pyM").value = "e_transfer"; el("pyD").value = d.day || torontoToday(); el("pyR").value = d.ref || ""; el("pyA").value = same && left > 0 ? left.toFixed(2) : "";
   const over = same && owed !== null && owed !== undefined && Number(owed) > 0 && left > Number(owed) + 0.005;
   const t = [d.kind === "to_claim" ? "This transfer still has to be claimed in the bank." : "",
