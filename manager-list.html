@@ -70,6 +70,7 @@
   .fmlist{border-bottom:1px solid var(--line);padding-bottom:8px}
   .fmpick{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--ims-surface);color:var(--ink);border-radius:9px;padding:8px 10px;margin-top:6px;cursor:pointer;font:inherit;font-size:13px}
   .fmpick:hover{background:var(--ims-surface-2)}
+  .fmpick:disabled{opacity:.55;cursor:default}
   @media (max-width:760px){.fmrow{flex-direction:column}.fmrow .ac{justify-content:flex-start}}
 </style>
 </head>
@@ -123,7 +124,7 @@
      Counter orders         WMS 를 거치지 않고 나간 두 번째 길(6-b ③) — 최근 30일 · 누가 내보냈나
    ⚠️ 남은 금액 · 부족분 · stale 판정은 DB 가 준다 — 화면이 다시 계산하지 마라
    ───────────────────────────────────────────────────────────── */
-const ML_BUILD = "2027-01-01 · ml v1.18";   // ml v1.18: 손님 메일의 줄 머리 글이 인사 줄을 지나 첫 내용 줄 ← ml v1.17(fu-3c · 판정 2313 · 2317): Order follow-up 줄에 챗의 마지막 글(chat) · Read chat 창(ims-chat.js) · 마지막으로 손댄 사람(touch) · 챗을 읽는지 글을 「아직」 과 「멈춤」 으로 가름 ← ml v1.16(fu-2c · 판정 2318 · 2321): Order follow-up 탭 맨 위에 손님 메일 목록(fu_mail_waiting) — I replied · No reply needed · 오더 고르기 / 떼기(fu_mail_act) · 처음 10 건 · 메일을 읽기 시작하기 전에는 보이지 않는다 ← ml v1.15(fu-1b · 판정 2315 ~ 2320): 첫 탭 「Order follow-up」 — Finalized 에 머문 오더의 까닭 · 차례 · 표시(담당 · 다시 볼 날 · 메모) · 셈은 전부 fu_list(화면은 다시 셈하지 않는다) · 저장 fu_mark_save · 처음 열리는 탭도 이것 ← ml v1.14a(rt-2): 등급 까닭 글 「Price tier has no web catalog」 ← ml v1.14: Shopify accounts 묶음에 web_closed 이름 · 대화 Claude — ml v1.13(health-0 #8): My tasks 날짜 창을 토론토 날짜로 — 전에는 toISOString(UTC)이라 토론토 19 시 뒤 하루 밀렸다 · DB 무변 ← 2026-12-10 · ml v1.12 · 대화 Claude — ml v1.12(포털 벌크 오더 화면 ① · port-order-1c · 판정 1977 · 1995): 탭 「Portal orders」 — 배지 = ims_action_counts.portal_orders(옛 길은 portal_order_list.count) · 목록 = portal_order_list(submitted · 창고 거르기) · 낸 시각 · 계정 · 손님 · 청구처 · SO 링크 · merged · 줄 수 · Short · Your PO number · 메모 · 메일 실패 붉게 · 최근 7 일 메일 실패 표 · 확정 · Decline 은 SO 화면에서 · DB 무변 ← ml v1.11(b2b-4s-2 · 판정 1822): 탭 「Shopify accounts to sort」 — 배지 = shop_company_skip_counts(null).to_sort(창고와 무관 · 회사 동기화가 건너뛴 줄 중 직원이 볼 줄) · 탭 = 이유별 숫자 + Shopify Accounts 화면으로 가는 링크 · 창구가 없거나 실패하면 탭을 숨긴다 · 바깥 메뉴 배지(ims_action_counts)에는 안 들어간다 ← 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
+const ML_BUILD = "2027-01-01 · ml v1.19";   // ml v1.19(fu-4b · 판정 2327 · 2328): 「Deposits not entered in IMS」 묶음(fu_deposit_list · fu_deposit_act) · 오더 줄의 입금 → Enter payment ← ml v1.18: 손님 메일의 줄 머리 글이 인사 줄을 지나 첫 내용 줄 ← ml v1.17(fu-3c · 판정 2313 · 2317): Order follow-up 줄에 챗의 마지막 글(chat) · Read chat 창(ims-chat.js) · 마지막으로 손댄 사람(touch) · 챗을 읽는지 글을 「아직」 과 「멈춤」 으로 가름 ← ml v1.16(fu-2c · 판정 2318 · 2321): Order follow-up 탭 맨 위에 손님 메일 목록(fu_mail_waiting) — I replied · No reply needed · 오더 고르기 / 떼기(fu_mail_act) · 처음 10 건 · 메일을 읽기 시작하기 전에는 보이지 않는다 ← ml v1.15(fu-1b · 판정 2315 ~ 2320): 첫 탭 「Order follow-up」 — Finalized 에 머문 오더의 까닭 · 차례 · 표시(담당 · 다시 볼 날 · 메모) · 셈은 전부 fu_list(화면은 다시 셈하지 않는다) · 저장 fu_mark_save · 처음 열리는 탭도 이것 ← ml v1.14a(rt-2): 등급 까닭 글 「Price tier has no web catalog」 ← ml v1.14: Shopify accounts 묶음에 web_closed 이름 · 대화 Claude — ml v1.13(health-0 #8): My tasks 날짜 창을 토론토 날짜로 — 전에는 toISOString(UTC)이라 토론토 19 시 뒤 하루 밀렸다 · DB 무변 ← 2026-12-10 · ml v1.12 · 대화 Claude — ml v1.12(포털 벌크 오더 화면 ① · port-order-1c · 판정 1977 · 1995): 탭 「Portal orders」 — 배지 = ims_action_counts.portal_orders(옛 길은 portal_order_list.count) · 목록 = portal_order_list(submitted · 창고 거르기) · 낸 시각 · 계정 · 손님 · 청구처 · SO 링크 · merged · 줄 수 · Short · Your PO number · 메모 · 메일 실패 붉게 · 최근 7 일 메일 실패 표 · 확정 · Decline 은 SO 화면에서 · DB 무변 ← ml v1.11(b2b-4s-2 · 판정 1822): 탭 「Shopify accounts to sort」 — 배지 = shop_company_skip_counts(null).to_sort(창고와 무관 · 회사 동기화가 건너뛴 줄 중 직원이 볼 줄) · 탭 = 이유별 숫자 + Shopify Accounts 화면으로 가는 링크 · 창구가 없거나 실패하면 탭을 숨긴다 · 바깥 메뉴 배지(ims_action_counts)에는 안 들어간다 ← 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
 console.log("manager-list.html build:", ML_BUILD);
 
 let sb = null, me = null, rank = 0, tab = "followup", whId = "", whName = "", WHS = [], IMMEDIATE = [];
@@ -589,8 +590,8 @@ async function loadFollowBadge(){
 }
 /* 배지 = 챙길 오더 + 기다리는 메일(글타래) — 메일이 이어진 오더도 목록에 있으면 둘 다 센다(할 일이 둘이라서가 아니라 두 목록의 줄 수다) */
 function fuBadge(l, m){
-  const o = (l.scopes && l.scopes.due) || 0, n = (m && m.total) || 0;
-  badge("bFollow", o + n); document.getElementById("bFollow").title = `${n} customer email${n === 1 ? "" : "s"} · ${o} order${o === 1 ? "" : "s"}`;
+  const o = (l.scopes && l.scopes.due) || 0, n = (m && m.total) || 0, d = (l.deposits && l.deposits.open) || 0;   // ml v1.19 — 안 적힌 입금 줄도 센다
+  badge("bFollow", o + n + d); document.getElementById("bFollow").title = `${n} customer email${n === 1 ? "" : "s"} · ${d} deposit${d === 1 ? "" : "s"} not entered · ${o} order${o === 1 ? "" : "s"}`;
 }
 
 /* 손님 메일(ml v1.16 · fu-2c · 판정 2318 · 2321) — 회신이 안 보이는 손님 글. 오더가 있든 없든 · 어느 단계든 · 바로 뜬다
@@ -710,6 +711,121 @@ function fmPick(box, r){
   };
   el("fmFindGo").onclick = find; el("fmNo").onkeydown = e => { if(e.key === "Enter") find(); };
 }
+/* 안 적힌 입금(ml v1.19 · fu-4b · 판정 2327 · 2328) — 은행에 들어왔는데 IMS 에 결제가 없는 Interac 입금
+   ⭐ 적혔나 · 어느 오더 돈인가 · 뜰 때가 됐나는 DB(fu_deposit_list) 하나가 정한다 — 화면이 다시 정하지 마라 · 순서도 DB 그대로
+   ⭐ IMS 는 결제를 대신 적지 않는다 — 「Enter payment」 는 오더 화면의 결제 창을 채워서 열 뿐이다(so.html?so=…&deposit=…)
+   ⚠️ reading false 면 빈 목록이 「안 적힌 입금 없음」 이 아니다 · 보낸 이 이름은 바깥 글이다 — 늘 esc · 볼 수 없는 창고의 오더는 수(orders_hidden)만 온다 */
+let FD = null, fdScope = "open", fdAll = false, fdUndo = null, fdBusy = false;
+const FD_HOW = { staff: "picked by staff", memo: "written in the transfer", chat: "named in Google Chat" };
+const fdCur = (c) => c && c !== "CAD" ? " " + c : "";
+const fdPay = (so, id) => `so.html?so=${encodeURIComponent(so)}&deposit=${encodeURIComponent(id)}`;
+function fdRow(r){
+  const can = imsAuth.canWrite("sales"), id = esc(String(r.deposit_id)), oo = r.orders || [], hid = Number(r.orders_hidden) || 0, done = fdScope === "done", k = r.mark;
+  const od = oo.map(o => `<span class="lk">${o.sure ? "" : '<span class="chip warn" title="The amount and the name match this order — check that it is the right one">May be</span>'}<a class="lnk mono" href="so.html?so=${encodeURIComponent(o.so_number)}"><b>${esc(o.so_number)}</b></a><span class="fusml">${esc([FM_ST[o.status] || o.status, FD_HOW[o.how]].filter(Boolean).join(" · "))}</span>${can && !done ? `<a class="lnk" style="font-size:12px" href="${esc(fdPay(o.so_number, r.deposit_id))}">Enter payment…</a>` : ""}</span>`).join("");
+  return `<div class="fmrow"><div class="mn"><b>${esc(money(r.amount) + fdCur(r.currency))}</b> from <b>${esc(r.sender || "an unknown sender")}</b>${r.kind === "to_claim" ? ` <span class="chip bad">Claim it in the bank${r.claim_by ? " by " + esc(fuDay(r.claim_by)) : ""}</span>` : ""}
+      <div class="fusml">${esc(fuStamp(r.at))} · ${r.ref ? `Interac reference <span class="mono">${esc(r.ref)}</span>` : "no reference number in the email"}${r.state === "part" ? ` · only ${esc(money(r.paid))} of it is entered, ${esc(money(r.left))} left` : ""}</div>
+      ${done ? `<div class="fusml">${k && k.action === "already_recorded" ? "Marked as already entered" : "Marked as not for an order"}${k ? ` by ${esc(k.by || "")} · ${esc(fuStamp(k.at))}` : ""}${(r.payments || []).length ? " · " + esc(r.payments.map(p => `${money(p.amount)} ${p.customer || ""} ${fuDay(p.paid_on)}`).join(" / ")) : ""}</div>`
+        : (od || (hid ? "" : '<div class="fusml" style="margin-top:3px">No order found</div>')) + (hid ? `<div class="fusml">${hid} order${hid === 1 ? "" : "s"} in a branch you cannot see</div>` : "")
+          + (!oo.length && r.customer_guess ? `<div class="fusml">This name has paid before for <b>${esc(r.customer_guess.name || "")}</b></div>` : "")
+          + (r.chat_url && /^https:\/\/chat\.google\.com\//.test(r.chat_url) ? `<div><a class="lnk" style="font-size:12px" target="_blank" rel="noopener" href="${esc(r.chat_url)}">Open in Google Chat</a></div>` : "")}
+    </div>${!can ? "" : done ? `<div class="ac"><button class="pobtn" data-fd="undo" data-d="${id}">Put back</button></div>`
+      : `<div class="ac"><button class="pobtn" data-fdp="${id}">${oo.length || hid ? "Change order…" : "Pick order…"}</button><button class="pobtn" data-fdr="${id}" title="The payment is in IMS, but under another reference number or amount">Already entered…</button><button class="pobtn" data-fd="not_order_money" data-d="${id}" title="A refund, a loan, a test — not a payment for an order">Not for an order</button></div>`}</div>`;
+}
+function fdBox(){
+  const d = FD; if(!d) return "";
+  if(d.err) return `<div class="funote" style="margin-bottom:8px">Deposits could not be loaded — ${esc(d.err)}. This does not mean there are none.</div>`;
+  const rows = d.rows || [], show = fdAll ? rows : rows.slice(0, 10), done = fdScope === "done", early = Number(d.early) || 0;
+  return `<div class="fmlist"><div class="fmhead">${done ? "Deposits taken off the list · last 60 days" : `Deposits not entered in IMS · ${rows.length}`}<span class="fusml">${done ? "Put one back if it was marked by mistake." : "Interac e-transfers that came in with no payment in IMS. Check the bank, then enter the payment."}</span>
+      <button class="xbtn" id="fdScope" style="margin-left:auto">${done ? "Back to the list" : "Taken off"}</button></div>
+    ${!d.reading ? `<div class="funote">IMS is not reading the shared mailboxes right now${d.mail_last_read ? ` — last read ${esc(fuStamp(d.mail_last_read))}` : ""}. Newer deposits are not on this list. Check the bank.</div>` : ""}
+    <div id="fdMsg" aria-live="polite" style="padding:0 14px;font-size:12.5px">${fdUndo ? `${esc(fdUndo.text)} <button class="mini" id="fdUndo" style="border:0;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;font:inherit">Undo</button>` : ""}</div>
+    ${rows.length ? show.map(fdRow).join("") : `<div class="msg">${done ? "Nothing was taken off." : d.reading ? "No deposit is waiting to be entered." : "No deposit is on the list."}</div>`}
+    ${rows.length > 10 ? `<div style="padding:6px 14px"><button class="xbtn" id="fdMore">${fdAll ? "Show the first 10" : `Show all ${rows.length}`}</button></div>` : ""}
+    ${!done && early ? `<div class="sosub">${early} more came in during the last ${esc(String(d.since_biz_days || 2))} business days and ${early === 1 ? "is" : "are"} not entered yet. ${early === 1 ? "It shows" : "They show"} here if nobody enters ${early === 1 ? "it" : "them"}.</div>` : ""}</div>`;
+}
+const fdFind = (id) => ((FD && FD.rows) || []).find(r => String(r.deposit_id) === String(id));
+async function fdAct(r, action, ref){
+  if(!r || fdBusy) return { ok: false, text: "" };
+  fdBusy = true;
+  const { data, error } = await sb.rpc("fu_deposit_act", { p_deposit_id: r.deposit_id, p_action: action, p_ref: ref || null, p_last_mark_id: r.mark ? r.mark.id : null });
+  fdBusy = false;
+  return error ? { ok: false, text: error.message } : data && data.ok ? { ok: true, row: data.deposit } : { ok: false, code: data && data.code, text: (data && (data.text || data.message)) || "Could not save — nothing was saved" };
+}
+const fdLabel = (r) => `${money(r.amount)}${fdCur(r.currency)} from ${r.sender || "an unknown sender"}`;
+async function fdDo(box, r, action, ref){
+  box.querySelectorAll("[data-fd],[data-fdp],[data-fdr]").forEach(b => { b.disabled = true; });
+  const a = await fdAct(r, action, ref);
+  fdUndo = a.ok && action !== "undo" && action !== "pick_order" ? { row: a.row || r, text: `${action === "already_recorded" ? "Marked as already entered" : "Marked as not for an order"}: ${fdLabel(r)}.` } : null;
+  if(tab === "followup"){ await showFollow(box); if(!a.ok && a.text){ const e = document.getElementById("fdMsg"); if(e) e.innerHTML = `<span class="err">${esc(a.text)}</span>`; } }
+  return a;
+}
+function fdWire(box){
+  const on = (q, fn) => box.querySelectorAll(q).forEach(b => { b.onclick = () => fn(b); });
+  on("[data-fd]", b => fdDo(box, fdFind(b.dataset.d), b.dataset.fd));
+  on("[data-fdp]", b => fdPick(box, fdFind(b.dataset.fdp)));
+  on("[data-fdr]", b => fdRecorded(box, fdFind(b.dataset.fdr)));
+  on("#fdMore", () => { fdAll = !fdAll; const h = box.querySelector("#fdHost"); h.innerHTML = fdBox(); fdWire(box); });
+  on("#fdScope", () => { fdScope = fdScope === "done" ? "open" : "done"; fdAll = false; fdUndo = null; showFollow(box); });
+  on("#fdUndo", () => fdDo(box, fdUndo.row, "undo"));
+}
+/* 고르는 창 둘(오더 · 이미 적은 결제) — 누르면 바로 저장하고 닫는다 · 거부되면 창에 까닭을 남긴다 */
+function fdModal(box, r, title, body){
+  modalOpen(`<h4>${title}</h4><div class="pbody fuform"><div style="font-size:13px"><b>${esc(fdLabel(r))}</b></div><div class="fusml">${esc(fuStamp(r.at))}${r.ref ? ` · <span class="mono">${esc(r.ref)}</span>` : ""}</div>${body}
+    <div id="fdPm" aria-live="polite" style="margin-top:8px;font-size:12.5px"></div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" id="fdX">Cancel</button></div>`);
+  const el = id => document.getElementById(id);
+  const api = { el, say: t => { if(el("fdPm")) el("fdPm").innerHTML = `<span class="err">${esc(t)}</span>`; }, lock: v => document.querySelectorAll("#modalBox [data-pk], #fdFindGo").forEach(b => { b.disabled = v; }),
+    use: async (action, ref) => {
+      api.lock(true); el("fdPm").textContent = "Saving…";
+      const a = await fdAct(r, action, ref);
+      if(!el("fdPm")) return;
+      if(!a.ok){ api.lock(false); api.say(a.text); return; }
+      fdUndo = action === "already_recorded" ? { row: a.row || r, text: `Marked as already entered: ${fdLabel(r)}.` } : null;
+      modalClose(); if(tab === "followup") showFollow(box);
+    } };
+  el("fdX").onclick = modalClose;
+  return api;
+}
+async function fdPick(box, r){
+  if(!r) return;
+  const m = fdModal(box, r, "Which order is this money for?", `<div id="fdOo"></div><label for="fdNo">Order number</label>
+    <div class="rw"><input id="fdNo" class="mono" placeholder="SO-" autocomplete="off" style="flex:1"><button class="pobtn" id="fdFindGo">Use this order</button></div>
+    <div class="fusml" style="margin-top:6px">This only links the deposit to the order. The payment is entered on the order.</div>`);
+  const find = async () => {
+    const x = m.el("fdNo").value.trim().match(/^(?:so)?[-\s]*(\d{5})([a-z]{0,3})$/i);
+    if(!x){ m.say("Type an order number like SO-99001."); return; }
+    const no = "SO-" + x[1] + x[2].toLowerCase();
+    m.lock(true); m.el("fdPm").textContent = "Looking…";
+    const q = await sb.from("so").select("id,so_number").eq("so_number", no).limit(1);
+    if(!m.el("fdPm")) return;
+    m.lock(false);
+    if(q.error){ m.say(q.error.message); return; }
+    if(!(q.data || []).length){ m.say(`${no} was not found.`); return; }
+    m.use("pick_order", q.data[0].id);
+  };
+  m.el("fdFindGo").onclick = find; m.el("fdNo").onkeydown = e => { if(e.key === "Enter") find(); };
+  const g = r.customer_guess; if(!g) return;
+  const q = await sb.from("so").select("id,so_number,status,order_date").or(`customer_id.eq.${g.id},bill_to_customer_id.eq.${g.id}`).in("status", ["confirmed","at_wms","picking","packed","fulfilled"]).order("order_date", { ascending: false }).limit(8);
+  const host = m.el("fdOo"); if(!host || q.error || !(q.data || []).length) return;
+  host.innerHTML = `<label>Latest orders of ${esc(g.name || "")} — this name has paid for them before</label>${q.data.map(o => `<button class="fmpick" data-pk="${esc(o.id)}"><b class="mono">${esc(o.so_number)}</b> · ${esc(FM_ST[o.status] || o.status || "")} · ${esc(fuDay(o.order_date))}</button>`).join("")}`;
+  host.querySelectorAll("[data-pk]").forEach(b => { b.onclick = () => m.use("pick_order", b.dataset.pk); });
+}
+async function fdRecorded(box, r){
+  if(!r) return;
+  const m = fdModal(box, r, "Which payment is it?", `<div class="fusml" style="margin-top:6px">Use this when the payment is in IMS but its reference number is missing or different. Nothing in the payment changes.</div><div id="fdPl"><div class="msg">Loading…</div></div>`);
+  const { data, error } = await sb.rpc("fu_deposit_pay_options", { p_deposit_id: r.deposit_id });
+  const host = m.el("fdPl"); if(!host) return;
+  if(error || !data || !data.ok){ host.innerHTML = ""; m.say(error ? error.message : (data && data.text) || "Could not load the payments."); return; }
+  const ps = data.payments || [];
+  host.innerHTML = ps.length ? ps.map(p => `<button class="fmpick" data-pk="${esc(p.id)}"><b>${esc(money(p.amount) + fdCur(p.currency))}</b> · ${esc(p.customer || "")} · ${esc(fuDay(p.paid_on))}${p.same_amount ? ' <span class="chip ok">Same amount</span>' : ""}<div class="fusml">${esc([String(p.method || "").replace(/_/g, " "), p.reference ? "reference " + p.reference : "no reference"].join(" · "))}</div></button>`).join("")
+    : '<div class="msg">No payment near that date. If it is not in IMS, close this and enter it on the order.</div>';
+  host.querySelectorAll("[data-pk]").forEach(b => { b.onclick = () => m.use("already_recorded", b.dataset.pk); });
+}
+/* 오더 줄의 입금 — 까닭이 이미 입금이면 누를 곳만, 아니면(외상 · 다 낸 오더 · 손님 글이 먼저) 한 줄로 */
+function fuDep(r){
+  const l = (r.deposit && r.deposit.list) || [], f = l[0]; if(!f) return "";
+  const said = (r.reason && r.reason.code === "deposit_not_entered") || (r.also || []).some(a => a.code === "deposit_not_entered");
+  return `<div class="also">${said ? "" : `<span class="chip ${f.sure ? "" : "warn"}">Deposit</span> ${esc(money(f.amount) + fdCur(f.currency))} from ${esc(f.sender || "an unknown sender")} on ${esc(fuDay(f.day))} is not entered${f.sure ? "" : " — may be for this order"} `}${imsAuth.canWrite("sales") ? `<a class="lnk" href="${esc(fdPay(r.so_number, f.deposit_id))}">Enter payment…</a>` : ""}</div>`;
+}
 function fuMoney(m){
   const cur = m.currency && m.currency !== "CAD" ? ` <span class="tag">${esc(m.currency)}</span>` : "";
   let h = m.need === null || m.need === undefined ? '<span class="dim">—</span>' : `<b>${money(m.need)}</b>${cur}`;
@@ -780,15 +896,16 @@ function fuRow(r){
       ${whId ? "" : `<div class="fusml">${esc((r.warehouse && r.warehouse.name) || "")}</div>`}</td>
     <td style="white-space:nowrap"><b>${esc(String(bd))}</b><div class="fusml">since ${esc(fuDay(r.finalized_on))}</div></td>
     <td class="fuwhy"><span class="chip ${t[1]}">${t[0]}</span> ${esc((r.reason && r.reason.text) || "")}
-      ${(r.also || []).map(a => `<div class="also">Also: ${esc(a.text)}</div>`).join("")}${fuMail(r)}${fuChat(r)}${fuFlags(r)}</td>
+      ${(r.also || []).map(a => `<div class="also">Also: ${esc(a.text)}</div>`).join("")}${fuDep(r)}${fuMail(r)}${fuChat(r)}${fuFlags(r)}</td>
     <td class="num" style="white-space:nowrap">${fuMoney(r.money || {})}<div class="fusml">${esc((r.term && r.term.name) || "")}</div></td>
     <td class="fumark">${fuMark(r)}${fuTouch(r)}${imsAuth.canWrite("sales") ? `<button class="pobtn" style="margin-top:4px" data-fu="${esc(r.so_id)}">${r.mark ? "Change…" : "Follow up…"}</button>` : ""}</td></tr>`;
 }
 async function showFollow(box){
   const seq = ++fuSeq;
-  const [{ data, error }, ml] = await Promise.all([sb.rpc("fu_list", { p_warehouse: whId || null, p_scope: fuScope }), sb.rpc("fu_mail_waiting", { p_scope: "all", p_warehouse: whId || null })]);
+  const [{ data, error }, ml, dp] = await Promise.all([sb.rpc("fu_list", { p_warehouse: whId || null, p_scope: fuScope }), sb.rpc("fu_mail_waiting", { p_scope: "all", p_warehouse: whId || null }), sb.rpc("fu_deposit_list", { p_scope: fdScope })]);
   if(seq !== fuSeq || tab !== "followup") return;                          // 기다리는 사이 다른 탭 · 거르기로 갔으면 그리지 않는다
   FM = ml.error ? { err: ml.error.message, mail_last_read: "?" } : ml.data;  // 메일을 못 불러도 오더 목록은 그린다
+  FD = dp.error ? { err: dp.error.message } : dp.data;
   if(error){ box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
   FU = data;
   const sc = data.scopes || {}, src = data.sources || {};
@@ -803,16 +920,16 @@ async function showFollow(box){
   const warn = [unread.length ? `IMS does not read ${unread.join(" or ")} yet. An order can say "no payment yet" when ${noMail ? "the customer has already written to us — check the mailbox before you contact them" : "it has already been talked about there — check the space before you contact the customer"}.` : "",
     !src.chat && data.chat_last_read ? `IMS is not reading Google Chat right now (last read ${esc(imsChat.when(data.chat_last_read))}). Newer messages are not on this list. Check the space.` : ""].filter(Boolean);
   const chip = (k, label) => `<button class="fsc${fuScope === k ? " on" : ""}" data-sc="${k}">${label} ${esc(String(sc[k] || 0))}</button>`;
-  box.innerHTML = `<div id="fmHost">${fmBox()}</div><div class="fubar">${chip("due", "To follow up")}${chip("all", "All Finalized")}${chip("snoozed", "Put off")}
+  box.innerHTML = `<div id="fmHost">${fmBox()}</div><div id="fdHost">${fdBox()}</div><div class="fubar">${chip("due", "To follow up")}${chip("all", "All Finalized")}${chip("snoozed", "Put off")}
       <label style="display:inline-flex;gap:5px;align-items:center;margin-left:8px;cursor:pointer"><input type="checkbox" id="fuMine"${fuMine ? " checked" : ""}> Mine only</label>
       <span class="sp"></span><span>as of ${imsTs(data.as_of)}</span><button class="xbtn" id="fuRe">Refresh</button></div>
     ${warn.map(w => `<div class="funote">${w}</div>`).join("")}
     ${rows.length ? `<table style="margin-top:8px">${head}<tbody>${blocks.map(b => `<tr class="fugrp"><td colspan="6">${esc(b.g)} · ${b.rows.length}</td></tr>${b.rows.map(fuRow).join("")}`).join("")}</tbody></table>`
       : `<div class="msg">${fuMine ? "Nothing here is assigned to you." : fuScope === "due" ? "Nothing to follow up." : fuScope === "snoozed" ? "Nothing is put off." : "No Finalized orders."}</div>`}
     <div class="sosub">Finalized orders that have not left. An order that needs something from us shows after ${esc(String(data.now_days))} business day${Number(data.now_days) === 1 ? "" : "s"}; one waiting for the customer shows after ${esc(String(data.threshold_days))}. Weekends and holidays are not counted.
-      Pick a person, a date to look again, or leave a note — an order with a later date moves to <b>Put off</b> and comes back on that day, or sooner if it becomes our turn. Payments are only what has been entered in IMS.${src.chat ? " Inside each group, orders someone worked on today or on the last business day — in chat, by email or with a note — are lower." : ""}</div>`;
+      Pick a person, a date to look again, or leave a note — an order with a later date moves to <b>Put off</b> and comes back on that day, or sooner if it becomes our turn. Payments are only what has been entered in IMS — an Interac deposit nobody has entered shows as its own reason.${src.chat ? " Inside each group, orders someone worked on today or on the last business day — in chat, by email or with a note — are lower." : ""}</div>`;
   box.querySelectorAll("[data-sc]").forEach(b => { b.onclick = () => { fuScope = b.dataset.sc; showFollow(box); }; });
-  fmWire(box);
+  fmWire(box); fdWire(box);
   document.getElementById("fuMine").onchange = e => { fuMine = e.target.checked; showFollow(box); };
   document.getElementById("fuRe").onclick = () => showFollow(box);
   box.querySelectorAll("[data-fu]").forEach(b => { b.onclick = () => openFollow((FU.rows || []).find(r => r.so_id === b.dataset.fu)); });

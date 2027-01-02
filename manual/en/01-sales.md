@@ -659,7 +659,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -999,7 +999,7 @@ Deposits and money on account that attached themselves when the invoice was issu
 
 <a id="sales-payments"></a>
 ## Customer payments and deposits
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -1015,6 +1015,10 @@ A payment is money the customer gave us. IMS keeps where it went: to an invoice,
 **How — pay an invoice**
 1. On the order or on **Sales Invoices**, press **Take a payment…**. The window says "Applied to invoice 99001 · still owed …" and fills the amount.
 2. Check the amount and press **Record payment**.
+
+**How — an e-transfer that came in**
+1. When an order shows "A deposit of … is not entered in IMS", check the bank, then press **Enter this payment…**. The window is filled from the Interac notice.
+2. Keep the reference number and press **Record payment**. See [Deposits not entered in IMS](06-action-centre.md#action-deposits).
 
 **How — money on account**
 1. On **Sales ▾** › **Customer Payments**, press **+ Money on account**, pick the customer and fill the payment.
@@ -1635,7 +1639,7 @@ Cancelling sends the customer nothing. To tell them:
 
 <a id="sales-order-chat"></a>
 ## Google Chat about an order
-<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **What this is**

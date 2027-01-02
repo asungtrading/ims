@@ -659,7 +659,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -999,7 +999,7 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 
 <a id="sales-payments"></a>
 ## 고객 결제와 선수금
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-18 · so age v1 · dk2 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -1015,6 +1015,10 @@ asung.ca 장바구니에서(결제 전에) 고객이 **Delivery** 를 고릅니�
 **어떻게 — 인보이스에 결제하기**
 1. 오더나 **Sales Invoices** 에서 **Take a payment…** 를 누릅니다. 창에 "Applied to invoice 99001 · still owed …" 가 나오고 금액이 채워집니다.
 2. 금액을 확인하고 **Record payment** 를 누릅니다.
+
+**어떻게 — 들어온 e-transfer 적기**
+1. 오더에 "A deposit of … is not entered in IMS"(들어온 입금이 안 적혀 있음)가 보이면, 은행을 확인하고 **Enter this payment…**(이 결제 적기)를 누릅니다. 창이 Interac 알림의 내용으로 채워집니다.
+2. 참조 번호는 그대로 두고 **Record payment** 를 누릅니다. [IMS 에 안 적힌 입금](06-action-centre.md#action-deposits)을 봅니다.
 
 **어떻게 — 고객 계정에 넣기**
 1. **Sales ▾** › **Customer Payments** 에서 **+ Money on account** 를 누르고, 고객을 골라 결제를 적습니다.
@@ -1635,7 +1639,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-order-chat"></a>
 ## 오더의 구글 챗
-<!-- screen: so.html · BUILD 2027-01-01 · so chat v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **무엇인가**

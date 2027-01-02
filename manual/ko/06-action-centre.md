@@ -5,7 +5,7 @@
 
 <a id="action-start"></a>
 ## Action Centre 란
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: manager, sales -->
 
 **무엇인가**
@@ -27,6 +27,7 @@
 **탭**
 - [Order follow-up](#action-follow-up)(안 나간 오더 챙기기)
 - [Customer emails waiting](#action-customer-emails)(답을 기다리는 고객 메일)
+- [Deposits not entered in IMS](#action-deposits)(IMS 에 안 적힌 입금)
 - [Sold without stock](#action-sold-short)(재고 없이 나감)
 - [Unpaid at hand-over](#action-unpaid)(건넸는데 덜 받음)
 - [POS not finished](#action-pos)(끝내지 않은 POS)
@@ -41,13 +42,13 @@
 
 <a id="action-follow-up"></a>
 ## Order follow-up(안 나간 오더 챙기기)
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; ims-chat.js · BUILD 2027-01-01 · chat v1 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
 **Finalized** 됐는데 아직 안 나간 오더입니다. 까닭과 누구 차례인지가 함께 보입니다. Action Centre 를 열면 이 탭이 먼저 열립니다.
 
-- **To follow up**(챙길 것) — 지금 볼 것입니다. 탭의 빨간 숫자는 이것과 답을 기다리는 고객 메일을 함께 셉니다. 우리가 할 일이 있는 오더는 영업일 1 일 뒤, 고객을 기다리는 오더는 영업일 3 일 뒤에 뜹니다. 주말과 휴일은 세지 않습니다.
+- **To follow up**(챙길 것) — 지금 볼 것입니다. 탭의 빨간 숫자는 이것과 답을 기다리는 고객 메일, 안 적힌 입금을 함께 셉니다. 우리가 할 일이 있는 오더는 영업일 1 일 뒤, 고객을 기다리는 오더는 영업일 3 일 뒤에 뜹니다. 주말과 휴일은 세지 않습니다.
 - **All Finalized**(전부) — Finalized 오더 전부입니다.
 - **Put off**(미룬 것) — 다시 볼 날이 아직 안 된 오더입니다.
 - **Mine only**(내 것만) — 나에게 맡겨진 오더만 봅니다.
@@ -56,7 +57,7 @@
 |---|---|
 | **The customer wrote — no reply seen**(고객이 썼는데 답이 안 보임) | 이 오더에 대한 고객 메일에 아직 답이 없습니다. 먼저 읽습니다 |
 | **The date to look again has come**(다시 볼 날이 됨) | 누군가 이 날짜를 적어 두었습니다. 다시 봅니다 |
-| **Our turn**(우리 차례) | 우리가 할 일이 있습니다: 프로포마 보내기 · 입금된 오더 내보내기 · 외상 조건 오더 내보내기 · 같은 물건을 계산대에서 산 고객에게 물어보기 |
+| **Our turn**(우리 차례) | 우리가 할 일이 있습니다: 프로포마 보내기 · 입금된 오더 내보내기 · 외상 조건 오더 내보내기 · 들어온 입금 적기 · 같은 물건을 계산대에서 산 고객에게 물어보기 |
 | **IMS cannot tell**(IMS 가 모름) | IMS 가 가려내지 못했습니다. 오더를 열어 확인합니다 |
 | **Waiting for the customer**(고객을 기다림) | 프로포마는 갔고 입금이 다 안 됐습니다 |
 
@@ -74,7 +75,7 @@
 - 까닭 아래의 **Chat** 은 그 오더에 대해 구글 챗에 올라온 마지막 글입니다. **Read chat** 을 누르면 대화 전체를 봅니다([오더의 구글 챗](01-sales.md#sales-order-chat)). 챗에서 이야기했다고 오더가 목록에서 빠지지는 않습니다.
 - **Last touched**(마지막으로 손댐) — 챗이나 이메일로 그 오더를 마지막에 챙긴 사람입니다. 같은 묶음 안에서는 오늘이나 지난 영업일에 누가 챙긴 오더가 아래에 있습니다.
 - "IMS is not reading Google Chat right now"(지금 챗을 못 읽음) — 새 글이 빠져 있습니다. 구글 챗에서 직접 봅니다.
-- 입금은 IMS 에 적힌 것만 보입니다. 아무도 적지 않은 e-transfer 는 안 보입니다.
+- 입금은 IMS 에 적힌 것만 셉니다. 들어왔는데 적히지 않은 e-transfer 는 [IMS 에 안 적힌 입금](#action-deposits)에 뜹니다.
 - 한 고객에게 Finalized 오더가 여럿이면 돈을 모두 합쳐 견줍니다("2 orders together"). 오더 하나를 지정해 다 낸 돈은 그 오더에만 셉니다.
 - 여기 적는 것은 직원끼리 보는 것입니다. 고객에게 이메일이 가지 않고, 할 일(task)도 만들지 않습니다.
 - "… changed this while you had it open"(여는 동안 다른 사람이 바꿈) — 다른 사람이 먼저 저장했습니다. 내가 쓴 글은 창에 그대로 있습니다. 내 것으로 바꾸려면 **Save** 를 다시 누릅니다.
@@ -82,7 +83,7 @@
 
 <a id="action-customer-emails"></a>
 ## Customer emails waiting(답을 기다리는 고객 메일)
-<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.17 -->
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 -->
 <!-- who: sales, manager -->
 
 **여기 뜨는 것**
@@ -107,6 +108,44 @@ IMS 는 **info@asung.ca** · **info@aonebeauty.com** · **payment@asung.ca** 로
 - 고객이 다시 쓰면 목록에 돌아옵니다.
 - "IMS is not reading the shared mailboxes right now"(지금 메일함을 못 읽음) — 새 메일이 빠져 있습니다. 메일함에서 직접 봅니다.
 - **Ship & invoice** 도 그 오더에 기다리는 메일이 있으면 알려 줍니다([Ship & invoice](01-sales.md#sales-ship-invoice)).
+
+<a id="action-deposits"></a>
+## Deposits not entered in IMS(IMS 에 안 적힌 입금)
+<!-- screen: manager-list.html · BUILD 2027-01-01 · ml v1.19 ; so.html · BUILD 2027-01-01 · so dep v1 · csv0 · dk2 -->
+<!-- who: sales, accounting, manager -->
+
+**여기 뜨는 것**
+돈은 들어왔는데 IMS 에 결제가 적히지 않은 Interac e-transfer 입니다. **Order follow-up** 탭에서 고객 메일 아래에 있습니다. 결제를 적지 않으면, 고객이 돈을 낸 오더가 계속 입금을 기다립니다.
+
+IMS 는 **payment@asung.ca** 로 온 Interac 알림 메일을 읽습니다. 금액 · 보낸 사람 · 날짜 · 참조 번호를 보여 줍니다. 결제를 대신 적지는 않습니다.
+
+아무도 적지 않으면 영업일 2 일 뒤에 뜹니다. IMS 가 어느 오더 돈인지 찾았거나, 은행에서 아직 받기를 눌러야 하는 것은 바로 뜹니다.
+
+**언제**
+매일 아침 봅니다.
+
+**어떻게**
+1. 은행에서 돈이 들어왔는지 확인합니다.
+2. 오더 옆의 **Enter payment…**(결제 적기)를 누릅니다. 오더가 열리고, 결제 창에 **Method** · **Amount** · **Paid on** · **Reference** 가 채워져 있습니다.
+3. 금액을 확인하고 **Record payment** 를 누릅니다. 참조 번호는 바꾸지 않습니다. 그러면 그 입금은 목록에서 저절로 사라집니다.
+4. 오더가 안 보이면 **Pick order…**(오더 고르기)로 오더를 고른 뒤 **Enter payment…** 를 누릅니다.
+5. 결제가 이미 IMS 에 있으면 **Already entered…**(이미 적음)를 눌러 그 결제를 고릅니다.
+6. 오더 돈이 아니면 **Not for an order**(오더 돈 아님)를 누릅니다.
+
+**한 번에 보낸 돈이 오더 둘의 것일 때**
+첫 오더에는 그 오더 몫의 금액만 적습니다. 그다음 둘째 오더를 열어 나머지를 같은 참조 번호로 적습니다. 다 적을 때까지 목록에 남은 금액이 보입니다.
+
+**알아 둘 것**
+- **May be**(일 수 있음) — 금액과 이름을 보고 IMS 가 짐작한 오더입니다. 맞는 오더인지 확인한 뒤 결제를 적습니다.
+- "named in Google Chat"(챗에 적힘) — 직원이 챗의 입금 알림 아래에 오더 번호를 적었습니다. "written in the transfer"(송금 글에 적힘) — 고객이 e-transfer 에 번호를 적었습니다.
+- "This name has paid before for …"(전에 이 고객 것으로 낸 이름) — 같은 사람이 전에 그 고객의 돈을 냈습니다. 오더는 IMS 가 고르지 않습니다.
+- **Claim it in the bank**(은행에서 받기) — 아직 계좌에 들어오지 않은 돈입니다. 적힌 날짜 전에 은행에서 받아야 합니다.
+- 오더 목록에서는 까닭이 "A deposit of … came in … and is not entered in IMS"(입금이 들어왔는데 안 적힘)로 바뀌고, 그 오더는 **Our turn** 으로 옮겨집니다.
+- 잘못 눌렀으면 **Undo** 를 누르거나, **Taken off**(내린 것)를 열어 **Put back**(되돌리기)을 누릅니다.
+- 나중에 그 결제를 취소하면 입금이 목록에 돌아옵니다.
+- Interac e-transfer 만 뜹니다. 수표 · 현금 · 카드 · 은행 송금(wire)은 뜨지 않습니다.
+- 2026 년 12 월 31 일보다 앞의 입금은 이 목록에 없습니다.
+- "IMS is not reading the shared mailboxes right now"(지금 메일함을 못 읽음) — 새 입금이 빠져 있습니다. 은행에서 직접 봅니다.
 
 <a id="action-sold-short"></a>
 ## Sold without stock(재고 없이 나감)
